@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AI-ассистент ТД «Спаркс» — рабочая версия виджета</title>
+<title>AI-ассистент ТД «Спаркс» · Рабочая версия виджета</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
   :root{
     --brand:#0060AA; --brand-deep:#0D4479; --accent:#2677C2;
-    --text:#363B49; --muted:#787D84; --border:#ECEDF0; --surface:#F4F6FB;
+    --text:#363B49; --muted:#586677; --border:#ECEDF0; --surface:#F4F6FB;
     --font:'Inter',-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
     --font-head:'Manrope','Inter',-apple-system,Arial,sans-serif;
   }
@@ -20,6 +20,12 @@
                radial-gradient(900px 500px at -10% 110%,#E4EEF9,transparent),#EEF3F9;
     min-height:100vh;padding:44px 20px 150px}
   .page{max-width:760px;margin:0 auto}
+  @media(min-width:1000px) and (prefers-reduced-motion:no-preference){
+    body{transition:padding-right .28s ease-out}
+  }
+  @media(min-width:1000px){
+    body.chat-open{padding-right:clamp(20px,1660px - 100vw,448px)}
+  }
   .head{display:flex;align-items:center;gap:14px;margin-bottom:26px}
   .logo{width:54px;height:54px;border-radius:15px;flex-shrink:0;
     background:linear-gradient(135deg,var(--brand-deep),var(--brand));
@@ -46,7 +52,7 @@
   .item b{display:block;font-size:12px;color:var(--brand);margin-bottom:3px;font-weight:700}
   .tokens{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
   .tk{display:flex;align-items:center;gap:7px;background:var(--surface);
-    border-radius:9px;padding:6px 11px;font-size:11.5px;color:var(--muted)}
+    border-radius:9px;padding:6px 11px;font-size:12px;color:var(--muted)}
   .tk i{width:16px;height:16px;border-radius:5px;border:1px solid #0001}
   @media(max-width:560px){ .grid{grid-template-columns:1fr} body{padding:28px 14px 130px} .card{padding:20px 18px} }
 </style>
@@ -72,13 +78,12 @@
 
   <div class="card">
     <h2>Как посмотреть</h2>
-    <p>Нажмите синюю кнопку в правом нижнем углу и пройдите подбор оборудования.
-    Это тот самый виджет, который встанет на сайт: интерфейс, диалог и форма заявки
-    работают так же, как будут работать в готовом виде.</p>
+    <p>Пройдите подбор оборудования в чате. Если вы его свернули, нажмите синюю кнопку справа внизу.
+    В демонстрации можно посмотреть карточку товара и заполнить пробную заявку.</p>
     <div class="cta">
-      <b>Попробуйте сценарий:</b> «Подобрать оборудование» → «Мотор-редуктор» →
-      мощность → тип монтажа. Дальше можно оставить заявку и посмотреть форму
-      с согласием на обработку данных.
+      <b>Попробуйте подбор.</b> Нажмите «Подобрать оборудование», выберите «Мотор-редуктор»
+      и укажите мощность и обороты. В карточке подходящей модели нажмите «Оставить заявку».
+      Для проверки подойдут вымышленные данные.
     </div>
   </div>
 
@@ -127,14 +132,114 @@
 
 </div>
 
+<!-- Оформление только для демо. Копии файлов рабочего виджета остаются исходными. -->
+<template id="demo-styles">
+  <style>
+    :host{--muted:#586677;--muted-soft:#627082;--ok:#13783A}
+    .cw-head{background:linear-gradient(145deg,var(--brand-deep) 0%,var(--brand) 55%,#1265AC 100%)}
+    .cw-x,.cw-online{color:#fff}
+    .cw-x:hover{background:rgba(255,255,255,.2)}
+    .cw-online,.cw-powered,.cw-notif,.ai-badge,.cw-t,.msg small,
+    .prod-tag,.prod-hint,.consent,.form-note,.pos-spec,.pos-nolink{font-size:12px}
+    .cw-body{overscroll-behavior:contain;overflow-wrap:anywhere}
+    .cw-body>*{flex-shrink:0}
+    .form-note{color:#AD2424;margin-bottom:8px}
+    .cw-body>.msg:first-child{max-width:96%}
+    .cw-field,.cw-field input{min-width:0}
+    input::placeholder{color:var(--muted-soft);opacity:1}
+    :where(button,a,.cw-t,input[type=checkbox]):focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+    .cw-x:focus-visible{outline-color:#fff}
+    .cw-t{display:flex;align-items:center}
+    @media(max-width:460px){
+      .cw-go{width:44px;height:44px}
+      .cw-body{padding:14px 12px}
+      .lead{max-width:100%;width:100%}
+      .lead .btn-cta{min-height:44px}
+    }
+    @media(max-height:540px) and (max-width:899px){
+      .cw-panel{right:0;left:0;width:100%;max-width:100vw}
+      .cw-field input,.lead input[type=text],.lead input[type=tel]{font-size:16px}
+    }
+    @media(max-height:540px){
+      .cw-panel{bottom:0;max-height:100dvh;height:100dvh;border-radius:0}
+      .cw-head{padding:8px 14px}
+      .cw-avatar{width:36px;height:36px;border-radius:11px}
+      .cw-foot,.cw-topics{padding-block:6px}
+      .cw-powered{padding-bottom:4px}
+    }
+    @media(min-width:540px) and (max-height:400px){
+      .cw-body{padding-block:6px;gap:6px}
+      .msg{padding:6px 12px;line-height:1.35}
+      .chip{padding-block:7px}
+    }
+    @media(prefers-reduced-motion:reduce){
+      *,*::before,*::after{transition:none!important;animation:none!important}
+      .cw-ring{display:none}
+      .cw-go:hover,.chip:hover,.cw-btn:hover,.btn-cta:hover{transform:none}
+    }
+  </style>
+</template>
 <!-- Заглушка сервера: демонстрация работает без бэкенда -->
-<script src="demo-mock.js"></script>
+<script src="demo-mock.js?v=2"></script>
 <!-- Виджет из рабочего проекта, без изменений -->
 <script src="widget/widget.js"></script>
 <script>
   (function () {
-    var base = location.href.replace(/[^/]*$/, '').replace(/\/$/, '');
+    const base = new URL('.', location.href).href.replace(/\/$/, '');
+    if (!window.sparksDemoReady || !window.SparksWidget?.boot) {
+      document.querySelector('.cta').textContent = 'Не удалось загрузить демонстрацию. Обновите страницу.';
+      return;
+    }
     window.SparksWidget.boot({ apiBase: base, version: 'demo', policyUrl: 'https://sparks.su/' });
+
+    const root = document.getElementById('sparks-widget-host').shadowRoot;
+    root.append(document.getElementById('demo-styles').content.cloneNode(true));
+    const panel = root.querySelector('.cw-panel');
+    const toggle = root.querySelector('.cw-btn');
+    const topics = root.querySelector('.cw-topics');
+    const log = root.querySelector('.cw-body');
+    log.setAttribute('role','log');
+    log.setAttribute('aria-label','Переписка');
+    root.querySelector('.cw-powered').textContent = 'Демо · Данные не отправляются';
+    function syncPanel() {
+      const open = panel.getAttribute('aria-hidden') === 'false';
+      document.body.classList.toggle('chat-open',open);
+      panel.inert = !open;
+      toggle.setAttribute('aria-expanded',String(open));
+      toggle.setAttribute('aria-label',open ? 'Свернуть чат' : 'Открыть чат с ассистентом');
+    }
+    syncPanel();
+    new MutationObserver(syncPanel).observe(panel,{attributes:true,attributeFilter:['aria-hidden']});
+
+    // The widget rebuilds the topics when the mock session starts.
+    function enableTopics() {
+      for (const item of topics.children) {
+        item.tabIndex = 0;
+        item.setAttribute('role','button');
+      }
+    }
+    enableTopics();
+    new MutationObserver(enableTopics).observe(topics,{childList:true});
+    topics.addEventListener('keydown', event => {
+      if (event.target.matches('.cw-t') && ['Enter',' '].includes(event.key)) {
+        event.preventDefault();
+        if (!event.repeat) event.target.click();
+      }
+    });
+
+    new MutationObserver(records => {
+      for (const record of records) for (const item of record.addedNodes) {
+        if (item.matches?.('.lead')) {
+          item.querySelector('.form-note').setAttribute('role','alert');
+          for (const input of item.querySelectorAll('input[placeholder]')) {
+            input.setAttribute('aria-label',input.placeholder);
+          }
+        }
+        if (item.matches?.('.msg.bot') && item.textContent.startsWith('Готово, заявка принята.')) {
+          item.textContent = 'Готово! Вы прошли все шаги заявки. В демонстрации данные не отправляются менеджеру.';
+        }
+      }
+    }).observe(log,{childList:true});
   })();
 </script>
 </body>

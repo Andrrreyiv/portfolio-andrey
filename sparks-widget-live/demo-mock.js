@@ -71,7 +71,7 @@
 
   // Сценарий повторяет config/scenario.json рабочего проекта.
   var SCENARIO = {
-    greeting: 'Здравствуйте! Я ассистент ТД «Спаркс». Помогу подобрать оборудование из каталога, отвечу на вопросы или соединю с менеджером.',
+    greeting: 'Здравствуйте! Я ассистент ТД «Спаркс». Помогу с выбором оборудования или свяжу с менеджером.',
     start: 'root',
     nodes: {
       root: { type: 'menu', text: 'С чего начнём?', chips: [
@@ -133,12 +133,12 @@
       mr_table: { type: 'table',
         chips: [
           { label: 'Уточнить', next: 'mr_refine' },
-          { label: 'Написать менеджеру', next: 'handoff' },
-          { label: 'Обратный звонок', next: 'handoff' } ],
+          { label: 'Написать менеджеру', kind: 'lead' },
+          { label: 'Обратный звонок', kind: 'call' } ],
         chips_refined: [
           { label: 'Уточнить', next: 'mr_refine' },
-          { label: 'Написать менеджеру', next: 'handoff' },
-          { label: 'Обратный звонок', next: 'handoff' },
+          { label: 'Написать менеджеру', kind: 'lead' },
+          { label: 'Обратный звонок', kind: 'call' },
           { label: 'Новый подбор', next: 'equipment' } ] },
 
       /* Уточнение: несколько значений в каждом поле сразу. Варианты сервер
@@ -168,9 +168,13 @@
         { label: 'Другой вопрос', next: 'faq' } ] },
 
       handoff: { type: 'handoff',
-        text_work: 'Соединю с менеджером. Оставьте контакты, специалист свяжется в ближайшее время.',
-        text_offhours: 'Сейчас нерабочее время. Оставьте заявку — менеджер свяжется в ближайший рабочий день.',
-        chips: [] }
+        text_work: 'Сейчас рабочее время. Как удобнее связаться с менеджером?',
+        text_offhours: 'Сейчас нерабочее время. Выберите способ связи на следующий рабочий день.',
+        chips: [
+          { label: 'Оставить заявку', kind: 'lead' },
+          { label: 'Обратный звонок', kind: 'call' },
+          { label: 'Вернуться к подбору', next: 'equipment', reset: true }
+        ] }
     }
   };
 
@@ -362,4 +366,5 @@
     }
     return realFetch.apply(window, arguments);
   };
+  window.sparksDemoReady = true;
 })();
