@@ -371,6 +371,10 @@ main{position:relative;z-index:1}
   .tbl th,.tbl td{padding-inline:12px}
   .scene-metrics{gap:20px 28px}
 }
+@media(max-width:360px){
+  .tbl th,.tbl td{padding-inline:6px}
+  .dash-top,.dash-foot{padding-inline:12px}
+}
 /* телефон: три цифры первого экрана в один ряд — «−50%» больше не висит одна */
 @media (max-width:480px){
   .hero-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}

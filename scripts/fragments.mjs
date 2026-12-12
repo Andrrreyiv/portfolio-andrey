@@ -111,7 +111,7 @@ export function chatFrag(f, c, root, { esc }) {
         <ol class="tg-feed">
           <li class="tg-m tg-me"><span class="sr">Игрок:</span><span class="tg-photo" aria-hidden="true">${scoresheet()}</span><span class="tg-cap">Фото бланка</span></li>
           ${msg('<p>Прочитал партию: 17 ходов. Один ход записан неразборчиво.</p>')}
-          ${msg('<p>10-й ход белых: как было?</p><p class="tg-btns"><span class="tg-b is-on">10. К:b5</span><span class="tg-b">10. Кd5</span></p>', ' tg-ask')}
+          ${msg('<p>10-й ход белых: как было?</p><p class="tg-btns"><span class="tg-b is-on">10. К:b5<span class="tg-picked" aria-hidden="true">10. К:b5</span></span><span class="tg-b">10. Кd5</span></p>', ' tg-ask')}
           ${msg('<p>Принято. Все ходы легальны, партия до мата. Разбор:</p>')}
           ${msg(`<img class="tg-board" src="${root}assets/img/morphy-16.svg" width="360" height="360" alt="Позиция перед 16-м ходом белых: стрелка ферзя с b3 на b8" loading="lazy" decoding="async"><p><b>16. Фb8+!!</b> Ферзь отдаётся, чтобы увести коня с d7: 16…К:b8 17. Лd8#.</p><p class="tg-sub">Угроза соперника: 14…Фe6 предлагал размен ферзей на b3.</p>`, ' tg-last')}
         </ol>

@@ -178,8 +178,8 @@ section{position:relative;padding-block:clamp(88px,11vw,150px)}
 }
 @media (max-width:360px){
   .nav .btn{padding:10px 12px;font-size:13px}
+  .nav-in{gap:6px}
   .nav-tools{gap:6px}
-  .nav-tools{gap:8px}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;
