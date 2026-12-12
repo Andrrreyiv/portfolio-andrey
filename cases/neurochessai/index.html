@@ -24,12 +24,14 @@
 <link rel="stylesheet" href="../../assets/css/tokens.css">
 <link rel="stylesheet" href="../../assets/css/base.css">
 <link rel="stylesheet" href="../../assets/css/case.css">
+<link rel="stylesheet" href="../../assets/css/viewer.css">
+
 <script>
 (function(){var d=document.documentElement;d.classList.add('js');
 try{if(localStorage.getItem('theme')==='light')d.dataset.theme='light';}catch(e){}
 setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
 </script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"NeurochessAI — Telegram-бот разбирает шахматную партию по фото бланка","description":"Кейс: Telegram-бот NeurochessAI читает рукописный бланк шахматной партии, переспрашивает спорные ходы кнопками, проверяет партию движками и пишет разбор. На 13 эталонных бланках верно прочитанное начало партии выросло с 352 до 652 полуходов.","url":"https://andrrreyiv.github.io/portfolio-andrey/cases/neurochessai/","image":"https://andrrreyiv.github.io/portfolio-andrey/assets/og/neurochessai.png","inLanguage":"ru","dateModified":"2026-10-24","creator":{"@type":"Person","@id":"https://andrrreyiv.github.io/portfolio-andrey/#person","name":"Андрей Брыкун"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"NeurochessAI — Telegram-бот разбирает шахматную партию по фото бланка","description":"Кейс: Telegram-бот NeurochessAI читает рукописный бланк шахматной партии, переспрашивает спорные ходы кнопками, проверяет партию движками и пишет разбор. На 13 эталонных бланках верно прочитанное начало партии выросло с 352 до 652 полуходов.","url":"https://andrrreyiv.github.io/portfolio-andrey/cases/neurochessai/","image":"https://andrrreyiv.github.io/portfolio-andrey/assets/og/neurochessai.png","inLanguage":"ru","dateModified":"2026-12-12","creator":{"@type":"Person","@id":"https://andrrreyiv.github.io/portfolio-andrey/#person","name":"Андрей Брыкун"}}</script>
 </head>
 <body class="case-body">
 <a class="skip" href="#main">К содержанию</a>
@@ -40,6 +42,7 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
     <a href="../../#top" class="logo"><span class="logo-mark" aria-hidden="true">АБ</span><span class="logo-name">Андрей Брыкун</span></a>
     <nav class="nav-links" id="nav-links" aria-label="Разделы">
       <a href="../../#work">Работы</a>
+      <a href="../../#demo">Демо</a>
       <a href="../../#services">Услуги</a>
       <a href="../../#solutions">Решения</a>
       <a href="../../#process">Как работаю</a>
@@ -65,7 +68,7 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
     <p class="c-task" data-reveal>Шахматист фотографирует бланк партии и отправляет боту. Бот читает рукописные ходы, спорные переспрашивает кнопками и присылает разбор: где ошибка, что грозило и что делает сыгранный ход.</p>
     <p class="c-num" data-reveal><span class="c-num-v" data-odo>352 <span class="ar">→</span> 652</span><span class="c-num-k">полухода из 1 328 бот читает верно подряд с начала партии&nbsp;— на 13 эталонных бланках</span></p>
     <div class="c-acts" data-reveal>
-      <a class="btn btn-accent" data-magnet href="https://t.me/Guru_Blockchain" target="_blank" rel="noopener">Обсудить похожую задачу <span class="arr ne" aria-hidden="true">↗</span></a>
+      <a class="btn btn-accent" data-magnet href="https://andrrreyiv.github.io/neurochessai-demo/" target="_blank" rel="noopener">Открыть веб-демо <span class="arr ne" aria-hidden="true">↗</span></a>
     </div>
   </div>
   <div class="c-frag vt-neurochessai"><figure class="frag frag--chat" data-frag="chat">
@@ -92,7 +95,7 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
 
 <section class="c-block wrap">
   <h2 class="c-h">Задача</h2>
-  <div class="c-body"><p data-reveal>Тренеру нужно разбирать много партий, а бланки пишутся от руки, в спешке и с сокращениями. Набирать ходы вручную долго, а готовые распознаватели путают похожие буквы и молча выдают партию, которой не было.</p><p data-reveal>Главное правило бота&nbsp;— не выдумывать. Лучше задать один вопрос, чем разобрать чужую партию.</p></div>
+  <div class="c-body"><p data-reveal>Тренеру нужно разбирать много партий, а бланки пишутся от руки, в спешке и с сокращениями. Набирать ходы вручную долго, а готовые распознаватели путают похожие буквы и молча выдают партию, которой не было.</p><p data-reveal>Главное правило бота&nbsp;— не выдумывать. Лучше задать один вопрос, чем разобрать чужую партию.</p><p data-reveal>Для портфолио я сделал отдельный сайт. Там можно пройти разбор на примере без входа в Telegram и без загрузки бланка.</p></div>
 </section>
 
 <section class="c-block c-block--wide wrap">
@@ -273,6 +276,15 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
   <dl class="c-metrics"><div data-reveal><dt>454 <span class="ar">→</span> 264</dt><dd>вопросов игроку на тех же 13 бланках&nbsp;— на 42 % меньше</dd></div><div data-reveal><dt>59 <span class="ar">→</span> 48</dt><dd>ошибок, которые прошли бы без вопроса</dd></div><div data-reveal><dt>615</dt><dd>автотестов</dd></div></dl>
 </section></div>
 
+<section class="c-block c-block--wide wrap">
+  <div class="c-hd"><p class="c-chap mono">Отдельная веб-демонстрация</p><h2 class="c-h">От бланка к разбору на доске</h2></div>
+  <div class="c-screens">
+    <figure class="shot" data-reveal><img src="../../assets/img/chess-web-800.webp" srcset="../../assets/img/chess-web-800.webp 800w, ../../assets/img/chess-web-1440.webp 1440w" sizes="(min-width:1024px) 62vw, 92vw" width="1440" height="950" alt="Веб-демо NeuroChessAI. Шахматная доска и переход к примеру разбора" loading="lazy" decoding="async"></figure>
+    <figure class="shot shot--tall" data-reveal><img src="../../assets/img/chess-mobile-390.webp" width="390" height="844" alt="Стартовый экран демонстрации на телефоне" loading="lazy" decoding="async"></figure>
+    <figure class="shot shot--tall" data-reveal><img src="../../assets/img/chess-line-390.webp" width="390" height="950" alt="Доска, ходы и комментарий к позиции в мобильной версии" loading="lazy" decoding="async"></figure>
+  </div>
+</section>
+
 <section class="c-block wrap">
   <h2 class="c-h">Как устроено</h2>
   <ol class="c-list"><li data-reveal><span class="mono">01</span><p>Два независимых прочтения бланка моделью Gemini 4; где они расходятся, игрок получает вопрос с двумя кнопками.</p></li><li data-reveal><span class="mono">02</span><p>python-chess проверяет каждый ход на легальность: невозможный ход в разбор не попадёт.</p></li><li data-reveal><span class="mono">03</span><p>Stockfish оценивает позиции, Maia-2 показывает, какой ход сыграл бы человек этого уровня.</p></li><li data-reveal><span class="mono">04</span><p>Разбор пишет Claude Sonnet 5.5 по оценкам движков: угроза соперника, что делает сыгранный ход, где была ошибка.</p></li><li data-reveal><span class="mono">05</span><p>Python 3.11, aiogram 3, PostgreSQL, Docker; бот работает на компьютере заказчика.</p></li></ol>
@@ -283,11 +295,11 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
   <a class="btn btn-accent" data-magnet href="https://t.me/Guru_Blockchain" target="_blank" rel="noopener">Обсудить в Telegram <span class="arr ne" aria-hidden="true">↗</span></a>
 </section>
 <nav class="c-next" aria-label="Следующий кейс">
-  <a class="wrap c-next-in" href="../metal-ml/">
-    <span class="mono">Следующий кейс · Машинное обучение · NDA</span>
-    <span class="c-next-title">Машинное обучение: прогноз механических свойств металла</span>
+  <a class="wrap c-next-in" href="../chess-tools/">
+    <span class="mono">Следующий кейс · Автоматизация · Windows</span>
+    <span class="c-next-title">Шахматный архив. Распознавание партий и ответы на письма</span>
     <span class="c-next-arr" aria-hidden="true">→</span>
-    <span class="shot c-next-shot is-center"><img src="../../assets/img/ml-cover-800.webp" srcset="../../assets/img/ml-cover-800.webp 800w, ../../assets/img/ml-cover-1600.webp 1600w" sizes="(min-width:1320px) 1224px, 92vw" width="1600" height="686" alt="" loading="lazy" decoding="async"></span>
+    <span class="shot c-next-shot is-center"><img src="../../assets/img/chess-tools-800.webp" srcset="../../assets/img/chess-tools-800.webp 800w, ../../assets/img/chess-tools-1440.webp 1440w" sizes="(min-width:1320px) 1224px, 92vw" width="1440" height="1080" alt="" loading="lazy" decoding="async"></span>
   </a>
 </nav>
 </main>
@@ -310,5 +322,7 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
 <script defer src="../../assets/vendor/SplitText.min.js"></script>
 <script defer src="../../assets/vendor/lenis.min.js"></script>
 <script type="module" src="../../assets/js/case.js"></script>
+<script type="module" src="../../assets/js/viewer.js"></script>
+
 </body>
 </html>

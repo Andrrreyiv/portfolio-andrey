@@ -26,7 +26,8 @@ if (lenis) {
 
 export function scrollToTarget(target) {
   // высота меню при прокрутке — 64 px; сверху страницы она 76, и цель уходила на 12 px
-  const offset = -63;
+  // У прямых ссылок на витрину отступ уже задан scroll-margin и учитывается Lenis.
+  const offset = target.matches('#demo,#catalog') ? 0 : -63;
   // плавный разгон и торможение (quart in-out): у Lenis по умолчанию expo-out, он срывается с места рывком
   const ease = (t) => (t < 0.5 ? 8 * t ** 4 : 1 - (-2 * t + 2) ** 4 / 2);
   if (lenis) lenis.scrollTo(target, { offset, duration: 1.5, easing: ease });

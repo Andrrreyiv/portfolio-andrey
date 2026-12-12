@@ -24,6 +24,8 @@
 <link rel="stylesheet" href="{{root}}assets/css/tokens.css">
 <link rel="stylesheet" href="{{root}}assets/css/base.css">
 <link rel="stylesheet" href="{{root}}assets/css/case.css">
+<link rel="stylesheet" href="{{root}}assets/css/viewer.css">
+{{styles}}
 <script>
 (function(){var d=document.documentElement;d.classList.add('js');
 try{if(localStorage.getItem('theme')==='light')d.dataset.theme='light';}catch(e){}
@@ -43,5 +45,7 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
 <script defer src="{{root}}assets/vendor/SplitText.min.js"></script>
 <script defer src="{{root}}assets/vendor/lenis.min.js"></script>
 <script type="module" src="{{root}}assets/js/case.js"></script>
+<script type="module" src="{{root}}assets/js/viewer.js"></script>
+{{modules}}
 </body>
 </html>

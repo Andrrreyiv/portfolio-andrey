@@ -20,6 +20,11 @@ ready(() => {
   solutions();
   servicePreview();
   workIndex();
+  // Сохраняем лупу над заголовком. Во время сравнения образцов приглушаем пыль под текстом.
+  ScrollTrigger.create({
+    trigger: '#demo', start: 'top 62%', end: 'bottom 28%',
+    onToggle: st => root.classList.toggle('demo-focus', st.isActive),
+  });
   finale();
   startGLAfter(intro);
   // раскрытый вопрос меняет высоту «Вопросов», а ScrollTrigger сам этого не замечает: без пересчёта лист бумаги
@@ -433,11 +438,11 @@ function layout(aspect) {
   // «АБ» крупнее и выше (низ знака над цифрами первого экрана); альфы на чёрном ниже, чем были: точки теперь
   // светятся и складываются, свет не должен спорить с текстом. На телефоне «?» — у заголовка, а не на ответах.
   return wide
-    ? { anchors: [[aspect * 0.54, 0.16, 0.9], [0, 0, 1], scene, scene, scene, scene,
+    ? { anchors: [[aspect * 0.54, 0.20, Math.min(0.78, aspect * 0.46)], [0, 0, 1], scene, scene, scene, scene,
         [-aspect * 0.5, 0.22, 0.52], [aspect * 0.5, 0.2, 0.55], [-aspect * 0.62, -0.62, 0.46],
         [aspect * 0.5, -0.5, 0.3], [aspect * 0.5, -0.5, 0.3]],
         alphas: [0.72, 0.3, 0.26, 0.26, 0.26, 0.26, 0.45, 0.4, 0.5, 0.62, 0.62], size: 2.2 }
-    : { anchors: [[aspect * 0.2, 0.56, aspect * 0.78], [0, 0, 1], scene, scene, scene, scene, ghost, ghost, [0, 0.62, aspect * 0.5], ghost, ghost],
+    : { anchors: [innerWidth <= 640 ? [aspect * .53, .62, aspect * .51] : [aspect * .2, .56, aspect * .78], [0, 0, 1], scene, scene, scene, scene, ghost, ghost, [0, 0.62, aspect * 0.5], ghost, ghost],
         alphas: [0.3, 0.26, 0.24, 0.24, 0.24, 0.24, 0.24, 0.22, 0.26, 0.24, 0.24], size: 1.8 };
 }
 
@@ -451,6 +456,7 @@ function startGL() {
     if (!api) return;
     root.classList.add('gl-on');
     glApi = api;
+    signature(api);
     driveGL(api, paperBands(api));
     dispatchEvent(new Event('gl-ready'));
   });
@@ -458,6 +464,51 @@ function startGL() {
 }
 // WebGL стартует после вступления первого экрана: импорт, компиляция и выборка фигур на телефоне ×4 давали
 // кадры 160/55/38 мс прямо посреди выезда заголовка (замер 18.10)
+// Слоты фокуса общие с индексом. При уходе с обложки возвращаем их прокрутке.
+function signature(api) {
+  const box = $('.signature'), link = $('a', box);
+  const items = [
+    ['', 'Все работы', '#catalog'],
+    ['knight', 'Проверка хода', 'cases/chess-tools/'],
+    ['jersey', 'Форма Jetron', 'cases/jetron/'],
+    ['chat', 'Ассистент в чате', 'cases/sparks/'],
+    ['wall', 'Стенариум', 'cases/stenarium/'],
+    ['browser', 'Сайт агентства', 'cases/andrianov/'],
+    ['loupe', 'UX-аудит', 'cases/ux-audit/']
+  ];
+  let pos = 0;
+  function show(next) {
+    pos = (next + items.length) % items.length;
+    const [key, title, href] = items[pos];
+    const a = innerWidth / innerHeight;
+    if (key) {
+      api.place(a * .54, .22, Math.min(.45, .29 * a));
+      api.glyph(key);
+    }
+    api.focus(key ? 1 : 0);
+    link.textContent = title;
+    link.href = href;
+  }
+  const position = () => {
+    const stats = $('.hero-stats').getBoundingClientRect();
+    const top = Math.min(innerHeight * .63, stats.top + scrollY - 62);
+    box.hidden = top < innerHeight * .56;
+    box.style.top = top + 'px';
+  };
+  position();
+  ScrollTrigger.addEventListener('refresh', position);
+  link.href = items[0][2];
+  $$('button', box).forEach(btn => btn.addEventListener('click', () => show(pos + Number(btn.dataset.step))));
+  box.addEventListener('keydown', e => {
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    e.preventDefault();
+    show(pos + (e.key === 'ArrowRight' ? 1 : -1));
+  });
+  const reset = () => { if (pos) show(0); };
+  addEventListener('resize', reset);
+  addEventListener('scroll', () => { if (pos && scrollY > innerHeight * .12) reset(); }, { passive: true });
+}
+
 function startGLAfter(intro) {
   if (intro) intro.eventCallback('onComplete', startGL); else startGL();
 }

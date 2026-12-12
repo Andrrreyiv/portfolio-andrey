@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI-ассистент продаж для интернет-магазина в Беларуси&nbsp;— кейс Андрея Брыкуна</title>
-<meta name="description" content="Кейс: AI-ассистент продаж для интернет-магазина в Беларуси на YandexGPT&nbsp;— отвечает по базе знаний, закрывает личные данные до модели, собирает параметры заказа в amoCRM и передаёт диалог менеджеру. Контрольный набор: 304 из 304 без критических ошибок.">
+<title>Ассистент продаж для Instagram и amoCRM&nbsp;— кейс Андрея Брыкуна</title>
+<meta name="description" content="Как AI-ассистент в Instagram отвечает по базе знаний, собирает параметры заказа в amoCRM и подключает менеджера. Интерактивный пример на демонстрационных данных.">
 <link rel="canonical" href="https://andrrreyiv.github.io/portfolio-andrey/cases/sales-assistant/">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="ru_RU">
 <meta property="og:url" content="https://andrrreyiv.github.io/portfolio-andrey/cases/sales-assistant/">
-<meta property="og:title" content="AI-ассистент продаж для интернет-магазина в Беларуси&nbsp;— кейс Андрея Брыкуна">
-<meta property="og:description" content="Кейс: AI-ассистент продаж для интернет-магазина в Беларуси на YandexGPT&nbsp;— отвечает по базе знаний, закрывает личные данные до модели, собирает параметры заказа в amoCRM и передаёт диалог менеджеру. Контрольный набор: 304 из 304 без критических ошибок.">
+<meta property="og:title" content="Ассистент продаж для Instagram и amoCRM&nbsp;— кейс Андрея Брыкуна">
+<meta property="og:description" content="Как AI-ассистент в Instagram отвечает по базе знаний, собирает параметры заказа в amoCRM и подключает менеджера. Интерактивный пример на демонстрационных данных.">
 <meta property="og:image" content="https://andrrreyiv.github.io/portfolio-andrey/assets/og/sales-assistant.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -24,12 +24,14 @@
 <link rel="stylesheet" href="../../assets/css/tokens.css">
 <link rel="stylesheet" href="../../assets/css/base.css">
 <link rel="stylesheet" href="../../assets/css/case.css">
+<link rel="stylesheet" href="../../assets/css/viewer.css">
+<link rel="stylesheet" href="../../assets/css/handoff.css">
 <script>
 (function(){var d=document.documentElement;d.classList.add('js');
 try{if(localStorage.getItem('theme')==='light')d.dataset.theme='light';}catch(e){}
 setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
 </script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"AI-ассистент продаж для интернет-магазина в Беларуси","description":"Кейс: AI-ассистент продаж для интернет-магазина в Беларуси на YandexGPT — отвечает по базе знаний, закрывает личные данные до модели, собирает параметры заказа в amoCRM и передаёт диалог менеджеру. Контрольный набор: 304 из 304 без критических ошибок.","url":"https://andrrreyiv.github.io/portfolio-andrey/cases/sales-assistant/","image":"https://andrrreyiv.github.io/portfolio-andrey/assets/og/sales-assistant.png","inLanguage":"ru","dateModified":"2026-10-24","creator":{"@type":"Person","@id":"https://andrrreyiv.github.io/portfolio-andrey/#person","name":"Андрей Брыкун"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"Ассистент продаж для Instagram и amoCRM","description":"Как AI-ассистент в Instagram отвечает по базе знаний, собирает параметры заказа в amoCRM и подключает менеджера. Интерактивный пример на демонстрационных данных.","url":"https://andrrreyiv.github.io/portfolio-andrey/cases/sales-assistant/","image":"https://andrrreyiv.github.io/portfolio-andrey/assets/og/sales-assistant.png","inLanguage":"ru","dateModified":"2026-12-12","creator":{"@type":"Person","@id":"https://andrrreyiv.github.io/portfolio-andrey/#person","name":"Андрей Брыкун"}}</script>
 </head>
 <body class="case-body">
 <a class="skip" href="#main">К содержанию</a>
@@ -40,6 +42,7 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
     <a href="../../#top" class="logo"><span class="logo-mark" aria-hidden="true">АБ</span><span class="logo-name">Андрей Брыкун</span></a>
     <nav class="nav-links" id="nav-links" aria-label="Разделы">
       <a href="../../#work">Работы</a>
+      <a href="../../#demo">Демо</a>
       <a href="../../#services">Услуги</a>
       <a href="../../#solutions">Решения</a>
       <a href="../../#process">Как работаю</a>
@@ -61,8 +64,8 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
   <div class="c-hero-txt">
     <a class="c-back mono" href="../../#more"><span aria-hidden="true">←</span> Примеры работ</a>
     <p class="c-kicker mono">AI-ассистент продаж · 2026</p>
-    <h1 class="c-title" data-split>Ассистент <em>собирает заказ</em></h1>
-    <p class="c-task" data-reveal>Интернет-магазин в Беларуси делает изделия под заказ, вопросы идут круглосуточно. Ассистент на YandexGPT отвечает по базе знаний, собирает параметры заказа и передаёт диалог менеджеру в amoCRM.</p>
+    <h1 class="c-title" data-split>Из переписки <em>в заказ</em></h1>
+    <p class="c-task" data-reveal>Покупатель пишет в Instagram. Ассистент отвечает на вопросы, собирает параметры заказа в amoCRM и передаёт диалог менеджеру. Клиенту не нужно повторять всё сначала.</p>
     <p class="c-num" data-reveal><span class="c-num-v" data-odo>304 / 304</span><span class="c-num-k">ответа контрольного набора без критических ошибок</span></p>
     <div class="c-acts" data-reveal>
       <a class="btn btn-accent" data-magnet href="https://t.me/Guru_Blockchain" target="_blank" rel="noopener">Обсудить похожую задачу <span class="arr ne" aria-hidden="true">↗</span></a>
@@ -95,7 +98,7 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
 </header>
 <section class="c-intro wrap" aria-label="Коротко о проекте">
   <p class="c-lead" data-reveal>Покупатель пишет как ему удобно: имя, телефон и адрес прямо в сообщении. До модели эти данные не доходят: ассистент заменяет их метками, а настоящие значения кладёт в карточку сделки. Магазин и товар не называю по договорённости.</p>
-  <dl class="c-meta" data-reveal><div><dt>Клиент</dt><dd>интернет-магазин, Беларусь (без названия по договорённости)</dd></div><div><dt>Год</dt><dd>2026</dd></div><div><dt>Роль</dt><dd>проектирование диалога, сервер, интеграция с amoCRM, тесты</dd></div><div><dt>Стек</dt><dd>Python 3.11, FastAPI, PostgreSQL, Docker, YandexGPT</dd></div></dl>
+  <dl class="c-meta" data-reveal><div><dt>Клиент</dt><dd>интернет-магазин, название скрыто по договорённости</dd></div><div><dt>Год</dt><dd>2026</dd></div><div><dt>Роль</dt><dd>проектирование диалога, сервер, интеграция с amoCRM, тесты</dd></div><div><dt>Стек</dt><dd>Python 3.11, FastAPI, PostgreSQL, Docker, YandexGPT</dd></div></dl>
 </section>
 
 <section class="c-block wrap">
@@ -103,9 +106,38 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
   <div class="c-body"><p data-reveal>Каждый заказ делается под покупателя, поэтому разговор длинный: параметры, сроки, доставка, оплата. Бот по сценарию на таких диалогах теряется уже на третьем вопросе, а менеджеры не отвечают ночью.</p><p data-reveal>Нужен был ассистент, который понимает свободную речь, не выдумывает и вовремя зовёт человека.</p></div>
 </section>
 
+<section class="c-block c-block--wide wrap">
+  <h2 class="c-h">Из Instagram в amoCRM</h2>
+  <figure class="handoff">
+    <div class="hf-pair" aria-live="polite" aria-atomic="true">
+      <div class="hf-chat">
+        <h3><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/></svg>Instagram</h3>
+        <p>Хочу графитовый цвет и доставку.</p>
+        <p data-hf-question>Успеете к пятнице?</p>
+        <p class="hf-reply" data-hf-reply>Срок уточнит менеджер. Передаю ему ваш вопрос.</p>
+      </div>
+      <div class="hf-route" aria-hidden="true"><i></i></div>
+      <div class="hf-crm">
+        <h3><span>amoCRM</span> Сделка</h3>
+        <dl>
+          <div><dt>Цвет</dt><dd>Графитовый</dd></div>
+          <div><dt>Доставка</dt><dd>Нужна</dd></div>
+          <div><dt>Срок</dt><dd data-hf-term>Уточнит менеджер</dd></div>
+          <div><dt>Диалог</dt><dd data-hf-state>В очереди у менеджера</dd></div>
+        </dl>
+      </div>
+    </div>
+    <div class="hf-act">
+      <p data-hf-why>В базе знаний нет точного срока. Ассистент прекращает отвечать, а менеджер получает вопрос вместе с параметрами заказа.</p>
+      <button type="button" class="btn btn-accent" hidden><span></span><span aria-hidden="true">→</span></button>
+    </div>
+    <figcaption>Реконструкция на демонстрационных данных</figcaption>
+  </figure>
+</section>
+
 <section class="c-block wrap">
   <h2 class="c-h">Как проходит диалог</h2>
-  <ol class="c-steps"><li data-reveal><span class="c-step-n mono">01</span><h3>Сообщение покупателя</h3><p>Приходит из чата на сайте или по рекламной кнопке; на кнопки у ассистента готовые ответы.</p></li><li data-reveal><span class="c-step-n mono">02</span><h3>Личные данные закрыты</h3><p>Имя, телефон и адрес заменяются метками до отправки в модель; настоящие значения остаются у магазина.</p></li><li data-reveal><span class="c-step-n mono">03</span><h3>Ответ по базе знаний</h3><p>YandexGPT в облаке магазина отвечает по его материалам; нет ответа в базе&nbsp;— ассистент так и говорит и зовёт менеджера.</p></li><li data-reveal><span class="c-step-n mono">04</span><h3>Параметры заказа</h3><p>Собираются в карточку сделки amoCRM «Параметры изделия» на 18 полей.</p></li><li data-reveal><span class="c-step-n mono">05</span><h3>Передача менеджеру</h3><p>Диалог встаёт в очередь передачи с готовой карточкой: менеджеру не нужно переспрашивать.</p></li></ol>
+  <ol class="c-steps"><li data-reveal><span class="c-step-n mono">01</span><h3>Сообщение покупателя</h3><p>Покупатель пишет в Instagram, в чат на сайте или переходит по рекламной кнопке.</p></li><li data-reveal><span class="c-step-n mono">02</span><h3>Личные данные закрыты</h3><p>Имя, телефон и адрес заменяются метками до отправки в модель; настоящие значения остаются у магазина.</p></li><li data-reveal><span class="c-step-n mono">03</span><h3>Ответ по базе знаний</h3><p>YandexGPT в облаке магазина отвечает по его материалам; нет ответа в базе&nbsp;— ассистент так и говорит и зовёт менеджера.</p></li><li data-reveal><span class="c-step-n mono">04</span><h3>Параметры заказа</h3><p>Собираются в карточку сделки amoCRM «Параметры изделия» на 18 полей.</p></li><li data-reveal><span class="c-step-n mono">05</span><h3>Передача менеджеру</h3><p>Диалог встаёт в очередь передачи с готовой карточкой: менеджеру не нужно переспрашивать.</p></li></ol>
 </section>
 <div class="c-band tone-paper">
 <section class="c-block wrap">
@@ -150,5 +182,7 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
 <script defer src="../../assets/vendor/SplitText.min.js"></script>
 <script defer src="../../assets/vendor/lenis.min.js"></script>
 <script type="module" src="../../assets/js/case.js"></script>
+<script type="module" src="../../assets/js/viewer.js"></script>
+<script type="module" src="../../assets/js/handoff.js"></script>
 </body>
 </html>

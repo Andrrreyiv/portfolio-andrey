@@ -5,6 +5,8 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { fragments } from './fragments.mjs';
+import { studio, compare, mail } from './studio.mjs';
+import { handoff } from './handoff.mjs';
 
 export const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 export const SITE = 'https://andrrreyiv.github.io/portfolio-andrey/';
@@ -69,6 +71,9 @@ const sec = (b, cls, inner) => `
 </section>`;
 
 const blocks = {
+  handoff: (b) => sec(b, ' c-block--wide', `${head(b)}${handoff()}`),
+  compare: (b, root) => sec(b, ' c-block--wide', `${head(b)}${compare(root)}`),
+  mail: (b) => sec(b, '', `${head(b)}${mail()}`),
   text: (b) => sec(b, '', `${head(b)}
   <div class="c-body">${b.paras.map((p) => `<p data-reveal>${esc(p)}</p>`).join('')}</div>`),
 
@@ -217,7 +222,13 @@ export function renderCase(c, all, parts) {
     image: `${SITE}assets/og/${c.slug}.png`, inLanguage: 'ru', dateModified: c.updated,
     creator: { '@type': 'Person', '@id': `${SITE}#person`, name: 'Андрей Брыкун' },
   };
+  const features = [];
+  if (c.blocks.some(b => b.type === 'handoff')) features.push('handoff');
+  if (c.fragment.type === 'audit') features.push('audit');
+  if (c.fragment.type === 'study' || c.blocks.some(b => ['compare', 'mail'].includes(b.type))) features.push('studio');
   return fill(parts.tpl, {
+    styles: features.map(name => `<link rel="stylesheet" href="${root}assets/css/${name}.css">`).join('\n'),
+    modules: features.map(name => `<script type="module" src="${root}assets/js/${name}.js"></script>`).join('\n'),
     root, url,
     pageTitle: esc(`${c.title} — кейс Андрея Брыкуна`),
     description: esc(c.description),
@@ -240,7 +251,8 @@ export function renderIndex(cases, index) {
   for (const r of rows) if (!index.groups.includes(r.group)) throw new Error(`индекс: неизвестная группа «${r.group}»`);
   const row = (r) => {
     const src = `assets/img/${r.shot.img}-800.webp`;
-    const th = `<img class="ix-th" src="${src}" width="${r.shot.w}" height="${r.shot.h}" alt="" loading="lazy" decoding="async">`;
+    const full = r.href?.endsWith('.webp') ? ` data-full="${esc(r.href)}" data-description="${esc(r.t + '. ' + r.did[0].toUpperCase() + r.did.slice(1) + '.')}"` : '';
+    const th = `<img class="ix-th" src="${src}" width="${r.shot.w}" height="${r.shot.h}" alt="" loading="lazy" decoding="async"${full}>`;
     const body = `${th}<span class="ix-t">${esc(r.t)}</span><span class="ix-d">${esc(r.did)}${r.note ? ` <em>· ${esc(r.note)}</em>` : ''}</span>`
       + `<span class="ix-s mono">${esc(r.stack)}${r.year ? ` · ${esc(r.year)}` : ''}</span>`;
     const outer = /^https?:/.test(r.href || '');
@@ -277,6 +289,7 @@ export function build({ write = true, cases = loadCases() } = {}) {
   let home = read('index.html');
   home = inject(home, 'nav', fill(parts.nav, { root: './' }));
   home = inject(home, 'footer', fill(parts.footer, { root: './' }));
+  home = inject(home, 'studio', studio());
   home = inject(home, 'index', renderIndex(cases, loadIndex()));
   out['index.html'] = home;
   const last = cases.map((c) => c.updated).sort().pop();

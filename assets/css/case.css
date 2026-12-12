@@ -255,6 +255,13 @@
 /* настоящие экраны продукта: широкий кадр и два телефона */
 .c-screens{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,200px) minmax(0,200px);gap:clamp(14px,2vw,28px);align-items:center}
 .c-screens .shot--tall{border-radius:26px}
+.c-screens:has(>.shot--tall:first-child){grid-template-columns:repeat(3,minmax(0,1fr));justify-items:center}
+.c-screens:has(>.shot--tall:first-child) .shot{width:min(320px,100%);min-width:0;grid-column:auto}
+.c-screens:has(>.shot--tall:first-child) .shot:first-child{grid-column:auto}
+@media(max-width:680px){
+  .c-screens:has(>.shot--tall:first-child){display:flex;overflow:auto;gap:14px;scroll-snap-type:x mandatory;padding:10px 6px 26px;scrollbar-color:var(--accent) var(--line)}
+  .c-screens:has(>.shot--tall:first-child) .shot{flex:0 0 min(78vw,270px);scroll-snap-align:center}
+}
 
 .c-gallery{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1fr);gap:clamp(16px,2.4vw,32px);align-items:start;padding-block:clamp(40px,5vw,72px)}
 .c-gallery .shot:nth-child(3){grid-column:1/-1}

@@ -217,4 +217,11 @@ export function grainsFrag(f, c, root, { esc }) {
   </figure>`;
 }
 
-export const fragments = { video: videoFrag, room: roomFrag, chat: chatFrag, mask: maskFrag, grains: grainsFrag };
+import { auditFragment } from './audit-fragment.mjs';
+import { study } from './studio.mjs';
+
+export const fragments = {
+  video: videoFrag, room: roomFrag, chat: chatFrag, mask: maskFrag, grains: grainsFrag,
+  audit: (_f, c, root) => auditFragment(c, root),
+  study: () => `<div class="study-wrap">${study()}<p>Реконструкция на партии Пола Морфи, Париж, 1858 год.</p></div>`,
+};

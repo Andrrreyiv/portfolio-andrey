@@ -89,7 +89,8 @@ section{position:relative;padding-block:clamp(88px,11vw,150px)}
   font-family:var(--f-display);font-style:italic;font-size:17px;color:var(--accent);
   transition:background-color var(--t-ui) var(--e-out),color var(--t-ui) var(--e-out)}
 .logo:hover .logo-mark{background:var(--accent);color:var(--on-accent)}
-.nav-links{display:flex;align-items:center;gap:30px}
+.nav-links{display:flex;align-items:center;gap:clamp(16px,2.1vw,30px)}
+@media (min-width:901px) and (max-width:1070px){.nav .logo-name{display:none}}
 .nav-links a:not(.btn){font-size:14px;color:var(--fg-2);position:relative;padding-block:6px;transition:color var(--t-ui) var(--e-out)}
 .nav-links a:not(.btn)::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--accent);
   transform:scaleX(0);transform-origin:right;transition:transform 300ms var(--e-out)}

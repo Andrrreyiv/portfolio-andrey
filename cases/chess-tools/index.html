@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Шахматный архив. Распознавание партий и ответы на письма&nbsp;— кейс Андрея Брыкуна</title>
+<meta name="description" content="Две программы для Windows. Одна помогает проверить распознанные ходы на доске, вторая находит партии игрока и готовит ответ на письмо.">
+<link rel="canonical" href="https://andrrreyiv.github.io/portfolio-andrey/cases/chess-tools/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://andrrreyiv.github.io/portfolio-andrey/cases/chess-tools/">
+<meta property="og:title" content="Шахматный архив. Распознавание партий и ответы на письма&nbsp;— кейс Андрея Брыкуна">
+<meta property="og:description" content="Две программы для Windows. Одна помогает проверить распознанные ходы на доске, вторая находит партии игрока и готовит ответ на письмо.">
+<meta property="og:image" content="https://andrrreyiv.github.io/portfolio-andrey/assets/og/chess-tools.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#100E0C">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="preload" href="../../assets/fonts/playfair.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/onest.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/case.css">
+<link rel="stylesheet" href="../../assets/css/viewer.css">
+<link rel="stylesheet" href="../../assets/css/studio.css">
+<script>
+(function(){var d=document.documentElement;d.classList.add('js');
+try{if(localStorage.getItem('theme')==='light')d.dataset.theme='light';}catch(e){}
+setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
+</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"Шахматный архив. Распознавание партий и ответы на письма","description":"Две программы для Windows. Одна помогает проверить распознанные ходы на доске, вторая находит партии игрока и готовит ответ на письмо.","url":"https://andrrreyiv.github.io/portfolio-andrey/cases/chess-tools/","image":"https://andrrreyiv.github.io/portfolio-andrey/assets/og/chess-tools.png","inLanguage":"ru","dateModified":"2026-12-12","creator":{"@type":"Person","@id":"https://andrrreyiv.github.io/portfolio-andrey/#person","name":"Андрей Брыкун"}}</script>
+</head>
+<body class="case-body">
+<a class="skip" href="#main">К содержанию</a>
+<div class="grain" aria-hidden="true"></div>
+<div class="progress" aria-hidden="true"></div>
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a href="../../#top" class="logo"><span class="logo-mark" aria-hidden="true">АБ</span><span class="logo-name">Андрей Брыкун</span></a>
+    <nav class="nav-links" id="nav-links" aria-label="Разделы">
+      <a href="../../#work">Работы</a>
+      <a href="../../#demo">Демо</a>
+      <a href="../../#services">Услуги</a>
+      <a href="../../#solutions">Решения</a>
+      <a href="../../#process">Как работаю</a>
+      <a href="../../#faq">Вопросы</a>
+    </nav>
+    <div class="nav-tools">
+      <button class="theme-btn" id="theme" type="button" aria-label="Переключить светлую или тёмную тему">
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5a8.6 8.6 0 1 0 11.1 11.1Z"/></svg>
+      </button>
+      <a href="../../#contact" class="btn btn-accent" data-magnet>Обсудить задачу</a>
+      <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Меню разделов"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="case-main">
+<header class="c-hero wrap">
+  <div class="c-hero-txt">
+    <a class="c-back mono" href="../../#more"><span aria-hidden="true">←</span> Примеры работ</a>
+    <p class="c-kicker mono">Автоматизация · Windows · 2026</p>
+    <h1 class="c-title" data-split>От бланка <em>до архива</em></h1>
+    <p class="c-task" data-reveal>Оператору нужно перенести рукописные партии в электронный архив, а по запросу игрока найти нужные файлы. Я разработал для Windows два инструмента под эти задачи.</p>
+    <div class="c-acts" data-reveal>
+      <a class="chip" href="../neurochessai/" target="_blank" rel="noopener">Посмотреть Telegram-бота <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+  <div class="c-frag vt-chess-tools"><div class="study-wrap"><div class="study" data-study>
+    <div class="study-bar"><span>Проверка записи</span><span>Париж · 1858</span></div>
+    <div class="study-grid">
+      <div class="study-position" role="img" aria-label="Белый ферзь на b3, путь на b8 выделен"><svg class="study-board" aria-hidden="true" viewBox="15 15 360 360" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <defs><pattern id="squares" x="15" y="15" width="90" height="90" patternUnits="userSpaceOnUse">
+      <path fill="#f3e7d0" d="M0 0h90v90H0z"/><path fill="#81a18b" d="M0 45h45v45H0zM45 0h45v45H45z"/>
+    </pattern></defs>
+    <path fill="url(#squares)" d="M15 15h360v360H15z"/>
+    <g fill="#efa438"><rect x="60" y="240" width="45" height="45"/><rect x="60" y="15" width="45" height="45"/></g>
+    <path d="M82.5 242V57m-7 8 7-9 7 9" stroke="#a34516" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" class="study-path"/>
+    <defs><g id="study-white-pawn" class="white pawn"><path d="M22.5 9c-2.21 0-4 1.79-4 4 0 .89.29 1.71.78 2.38C17.33 16.5 16 18.59 16 21c0 2.03.94 3.84 2.41 5.03-3 1.06-7.41 5.55-7.41 13.47h23c0-7.92-4.41-12.41-7.41-13.47 1.47-1.19 2.41-3 2.41-5.03 0-2.41-1.33-4.5-3.28-5.62.49-.67.78-1.49.78-2.38 0-2.21-1.79-4-4-4z" fill="#fff" stroke="#000" stroke-width="1.5" stroke-linecap="round" /></g><g id="study-white-bishop" class="white bishop" fill="none" fill-rule="evenodd" stroke="#000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><g fill="#fff" stroke-linecap="butt"><path d="M9 36c3.39-.97 10.11.43 13.5-2 3.39 2.43 10.11 1.03 13.5 2 0 0 1.65.54 3 2-.68.97-1.65.99-3 .5-3.39-.97-10.11.46-13.5-1-3.39 1.46-10.11.03-13.5 1-1.354.49-2.323.47-3-.5 1.354-1.94 3-2 3-2zM15 32c2.5 2.5 12.5 2.5 15 0 .5-1.5 0-2 0-2 0-2.5-2.5-4-2.5-4 5.5-1.5 6-11.5-5-15.5-11 4-10.5 14-5 15.5 0 0-2.5 1.5-2.5 4 0 0-.5.5 0 2zM25 8a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0z" /></g><path d="M17.5 26h10M15 30h15m-7.5-14.5v5M20 18h5" stroke-linejoin="miter" /></g><g id="study-white-rook" class="white rook" fill="#fff" fill-rule="evenodd" stroke="#000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 39h27v-3H9v3zM12 36v-4h21v4H12zM11 14V9h4v2h5V9h5v2h5V9h4v5" stroke-linecap="butt" /><path d="M34 14l-3 3H14l-3-3" /><path d="M31 17v12.5H14V17" stroke-linecap="butt" stroke-linejoin="miter" /><path d="M31 29.5l1.5 2.5h-20l1.5-2.5" /><path d="M11 14h23" fill="none" stroke-linejoin="miter" /></g><g id="study-white-queen" class="white queen" fill="#fff" fill-rule="evenodd" stroke="#000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 12a2 2 0 1 1-4 0 2 2 0 1 1 4 0zM24.5 7.5a2 2 0 1 1-4 0 2 2 0 1 1 4 0zM41 12a2 2 0 1 1-4 0 2 2 0 1 1 4 0zM16 8.5a2 2 0 1 1-4 0 2 2 0 1 1 4 0zM33 9a2 2 0 1 1-4 0 2 2 0 1 1 4 0z" /><path d="M9 26c8.5-1.5 21-1.5 27 0l2-12-7 11V11l-5.5 13.5-3-15-3 15-5.5-14V25L7 14l2 12zM9 26c0 2 1.5 2 2.5 4 1 1.5 1 1 .5 3.5-1.5 1-1.5 2.5-1.5 2.5-1.5 1.5.5 2.5.5 2.5 6.5 1 16.5 1 23 0 0 0 1.5-1 0-2.5 0 0 .5-1.5-1-2.5-.5-2.5-.5-2 .5-3.5 1-2 2.5-2 2.5-4-8.5-1.5-18.5-1.5-27 0z" stroke-linecap="butt" /><path d="M11.5 30c3.5-1 18.5-1 22 0M12 33.5c6-1 15-1 21 0" fill="none" /></g><g id="study-white-king" class="white king" fill="none" fill-rule="evenodd" stroke="#000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22.5 11.63V6M20 8h5" stroke-linejoin="miter" /><path d="M22.5 25s4.5-7.5 3-10.5c0 0-1-2.5-3-2.5s-3 2.5-3 2.5c-1.5 3 3 10.5 3 10.5" fill="#fff" stroke-linecap="butt" stroke-linejoin="miter" /><path d="M11.5 37c5.5 3.5 15.5 3.5 21 0v-7s9-4.5 6-10.5c-4-6.5-13.5-3.5-16 4V27v-3.5c-3.5-7.5-13-10.5-16-4-3 6 5 10 5 10V37z" fill="#fff" /><path d="M11.5 30c5.5-3 15.5-3 21 0m-21 3.5c5.5-3 15.5-3 21 0m-21 3.5c5.5-3 15.5-3 21 0" /></g><g id="study-black-pawn" class="black pawn"><path d="M22.5 9c-2.21 0-4 1.79-4 4 0 .89.29 1.71.78 2.38C17.33 16.5 16 18.59 16 21c0 2.03.94 3.84 2.41 5.03-3 1.06-7.41 5.55-7.41 13.47h23c0-7.92-4.41-12.41-7.41-13.47 1.47-1.19 2.41-3 2.41-5.03 0-2.41-1.33-4.5-3.28-5.62.49-.67.78-1.49.78-2.38 0-2.21-1.79-4-4-4z" fill="#000" stroke="#000" stroke-width="1.5" stroke-linecap="round" /></g><g id="study-black-knight" class="black knight" fill="none" fill-rule="evenodd" stroke="#000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M 22,10 C 32.5,11 38.5,18 38,39 L 15,39 C 15,30 25,32.5 23,18" style="fill:#000000; stroke:#000000;" /><path d="M 24,18 C 24.38,20.91 18.45,25.37 16,27 C 13,29 13.18,31.34 11,31 C 9.958,30.06 12.41,27.96 11,28 C 10,28 11.19,29.23 10,30 C 9,30 5.997,31 6,26 C 6,24 12,14 12,14 C 12,14 13.89,12.1 14,10.5 C 13.27,9.506 13.5,8.5 13.5,7.5 C 14.5,6.5 16.5,10 16.5,10 L 18.5,10 C 18.5,10 19.28,8.008 21,7 C 22,7 22,10 22,10" style="fill:#000000; stroke:#000000;" /><path d="M 9.5 25.5 A 0.5 0.5 0 1 1 8.5,25.5 A 0.5 0.5 0 1 1 9.5 25.5 z" style="fill:#ececec; stroke:#ececec;" /><path d="M 15 15.5 A 0.5 1.5 0 1 1 14,15.5 A 0.5 1.5 0 1 1 15 15.5 z" transform="matrix(0.866,0.5,-0.5,0.866,9.693,-5.173)" style="fill:#ececec; stroke:#ececec;" /><path d="M 24.55,10.4 L 24.1,11.85 L 24.6,12 C 27.75,13 30.25,14.49 32.5,18.75 C 34.75,23.01 35.75,29.06 35.25,39 L 35.2,39.5 L 37.45,39.5 L 37.5,39 C 38,28.94 36.62,22.15 34.25,17.66 C 31.88,13.17 28.46,11.02 25.06,10.5 L 24.55,10.4 z " style="fill:#ececec; stroke:none;" /></g><g id="study-black-bishop" class="black bishop" fill="none" fill-rule="evenodd" stroke="#000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 36c3.39-.97 10.11.43 13.5-2 3.39 2.43 10.11 1.03 13.5 2 0 0 1.65.54 3 2-.68.97-1.65.99-3 .5-3.39-.97-10.11.46-13.5-1-3.39 1.46-10.11.03-13.5 1-1.354.49-2.323.47-3-.5 1.354-1.94 3-2 3-2zm6-4c2.5 2.5 12.5 2.5 15 0 .5-1.5 0-2 0-2 0-2.5-2.5-4-2.5-4 5.5-1.5 6-11.5-5-15.5-11 4-10.5 14-5 15.5 0 0-2.5 1.5-2.5 4 0 0-.5.5 0 2zM25 8a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0z" fill="#000" stroke-linecap="butt" /><path d="M17.5 26h10M15 30h15m-7.5-14.5v5M20 18h5" stroke="#fff" stroke-linejoin="miter" /></g><g id="study-black-rook" class="black rook" fill="#000" fill-rule="evenodd" stroke="#000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 39h27v-3H9v3zM12.5 32l1.5-2.5h17l1.5 2.5h-20zM12 36v-4h21v4H12z" stroke-linecap="butt" /><path d="M14 29.5v-13h17v13H14z" stroke-linecap="butt" stroke-linejoin="miter" /><path d="M14 16.5L11 14h23l-3 2.5H14zM11 14V9h4v2h5V9h5v2h5V9h4v5H11z" stroke-linecap="butt" /><path d="M12 35.5h21M13 31.5h19M14 29.5h17M14 16.5h17M11 14h23" fill="none" stroke="#fff" stroke-width="1" stroke-linejoin="miter" /></g><g id="study-black-queen" class="black queen" fill="#000" fill-rule="evenodd" stroke="#000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><g fill="#000" stroke="none"><circle cx="6" cy="12" r="2.75" /><circle cx="14" cy="9" r="2.75" /><circle cx="22.5" cy="8" r="2.75" /><circle cx="31" cy="9" r="2.75" /><circle cx="39" cy="12" r="2.75" /></g><path d="M9 26c8.5-1.5 21-1.5 27 0l2.5-12.5L31 25l-.3-14.1-5.2 13.6-3-14.5-3 14.5-5.2-13.6L14 25 6.5 13.5 9 26zM9 26c0 2 1.5 2 2.5 4 1 1.5 1 1 .5 3.5-1.5 1-1.5 2.5-1.5 2.5-1.5 1.5.5 2.5.5 2.5 6.5 1 16.5 1 23 0 0 0 1.5-1 0-2.5 0 0 .5-1.5-1-2.5-.5-2.5-.5-2 .5-3.5 1-2 2.5-2 2.5-4-8.5-1.5-18.5-1.5-27 0z" stroke-linecap="butt" /><path d="M11 38.5a35 35 1 0 0 23 0" fill="none" stroke-linecap="butt" /><path d="M11 29a35 35 1 0 1 23 0M12.5 31.5h20M11.5 34.5a35 35 1 0 0 22 0M10.5 37.5a35 35 1 0 0 24 0" fill="none" stroke="#fff" /></g><g id="study-black-king" class="black king" fill="none" fill-rule="evenodd" stroke="#000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22.5 11.63V6" stroke-linejoin="miter" /><path d="M22.5 25s4.5-7.5 3-10.5c0 0-1-2.5-3-2.5s-3 2.5-3 2.5c-1.5 3 3 10.5 3 10.5" fill="#000" stroke-linecap="butt" stroke-linejoin="miter" /><path d="M11.5 37c5.5 3.5 15.5 3.5 21 0v-7s9-4.5 6-10.5c-4-6.5-13.5-3.5-16 4V27v-3.5c-3.5-7.5-13-10.5-16-4-3 6 5 10 5 10V37z" fill="#000" /><path d="M20 8h5" stroke-linejoin="miter" /><path d="M32 29.5s8.5-4 6.03-9.65C34.15 14 25 18 22.5 24.5l.01 2.1-.01-2.1C20 18 9.906 14 6.997 19.85c-2.497 5.65 4.853 9 4.853 9M11.5 30c5.5-3 15.5-3 21 0m-21 3.5c5.5-3 15.5-3 21 0m-21 3.5c5.5-3 15.5-3 21 0" stroke="#fff" /></g></defs><use href="#study-white-king" xlink:href="#study-white-king" transform="translate(105, 330)" /><use href="#study-white-rook" xlink:href="#study-white-rook" transform="translate(150, 330)" /><use href="#study-white-pawn" xlink:href="#study-white-pawn" transform="translate(15, 285)" /><use href="#study-white-pawn" xlink:href="#study-white-pawn" transform="translate(60, 285)" /><use href="#study-white-pawn" xlink:href="#study-white-pawn" transform="translate(105, 285)" /><use href="#study-white-pawn" xlink:href="#study-white-pawn" transform="translate(240, 285)" /><use href="#study-white-pawn" xlink:href="#study-white-pawn" transform="translate(285, 285)" /><use href="#study-white-pawn" xlink:href="#study-white-pawn" transform="translate(330, 285)" /><use class="study-queen" href="#study-white-queen" xlink:href="#study-white-queen" transform="translate(60, 240)" /><use href="#study-white-pawn" xlink:href="#study-white-pawn" transform="translate(195, 195)" /><use href="#study-black-pawn" xlink:href="#study-black-pawn" transform="translate(195, 150)" /><use href="#study-white-bishop" xlink:href="#study-white-bishop" transform="translate(285, 150)" /><use href="#study-black-queen" xlink:href="#study-black-queen" transform="translate(195, 105)" /><use href="#study-black-pawn" xlink:href="#study-black-pawn" transform="translate(15, 60)" /><use href="#study-black-knight" xlink:href="#study-black-knight" transform="translate(150, 60)" /><use href="#study-black-pawn" xlink:href="#study-black-pawn" transform="translate(240, 60)" /><use href="#study-black-pawn" xlink:href="#study-black-pawn" transform="translate(285, 60)" /><use href="#study-black-pawn" xlink:href="#study-black-pawn" transform="translate(330, 60)" /><use href="#study-black-king" xlink:href="#study-black-king" transform="translate(195, 15)" /><use href="#study-black-bishop" xlink:href="#study-black-bishop" transform="translate(240, 15)" /><use href="#study-black-rook" xlink:href="#study-black-rook" transform="translate(330, 15)" />
+  </svg>
+        <span class="rank"><span>8</span><span>7</span><span>6</span><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span></span>
+        <span class="files"><span>a</span><span>b</span><span>c</span><span>d</span><span>e</span><span>f</span><span>g</span><span>h</span></span>
+      </div>
+      <div class="study-book">
+        <p>Партия Морфи</p>
+        <div class="study-line"><span>14.</span> <b>Rd1</b> <b>Qe6</b></div>
+        <div class="study-line"><span>15.</span> <b>Bxd7+</b> <b>Nxd7</b></div>
+        <div class="study-line"><span>16.</span> <b class="study-notes">Qb?</b> <b>…</b></div>
+        <p class="study-hint" aria-live="polite">Проверьте ход ферзя с b3 на b8.</p>
+        <button type="button" class="study-action" hidden>Подтвердить Qb8+</button>
+      </div>
+    </div>
+  </div><p>Реконструкция на партии Пола Морфи, Париж, 1858 год.</p></div></div>
+</header>
+<section class="c-intro wrap" aria-label="Коротко о проекте">
+  <p class="c-lead" data-reveal>В обоих сценариях важно вовремя остановить автоматическую обработку. Если ход прочитан неуверенно, его можно исправить на доске. Если в письме нет кода игрока, запрос остаётся оператору.</p>
+  <dl class="c-meta" data-reveal><div><dt>Платформа</dt><dd>Windows</dd></div><div><dt>Моя работа</dt><dd>Распознавание бланка, ручная проверка, подбор партий и подготовка ответа</dd></div><div><dt>Форматы и сервисы</dt><dd>PGN, Postbox, Яндекс Диск</dd></div><div><dt>Демонстрация</dt><dd>Открытая партия и учебное письмо без персональных данных</dd></div></dl>
+</section>
+
+<section class="c-block wrap">
+  <div class="c-hd"><p class="c-chap mono">Распознавание</p><h2 class="c-h">Если в бланке не разобрать цифру</h2></div>
+  <ol class="c-steps"><li data-reveal><span class="c-step-n mono">01</span><h3>Прочитать бланк</h3><p>Программа переводит рукописные ходы в шахматную нотацию. Ошибка в одной клетке может изменить весь остаток партии.</p></li><li data-reveal><span class="c-step-n mono">02</span><h3>Проверить позицию</h3><p>Оператор видит расстановку фигур и сверяет запись с бланком. В примере наверху нужно подтвердить, куда отправился белый ферзь.</p></li><li data-reveal><span class="c-step-n mono">03</span><h3>Исправить ход</h3><p>Правку можно внести прямо на доске. Оператор продолжает проверку с нужной позиции, не набирая партию заново.</p></li></ol>
+</section>
+<div class="c-band tone-paper">
+<section class="c-block wrap" id="mail">
+  <div class="c-hd"><p class="c-chap mono">Почтовый помощник</p><h2 class="c-h">Из письма игрока в готовый ответ</h2></div><div class="post" data-post>
+    <div class="post-head"><span class="mono">Демо · входящие</span>
+      <svg width="32" height="24" viewBox="0 0 32 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="1" y="1" width="30" height="22" rx="4"/><path d="m2 3 14 11L30 3"/></svg></div>
+    <p class="post-quote">«Пришлите мои партии за ноябрь. Код игрока <span>DEMO</span>»</p>
+    <div class="post-file"><span>PGN</span> Ноябрь · DEMO.pgn <b aria-hidden="true">✓</b></div>
+    <div class="post-response" role="status">Нужно найти партии по коду игрока и подготовить письмо.</div>
+    <button type="button" class="btn btn-accent" hidden>Подобрать файл</button>
+    <small>Учебный пример. Письма не отправляются.</small>
+  </div>
+</section></div>
+
+<section class="c-block wrap">
+  <h2 class="c-h">Что делает почтовая программа</h2>
+  <ol class="c-list"><li data-reveal><span class="mono">01</span><p>Ищет в запросе код игрока FIDE или Федерации шахмат России. Если данных недостаточно, оставляет письмо оператору.</p></li><li data-reveal><span class="mono">02</span><p>Подбирает файлы с партиями и готовит ответ в Postbox.</p></li><li data-reveal><span class="mono">03</span><p>Для крупных архивов ZIP и RAR использует ссылку на Яндекс Диск. Перед отправкой оператор может сверить адресата и вложения.</p></li></ol>
+</section>
+<section class="c-cta wrap" aria-labelledby="cta-h">
+  <p class="mono">Нужно похожее?</p>
+  <h2 id="cta-h" class="c-cta-h">Расскажите задачу&nbsp;— <em>предложу решение</em></h2>
+  <a class="btn btn-accent" data-magnet href="https://t.me/Guru_Blockchain" target="_blank" rel="noopener">Обсудить в Telegram <span class="arr ne" aria-hidden="true">↗</span></a>
+</section>
+<nav class="c-next" aria-label="Следующий кейс">
+  <a class="wrap c-next-in" href="../ux-audit/">
+    <span class="mono">Следующий кейс · UX-аудит · сайт медцентра</span>
+    <span class="c-next-title">UX-аудит сайта медцентра. Онлайн-запись в версии для слабовидящих</span>
+    <span class="c-next-arr" aria-hidden="true">→</span>
+    <span class="shot c-next-shot is-center"><img src="../../assets/img/ux-review-800.webp" srcset="../../assets/img/ux-review-800.webp 800w, ../../assets/img/ux-review-1440.webp 1440w" sizes="(min-width:1320px) 1224px, 92vw" width="1440" height="1080" alt="" loading="lazy" decoding="async"></span>
+  </a>
+</nav>
+</main>
+<footer class="foot">
+  <div class="wrap foot-in">
+    <a href="../../#top" class="logo"><span class="logo-mark" aria-hidden="true">АБ</span><span>Андрей Брыкун</span></a>
+    <nav class="foot-links" aria-label="Разделы внизу">
+      <a href="../../#work">Работы</a>
+      <a href="../../#services">Услуги</a>
+      <a href="../../#process">Как работаю</a>
+      <a href="https://t.me/Guru_Blockchain" target="_blank" rel="noopener">Telegram</a>
+      <a href="../../#contact">Контакты</a>
+    </nav>
+    <p class="copy">© 2026 · Решения, которые работают на бизнес</p>
+  </div>
+</footer>
+
+<script defer src="../../assets/vendor/gsap.min.js"></script>
+<script defer src="../../assets/vendor/ScrollTrigger.min.js"></script>
+<script defer src="../../assets/vendor/SplitText.min.js"></script>
+<script defer src="../../assets/vendor/lenis.min.js"></script>
+<script type="module" src="../../assets/js/case.js"></script>
+<script type="module" src="../../assets/js/viewer.js"></script>
+<script type="module" src="../../assets/js/studio.js"></script>
+</body>
+</html>

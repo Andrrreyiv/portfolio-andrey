@@ -24,12 +24,14 @@
 <link rel="stylesheet" href="../../assets/css/tokens.css">
 <link rel="stylesheet" href="../../assets/css/base.css">
 <link rel="stylesheet" href="../../assets/css/case.css">
+<link rel="stylesheet" href="../../assets/css/viewer.css">
+<link rel="stylesheet" href="../../assets/css/studio.css">
 <script>
 (function(){var d=document.documentElement;d.classList.add('js');
 try{if(localStorage.getItem('theme')==='light')d.dataset.theme='light';}catch(e){}
 setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
 </script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"Стенариум — примерка стеновых панелей в интерьере","description":"Кейс: визуализатор стеновых панелей для stenarium.ru на Тильде — три стены отделываются независимо, 68 позиций каталога, сохранение примерки картинкой.","url":"https://andrrreyiv.github.io/portfolio-andrey/cases/stenarium/","image":"https://andrrreyiv.github.io/portfolio-andrey/assets/og/stenarium.png","inLanguage":"ru","dateModified":"2026-10-10","creator":{"@type":"Person","@id":"https://andrrreyiv.github.io/portfolio-andrey/#person","name":"Андрей Брыкун"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"Стенариум — примерка стеновых панелей в интерьере","description":"Кейс: визуализатор стеновых панелей для stenarium.ru на Тильде — три стены отделываются независимо, 68 позиций каталога, сохранение примерки картинкой.","url":"https://andrrreyiv.github.io/portfolio-andrey/cases/stenarium/","image":"https://andrrreyiv.github.io/portfolio-andrey/assets/og/stenarium.png","inLanguage":"ru","dateModified":"2026-12-12","creator":{"@type":"Person","@id":"https://andrrreyiv.github.io/portfolio-andrey/#person","name":"Андрей Брыкун"}}</script>
 </head>
 <body class="case-body">
 <a class="skip" href="#main">К содержанию</a>
@@ -40,6 +42,7 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
     <a href="../../#top" class="logo"><span class="logo-mark" aria-hidden="true">АБ</span><span class="logo-name">Андрей Брыкун</span></a>
     <nav class="nav-links" id="nav-links" aria-label="Разделы">
       <a href="../../#work">Работы</a>
+      <a href="../../#demo">Демо</a>
       <a href="../../#services">Услуги</a>
       <a href="../../#solutions">Решения</a>
       <a href="../../#process">Как работаю</a>
@@ -81,6 +84,18 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
 <section class="c-block wrap">
   <h2 class="c-h">Задача</h2>
   <div class="c-body"><p data-reveal>Сайт магазина собран на Тильде, а примерку нужно было встроить так, чтобы она не зависела от ограничений конструктора.</p><p data-reveal>Покупатель должен выбрать материал для каждой стены, увидеть его в интерьере, сохранить картинку для менеджера и перейти в карточку товара.</p></div>
+</section>
+
+<section class="c-block c-block--wide wrap">
+  <div class="c-hd"><p class="c-chap mono">Передвиньте разделитель</p><h2 class="c-h">Одна комната с разной отделкой</h2></div><div class="room-compare">
+    <div class="room-frame">
+      <img src="../../assets/img/room-stone-960.webp" width="960" height="466" alt="Вариант с орехом, чёрным мрамором и камнем" loading="lazy">
+      <img src="../../assets/img/room-wood-960.webp" width="960" height="466" alt="Вариант с деревянными панелями" loading="lazy">
+      <div class="room-edge" aria-hidden="true"><span>‹ ›</span></div>
+      <input type="range" min="0" max="100" value="44" aria-label="Доля интерьера с деревянными панелями">
+    </div>
+    <div class="room-options"><button type="button" data-value="100">Дерево</button><button type="button" data-value="44">Сравнить</button><button type="button" data-value="0">Камень</button></div>
+  </div>
 </section>
 <div class="c-band tone-paper">
 <section class="c-block wrap">
@@ -125,5 +140,7 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
 <script defer src="../../assets/vendor/SplitText.min.js"></script>
 <script defer src="../../assets/vendor/lenis.min.js"></script>
 <script type="module" src="../../assets/js/case.js"></script>
+<script type="module" src="../../assets/js/viewer.js"></script>
+<script type="module" src="../../assets/js/studio.js"></script>
 </body>
 </html>
