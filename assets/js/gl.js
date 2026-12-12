@@ -455,8 +455,11 @@ export async function createGL(canvas, { count, layout }) {
   // и облако вздрагивало от любого касания, поэтому там волна только от тапа (click)
   addEventListener('pointerdown', (e) => { if (e.pointerType === 'mouse') pulse(e); }, { passive: true });
   if (!fine) addEventListener('click', pulse, { passive: true });
-  document.addEventListener('visibilitychange', () => (document.hidden ? stop() : start()));
-  start();
+  const preference = matchMedia('(prefers-reduced-motion: reduce)');
+  const sync = () => document.hidden || preference.matches ? stop() : start();
+  document.addEventListener('visibilitychange', sync);
+  preference.addEventListener('change', sync);
+  sync();
 
   return {
     /** Фаза между двумя формами: from/to — номера форм, mix — 0…1. */

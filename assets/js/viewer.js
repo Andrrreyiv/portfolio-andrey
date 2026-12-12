@@ -108,8 +108,8 @@ function mount() {
       event.preventDefault();
       trigger = button;
       if (innerWidth > root.clientWidth) root.classList.add('viewer-gutter');
-      resume = lenis && !lenis.isStopped;
-      if (resume) lenis.stop();
+      resume = !lenis?.isStopped;
+      if (resume) lenis?.stop();
       root.classList.add('viewer-active');
       show(i);
       modal.showModal();
@@ -117,7 +117,7 @@ function mount() {
   });
   modal.onclose = () => {
     root.classList.remove('viewer-active', 'viewer-gutter');
-    if (resume) lenis.start();
+    if (resume) lenis?.start();
     trigger.focus({ preventScroll: true });
     drag = touch = null;
   };

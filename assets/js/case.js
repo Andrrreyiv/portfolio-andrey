@@ -1,21 +1,27 @@
 // Сценарий страницы кейса: заголовок по словам, живой фрагмент разыгрывает действие продукта (один раз),
 // цифра-табло перекатывается по разрядам, схемы и шаги дорисовываются прокруткой.
 // Разметку сборка отдаёт в финальном состоянии: без JS и при reduced-motion всё видно сразу.
-import { gsap, ScrollTrigger, reduce, ready, splitHeading, batchReveal, countUp, loopVideos } from './core.js';
+import { gsap, ScrollTrigger, withMotion, ready, splitHeading, batchReveal, countUp, loopVideos } from './core.js';
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 
 ready(() => {
+  loopVideos();
+  withMotion(animateCase);
+});
+
+function animateCase() {
+  // These decorative fragments rearrange text nodes. Restore them along with GSAP's styles.
+  const snapshots = $$('.c-num-v, .c-frag [data-frag="room"], .c-frag [data-frag="chat"]')
+    .map(el => [el, el.cloneNode(true)]);
   splitHeading($('.c-title'), { trigger: false });
   // первый экран целиком: подводка, табло и кнопка выходят лесенкой сразу, а не по порогу прокрутки
   // (низ левой колонки на 900 px высоты лежал ниже порога batchReveal и кнопка не появлялась)
-  if (!reduce) gsap.to('.c-hero [data-reveal]', { opacity: 1, y: 0, duration: 0.9, ease: 'expo.out', stagger: 0.09, delay: 0.35 });
-  if (!reduce) shots();   // до batchReveal: кадры работ выходят своим языком, а не общим проявлением
+  gsap.to('.c-hero [data-reveal]', { opacity: 1, y: 0, duration: 0.9, ease: 'expo.out', stagger: 0.09, delay: 0.35 });
+  shots();   // до batchReveal: кадры работ выходят своим языком, а не общим проявлением
   batchReveal('main [data-reveal]:not(.c-hero [data-reveal])');
-  loopVideos();
   countUp('.c-metrics dt');
-  if (reduce) return;
   odometer($('.c-num-v'));
   const frag = $('.c-frag [data-frag]');
   const play = frag && players[frag.dataset.frag]?.(frag);
@@ -38,7 +44,12 @@ ready(() => {
       scrollTrigger: { trigger: '.c-next', start: 'top 85%', end: 'bottom bottom', scrub: true },
     });
   }
-});
+  return () => {
+    snapshots.forEach(([el, original]) => el.replaceChildren(...original.childNodes));
+    $$('.c-steps').forEach(el => el.style.removeProperty('--p'));
+    $$('.c-steps .on').forEach(el => el.classList.remove('on'));
+  };
+}
 
 /* ── кадры работы в кейсе раскрываются тем же языком, что сцены ленты на главной: шторка снизу и лёгкий наезд,
    текст продукта — следом лесенкой. Один раз, по времени, когда кадр доехал до экрана. ── */

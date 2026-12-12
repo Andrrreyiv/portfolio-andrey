@@ -3,7 +3,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 /* Lenis ведёт прокрутку сам: родная плавность ему мешает. */
 html.lenis,html.lenis body{height:auto}
 .lenis.lenis-smooth{scroll-behavior:auto!important}
-.lenis.lenis-stopped{overflow:hidden}
+.lenis.lenis-stopped,html.menu-open{overflow:hidden}
 body{font-family:var(--f-text);font-size:17px;line-height:1.6;background:var(--bg);color:var(--fg);
   -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:clip;
   transition:background-color .4s var(--e-out)}
@@ -14,7 +14,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 ul,ol{list-style:none}
 ::selection{background:var(--accent);color:var(--on-accent)}
 :focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:6px}
+/* The destination receives focus for keyboard navigation; its next control gets the ring. */
+:where(main,section,#catalog,#demo)[tabindex="-1"]:focus-visible{outline:none}
 
+main[id],main > section[id]{scroll-margin-top:63px}
 h1,h2,h3,h4{font-family:var(--f-display);font-weight:500;line-height:1;letter-spacing:-.02em;
   font-stretch:87.5%;text-wrap:balance}
 em{font-style:italic}
@@ -81,7 +84,7 @@ section{position:relative;padding-block:clamp(88px,11vw,150px)}
 .nav{position:fixed;inset:0 0 auto;z-index:100;transition:transform .5s var(--e-out),background-color .3s var(--e-out)}
 .nav.scrolled{background:rgba(var(--bg-rgb),.86);box-shadow:0 1px 0 var(--line);
   -webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2)}
-.nav.hide{transform:translateY(-100%)}
+.nav.hide:not(:focus-within):not(.open){transform:translateY(-100%)}
 .nav-in{display:flex;align-items:center;justify-content:space-between;gap:20px;height:76px;transition:height .35s var(--e-out)}
 .nav.scrolled .nav-in{height:64px}
 .logo{display:flex;align-items:center;gap:12px;font-weight:600;font-size:15px;letter-spacing:-.01em}
@@ -90,7 +93,7 @@ section{position:relative;padding-block:clamp(88px,11vw,150px)}
   transition:background-color var(--t-ui) var(--e-out),color var(--t-ui) var(--e-out)}
 .logo:hover .logo-mark{background:var(--accent);color:var(--on-accent)}
 .nav-links{display:flex;align-items:center;gap:clamp(16px,2.1vw,30px)}
-@media (min-width:901px) and (max-width:1070px){.nav .logo-name{display:none}}
+@media (min-width:901px) and (max-width:1070px){.nav .logo-name{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
 .nav-links a:not(.btn){font-size:14px;color:var(--fg-2);position:relative;padding-block:6px;transition:color var(--t-ui) var(--e-out)}
 .nav-links a:not(.btn)::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--accent);
   transform:scaleX(0);transform-origin:right;transition:transform 300ms var(--e-out)}
@@ -156,6 +159,16 @@ section{position:relative;padding-block:clamp(88px,11vw,150px)}
 .nav.open .menu-btn span:first-child{transform:translateY(4px) rotate(45deg)}
 .nav.open .menu-btn span:last-child{transform:translateY(-4px) rotate(-45deg)}
 
+/* Without the navigation module keep real links available and hide inactive controls. */
+html:not(.js) :is(.theme-btn,.menu-btn){display:none}
+@media (max-width:900px){
+  html:not(.js) .nav{position:static}
+  html:not(.js) .nav-in{height:auto;flex-wrap:wrap;gap:8px;padding-top:12px}
+  html:not(.js) .nav-links{position:static;order:3;width:100%;display:flex;flex-flow:row wrap;gap:0 16px;
+    padding:4px 0 10px;visibility:visible;opacity:1;transform:none;max-height:none}
+  html:not(.js) .nav-links a:not(.btn){font:500 15px/1.5 var(--f-text);padding-block:8px;border:0}
+}
+
 @media (max-width:900px){
   .menu-btn{display:block}
   .nav-in{height:64px}
@@ -163,13 +176,21 @@ section{position:relative;padding-block:clamp(88px,11vw,150px)}
   .logo-mark{width:44px;height:44px}
   .nav-links{position:fixed;inset:64px 0 auto;flex-direction:column;align-items:stretch;gap:0;
     padding:8px var(--gut) 28px;background:var(--bg);border-bottom:1px solid var(--line);
+    max-height:calc(100vh - 64px);max-height:calc(100dvh - 64px);overflow-y:auto;overscroll-behavior:contain;
     opacity:0;visibility:hidden;transform:translateY(-8px);
     transition:opacity 250ms var(--e-out),transform 250ms var(--e-out),visibility 0s linear 250ms}
-  .nav.open .nav-links{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+  .nav.open .nav-links{opacity:1;visibility:visible;transform:none;transition-property:opacity,transform;transition-delay:0s}
   .nav-links a:not(.btn){font-family:var(--f-display);font-size:30px;font-stretch:87.5%;color:var(--fg);
     padding-block:14px;border-bottom:1px solid var(--line)}
   .nav-links a:not(.btn)::after{display:none}
   .nav.open{background:var(--bg)}
+  @media(max-height:355px) and (min-width:500px){
+    .nav-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px}
+  }
+  @media(max-height:460px){
+    .nav-links{padding-block:4px max(6px,env(safe-area-inset-bottom))}
+    .nav-links a:not(.btn){font-size:22px;padding-block:4px;min-height:44px;display:flex;align-items:center}
+  }
 }
 @media (max-width:420px){
   /* имя прячем только глазами: у ссылки-логотипа это единственное имя для экранного чтеца */
@@ -183,9 +204,10 @@ section{position:relative;padding-block:clamp(88px,11vw,150px)}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;
-    transition-duration:.01ms!important;scroll-behavior:auto!important}
-  .js [data-reveal]{opacity:1;transform:none}
-  .js .hero-title,.js .c-title{visibility:visible}
+    /* Даже короткий transition:all удерживает скрытые элементы до следующего кадра. */
+    transition:none!important;scroll-behavior:auto!important}
+  .js [data-reveal]{opacity:1!important;transform:none!important}
+  .js .hero-title,.js .c-title{visibility:visible!important}
   ::view-transition-new(root){animation:vt-fade 160ms linear both}
   ::view-transition-group(shot),::view-transition-old(shot),::view-transition-new(shot){animation-duration:0s!important}
   @keyframes vt-fade{from{opacity:0}to{opacity:1}}

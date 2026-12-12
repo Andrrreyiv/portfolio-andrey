@@ -1,32 +1,35 @@
 // Сценарий главной страницы.
-import { gsap, ScrollTrigger, SplitText, reduce, ready, splitHeading, batchReveal, countUp, counter, loopVideos } from './core.js';
+import { gsap, ScrollTrigger, SplitText, reduce, lenis, withMotion, ready, splitHeading, batchReveal, countUp, counter, loopVideos } from './core.js';
 
 const root = document.documentElement;
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 
 ready(() => {
-  const intro = hero();
-  $$('main [data-split]').forEach((h) => { if (!h.closest('.hero')) splitHeading(h); });
-  batchReveal('main [data-reveal]:not(.hero [data-reveal])');
-  countUp('.hero-stats dt');
   loopVideos();
-  ticker('.ticker-track', 34);
-  ticker('.contact-track', 17);   // фраза стала меньше — петля короче, темп тот же (~110 px/с)
-  manifesto();
   work();
-  bars();
-  processLine();
-  solutions();
-  servicePreview();
+  withMotion(() => {
+    const intro = hero();
+    $$('main [data-split]').forEach((h) => { if (!h.closest('.hero')) splitHeading(h); });
+    batchReveal('main [data-reveal]:not(.hero [data-reveal])');
+    countUp('.hero-stats dt');
+    const tickers = [ticker('.ticker-track', 34), ticker('.contact-track', 17)];
+    manifesto();
+    bars();
+    processLine();
+    solutions();
+    finale();
+    startGLAfter(intro);
+    return () => tickers.forEach(dispose => dispose?.());
+  });
+  gsap.matchMedia().add('(pointer: fine) and (min-width: 1024px) and (prefers-reduced-motion: no-preference)', servicePreview);
   workIndex();
   // Сохраняем лупу над заголовком. Во время сравнения образцов приглушаем пыль под текстом.
   ScrollTrigger.create({
     trigger: '#demo', start: 'top 62%', end: 'bottom 28%',
     onToggle: st => root.classList.toggle('demo-focus', st.isActive),
   });
-  finale();
-  startGLAfter(intro);
+
   // раскрытый вопрос меняет высоту «Вопросов», а ScrollTrigger сам этого не замечает: без пересчёта лист бумаги
   // оставался прежней высоты (низ главы — тёмным по чёрному) и сдвигались отметки финала
   let faqT = 0;
@@ -62,13 +65,15 @@ function ticker(sel, dur) {
   // скорость подтягивается к цели, а не прыгает: смена направления прокрутки разворачивает строку плавно, через ноль;
   // затухания по времени (deltaRatio), иначе на экране 144 Гц всё гасло в 2,4 раза быстрее
   let ts = 1, on = true;
-  gsap.ticker.add(() => {
+  const update = () => {
     if (!on) return;
     const k = gsap.ticker.deltaRatio(60);
     boost *= 0.93 ** k; ts += (dir * (1 + boost) - ts) * (1 - 0.92 ** k); loop.timeScale(ts);
-  });
+  };
+  gsap.ticker.add(update);
   // вне экрана строка стоит: зачем двигать то, чего не видно
   ScrollTrigger.create({ trigger: track, start: 'top bottom', end: 'bottom top', onToggle: (s) => { on = s.isActive; loop.paused(!on); } });
+  return () => gsap.ticker.remove(update);
 }
 
 /* ── манифест: слова «загораются» по мере прокрутки ── */
@@ -96,7 +101,13 @@ function work() {
 
   // Горизонтальная лента — только с мышью или тачпадом: на планшете ≥1024 px с тачем нативная прокрутка
   // и закрепление шли бы рывками, там сцены идут столбиком, как на телефоне.
-  mm.add('(min-width: 1024px) and (pointer: fine) and (prefers-reduced-motion: no-preference)', () => {
+  // На очень низких окнах показываем те же анимированные сцены последовательно.
+  mm.add({
+    fits: '(min-width:1024px) and (min-height:600px) and (pointer:fine)',
+    motion: '(prefers-reduced-motion:no-preference)',
+  }, ({ conditions: { fits, motion } }) => {
+    if (!motion) return;
+    if (!fits) return vertical();
     root.classList.add('has-pin');
     const dist = () => track.scrollWidth - innerWidth;
     // где стоит дорожка, когда сцена k в кадре: сцена по центру экрана (первая — у своего края)
@@ -171,17 +182,37 @@ function work() {
     const st = tl.scrollTrigger;
     // прокрутка, при которой сцена k стоит в центре (середина её паузы) — опора фаз частиц в driveGL
     work01 = { center: (k) => st.start + (at[k] + HOLD / 2) / T * (st.end - st.start) };
-    return () => { root.classList.remove('has-pin'); work01 = null; };
+    // Keyboard focus must bring the matching scene into view via vertical progress.
+    // Leaving overflow:hidden's implicit scrollLeft in place offsets the entire track.
+    const followFocus = (event) => {
+      const k = scenes.indexOf(event.target.closest('.scene'));
+      if (k < 0 || !event.target.matches(':focus-visible')) return;
+      pin.scrollLeft = 0;
+      pin.scrollTop = 0;
+      const y = work01.center(k);
+      if (lenis) lenis.scrollTo(y, { immediate: true });
+      else window.scrollTo(0, y);
+      ScrollTrigger.update();
+      show(k);
+      rv[k].progress(1);
+    };
+    pin.addEventListener('focusin', followFocus);
+    return () => {
+      pin.removeEventListener('focusin', followFocus);
+      pin.scrollLeft = 0;
+      root.classList.remove('has-pin');
+      work01 = null;
+    };
   });
 
-  mm.add('(max-width: 1023px) and (prefers-reduced-motion: no-preference), (pointer: coarse) and (prefers-reduced-motion: no-preference)', () => {
+  function vertical() {
     countUp('.scene-metrics dt');
     scenes.forEach((sc) => {
       const st = { trigger: sc, start: 'top 82%', once: true };
       gsap.from($$('.shot', sc), { clipPath: 'inset(100% 0% 0% 0% round 18px)', duration: 1.2, ease: 'expo.out', stagger: 0.1, scrollTrigger: st });
       gsap.from($$('.scene-text > *', sc), { y: 30, opacity: 0, duration: 1, ease: 'expo.out', stagger: 0.06, scrollTrigger: st });
     });
-  });
+  }
 }
 
 /* ── график SEO: столбцы растут через scaleY, не через height ── */
@@ -205,6 +236,7 @@ function solutions() {
   // перебор цифр или букв, который встаёт ровно в исходный текст (ширину держим заранее — соседи не ездят)
   const scramble = (el, chars, dur) => {
     const orig = el.textContent, o = { p: 0 };
+    const width = el.style.minWidth;
     el.style.minWidth = `${Math.ceil(el.getBoundingClientRect().width)}px`;
     return gsap.to(o, {
       p: 1, duration: dur, ease: 'none',
@@ -214,6 +246,7 @@ function solutions() {
           : (chars === DIGIT ? String((Math.random() * 10) | 0) : 'abcdefghijklmnopqrstuvwxyz_'[(Math.random() * 27) | 0])));
       },
       onComplete: () => { el.textContent = orig; },
+      onInterrupt: () => { el.textContent = orig; el.style.minWidth = width; },
     });
   };
   const DIGIT = /\d/, WORD = /[a-z_]/;
@@ -290,6 +323,8 @@ function processLine() {
 function servicePreview() {
   const rows = $$('.svc[data-preview]');
   if (!rows.length || reduce || !matchMedia('(pointer: fine) and (min-width: 1024px)').matches) return;
+  const controller = new AbortController();
+  const { signal } = controller;
   const box = document.createElement('figure');
   box.className = 'svc-pv';
   box.setAttribute('aria-hidden', 'true');
@@ -322,11 +357,12 @@ function servicePreview() {
       const top = r.getBoundingClientRect().top + 18;
       if (!on) gsap.set(box, { x: e.clientX, y: top }); else y(top);
       show(r.dataset.preview);
-    });
-    r.addEventListener('pointerleave', hide);
+    }, { signal });
+    r.addEventListener('pointerleave', hide, { signal });
   });
-  addEventListener('pointermove', (e) => { if (on) x(e.clientX); }, { passive: true });
-  addEventListener('scroll', () => { if (on) hide(); }, { passive: true });
+  addEventListener('pointermove', (e) => { if (on) x(e.clientX); }, { passive: true, signal });
+  addEventListener('scroll', () => { if (on) hide(); }, { passive: true, signal });
+  return () => { controller.abort(); gsap.killTweensOf(box); box.remove(); };
 }
 
 /* ── индекс работ: крупный кадр выбранной работы держится справа и сменяется по наведению, фокусу
@@ -344,12 +380,19 @@ function workIndex() {
     row.classList.add('is-on');
     if (inIx && glApi && !root.classList.contains('ix-quiet')) glApi.glyph(row.dataset.glyph);
     const img = new Image();
-    img.alt = ''; img.decoding = 'async'; img.src = row.dataset.shot;
-    view.appendChild(img);
-    const drop = () => [...view.querySelectorAll('img')].slice(0, -1).forEach((x) => x.remove());
-    if (reduce) { drop(); return; }
-    gsap.fromTo(img, { clipPath: 'inset(100% 0% 0% 0%)', scale: 1.08 },
-      { clipPath: 'inset(0% 0% 0% 0%)', scale: 1, duration: 0.85, ease: 'expo.out', onComplete: drop });
+    img.alt = ''; img.decoding = 'async';
+    img.onload = () => {
+      if (row !== cur) return;
+      view.appendChild(img);
+      view.classList.add('is-ready');
+      const drop = () => {
+        if (img === view.lastElementChild) [...view.children].slice(0, -1).forEach(x => x.remove());
+      };
+      if (reduce) { drop(); return; }
+      gsap.fromTo(img, { clipPath: 'inset(100% 0% 0% 0%)', scale: 1.08 },
+        { clipPath: 'inset(0% 0% 0% 0%)', scale: 1, duration: 0.85, ease: 'expo.out', onComplete: drop });
+    };
+    img.src = row.dataset.shot;
   };
   const list = $('.ix-groups');
   list.addEventListener('pointerenter', () => { hover = true; });
@@ -358,12 +401,12 @@ function workIndex() {
     r.addEventListener('pointerenter', () => set(r));
     $('.ix-a', r).addEventListener('focus', () => set(r));
   });
-  if (matchMedia('(min-width: 901px)').matches) {
+  gsap.matchMedia().add('(min-width: 901px)', () => {
     rows.forEach((r) => ScrollTrigger.create({
       trigger: r, start: 'top 58%', end: 'bottom 58%',
       onToggle: (st) => { if (st.isActive && !hover) set(r); },
     }));
-  }
+  });
   // Пока читают список, облако частиц не сыплется пылью поверх строк: на компьютере оно собирается в знак
   // наведённой работы в свободном поле под кадром (конь, QR, зёрна, чат…), при смене строки перетекает по дуге.
   // Где места или WebGL нет (телефон, низкий экран) — частицы просто стихают до фона.
@@ -446,20 +489,23 @@ function layout(aspect) {
         alphas: [0.3, 0.26, 0.24, 0.24, 0.24, 0.24, 0.24, 0.22, 0.26, 0.24, 0.24], size: 1.8 };
 }
 
+let loadingGL = false;
 function startGL() {
-  if (!canGL()) return;
+  if (glApi || loadingGL || !canGL()) return;
+  loadingGL = true;
   const go = () => import('./gl.js').then(async ({ createGL }) => {
+    if (reduce) return;
     const mobile = innerWidth < 768;
     const count = mobile ? 3600 : (navigator.hardwareConcurrency || 4) >= 8 ? 11000 : 7500;
     let api;
     try { api = await createGL($('#gl'), { count, layout }); } catch (e) { console.warn('[gl]', e); return; }
     if (!api) return;
-    root.classList.add('gl-on');
+    root.classList.toggle('gl-on', !reduce);
     glApi = api;
     signature(api);
     driveGL(api, paperBands(api));
     dispatchEvent(new Event('gl-ready'));
-  });
+  }).catch(e => console.warn('[gl]', e)).finally(() => { loadingGL = false; });
   ('requestIdleCallback' in window) ? requestIdleCallback(go, { timeout: 1500 }) : setTimeout(go, 600);
 }
 // WebGL стартует после вступления первого экрана: импорт, компиляция и выборка фигур на телефоне ×4 давали
@@ -533,7 +579,14 @@ function paperBands(api) {
     b.innerHTML = '<i class="cap tl"></i><i class="cap tr"></i><i class="cap bl"></i><i class="cap br"></i>';
     return { b, top: [...b.querySelectorAll('.tl,.tr')], bot: [...b.querySelectorAll('.bl,.br')], last: '' };
   });
-  root.classList.add('has-bands');
+  const preference = matchMedia('(prefers-reduced-motion: reduce)');
+  const sync = () => {
+    root.classList.toggle('gl-on', !preference.matches);
+    root.classList.toggle('has-bands', !preference.matches);
+    host.hidden = preference.matches;
+  };
+  sync();
+  preference.addEventListener('change', sync);
   let geo = [], IN = 0.04;
   const clamp = (v) => Math.max(0, Math.min(1, v));
   const smooth = (v) => v * v * (3 - 2 * v);

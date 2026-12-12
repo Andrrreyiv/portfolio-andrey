@@ -2,49 +2,71 @@
 // GSAP, ScrollTrigger, SplitText и Lenis подключены обычными <script defer> перед модулем.
 const { gsap, ScrollTrigger, SplitText, Lenis } = window;
 gsap.registerPlugin(ScrollTrigger, SplitText);
-window.__siteOk = true;   // страховка в <head> не снимет класс .js
+// Mark the page ready only once its own module has initialized.
 
 export { gsap, ScrollTrigger, SplitText };
-export const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const motion = matchMedia('(prefers-reduced-motion: reduce)');
+export let reduce = motion.matches;
 export const fine = matchMedia('(pointer: fine)').matches;
 const root = document.documentElement;
 
 // Снимок пришёл (или не придёт) — гасим блик ожидания в рамке .shot (base.css).
 document.querySelectorAll('.shot > img').forEach((img) => {
-  const done = () => img.parentElement.classList.add('is-ready');
+  const shot = img.parentElement;
+  const done = () => shot.classList.add('is-ready');
   if (img.complete) done(); else { img.addEventListener('load', done, { once: true }); img.addEventListener('error', done, { once: true }); }
 });
 
 /* ── плавная прокрутка. Lenis крутит тот же тик, что и GSAP: один кадр — одно обновление.
    На тач-экранах Lenis сам отдаёт прокрутку системе (syncTouch выключен по умолчанию). ── */
-export const lenis = reduce ? null : new Lenis({ lerp: 0.1 });
-if (lenis) {
-  lenis.on('scroll', ScrollTrigger.update);
-  gsap.ticker.add((t) => lenis.raf(t * 1000));
-  gsap.ticker.lagSmoothing(0);
+export let lenis = null;
+const tick = (t) => lenis?.raf(t * 1000);
+function syncMotion() {
+  reduce = motion.matches;
+  if (reduce) {
+    gsap.ticker.remove(tick);
+    lenis?.destroy();
+    lenis = null;
+  } else if (Lenis && !lenis) {
+    lenis = new Lenis({ lerp: 0.1 });
+    lenis.on('scroll', ScrollTrigger.update);
+    if (root.classList.contains('menu-open') || root.classList.contains('viewer-active')) lenis.stop();
+    gsap.ticker.add(tick);
+    gsap.ticker.lagSmoothing(0);
+  }
+}
+syncMotion();
+motion.addEventListener('change', syncMotion);
+
+// Keep one instance of each scroll effect and revert it when the OS preference changes.
+export function withMotion(setup) {
+  gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', setup);
 }
 
 export function scrollToTarget(target) {
   // высота меню при прокрутке — 64 px; сверху страницы она 76, и цель уходила на 12 px
-  // У прямых ссылок на витрину отступ уже задан scroll-margin и учитывается Lenis.
-  const offset = target.matches('#demo,#catalog') ? 0 : -63;
+  // Use one CSS scroll margin for clicks, browser history and direct fragment links.
   // плавный разгон и торможение (quart in-out): у Lenis по умолчанию expo-out, он срывается с места рывком
   const ease = (t) => (t < 0.5 ? 8 * t ** 4 : 1 - (-2 * t + 2) ** 4 / 2);
-  if (lenis) lenis.scrollTo(target, { offset, duration: 1.5, easing: ease });
-  else target.scrollIntoView({ block: 'start' });
+  if (lenis) lenis.scrollTo(target, { duration: 1.5, easing: ease });
+  else target.scrollIntoView({ block: 'start', behavior: 'instant' });
 }
 
 // Якоря этой же страницы ведём через Lenis, иначе браузер прыгает мимо плавной прокрутки.
 document.addEventListener('click', (e) => {
   const a = e.target.closest('a[href*="#"]');
-  if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey) return;
+  if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey ||
+      a.hasAttribute('download') || (a.target && a.target !== '_self')) return;
   const url = new URL(a.href, location.href);
-  if (url.pathname !== location.pathname || !url.hash) return;
+  if (url.origin !== location.origin || url.pathname !== location.pathname || !url.hash) return;
   const target = document.getElementById(decodeURIComponent(url.hash.slice(1)));
   if (!target) return;
   e.preventDefault();
+  // Save the previous position before moving, including for instant jumps.
+  if (location.hash !== url.hash) history.pushState(history.state, '', url.hash);
+  if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+  target.focus({ preventScroll: true });
   scrollToTarget(target);
-  history.replaceState(null, '', url.hash);
 });
 
 /* ── навигация: плотный фон после первого экрана, прячется при прокрутке вниз ── */
@@ -78,16 +100,32 @@ if (nav) {
   /* меню разделов на узких экранах: Esc, клик по пункту или поворот экрана закрывают его */
   const btn = document.getElementById('menu-btn');
   const setOpen = (open) => {
+    if (open === nav.classList.contains('open')) return;
     nav.classList.toggle('open', open);
+    root.classList.toggle('menu-open', open);
     btn.setAttribute('aria-expanded', String(open));
     if (lenis) open ? lenis.stop() : lenis.start();
+    const links = nav.querySelector('.nav-links');
+    links.toggleAttribute('data-lenis-prevent', open);
+    if (open) links.scrollTop = 0;
   };
   if (btn) {
-    btn.addEventListener('click', () => setOpen(!nav.classList.contains('open')));
-    nav.querySelectorAll('.nav-links a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && nav.classList.contains('open')) { setOpen(false); btn.focus(); }
+    btn.addEventListener('click', (e) => {
+      setOpen(!nav.classList.contains('open'));
+      if (!e.detail && nav.classList.contains('open')) requestAnimationFrame(() => {
+        if (nav.classList.contains('open') && document.activeElement === btn)
+          nav.querySelector('.nav-links a').focus({ preventScroll: true });
+      });
     });
+    nav.querySelectorAll('a[href]').forEach((a) => a.addEventListener('click', () => setOpen(false)));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && nav.classList.contains('open')) { setOpen(false); btn.focus({ preventScroll: true }); }
+    });
+    const outside = e => { if (!nav.contains(e.target)) setOpen(false); };
+    document.addEventListener('pointerdown', outside);
+    document.addEventListener('focusin', outside);
+    addEventListener('popstate', () => setOpen(false));
+    addEventListener('pagehide', () => setOpen(false));
     matchMedia('(min-width: 901px)').addEventListener('change', (e) => { if (e.matches) setOpen(false); });
   }
 }
@@ -143,16 +181,17 @@ addEventListener('pageswap', (e) => {
 });
 
 /* ── магнит на главных кнопках: пишет только --tx/--ty, нажатие остаётся за CSS ── */
-if (fine && !reduce) {
+if (fine) {
   document.querySelectorAll('[data-magnet]').forEach((b) => {
     let raf = 0, ev = null;
     const apply = () => {
       raf = 0;
+      if (reduce) return;
       const r = b.getBoundingClientRect();
       b.style.setProperty('--tx', ((ev.clientX - r.left - r.width / 2) * 0.2).toFixed(1) + 'px');
       b.style.setProperty('--ty', ((ev.clientY - r.top - r.height / 2) * 0.3).toFixed(1) + 'px');
     };
-    b.addEventListener('pointermove', (e) => { ev = e; if (!raf) raf = requestAnimationFrame(apply); });
+    b.addEventListener('pointermove', (e) => { ev = e; if (!reduce && !raf) raf = requestAnimationFrame(apply); });
     b.addEventListener('pointerleave', () => {
       cancelAnimationFrame(raf); raf = 0;
       b.style.removeProperty('--tx'); b.style.removeProperty('--ty');
@@ -187,7 +226,7 @@ export function batchReveal(selector) {
    reduced-motion и saveData — только постер: видео не стартует вовсе. ── */
 export function loopVideos(scope = document) {
   const vids = [...scope.querySelectorAll('video.loop')];
-  if (!vids.length || reduce || navigator.connection?.saveData) return;
+  if (!vids.length || navigator.connection?.saveData) return;
   // Играет одно видео за раз — самое крупное из видимых: два ролика разом вдвое резали частоту кадров
   // (замер 18.10, сцена Jetron: 15,4 → 7,8 мс на кадр). Где видимых два, они сменяют друг друга по кругу:
   // доиграл круг — пауза, играет соседний, так что и форма, и футболки остаются живыми.
@@ -205,8 +244,9 @@ export function loopVideos(scope = document) {
     entries.forEach(({ target, isIntersecting, intersectionRatio, intersectionRect: r }) =>
       area.set(target, isIntersecting && intersectionRatio >= 0.25 ? r.width * r.height : 0));
     const vis = visible();
-    if (!vis.includes(playing)) start(vis[0] || null);
+    if (!reduce && !vis.includes(playing)) start(vis[0] || null);
   }, { threshold: [0, 0.25, 0.5, 0.75, 1] });
+  motion.addEventListener('change', () => start(reduce ? null : (visible()[0] || null)));
   vids.forEach((v) => {
     io.observe(v);
     let last = 0;
@@ -242,14 +282,26 @@ export function counter(el) {
   const head = orig.slice(0, m.index), tail = orig.slice(m.index + m[0].length), o = { v: from };
   el.style.minWidth = `${Math.ceil(el.getBoundingClientRect().width)}px`;
   node.data = head + fmt(from) + tail;
-  let started = false;
+  let started = false, tween;
+  const finish = () => {
+    started = true;
+    tween?.kill();
+    node.data = orig;
+    motion.removeEventListener('change', finish);
+  };
+  motion.addEventListener('change', finish);
   return (el._count = () => {
     if (started) return;
     started = true;
-    gsap.to(o, {
-      v: to, duration: arrow ? 1.6 : 1.4, ease: 'expo.out', delay: 0.15,
-      onUpdate: () => { node.data = head + fmt(o.v) + tail; },
-      onComplete: () => { node.data = orig; },
+    // The value belongs to the project, not the current desktop/mobile timeline.
+    // Schedule outside the matchMedia context so its revert cannot reset the figure.
+    requestAnimationFrame(() => {
+      if (reduce || node.data === orig) return finish();
+      tween = gsap.to(o, {
+        v: to, duration: arrow ? 1.6 : 1.4, ease: 'expo.out', delay: 0.15,
+        onUpdate: () => { node.data = head + fmt(o.v) + tail; },
+        onComplete: finish,
+      });
     });
   });
 }
@@ -263,7 +315,17 @@ export function countUp(selector) {
 
 /* Запуск после шрифтов: от них зависят переносы, а значит и все отметки ScrollTrigger. */
 export function ready(fn) {
-  const go = () => { fn(); ScrollTrigger.refresh(); };
+  const go = () => {
+    try {
+      fn();
+      ScrollTrigger.refresh();
+      root.classList.add('js');
+      window.__siteOk = true;
+    } catch (error) {
+      root.classList.remove('js');
+      throw error;
+    }
+  };
   (document.fonts?.ready || Promise.resolve()).then(go);
   addEventListener('load', () => ScrollTrigger.refresh(), { once: true });
 }
