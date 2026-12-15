@@ -404,3 +404,14 @@
  .example{min-height:32px}
  .example a{min-height:32px}
 }
+
+/* Keep print work within the inked area. The mesh samples the same coordinates. */
+.kit-body .lettering{inset:13% auto auto 28.4%;width:43.2%;height:48.8%}
+.kit-body{contain:layout style;isolation:isolate}
+.kit-art::before,.tracks{transition-duration:.29s}
+.runs,.playing .runs{animation:none}
+.home:has(.hero:not(.classic)) .grain{display:none}
+.home .manifest .hero-stats dt,.home .tbl td,.home .tbl td *,.home .sev .v,.home .sol-visual{min-width:0!important}
+.home .kit-art,.home .exhibit{touch-action:manipulation}
+.home .kit-inputs button{touch-action:manipulation}
+.home .exhibit .kit-fields input{touch-action:manipulation}

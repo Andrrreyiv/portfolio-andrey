@@ -16,10 +16,19 @@ const shades = swatches.map(btn=>({rgb:btn.dataset.dye.split(' ').map(Number),wh
 const matrix = scene.querySelector('feColorMatrix');
 let paused=false, manual=false, classic=false, visible=true, active=0, previous=0;
 let ready=false, engine=null, loading=false, anim=0, timer, last=0, start=0, blend=1;
+let dirty=false, inputFrame=0, frameMs=16, currentScale=1, sinceResize=0;
+function queuePrint(){
+  dirty=true;
+  if(!anim && !inputFrame) inputFrame=requestAnimationFrame(()=>{
+    inputFrame=0;
+    if(dirty) writePrint();
+  });
+}
 function writePrint(){
+  dirty=false;
   const surname=nameInput.value.trim().replace(/\s+/gu,' ').toLocaleUpperCase('ru-RU');
   const number=input.value;
-  ctx.setTransform(1.25,0,0,1.25,0,0);
+  ctx.setTransform(1,0,0,1,-284,-130);
   ctx.clearRect(0,0,1000,1000);
   ctx.textAlign='center'; ctx.fillStyle='white';
   const lines=[surname];
@@ -38,7 +47,7 @@ function writePrint(){
   ctx.fillText(number,0,0,440);
   ctx.restore();
   engine?.print();
-  render(0);
+  if (!anim) render(0);
 }
 function fallback(){
   const [red,green,blue]=shades[active].rgb;
@@ -52,11 +61,19 @@ function render(dt){
 }
 function running(){return ready && visible && !document.hidden && !classic && !reduce.matches && !paused}
 function tick(now){
+  if(dirty) writePrint();
   anim=0;
   if (!running() || !engine) return;
   if (blend<1) {
-    const s=Math.min(1,Math.max(0,(now-start)/930));
-    blend=s*s*(3-2*s);
+    const s=Math.min(1,Math.max(0,(now-start)/(manual?280:810)));
+    blend=manual ? .22+.78*(1-(1-s)**3) : s*s*(3-2*s);
+  }
+  if(last && now>last && now-last<170){
+    frameMs=.90*frameMs+.10*(now-last);
+    // Drop internal pixel count only if the device consistently misses the frame budget.
+    if(++sinceResize>38 && frameMs>26 && currentScale>.70){
+      currentScale=.69; sinceResize=0; engine.resize(currentScale);
+    }
   }
   render(last?(now-last)*.001:0);
   last=now;
@@ -66,14 +83,15 @@ function choose(next){
   if(next===active) return;
   previous=active; active=next;
   scene.style.setProperty('--tone',swatches[active].style.getPropertyValue('--swatch'));
-  swatches.forEach((s,i)=>s.setAttribute('aria-pressed',String(i===active)));
-  fallback();
+  swatches[previous].setAttribute('aria-pressed','false');
+  swatches[active].setAttribute('aria-pressed','true');
+  if (!engine || reduce.matches) fallback();
   blend=engine&&running()?0:1; start=performance.now();
   if(blend===1) render(0);
 }
 function resize(){
   if(!engine || classic || reduce.matches) return;
-  engine.resize(); render(0);
+  engine.resize(currentScale); render(0);
 }
 function sync(){
   clearTimeout(timer);
@@ -86,6 +104,7 @@ function sync(){
   freeze.title=title;
   if (!on) {
     cancelAnimationFrame(anim); anim=last=0;
+    if(dirty) queuePrint();
     if (blend<1){blend=1; render(0)}
     return;
   }
@@ -96,8 +115,8 @@ function sync(){
 async function loadCloth(){
   loading=true;
   try {
-    const {makeCloth}=await import('./cloth.js');
-    if(reduce.matches){loading=false;return}
+    const {makeCloth}=await import('./cloth.js?v=2');
+    if(!running()){loading=false;return}
     engine=makeCloth(canvas,photo,print);
     if(engine){resize();sync()}
   } catch {
@@ -116,12 +135,12 @@ for (const field of [input,nameInput]){
   field.addEventListener('focus',()=>{keepChoice();field.select()});
   field.addEventListener('input',()=>{
     if(field===input) input.value=input.value.replace(/\D/g,'').slice(0,2);
-    writePrint();
+    queuePrint();
   });
   field.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing)field.blur()});
 }
 canvas.addEventListener('webglcontextlost',e=>{
-  e.preventDefault();engine=null;cancelAnimationFrame(anim);anim=0;sync();
+  e.preventDefault();engine=null;fallback();cancelAnimationFrame(anim);anim=0;sync();
 });
 canvas.addEventListener('webglcontextrestored',()=>{loading=false; sync()});
 addEventListener('resize',resize);
@@ -144,7 +163,7 @@ function swap(){
 toggle.addEventListener('click',swap);
 toggle.closest('.flight-tools').hidden=false;
 document.addEventListener('visibilitychange',sync);
-reduce.addEventListener('change',()=>{resize();sync()});
+reduce.addEventListener('change',()=>{fallback();resize();sync()});
 addEventListener('scroll',cover,{passive:true});
 addEventListener('resize',cover);
 if ('IntersectionObserver' in window) {
@@ -154,23 +173,25 @@ if ('IntersectionObserver' in window) {
 function init(){
   ready=photo.naturalWidth>0;
   if (!ready) {
-    swap();toggle.closest('.flight-tools').hidden=true;
+    if (!classic) swap();toggle.closest('.flight-tools').hidden=true;
     return;
   }
   writePrint();fallback();
   scene.classList.add('printed');
   panel.hidden=false;
-  document.fonts.ready.then(writePrint);
+  if(!document.fonts.check('870 64px Onest')) document.fonts.load('870 64px Onest').then(queuePrint);
   requestAnimationFrame(()=>requestAnimationFrame(sync));
 }
 cover();
+panel.hidden=false;
 if(photo.complete) init();
 else {
   photo.addEventListener('load',init,{once:true});
   photo.addEventListener('error',init,{once:true});
 }
 hero.querySelector('.try-kit')?.addEventListener('click', e=>{
-  if (!ready || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  if (!ready && photo.complete && !photo.naturalWidth) return;
+  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
   e.preventDefault();
   if (classic) swap();
   const top = scene.getBoundingClientRect().top + scrollY;

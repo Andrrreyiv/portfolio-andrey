@@ -31,7 +31,7 @@ test('все локальные ссылки и картинки существ�
     const refs = [...html.matchAll(/(?:src|href|srcset)="([^"]+)"/g)].flatMap((m) => m[1].split(',').map((s) => s.trim().split(' ')[0]));
     for (const ref of refs) {
       if (/^(https?:|mailto:|tel:|#|data:)/.test(ref)) continue;
-      const path = ref.split('#')[0];
+      const path = ref.split(/[?#]/, 1)[0];
       if (!path) continue;
       const file = join(dir, path.endsWith('/') ? path + 'index.html' : path);
       assert.ok(existsSync(file) || existsSync(join(ROOT, file.replace(dir, ''))), `${p}: нет файла для ${ref}`);
@@ -140,4 +140,17 @@ test('у картинок есть размеры и alt', () => {
       assert.match(tag, /\balt="/, `${p}: ${tag.slice(0, 80)} без alt`);
     }
   }
+});
+
+test('обложка загружает только подходящее изображение формы и укладывается в бюджет', () => {
+  const page = out['index.html'];
+  const preload = [...page.matchAll(/<link rel="preload" href="(assets\/img\/kit-[^"]+)" media="([^"]+)" as="image" fetchpriority="high">/g)];
+  assert.equal(preload.length, 2);
+  const [, small, media] = preload[0];
+  const [, large] = preload[1];
+  assert.ok(page.includes(`<source media="${media}" srcset="${small}">`));
+  assert.ok(page.includes(`src="${large}"`));
+  assert.ok(statSync(join(ROOT, small)).size <= 72 * 1024);
+  assert.ok(statSync(join(ROOT, large)).size <= 160 * 1024);
+  assert.ok(!page.includes('kit-studio.webp'));
 });

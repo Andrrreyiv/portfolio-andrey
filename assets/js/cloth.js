@@ -1,4 +1,4 @@
-// A 32 x 40 spring grid. The shoulders carry the load, the lower edge is free.
+// A 24 x 30 spring grid. The shoulders carry the load, the lower edge is free.
 // One photograph, one print mask and one draw call. The mesh remains local to the demo.
 export function makeCloth(canvas, photo, print) {
   const gl=canvas.getContext('webgl',{alpha:true,antialias:false,premultipliedAlpha:false,depth:false,powerPreference:'low-power'});
@@ -44,7 +44,7 @@ export function makeCloth(canvas, photo, print) {
       vec3 tint=mix(oldTint,newTint,amount);
       vec3 cloth=dyed(tex.rgb,tint);
       vec3 dye=mix(cloth*.075+vec3(.039,.032,.031),vec3(.99,.962,.895)*(.69+.31*tex.r),mix(oldWhite,newWhite,amount));
-      vec3 frag=mix(cloth,dye,texture2D(ink,uv).a);
+      vec3 frag=mix(cloth,dye,texture2D(ink,(uv-vec2(.284,.13))/vec2(.432,.488)).a);
       gl_FragColor=vec4(frag*light,tex.a);
     }`);
   gl.linkProgram(program);
@@ -63,12 +63,20 @@ export function makeCloth(canvas, photo, print) {
   }
   upload(0,photo); upload(1,print);
   gl.uniform1i(u.image,0); gl.uniform1i(u.ink,1);
-  const nx=32,ny=40,row=nx+1,N=row*(ny+1);
+  const nx=24,ny=30,row=nx+1,N=row*(ny+1);
   const geo=new Float32Array(N*7), z=new Float32Array(N), speed=new Float32Array(N);
+  // The spatial part of each travelling wave is fixed. Evaluate only the
+  // time-dependent phases per step, even when catching up on a slow frame.
+  const windMap=new Float32Array(6*N), rippleX=new Float32Array(ny+1), rippleY=new Float32Array(row);
   const index=[];
   for(let j=0;j<=ny;j++) for(let i=0;i<=nx;i++){
     const k=j*row+i;
     geo[7*k]=i/nx; geo[7*k+1]=j/ny;
+    const x=i/nx, v=j/ny, free=(v*v+.23*Math.abs(2*x-1)*v)*(1-.48*v);
+    const a=10*x+4*v,b=18*x-6*v,c=7*x+8*v;
+    windMap[6*k]=free*1.9*Math.sin(a); windMap[6*k+1]=free*1.9*Math.cos(a);
+    windMap[6*k+2]=free*.85*Math.sin(b); windMap[6*k+3]=free*.85*Math.cos(b);
+    windMap[6*k+4]=free*.34*Math.sin(c); windMap[6*k+5]=free*.34*Math.cos(c);
     if(i<nx && j<ny) index.push(k,k+1,k+row, k+row,k+1,k+row+1);
   }
   gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,gl.createBuffer());
@@ -84,24 +92,27 @@ export function makeCloth(canvas, photo, print) {
   // Fixed integration steps keep the fabric stable across frame rates.
   function solve(dt) {
     t+=dt;
+    const c1=Math.cos(3.1*t), s1=Math.sin(3.1*t), c2=Math.cos(4.1*t), s2=Math.sin(4.1*t);
+    const c3=Math.cos(1.6*t), s3=Math.sin(1.6*t);
     for(let k=0;k<N;k++){
-      const v=geo[k*7+1],x=geo[k*7],i=k%row;
+      const h=6*k,i=k%row;
       const lap=(i>0?z[k-1]:z[k])+(i<nx?z[k+1]:z[k])+(k>=row?z[k-row]:0)+(k<N-row?z[k+row]:z[k])-4*z[k];
-      const free=v*v+.23*Math.abs(2*x-1)*v;
-      const wind=free*(1.9*Math.sin(10*x+4*v-3.1*t)+.85*Math.sin(18*x-6*v-4.1*t)+.34*Math.sin(7*x+8*v-1.6*t));
-      speed[k]+=dt*(wind+lap*115-30*z[k]-5.3*speed[k]);
+      const wind=windMap[h]*c1-windMap[h+1]*s1+windMap[h+2]*c2-windMap[h+3]*s2+windMap[h+4]*c3-windMap[h+5]*s3;
+      speed[k]+=dt*(wind+lap*75-30*z[k]-5.3*speed[k]);
     }
     for(let k=row;k<N;k++)z[k]+=speed[k]*dt;
   }
   function draw(dt,a,b,progress){
     carry+=Math.min(.067,dt);
     while(carry>=1/60){solve(1/60);carry-=1/60}
-    const swing=.038*Math.sin(1.63*t)+.009*Math.sin(3.21*t);
+    const drift=Math.sin(1.48*t), swing=.016*drift+.0035*Math.sin(2.94*t);
+    for(let j=0;j<=ny;j++)rippleX[j]=.004*(j/ny)*Math.sin(6*j/ny-2.22*t);
+    for(let i=0;i<=nx;i++)rippleY[i]=.004*Math.sin(10*i/nx-2.8*t);
     for(let k=0;k<N;k++){
       const h=k*7,x=geo[h],y=geo[h+1],i=k%row;
       const free=y*y;
-      geo[h+2]=x+swing*free+.009*y*Math.sin(6*y-2.45*t)+.095*z[k];
-      geo[h+3]=y+.006*Math.sin(1.63*t)+.009*free*Math.sin(10*x-3*t)-.19*z[k];
+      geo[h+2]=x+swing*free+rippleX[(k/row)|0]+.07*z[k];
+      geo[h+3]=y+.003*drift+free*rippleY[i]-.13*z[k];
       geo[h+4]=z[k];
       geo[h+5]=.5*nx*((i<nx?z[k+1]:z[k])-(i?z[k-1]:z[k]));
       geo[h+6]=.5*ny*((k<N-row?z[k+row]:z[k])-(k>=row?z[k-row]:z[k]));
@@ -114,9 +125,13 @@ export function makeCloth(canvas, photo, print) {
     gl.drawElements(gl.TRIANGLES,index.length,gl.UNSIGNED_SHORT,0);
   }
   return {
-    print(){upload(1,print)},
-    resize(){
-      const w=Math.min(1280,Math.ceil(canvas.clientWidth*Math.min(2,Math.max(1.33,devicePixelRatio))));
+    print(){
+      gl.activeTexture(gl.TEXTURE1);
+      gl.bindTexture(gl.TEXTURE_2D,textures[1]);
+      gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,gl.RGBA,gl.UNSIGNED_BYTE,print);
+    },
+    resize(scale=1){
+      const w=Math.min(960,Math.ceil(canvas.clientWidth*Math.min(1.7,devicePixelRatio)*scale));
       if(w>16 && w!==canvas.width){canvas.width=canvas.height=w;gl.viewport(0,0,w,w)}
     },
     draw

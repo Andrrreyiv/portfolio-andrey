@@ -18,7 +18,7 @@ ready(() => {
   alignInitialSection();
   work();
   withMotion(() => {
-    const intro = hero();
+    hero();
     $$('main [data-split]').forEach((h) => { if (!h.closest('.hero')) splitHeading(h); });
     batchReveal('main [data-reveal]:not(.hero [data-reveal])');
     countUp('.hero-stats dt');
@@ -28,7 +28,7 @@ ready(() => {
     processLine();
     solutions();
     finale();
-    startGLAfter(intro);
+    startGLAfter();
     return () => tickers.forEach(dispose => dispose?.());
   });
   gsap.matchMedia().add('(pointer: fine) and (min-width: 1024px) and (prefers-reduced-motion: no-preference)', servicePreview);
@@ -52,9 +52,9 @@ function hero() {
   const title = $('.hero-title');
   const { words } = SplitText.create(title, { type: 'words', mask: 'words', wordsClass: 'w', reduceWhiteSpace: false });
   gsap.set(title, { visibility: 'visible' });
-  return gsap.timeline({ delay: 0.15 })
-    .from(words, { yPercent: 125, duration: 1.3, ease: 'expo.out', stagger: 0.06 }, 0)
-    .to($$('.hero [data-reveal]'), { opacity: 1, y: 0, duration: 1, ease: 'expo.out', stagger: 0.09 }, 0.4);
+  return gsap.timeline({ delay: 0 })
+    .from(words, { yPercent: 100, duration: .68, ease: 'expo.out', stagger: 0.06 }, 0)
+    .to($$('.hero [data-reveal]'), { opacity: 1, y: 0, duration: .56, ease: 'expo.out', stagger: 0.05 }, 0.13);
 }
 
 /* ── бегущие строки: бесконечная петля; рывок прокрутки разгоняет её и задаёт направление,
@@ -246,7 +246,7 @@ function solutions() {
   const scramble = (el, chars, dur) => {
     const orig = el.textContent, o = { p: 0 };
     const width = el.style.minWidth;
-    el.style.minWidth = `${Math.ceil(el.getBoundingClientRect().width)}px`;
+    if (!el.closest('.tbl')) el.style.minWidth = `min(100%, ${Math.ceil(el.getBoundingClientRect().width)}px)`;
     return gsap.to(o, {
       p: 1, duration: dur, ease: 'none',
       onUpdate: () => {
@@ -254,7 +254,7 @@ function solutions() {
         el.textContent = orig.replace(/./g, (ch, i) => (i < keep || !chars.test(ch) ? ch
           : (chars === DIGIT ? String((Math.random() * 10) | 0) : 'abcdefghijklmnopqrstuvwxyz_'[(Math.random() * 27) | 0])));
       },
-      onComplete: () => { el.textContent = orig; },
+      onComplete: () => { el.textContent = orig; el.style.minWidth = width; },
       onInterrupt: () => { el.textContent = orig; el.style.minWidth = width; },
     });
   };
@@ -559,8 +559,19 @@ function signature(api) {
   addEventListener('scroll', () => { if (pos && scrollY > innerHeight * .12) reset(); }, { passive: true });
 }
 
-function startGLAfter(intro) {
-  if (intro) intro.eventCallback('onComplete', startGL); else startGL();
+function startGLAfter() {
+  // The particle program is only needed for the monogram or the next section.
+  const gate = new AbortController();
+  const startWhenNeeded = () => {
+    if (!$('.hero').classList.contains('classic') && scrollY < 12 && !location.hash) return;
+    if (gate.signal.aborted) return;
+    gate.abort();
+    startGL();
+  };
+  for (const event of ['scroll','orbit-scene','hashchange']) {
+    addEventListener(event,startWhenNeeded,{passive:true,signal:gate.signal});
+  }
+  startWhenNeeded();
 }
 
 /* ══ бумага под частицами ═══════════════════════════════════════════════════
