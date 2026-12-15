@@ -27,7 +27,8 @@
 <link rel="stylesheet" href="assets/css/home.css">
 <link rel="stylesheet" href="assets/css/studio.css">
 <link rel="stylesheet" href="assets/css/viewer.css">
-<link rel="preload" href="assets/orbit/pilot.webp" as="image" fetchpriority="high">
+<link rel="preload" href="assets/orbit/eva.webp" as="image" fetchpriority="high">
+<link rel="preload" href="assets/orbit/earth.webp" as="image" fetchpriority="high">
 <link rel="stylesheet" href="assets/css/flight.css">
 <script>
 /* Блокирующий и крошечный нарочно: тема и класс .js должны стоять на <html> до первой
@@ -81,23 +82,23 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
 <main id="main">
 
 <!-- ════════ ПЕРВЫЙ ЭКРАН ════════ -->
-<section class="hero" id="top" aria-labelledby="hero-h">
+<section class="hero film" id="top" aria-labelledby="hero-h">
   <div class="orbit" aria-hidden="true">
     <div class="horizon"></div>
     <canvas class="orbit-sky"></canvas>
     <div class="traveller">
-      <img src="assets/orbit/pilot.webp" alt="" width="1254" height="1254" fetchpriority="high" draggable="false">
+      <img src="assets/orbit/eva.webp" alt="" width="1254" height="1254" fetchpriority="high" draggable="false">
       <svg class="helmet" viewBox="0 0 1254 1254" fill="none">
         <defs>
-          <clipPath id="window-arc"><path d="M204 257C176 181 246 68 309 84C369 93 413 120 427 163C413 242 353 309 283 334C242 332 217 301 204 257Z"/></clipPath>
+          <clipPath id="window-arc"><path d="M264 320C227 192 329 138 445 144C575 140 644 269 606 380C577 460 459 496 364 449C302 415 278 374 264 320Z"/></clipPath>
           <linearGradient id="glass-pass" gradientTransform="rotate(19 .5 .5)">
             <stop stop-color="#ffdcaa" stop-opacity="0"/><stop offset=".58" stop-color="#fff5c3" stop-opacity=".24"/><stop offset=".6" stop-color="#fff" stop-opacity=".03"/><stop offset="1" stop-color="#ffeeaa" stop-opacity="0"/>
           </linearGradient>
           <radialGradient id="sunshine"><stop stop-color="#fffce1"/><stop offset=".16" stop-color="#ffb745" stop-opacity=".9"/><stop offset="1" stop-color="#ff4c24" stop-opacity="0"/></radialGradient>
         </defs>
         <g clip-path="url(#window-arc)">
-          <path class="visor" fill="url(#glass-pass)" d="M200 45H328L235 330H105Z"/>
-          <g class="flare"><circle cx="294" cy="257" r="72" fill="url(#sunshine)"/><ellipse cx="294" cy="258" rx="114" ry="3" fill="url(#sunshine)"/></g>
+          <path class="visor" fill="url(#glass-pass)" d="M294 95H486L340 480H148Z"/>
+          <g transform="translate(282 31)"><g class="flare"><circle cx="294" cy="257" r="72" fill="url(#sunshine)"/><ellipse cx="294" cy="258" rx="114" ry="3" fill="url(#sunshine)"/></g></g>
         </g>
         <g class="mission-light" fill="#ffefae"><rect x="583" y="130" width="17" height="5" transform="rotate(-19 583 130)" rx="2"/><circle cx="698" cy="164" r="4"/></g>
       </svg>
@@ -123,7 +124,7 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
   <div class="wrap flight-bar">
     <a class="hero-scroll" href="#about"><span aria-hidden="true">↓</span><b class="flight-why">Почему космонавт?</b><b class="flight-me">Обо мне</b></a>
     <div class="flight-tools" hidden>
-      <button type="button" class="change-sky" aria-label="Сменить сцену" title="Переключить иллюстрацию и анимацию частиц">
+      <button type="button" class="change-sky" aria-label="Сменить сцену" title="Сменить сцену. Орбита Земли, иллюстрация или монограмма из частиц">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9a9.3 9.3 0 0 1 16-3l1.5 2M21 3v5h-5M21 15a9.3 9.3 0 0 1-16 3l-1.5-2M3 21v-5h5"/></svg><span>Сменить сцену</span>
       </button>
       <button type="button" class="freeze" aria-label="Приостановить анимацию обложки">
@@ -588,10 +589,10 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
   <div class="contact-ticker" aria-hidden="true"><div class="contact-track"><span>Обсудить задачу</span><span>Обсудить задачу</span><span>Обсудить задачу</span><span>Обсудить задачу</span></div></div>
   <div class="radio" aria-hidden="true">
     <div class="relay">
-      <img src="assets/orbit/radio.webp" width="1254" height="1254" alt="" loading="lazy" decoding="async">
+      <img src="assets/orbit/comsat.webp" width="1254" height="1254" alt="" loading="lazy" decoding="async">
       <svg class="transmission" viewBox="0 0 627 627" fill="none">
         <defs>
-          <clipPath id="panels"><path d="M32 504L198 391L207 471L22 598ZM440 214L595 69L617 156L454 293Z"/></clipPath>
+          <clipPath id="panels"><path d="M16 567L198 379L244 419L67 595ZM384 214L554 28L613 49L436 242Z"/></clipPath>
           <linearGradient id="sunbeam" gradientTransform="rotate(16 .5 .5)">
             <stop stop-color="#fff5c8" stop-opacity="0"/><stop offset=".47" stop-color="#ffebce" stop-opacity=".85"/>
             <stop offset=".55" stop-color="#b5ecff" stop-opacity=".33"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
@@ -599,8 +600,8 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
           <radialGradient id="signal-core"><stop stop-color="#fff"/><stop offset=".22" stop-color="#ffe599"/><stop offset="1" stop-color="#ff9b38" stop-opacity="0"/></radialGradient>
         </defs>
         <g clip-path="url(#panels)"><path class="glint" fill="url(#sunbeam)" d="M-400 0H-190L-15 630H-225Z"/></g>
-        <g class="blink" fill="#ffffdd"><circle cx="378" cy="227" r="4"/><circle cx="252" cy="347" r="4"/></g>
-        <g transform="translate(66 91)">
+        <g class="blink" fill="#ffffdd"><circle cx="342" cy="250" r="4"/><circle cx="268" cy="419" r="4"/></g>
+        <g transform="translate(104 139)">
           <g class="radiating" stroke="currentColor" stroke-width="3.5" stroke-linecap="round">
             <path d="M-35 5A38 38 0 0 1 4 -38"/><path d="M-35 5A38 38 0 0 1 4 -38"/><path d="M-35 5A38 38 0 0 1 4 -38"/>
           </g>
