@@ -27,9 +27,8 @@
 <link rel="stylesheet" href="assets/css/home.css">
 <link rel="stylesheet" href="assets/css/studio.css">
 <link rel="stylesheet" href="assets/css/viewer.css">
-<link rel="preload" href="assets/orbit/eva.webp" as="image" fetchpriority="high">
-<link rel="preload" href="assets/orbit/earth.webp" as="image" fetchpriority="high">
-<link rel="stylesheet" href="assets/css/flight.css">
+<link rel="preload" href="assets/img/kit-studio.webp" as="image" fetchpriority="high">
+<link rel="stylesheet" href="assets/css/showcase.css">
 <script>
 /* Блокирующий и крошечный нарочно: тема и класс .js должны стоять на <html> до первой
    отрисовки, иначе светлая тема мигнёт тёмной, а без JS блоки остались бы скрытыми. */
@@ -58,7 +57,7 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
 <!--#nav-->
 <header class="nav" id="nav">
   <div class="wrap nav-in">
-    <a href="./#top" class="logo"><svg class="orbit-logo" viewBox="0 0 56 48" aria-hidden="true"><circle cx="28" cy="24" r="17" fill="currentColor"/><ellipse cx="28" cy="24" rx="28" ry="7.5" transform="rotate(-32 28 24)" stroke="var(--bg)" stroke-width="5.6" fill="none"/><ellipse cx="28" cy="24" rx="28" ry="7.5" transform="rotate(-32 28 24)" stroke="currentColor" stroke-width="2.4" fill="none"/><path d="M47 1Q47 8 40 8Q47 8 47 15Q47 8 54 8Q47 8 47 1" fill="currentColor"/></svg><span class="logo-name">Андрей Брыкун</span></a>
+    <a href="./#top" class="logo"><svg class="orbit-logo" viewBox="0 0 56 48" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M0 41 16 7h8l6 34h-8l-1-7h-9l-3 7ZM14.8 27.5h5.3L19 17.7ZM30 7h24l-1.2 7H37v6h6c16 0 16 21 0 21H30Zm7 19.5V34h6c6 0 6-7.5 0-7.5Z"/></svg><span class="logo-name">Андрей Брыкун</span></a>
     <nav class="nav-links" id="nav-links" aria-label="Разделы">
       <a href="./#work">Работы</a>
       <a href="./#demo">Демо</a>
@@ -82,37 +81,103 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
 <main id="main">
 
 <!-- ════════ ПЕРВЫЙ ЭКРАН ════════ -->
-<section class="hero film" id="top" aria-labelledby="hero-h">
-  <div class="orbit" aria-hidden="true">
-    <div class="horizon"></div>
-    <canvas class="orbit-sky"></canvas>
-    <div class="traveller">
-      <img src="assets/orbit/eva.webp" alt="" width="1254" height="1254" fetchpriority="high" draggable="false">
-      <svg class="helmet" viewBox="0 0 1254 1254" fill="none">
-        <defs>
-          <clipPath id="window-arc"><path d="M264 320C227 192 329 138 445 144C575 140 644 269 606 380C577 460 459 496 364 449C302 415 278 374 264 320Z"/></clipPath>
-          <linearGradient id="glass-pass" gradientTransform="rotate(19 .5 .5)">
-            <stop stop-color="#ffdcaa" stop-opacity="0"/><stop offset=".58" stop-color="#fff5c3" stop-opacity=".24"/><stop offset=".6" stop-color="#fff" stop-opacity=".03"/><stop offset="1" stop-color="#ffeeaa" stop-opacity="0"/>
-          </linearGradient>
-          <radialGradient id="sunshine"><stop stop-color="#fffce1"/><stop offset=".16" stop-color="#ffb745" stop-opacity=".9"/><stop offset="1" stop-color="#ff4c24" stop-opacity="0"/></radialGradient>
-        </defs>
-        <g clip-path="url(#window-arc)">
-          <path class="visor" fill="url(#glass-pass)" d="M294 95H486L340 480H148Z"/>
-          <g transform="translate(282 31)"><g class="flare"><circle cx="294" cy="257" r="72" fill="url(#sunshine)"/><ellipse cx="294" cy="258" rx="114" ry="3" fill="url(#sunshine)"/></g></g>
-        </g>
-        <g class="mission-light" fill="#ffefae"><rect x="583" y="130" width="17" height="5" transform="rotate(-19 583 130)" rx="2"/><circle cx="698" cy="164" r="4"/></g>
-      </svg>
-    </div>
-  </div>
+<section class="hero" id="top" aria-labelledby="hero-h">
   <div class="wrap hero-in">
     <p class="hero-kicker" data-reveal><span class="dot" aria-hidden="true"></span>Свободен для новых проектов</p>
     <h1 class="hero-title" id="hero-h" data-split>Сайты и AI <br><em>для бизнеса</em></h1>
     <div class="hero-foot">
-      <p class="hero-lead" data-reveal>Создаю AI-ассистентов и&nbsp;конструкторы товаров. Связываю сайты с&nbsp;CRM и&nbsp;автоматизирую приём заказов.</p>
+      <p class="hero-lead" data-reveal>Делаю конструкторы товаров и&nbsp;AI‑ассистентов. Покупатель выбирает товар на&nbsp;сайте, а&nbsp;вы получаете готовый заказ в&nbsp;CRM.</p>
       <div class="hero-cta" data-reveal>
         <a href="#work" class="btn btn-accent" data-magnet>Смотреть работы<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 5l14 14m0-14v14H5"/></svg></a>
-        <a href="#demo" class="btn btn-line"><svg viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><path d="M4 3a1 1 0 0 1 1.5-.86l10 6a1 1 0 0 1 0 1.72l-10 6A1 1 0 0 1 4 15Z"/></svg>Попробовать демо</a>
+        <a href="#demo" class="btn btn-line try-kit"><svg viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><path d="M4 3a1 1 0 0 1 1.5-.86l10 6a1 1 0 0 1 0 1.72l-10 6A1 1 0 0 1 4 15Z"/></svg>Попробовать демо</a>
       </div>
+    </div>
+  </div>
+  <div class="exhibit" id="kit" aria-label="Демонстрация конструктора формы" role="group">
+    <div class="kit-art" aria-hidden="true">
+      <svg class="tracks" viewBox="0 0 1000 1000" fill="none">
+        <defs>
+          <path id="lane" d="M-330 908C480 888 105 165 1330 90" />
+          <linearGradient id="track" x1="0" x2="1" y1="0" y2="0">
+            <stop stop-color="currentColor" stop-opacity="0"/>
+            <stop offset=".45" stop-color="currentColor" stop-opacity=".88"/>
+            <stop offset="1" stop-color="currentColor" stop-opacity=".16"/>
+          </linearGradient>
+        </defs>
+        <g stroke="url(#track)" stroke-width="1.25">
+          <use href="#lane" transform="rotate(-10.44 555 455) translate(0 -108)"/>
+          <use href="#lane" transform="rotate(-9.57 555 455) translate(0 -99)"/>
+          <use href="#lane" transform="rotate(-8.7 555 455) translate(0 -90)"/>
+          <use href="#lane" transform="rotate(-7.83 555 455) translate(0 -81)"/>
+          <use href="#lane" transform="rotate(-6.96 555 455) translate(0 -72)"/>
+          <use href="#lane" transform="rotate(-6.09 555 455) translate(0 -63)"/>
+          <use href="#lane" transform="rotate(-5.22 555 455) translate(0 -54)"/>
+          <use href="#lane" transform="rotate(-4.35 555 455) translate(0 -45)"/>
+          <use href="#lane" transform="rotate(-3.48 555 455) translate(0 -36)"/>
+          <use href="#lane" transform="rotate(-2.61 555 455) translate(0 -27)"/>
+          <use href="#lane" transform="rotate(-1.74 555 455) translate(0 -18)"/>
+          <use href="#lane" transform="rotate(-0.87 555 455) translate(0 -9)"/>
+          <use href="#lane" transform="rotate(0 555 455) translate(0 0)"/>
+          <use href="#lane" transform="rotate(0.87 555 455) translate(0 9)"/>
+          <use href="#lane" transform="rotate(1.74 555 455) translate(0 18)"/>
+          <use href="#lane" transform="rotate(2.61 555 455) translate(0 27)"/>
+          <use href="#lane" transform="rotate(3.48 555 455) translate(0 36)"/>
+          <use href="#lane" transform="rotate(4.35 555 455) translate(0 45)"/>
+          <use href="#lane" transform="rotate(5.22 555 455) translate(0 54)"/>
+          <use href="#lane" transform="rotate(6.09 555 455) translate(0 63)"/>
+          <use href="#lane" transform="rotate(6.96 555 455) translate(0 72)"/>
+          <use href="#lane" transform="rotate(7.83 555 455) translate(0 81)"/>
+          <use href="#lane" transform="rotate(8.7 555 455) translate(0 90)"/>
+          <use href="#lane" transform="rotate(9.57 555 455) translate(0 99)"/>
+        </g>
+        <g stroke="url(#track)" stroke-width="3" stroke-linecap="round" stroke-dasharray="160 1680" class="runs">
+          <use href="#lane" transform="rotate(-8.7 555 455) translate(0 -90)"/>
+          <use href="#lane" transform="rotate(4.35 555 455) translate(0 45)" stroke-dashoffset="810"/>
+        </g>
+      </svg>
+      <div class="kit-body">
+        <div class="fabric">
+          <img width="1254" height="1254" src="assets/img/kit-studio.webp" alt="" fetchpriority="high" draggable="false">
+
+        </div>
+        <canvas class="lettering" width="1250" height="1250"></canvas>
+        <canvas class="cloth"></canvas>
+        <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="kit-color" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 1 0"/></filter></defs></svg>
+        <svg class="print" viewBox="0 0 1000 1000">
+          <path id="name-arc" d="M310 267 Q500 222 690 267" fill="none"/>
+          <text font-size="68" letter-spacing="3.5" text-anchor="middle" font-weight="830"><textPath href="#name-arc" startOffset="50%">БРЫКУН</textPath></text>
+          <text class="digits" text-anchor="middle" font-weight="850" font-size="340" letter-spacing="-17" y="575" x="642" transform="scale(.765 1)">10</text>
+        </svg>
+      </div>
+    </div>
+    <div class="kit-panel">
+      <div class="kit-inputs" hidden>
+        <div class="swatches" role="group" aria-label="Цвет формы">
+          <button type="button" aria-label="Оранжевый" aria-pressed="true" style="--swatch:#ff531e" data-dye="1 0.155 0.01"></button>
+          <button type="button" aria-label="Синий" aria-pressed="false" style="--swatch:#347aff" data-dye="0.06 0.39 1.08" data-white></button>
+          <button type="button" aria-label="Лаймовый" aria-pressed="false" style="--swatch:#ccfa4c" data-dye="0.76 1.09 0.1"></button>
+          <button type="button" aria-label="Красный" aria-pressed="false" style="--swatch:#f0293c" data-dye="1 0.015 0.075" data-white></button>
+          <button type="button" aria-label="Янтарный" aria-pressed="false" style="--swatch:#ffc328" data-dye="1.14 0.72 0.01"></button>
+          <button type="button" aria-label="Зелёный" aria-pressed="false" style="--swatch:#12c774" data-dye="0.015 0.79 0.37"></button>
+          <button type="button" aria-label="Бирюзовый" aria-pressed="false" style="--swatch:#29eddb" data-dye="0.05 0.95 0.83"></button>
+          <button type="button" aria-label="Фиолетовый" aria-pressed="false" style="--swatch:#9960ff" data-dye="0.54 0.18 1" data-white></button>
+          <button type="button" aria-label="Розовый" aria-pressed="false" style="--swatch:#ff63ac" data-dye="1 0.26 0.61"></button>
+          <button type="button" aria-label="Белый" aria-pressed="false" style="--swatch:#fcf8f2" data-dye="1.12 1.08 1.04"></button>
+          <button type="button" aria-label="Графитовый" aria-pressed="false" style="--swatch:#82828a" data-dye="0.36 0.37 0.43" data-white></button>
+          <button type="button" aria-label="Чёрный" aria-pressed="false" style="--swatch:#141419" data-dye="0.091 0.089 0.104" data-white></button>
+        </div>
+        <div class="kit-fields">
+        <label class="kit-surname">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16.5 16 4.5a2.5 2.5 0 0 1 3.5 3.5l-12 12L3 21l1-4.5Zm10-10 3.5 3.5"/></svg>
+          <input type="text" aria-label="Фамилия на форме" placeholder="Ваша фамилия" autocomplete="off" spellcheck="false" value="Брыкун">
+        </label>
+        <label class="kit-number">№ <input aria-label="Номер на форме" type="text" inputmode="numeric" pattern="[0-9]{1,2}" autocomplete="off" maxlength="2" value="10"></label>
+        <button type="button" class="freeze" aria-label="Приостановить показ" aria-pressed="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/><path d="M6 3l14 9-14 9Z"/></svg>
+        </button>
+        </div>
+      </div>
+      <div class="example"><span>Конструктор формы</span><a href="cases/jetron/">Кейс Jetron ↗</a></div>
     </div>
   </div>
   <div class="hero-mark" aria-hidden="true">АБ</div>
@@ -122,16 +187,12 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
     <button type="button" aria-label="Следующий проект" data-step="1">→</button>
   </div>
   <div class="wrap flight-bar">
-    <a class="hero-scroll" href="#about"><span aria-hidden="true">↓</span><b class="flight-why">Почему космонавт?</b><b class="flight-me">Обо мне</b></a>
+    <a class="hero-scroll" href="#about"><span aria-hidden="true">↓</span><b>Обо мне</b></a>
     <div class="flight-tools" hidden>
-      <button type="button" class="change-sky" aria-label="Сменить сцену" title="Сменить сцену. Орбита Земли, иллюстрация или монограмма из частиц">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9a9.3 9.3 0 0 1 16-3l1.5 2M21 3v5h-5M21 15a9.3 9.3 0 0 1-16 3l-1.5-2M3 21v-5h5"/></svg><span>Сменить сцену</span>
-      </button>
-      <button type="button" class="freeze" aria-label="Приостановить анимацию обложки">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke-width="3"/><path d="M6 4l13 8-13 8Z" fill="currentColor" stroke="none"/></svg>
+      <button type="button" class="change-sky" title="Показать монограмму из частиц">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9a9.3 9.3 0 0 1 16-3l1.5 2M21 3v5h-5M21 15a9.3 9.3 0 0 1-16 3l-1.5-2M3 21v-5h5"/></svg><span>Монограмма</span>
       </button>
     </div>
-    <span class="flight-status" role="status"></span>
   </div>
 </section>
 
@@ -146,7 +207,6 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
 <section class="manifest tone-paper" id="about" aria-label="Обо мне">
   <div class="wrap">
     <p class="mono manifest-kicker">Здравствуйте, меня зовут Андрей Брыкун</p>
-    <p class="mission-note"><span class="motion-copy">Одним касанием звезды у&nbsp;перчатки вы меняете курс космонавта. В&nbsp;этот момент браузер пересчитывает сотни траекторий.</span><span class="still-copy">Космонавт на&nbsp;обложке тянется к&nbsp;звезде. Чтобы он мог сосредоточиться на&nbsp;цели, бортовой компьютер рассчитывает траекторию.</span> Так я&nbsp;проектирую и&nbsp;сервисы для бизнеса. Покупатель выбирает, а&nbsp;программа ищет варианты и&nbsp;считает цену.</p>
     <p class="manifest-text" data-scrub>В «Спарксе» мой ассистент помогает выбрать оборудование. В Jetron покупатели сами собирают форму для команды и&nbsp;сразу видят цену.</p>
     <dl class="hero-stats" data-reveal>
       <div><dt>228&nbsp;724</dt><dd>позиции в каталоге «Спаркса»</dd></div>
@@ -587,32 +647,6 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
 <!-- ════════ ФИНАЛ ════════ -->
 <section class="contact" id="contact" aria-labelledby="ct-h">
   <div class="contact-ticker" aria-hidden="true"><div class="contact-track"><span>Обсудить задачу</span><span>Обсудить задачу</span><span>Обсудить задачу</span><span>Обсудить задачу</span></div></div>
-  <div class="radio" aria-hidden="true">
-    <div class="relay">
-      <img src="assets/orbit/comsat.webp" width="1254" height="1254" alt="" loading="lazy" decoding="async">
-      <svg class="transmission" viewBox="0 0 627 627" fill="none">
-        <defs>
-          <clipPath id="panels"><path d="M16 567L198 379L244 419L67 595ZM384 214L554 28L613 49L436 242Z"/></clipPath>
-          <linearGradient id="sunbeam" gradientTransform="rotate(16 .5 .5)">
-            <stop stop-color="#fff5c8" stop-opacity="0"/><stop offset=".47" stop-color="#ffebce" stop-opacity=".85"/>
-            <stop offset=".55" stop-color="#b5ecff" stop-opacity=".33"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
-          </linearGradient>
-          <radialGradient id="signal-core"><stop stop-color="#fff"/><stop offset=".22" stop-color="#ffe599"/><stop offset="1" stop-color="#ff9b38" stop-opacity="0"/></radialGradient>
-        </defs>
-        <g clip-path="url(#panels)"><path class="glint" fill="url(#sunbeam)" d="M-400 0H-190L-15 630H-225Z"/></g>
-        <g class="blink" fill="#ffffdd"><circle cx="342" cy="250" r="4"/><circle cx="268" cy="419" r="4"/></g>
-        <g transform="translate(104 139)">
-          <g class="radiating" stroke="currentColor" stroke-width="3.5" stroke-linecap="round">
-            <path d="M-35 5A38 38 0 0 1 4 -38"/><path d="M-35 5A38 38 0 0 1 4 -38"/><path d="M-35 5A38 38 0 0 1 4 -38"/>
-          </g>
-          <g class="carrier">
-            <circle r="50" fill="url(#signal-core)"/>
-            <path d="M-30 0Q0 -2 0 -41Q1 0 31 0Q0 1 0 41Q0 1 -30 0" fill="#fffddd"/>
-          </g>
-        </g>
-      </svg>
-    </div>
-  </div>
   <div class="wrap contact-in">
     <p class="mono"><span class="dot" aria-hidden="true"></span>Свободен для проекта</p>
     <h2 id="ct-h" data-split>Обсудим <em>ваш проект?</em></h2>
@@ -652,7 +686,7 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
 <script defer src="assets/vendor/SplitText.min.js"></script>
 <script defer src="assets/vendor/lenis.min.js"></script>
 <script type="module" src="assets/js/home.js"></script>
-<script type="module" src="assets/js/flight.js"></script>
+<script type="module" src="assets/js/showcase.js"></script>
 <script type="module" src="assets/js/studio.js"></script>
 <script type="module" src="assets/js/viewer.js"></script>
 </body>
