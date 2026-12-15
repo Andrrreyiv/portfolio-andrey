@@ -456,7 +456,13 @@ export async function createGL(canvas, { count, layout }) {
   addEventListener('pointerdown', (e) => { if (e.pointerType === 'mouse') pulse(e); }, { passive: true });
   if (!fine) addEventListener('click', pulse, { passive: true });
   const preference = matchMedia('(prefers-reduced-motion: reduce)');
-  const sync = () => document.hidden || preference.matches ? stop() : start();
+  const sync = () => document.hidden || preference.matches || document.documentElement.hasAttribute('data-orbit-cover') ? stop() : start();
+  addEventListener('orbit-cover', sync);
+  // A click on the scene switch should not repel the letters as they assemble.
+  addEventListener('orbit-scene', () => {
+    state.tx = state.ty = state.mx = state.my = 9;
+    state.pulse = 0;
+  });
   document.addEventListener('visibilitychange', sync);
   preference.addEventListener('change', sync);
   sync();

@@ -13,14 +13,14 @@
 @font-face{font-family:'JetBrains Mono';src:url(../fonts/jetbrains-mono-cyrillic.woff2) format('woff2');
   font-weight:400 600;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 
-/* ── Ночь — тема по умолчанию. Уголь тонирован в тёплое, чистого чёрного нет.
+/* ── Ночь — тема по умолчанию. Ночное небо, тёплая бумага и оранжевая краска.
    Контраст на --bg: --fg-3 5.2:1, --accent 6.2:1. */
 :root{
   color-scheme:dark;
-  --bg-rgb:16,14,12;--fg-rgb:239,232,221;
-  --bg:#100E0C;--bg-2:#171411;--bg-3:#221E1A;--surface:#1A1714;
-  --fg:#EFE8DD;--fg-2:#BDB3A6;--fg-3:#8E8478;
-  --accent:#FF5B2E;--accent-2:#FF8A5C;--on-accent:#160B06;
+  --bg-rgb:10,15,28;--fg-rgb:239,232,221;
+  --bg:#0A0F1C;--bg-2:#11192B;--bg-3:#192334;--surface:#151C2B;
+  --fg:#EFE8DD;--fg-2:#C9C6C4;--fg-3:#A69F9A;
+  --accent:#FF693B;--accent-2:#FF8A5C;--on-accent:#160B06;
   --cool:#9DB4C8;--ok:#6FBF95;--warn:#E5B653;--bad:#E8664F;--violet:#B294E0;
   --line:rgba(var(--fg-rgb),.10);--line-2:rgba(var(--fg-rgb),.18);
   --shadow:0 1px 2px rgba(0,0,0,.4),0 28px 70px -28px rgba(0,0,0,.85);

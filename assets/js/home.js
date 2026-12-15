@@ -6,7 +6,16 @@ const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 
 ready(() => {
+  // Opening either cover from a partially scrolled view should show the complete scene.
+  addEventListener('orbit-scene', () => {
+    const bottom = Math.max(0, $('.hero').offsetHeight - innerHeight);
+    if (scrollY <= bottom + 1) return;
+    if (lenis) lenis.scrollTo(bottom, {immediate:true,force:true});
+    else scrollTo({top:bottom,behavior:'instant'});
+    ScrollTrigger.update();
+  });
   loopVideos();
+  alignInitialSection();
   work();
   withMotion(() => {
     const intro = hero();
@@ -472,7 +481,8 @@ function canGL() {
 }
 
 function layout(aspect) {
-  const wide = aspect >= 1.2;
+  const landscape = matchMedia('(min-width:520px) and (min-aspect-ratio:3/2) and (max-height:500px)').matches;
+  const wide = aspect >= 1.2 && (innerWidth > 800 || landscape);
   // формы сцен (2–5) стоят призраком за текстом: слева на десктопе, по центру на телефоне
   const scene = wide ? [-aspect * 0.44, -0.04, 0.82] : [0, 0.18, aspect * 0.9];
   // фигуры бежевых глав встают в свободное поле главы: лупа — слева над карточками, напротив
@@ -481,12 +491,12 @@ function layout(aspect) {
   // «АБ» крупнее и выше (низ знака над цифрами первого экрана); альфы на чёрном ниже, чем были: точки теперь
   // светятся и складываются, свет не должен спорить с текстом. На телефоне «?» — у заголовка, а не на ответах.
   return wide
-    ? { anchors: [[aspect * 0.54, 0.20, Math.min(0.78, aspect * 0.46)], [0, 0, 1], scene, scene, scene, scene,
+    ? { anchors: [[aspect * 0.50, 0.06, Math.min(0.76, aspect * 0.46)], [0, 0, 1], scene, scene, scene, scene,
         [-aspect * 0.5, 0.22, 0.52], [aspect * 0.5, 0.2, 0.55], [-aspect * 0.62, -0.62, 0.46],
         [aspect * 0.5, -0.5, 0.3], [aspect * 0.5, -0.5, 0.3]],
         alphas: [0.72, 0.3, 0.26, 0.26, 0.26, 0.26, 0.45, 0.4, 0.5, 0.62, 0.62], size: 2.2 }
-    : { anchors: [innerWidth <= 640 ? [aspect * .53, .62, aspect * .51] : [aspect * .2, .56, aspect * .78], [0, 0, 1], scene, scene, scene, scene, ghost, ghost, [0, 0.62, aspect * 0.5], ghost, ghost],
-        alphas: [0.3, 0.26, 0.24, 0.24, 0.24, 0.24, 0.24, 0.22, 0.26, 0.24, 0.24], size: 1.8 };
+    : { anchors: [innerWidth <= 800 || aspect <= .9 ? [0, -.46, Math.min(.38, aspect * .78)] : [aspect * .5, .04, aspect * .44], [0, 0, 1], scene, scene, scene, scene, ghost, ghost, [0, 0.62, aspect * 0.5], ghost, ghost],
+        alphas: [0.60, 0.26, 0.24, 0.24, 0.24, 0.24, 0.24, 0.22, 0.26, 0.24, 0.24], size: 1.8 };
 }
 
 let loadingGL = false;
@@ -528,21 +538,14 @@ function signature(api) {
     const [key, title, href] = items[pos];
     const a = innerWidth / innerHeight;
     if (key) {
-      api.place(a * .54, .22, Math.min(.45, .29 * a));
+      api.place(a * .50, .06, Math.min(.45, .29 * a));
       api.glyph(key);
     }
     api.focus(key ? 1 : 0);
     link.textContent = title;
     link.href = href;
   }
-  const position = () => {
-    const stats = $('.hero-stats').getBoundingClientRect();
-    const top = Math.min(innerHeight * .63, stats.top + scrollY - 62);
-    box.hidden = top < innerHeight * .56;
-    box.style.top = top + 'px';
-  };
-  position();
-  ScrollTrigger.addEventListener('refresh', position);
+  box.hidden = false;
   link.href = items[0][2];
   $$('button', box).forEach(btn => btn.addEventListener('click', () => show(pos + Number(btn.dataset.step))));
   box.addEventListener('keydown', e => {
@@ -552,6 +555,7 @@ function signature(api) {
   });
   const reset = () => { if (pos) show(0); };
   addEventListener('resize', reset);
+  addEventListener('orbit-scene', reset);
   addEventListener('scroll', () => { if (pos && scrollY > innerHeight * .12) reset(); }, { passive: true });
 }
 
@@ -624,7 +628,7 @@ function paperBands(api) {
 }
 
 function driveGL(api, paper) {
-  let keys = [];
+  let keys = [], firstHold = 0;
   const docTop = (el) => el.getBoundingClientRect().top + scrollY;
   function build() {
     const vh = innerHeight;
@@ -640,9 +644,10 @@ function driveGL(api, paper) {
     // фигура под ними только мешала бы читать. «Вопросы» короткие, левая колонка пустая — держим до финала.
     const hold = (el, p) => [[docTop(el) - vh * 0.2, p], [head(el) - vh * 0.3, p], [head(el) + vh * 0.4, p + 1]];
     const cols = $('.manifest-cols', about), hero = $('.hero');
-    SEQ = innerWidth / vh >= 1.2 ? SEQ_WIDE : SEQ_NARROW;   // тот же порог, что у раскладки фигур layout()
+    firstHold = Math.max(0, hero.offsetHeight - vh);
+    SEQ = innerWidth / vh >= 1.2 && (innerWidth > 800 || matchMedia('(min-width:520px) and (min-aspect-ratio:3/2) and (max-height:500px)').matches) ? SEQ_WIDE : SEQ_NARROW;   // тот же порог, что у раскладки фигур layout()
     keys = [
-      [0, 0], [hero.offsetHeight * 0.5, 1],          // «АБ» первого экрана уезжает с ним и рассыпается
+      [firstHold, 0], [firstHold + vh * 0.5, 1],          // «АБ» первого экрана уезжает с ним и рассыпается
       [docTop(about) - vh * 0.12, 2],                 // на бумаге собирается снова, справа от манифеста
       [docTop(cols) - vh * 0.6, 2], [docTop(cols) - vh * 0.2, 3], // и рассыпается до карточек 01–04
       [centers[0] - vh * 0.7, 3],                     // пыль перед лентой
@@ -670,6 +675,15 @@ function driveGL(api, paper) {
     introTw = gsap.to(o, { v: 1, duration: 2.6, ease: 'power3.out', onUpdate: () => { intro = o.v; update(); } });
     ['wheel', 'touchmove', 'keydown'].forEach((t) => addEventListener(t, endIntro, { passive: true, once: true }));
   }
+  // Reassemble the original signature when the illustration gives way to it.
+  addEventListener('orbit-scene', () => {
+    if (reduce || !$('.hero').classList.contains('classic') || scrollY > firstHold + innerHeight * .3) return;
+    introTw?.kill();
+    const o = { v: 0 };
+    intro = 0;
+    introTw = gsap.to(o, {v: 1, duration: 2.2, ease: 'power3.out',
+      onUpdate: () => { intro = o.v; update(); }});
+  });
   function phase(y) {
     if (!keys.length) return 0;
     if (y <= keys[0][0]) return keys[0][1];
@@ -682,7 +696,7 @@ function driveGL(api, paper) {
   function update(self) {
     // позиция из прохода ScrollTrigger (кэш), а не scrollY: чтение scrollY после записи стилей — пересчёт стиля в кадре
     const y = self && self.scroll ? self.scroll() : scrollY;
-    if (intro < 1 && y > 40) endIntro();
+    if (intro < 1 && y > firstHold + 40) endIntro();
     const p = Math.max(0, Math.min(SEQ.length - 1, phase(y)));
     const seg = Math.min(Math.floor(p), SEQ.length - 2);
     if (intro < 1) api.set(1, 0, intro);   // пыль → «АБ»
@@ -694,7 +708,7 @@ function driveGL(api, paper) {
     // «АБ» на бумаге (сегменты 1–2) — с тем же параллаксом, что фигуры глав; у финала — на месте.
     const par = (from) => Math.max(-0.8, Math.min(0.8, (y - from) / ch * 2 * 0.3));
     const s = SEQ[seg + 1] >= 6 ? SEQ[seg + 1] : SEQ[seg] >= 6 ? SEQ[seg] : 0;
-    api.shift(s ? par(from6[s]) : 0, seg === 0 ? (fine ? y / ch * 2 : 0) : seg <= 2 ? par(fromAB) : 0);
+    api.shift(s ? par(from6[s]) : 0, seg === 0 ? (fine ? Math.max(0, y - firstHold) / ch * 2 : 0) : seg <= 2 ? par(fromAB) : 0);
     paper.shape(y);
   }
   // Опоры строятся до триггера: create() сразу зовёт onUpdate.
@@ -702,4 +716,32 @@ function driveGL(api, paper) {
   remeasure();
   ScrollTrigger.addEventListener('refresh', remeasure);
   ScrollTrigger.create({ start: 0, end: 'max', onUpdate: update });
+}
+
+// The browser resolves deep links before the pinned reel has its final height.
+// Align a fresh navigation after layout, without disturbing history or manual scrolling.
+function alignInitialSection() {
+  const hash = location.hash;
+  const target = document.getElementById(hash.slice(1));
+  if (!target || performance.getEntriesByType('navigation')[0]?.type === 'back_forward') return;
+  const controller = new AbortController();
+  const cancel = () => controller.abort();
+  for (const event of ['pointerdown','wheel','touchstart','keydown','hashchange']) {
+    addEventListener(event,cancel,{signal:controller.signal,once:true,passive:true});
+  }
+  const align = () => requestAnimationFrame(() => requestAnimationFrame(() => {
+    if (controller.signal.aborted || hash !== location.hash) return;
+    if (target.closest('main')) {
+      const margin = parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
+      const top = target.getBoundingClientRect().top + scrollY - margin;
+      if (lenis) {
+        lenis.resize();
+        lenis.scrollTo(top,{immediate:true,force:true});
+      } else scrollTo({top,behavior:'instant'});
+      ScrollTrigger.update();
+    }
+    cancel();
+  }));
+  if(document.readyState==='complete') align();
+  else addEventListener('load',align,{once:true,signal:controller.signal});
 }

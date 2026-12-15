@@ -15,7 +15,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#100E0C">
+<meta name="theme-color" content="#090F20">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -27,6 +27,8 @@
 <link rel="stylesheet" href="assets/css/home.css">
 <link rel="stylesheet" href="assets/css/studio.css">
 <link rel="stylesheet" href="assets/css/viewer.css">
+<link rel="preload" href="assets/orbit/pilot.webp" as="image" fetchpriority="high">
+<link rel="stylesheet" href="assets/css/flight.css">
 <script>
 /* Блокирующий и крошечный нарочно: тема и класс .js должны стоять на <html> до первой
    отрисовки, иначе светлая тема мигнёт тёмной, а без JS блоки остались бы скрытыми. */
@@ -55,7 +57,7 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
 <!--#nav-->
 <header class="nav" id="nav">
   <div class="wrap nav-in">
-    <a href="./#top" class="logo"><span class="logo-mark" aria-hidden="true">АБ</span><span class="logo-name">Андрей Брыкун</span></a>
+    <a href="./#top" class="logo"><svg class="orbit-logo" viewBox="0 0 56 48" aria-hidden="true"><circle cx="28" cy="24" r="17" fill="currentColor"/><ellipse cx="28" cy="24" rx="28" ry="7.5" transform="rotate(-32 28 24)" stroke="var(--bg)" stroke-width="5.6" fill="none"/><ellipse cx="28" cy="24" rx="28" ry="7.5" transform="rotate(-32 28 24)" stroke="currentColor" stroke-width="2.4" fill="none"/><path d="M47 1Q47 8 40 8Q47 8 47 15Q47 8 54 8Q47 8 47 1" fill="currentColor"/></svg><span class="logo-name">Андрей Брыкун</span></a>
     <nav class="nav-links" id="nav-links" aria-label="Разделы">
       <a href="./#work">Работы</a>
       <a href="./#demo">Демо</a>
@@ -69,7 +71,7 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
         <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg>
         <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5a8.6 8.6 0 1 0 11.1 11.1Z"/></svg>
       </button>
-      <a href="./#contact" class="btn btn-accent" data-magnet>Обсудить задачу</a>
+      <a href="./#contact" class="btn btn-accent" data-magnet><span>Обсудить<span class="cta-tail"> задачу</span></span></a>
       <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Меню разделов"><span></span><span></span></button>
     </div>
   </div>
@@ -80,21 +82,37 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
 
 <!-- ════════ ПЕРВЫЙ ЭКРАН ════════ -->
 <section class="hero" id="top" aria-labelledby="hero-h">
+  <div class="orbit" aria-hidden="true">
+    <div class="horizon"></div>
+    <canvas class="orbit-sky"></canvas>
+    <div class="traveller">
+      <img src="assets/orbit/pilot.webp" alt="" width="1254" height="1254" fetchpriority="high" draggable="false">
+      <svg class="helmet" viewBox="0 0 1254 1254" fill="none">
+        <defs>
+          <clipPath id="window-arc"><path d="M204 257C176 181 246 68 309 84C369 93 413 120 427 163C413 242 353 309 283 334C242 332 217 301 204 257Z"/></clipPath>
+          <linearGradient id="glass-pass" gradientTransform="rotate(19 .5 .5)">
+            <stop stop-color="#ffdcaa" stop-opacity="0"/><stop offset=".58" stop-color="#fff5c3" stop-opacity=".24"/><stop offset=".6" stop-color="#fff" stop-opacity=".03"/><stop offset="1" stop-color="#ffeeaa" stop-opacity="0"/>
+          </linearGradient>
+          <radialGradient id="sunshine"><stop stop-color="#fffce1"/><stop offset=".16" stop-color="#ffb745" stop-opacity=".9"/><stop offset="1" stop-color="#ff4c24" stop-opacity="0"/></radialGradient>
+        </defs>
+        <g clip-path="url(#window-arc)">
+          <path class="visor" fill="url(#glass-pass)" d="M200 45H328L235 330H105Z"/>
+          <g class="flare"><circle cx="294" cy="257" r="72" fill="url(#sunshine)"/><ellipse cx="294" cy="258" rx="114" ry="3" fill="url(#sunshine)"/></g>
+        </g>
+        <g class="mission-light" fill="#ffefae"><rect x="583" y="130" width="17" height="5" transform="rotate(-19 583 130)" rx="2"/><circle cx="698" cy="164" r="4"/></g>
+      </svg>
+    </div>
+  </div>
   <div class="wrap hero-in">
-    <p class="hero-kicker mono" data-reveal><span class="dot" aria-hidden="true"></span>Свободен для новых проектов</p>
-    <h1 class="hero-title" id="hero-h" data-split>AI, сайты <br>и&nbsp;автоматизация <br><em>для бизнеса</em></h1>
+    <p class="hero-kicker" data-reveal><span class="dot" aria-hidden="true"></span>Свободен для новых проектов</p>
+    <h1 class="hero-title" id="hero-h" data-split>Сайты и AI <br><em>для бизнеса</em></h1>
     <div class="hero-foot">
-      <p class="hero-lead" data-reveal>Разрабатываю сервисы для продаж и работы с&nbsp;клиентами. <strong>Подобрать оборудование в чате, собрать форму для команды, примерить отделку</strong> можно прямо на&nbsp;сайте.</p>
+      <p class="hero-lead" data-reveal>Создаю AI-ассистентов и&nbsp;конструкторы товаров. Связываю сайты с&nbsp;CRM и&nbsp;автоматизирую приём заказов.</p>
       <div class="hero-cta" data-reveal>
-        <a href="#demo" class="btn btn-accent" data-magnet><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 1.8Q3 .5 4.3 1.2L14 7.3Q15 8 14 8.7L4.3 14.8Q3 15.5 3 14.2Z"/></svg>Попробовать демо</a>
-        <a href="#work" class="btn btn-line">Смотреть работы</a>
+        <a href="#work" class="btn btn-accent" data-magnet>Смотреть работы<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 5l14 14m0-14v14H5"/></svg></a>
+        <a href="#demo" class="btn btn-line"><svg viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><path d="M4 3a1 1 0 0 1 1.5-.86l10 6a1 1 0 0 1 0 1.72l-10 6A1 1 0 0 1 4 15Z"/></svg>Попробовать демо</a>
       </div>
     </div>
-    <dl class="hero-stats" data-reveal>
-      <div><dt>228&nbsp;724</dt><dd>позиции в каталоге подбора</dd></div>
-      <div><dt>700+</dt><dd>автотестов AI-ассистента</dd></div>
-      <div><dt>−50%</dt><dd>веса страницы конструктора</dd></div>
-    </dl>
   </div>
   <div class="hero-mark" aria-hidden="true">АБ</div>
   <div class="signature" role="group" aria-label="Быстрый переход к проекту" hidden>
@@ -102,7 +120,18 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
     <a href="#more" aria-live="polite" aria-atomic="true">Все работы</a>
     <button type="button" aria-label="Следующий проект" data-step="1">→</button>
   </div>
-  <a class="hero-scroll mono" href="#about">Листайте <span aria-hidden="true">↓</span></a>
+  <div class="wrap flight-bar">
+    <a class="hero-scroll" href="#about"><span aria-hidden="true">↓</span><b class="flight-why">Почему космонавт?</b><b class="flight-me">Обо мне</b></a>
+    <div class="flight-tools" hidden>
+      <button type="button" class="change-sky" aria-label="Сменить сцену" title="Переключить иллюстрацию и анимацию частиц">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9a9.3 9.3 0 0 1 16-3l1.5 2M21 3v5h-5M21 15a9.3 9.3 0 0 1-16 3l-1.5-2M3 21v-5h5"/></svg><span>Сменить сцену</span>
+      </button>
+      <button type="button" class="freeze" aria-label="Приостановить анимацию обложки">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke-width="3"/><path d="M6 4l13 8-13 8Z" fill="currentColor" stroke="none"/></svg>
+      </button>
+    </div>
+    <span class="flight-status" role="status"></span>
+  </div>
 </section>
 
 <div class="ticker" aria-hidden="true">
@@ -116,9 +145,15 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
 <section class="manifest tone-paper" id="about" aria-label="Обо мне">
   <div class="wrap">
     <p class="mono manifest-kicker">Здравствуйте, меня зовут Андрей Брыкун</p>
-    <p class="manifest-text" data-scrub>Беру задачу, на которой бизнес теряет время или заказы, и&nbsp;довожу её до инструмента, который каждый день работает на&nbsp;вашем сайте. Один человек на&nbsp;всём пути: разберусь в&nbsp;проблеме, предложу понятное решение, сделаю и&nbsp;запущу.</p>
+    <p class="mission-note"><span class="motion-copy">Одним касанием звезды у&nbsp;перчатки вы меняете курс космонавта. В&nbsp;этот момент браузер пересчитывает сотни траекторий.</span><span class="still-copy">Космонавт на&nbsp;обложке тянется к&nbsp;звезде. Чтобы он мог сосредоточиться на&nbsp;цели, бортовой компьютер рассчитывает траекторию.</span> Так я&nbsp;проектирую и&nbsp;сервисы для бизнеса. Покупатель выбирает, а&nbsp;программа ищет варианты и&nbsp;считает цену.</p>
+    <p class="manifest-text" data-scrub>В «Спарксе» мой ассистент помогает выбрать оборудование. В Jetron покупатели сами собирают форму для команды и&nbsp;сразу видят цену.</p>
+    <dl class="hero-stats" data-reveal>
+      <div><dt>228&nbsp;724</dt><dd>позиции в каталоге «Спаркса»</dd></div>
+      <div><dt>700+</dt><dd>автотестов AI-ассистента</dd></div>
+      <div><dt>−50%</dt><dd>веса страницы конструктора Jetron</dd></div>
+    </dl>
     <div class="manifest-cols">
-      <p class="manifest-note" data-reveal>Не нужно собирать команду из пяти подрядчиков и переводить между ними&nbsp;— я беру всё на себя. Работаю с AI и автоматизацией, разработкой сайтов и ботов, данными, SEO и безопасностью. Сложное объясняю простыми словами, а цену и сроки называю до старта.</p>
+      <p class="manifest-note" data-reveal>Я проектирую интерфейс, пишу код и подключаю сервисы, которыми уже пользуется ваша команда. Если хотите проверить идею до разработки, начнём с прототипа одного сценария.</p>
       <ol class="pledges">
         <li data-reveal><span class="mono">01</span><strong>Задача целиком</strong><span>от идеи до запуска и поддержки</span></li>
         <li data-reveal><span class="mono">02</span><strong>Фиксированная смета</strong><span>цена и сроки заранее</span></li>
@@ -134,8 +169,8 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
   <div class="wrap">
     <div class="sec-head">
       <span class="mono">01 / Избранные работы</span>
-      <h2 id="work-h" data-split>Работает у клиентов&nbsp;— <em>можно открыть</em></h2>
-      <p>Проекты, которые прямо сейчас живут на сайтах заказчиков,&nbsp;— в движении, как их видит покупатель. У каждого своя страница: задача, решение, цифры и боевые ссылки.</p>
+      <h2 id="work-h" data-split>Что я <em>сделал</em></h2>
+      <p>Посмотрите, как покупатель оформляет заказ, подбирает оборудование или примеряет отделку. В каждом кейсе есть ссылка на сайт клиента.</p>
     </div>
   </div>
   <div class="work-pin">
@@ -336,8 +371,8 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
   <div class="wrap">
     <div class="sec-head">
       <span class="mono">02 / Услуги</span>
-      <h2 id="svc-h" data-split>Решения под конкретную <em>задачу</em> бизнеса</h2>
-      <p>Девять направлений&nbsp;— но начать можно с малого и расширяться по мере доверия. Каждое описано простым языком: что это даёт именно вам.</p>
+      <h2 id="svc-h" data-split>Что можно <em>заказать</em></h2>
+      <p>Выберите направление, чтобы посмотреть состав работ и примеры.</p>
     </div>
     <ol class="svc-list">
       <li class="svc" data-reveal data-preview="assets/img/jetron-form-800.webp"><span class="svc-n mono">01</span><h3 class="svc-t">Сайты и конструкторы товаров</h3><div class="svc-b"><p>От лендинга до конструктора товара и личного кабинета. Покупатель сам собирает изделие и видит цену, заказ приходит с готовым макетом. Делаю и дизайн, и код, и запуск.</p><ul class="tags"><li>конструкторы товаров</li><li>лендинги</li><li>WordPress · Tilda</li><li>запуск и хостинг</li></ul><a class="svc-ex" href="cases/jetron/">Пример: конструкторы Jetron <span aria-hidden="true">→</span></a></div></li>
@@ -507,24 +542,24 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
   <div class="wrap">
     <div class="sec-head">
       <span class="mono">04 / Как работаю</span>
-      <h2 id="proc-h" data-split>Понятный процесс <em>без сюрпризов</em></h2>
-      <p>Один путь для любой задачи&nbsp;— от AI-бота до аудита. Вы всегда знаете, что происходит и сколько это стоит.</p>
+      <h2 id="proc-h" data-split>От первой встречи <em>до запуска</em></h2>
+      <p>До начала разработки договариваемся, что именно проверим при сдаче проекта.</p>
     </div>
     <div class="proc">
       <div class="proc-line" aria-hidden="true"></div>
       <ol class="proc-steps">
         <li data-reveal><span class="proc-n">1</span><h3>Разбор задачи</h3><p>Бесплатно созваниваемся, я вникаю в проблему и предлагаю решение простыми словами.</p></li>
         <li data-reveal><span class="proc-n">2</span><h3>Смета и сроки</h3><p>Называю фиксированную цену и срок до старта. Без «доплат по ходу».</p></li>
-        <li data-reveal><span class="proc-n">3</span><h3>Делаю и показываю</h3><p>Работаю этапами, показываю промежуточный результат&nbsp;— вы видите прогресс, а не «чёрный ящик».</p></li>
+        <li data-reveal><span class="proc-n">3</span><h3>Делаю и показываю</h3><p>Показываю рабочую версию на каждом этапе. Вы пробуете её и оставляете замечания.</p></li>
         <li data-reveal><span class="proc-n">4</span><h3>Запуск и поддержка</h3><p>Запускаю, обучаю пользоваться, остаюсь на связи. Правки в рамках задачи включены.</p></li>
       </ol>
     </div>
     <div class="why">
       <p class="mono">Почему со мной удобно</p>
       <ul class="why-list">
-        <li data-reveal><strong>Один подрядчик <em>на всё</em></strong><span>Не нужно искать отдельно дизайнера, программиста и SEO-шника. Я закрываю смежные задачи и не теряю контекст между ними.</span></li>
+        <li data-reveal><strong>Один подрядчик <em>на всё</em></strong><span>Сам отвечаю за дизайн, разработку и настройку поиска. Вам достаточно одного контакта по проекту.</span></li>
         <li data-reveal><strong>Говорю на <em>вашем языке</em></strong><span>Никакого техножаргона. Объясняю, что и зачем делаю, чтобы вы принимали решения осознанно.</span></li>
-        <li data-reveal><strong>Бесплатный <em>первый разбор</em></strong><span>Сначала разберу задачу и предложу подход бесплатно. Решите, что мы понимаем друг друга&nbsp;— продолжим.</span></li>
+        <li data-reveal><strong>Бесплатный <em>первый разбор</em></strong><span>На первой встрече определим, что стоит автоматизировать и сколько времени это сэкономит.</span></li>
       </ul>
     </div>
   </div>
@@ -551,10 +586,36 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
 <!-- ════════ ФИНАЛ ════════ -->
 <section class="contact" id="contact" aria-labelledby="ct-h">
   <div class="contact-ticker" aria-hidden="true"><div class="contact-track"><span>Обсудить задачу</span><span>Обсудить задачу</span><span>Обсудить задачу</span><span>Обсудить задачу</span></div></div>
+  <div class="radio" aria-hidden="true">
+    <div class="relay">
+      <img src="assets/orbit/radio.webp" width="1254" height="1254" alt="" loading="lazy" decoding="async">
+      <svg class="transmission" viewBox="0 0 627 627" fill="none">
+        <defs>
+          <clipPath id="panels"><path d="M32 504L198 391L207 471L22 598ZM440 214L595 69L617 156L454 293Z"/></clipPath>
+          <linearGradient id="sunbeam" gradientTransform="rotate(16 .5 .5)">
+            <stop stop-color="#fff5c8" stop-opacity="0"/><stop offset=".47" stop-color="#ffebce" stop-opacity=".85"/>
+            <stop offset=".55" stop-color="#b5ecff" stop-opacity=".33"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+          </linearGradient>
+          <radialGradient id="signal-core"><stop stop-color="#fff"/><stop offset=".22" stop-color="#ffe599"/><stop offset="1" stop-color="#ff9b38" stop-opacity="0"/></radialGradient>
+        </defs>
+        <g clip-path="url(#panels)"><path class="glint" fill="url(#sunbeam)" d="M-400 0H-190L-15 630H-225Z"/></g>
+        <g class="blink" fill="#ffffdd"><circle cx="378" cy="227" r="4"/><circle cx="252" cy="347" r="4"/></g>
+        <g transform="translate(66 91)">
+          <g class="radiating" stroke="currentColor" stroke-width="3.5" stroke-linecap="round">
+            <path d="M-35 5A38 38 0 0 1 4 -38"/><path d="M-35 5A38 38 0 0 1 4 -38"/><path d="M-35 5A38 38 0 0 1 4 -38"/>
+          </g>
+          <g class="carrier">
+            <circle r="50" fill="url(#signal-core)"/>
+            <path d="M-30 0Q0 -2 0 -41Q1 0 31 0Q0 1 0 41Q0 1 -30 0" fill="#fffddd"/>
+          </g>
+        </g>
+      </svg>
+    </div>
+  </div>
   <div class="wrap contact-in">
     <p class="mono"><span class="dot" aria-hidden="true"></span>Свободен для проекта</p>
-    <h2 id="ct-h" data-split>Расскажите задачу&nbsp;— предложу <em>решение бесплатно</em></h2>
-    <p class="contact-lead">Опишите проблему в двух словах. Я разберу её, предложу понятный план и назову цену со сроком. Без обязательств.</p>
+    <h2 id="ct-h" data-split>Обсудим <em>ваш проект?</em></h2>
+    <p class="contact-lead">Пришлите ссылку на сайт или опишите задачу в двух словах. Предложу, с чего начать, и назову сроки и стоимость. Первый разбор бесплатный.</p>
     <div class="contact-acts">
       <a href="https://t.me/Guru_Blockchain" target="_blank" rel="noopener" class="btn btn-accent btn-xl ct-main" data-magnet aria-label="Написать в Telegram">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>
@@ -590,6 +651,7 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
 <script defer src="assets/vendor/SplitText.min.js"></script>
 <script defer src="assets/vendor/lenis.min.js"></script>
 <script type="module" src="assets/js/home.js"></script>
+<script type="module" src="assets/js/flight.js"></script>
 <script type="module" src="assets/js/studio.js"></script>
 <script type="module" src="assets/js/viewer.js"></script>
 </body>
