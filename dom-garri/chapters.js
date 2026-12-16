@@ -1,0 +1,103 @@
+(() => {
+'use strict';
+const q=s=>document.querySelector(s), all=s=>Array.from(document.querySelectorAll(s));
+const moving=()=>!document.documentElement.classList.contains('still') && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+const chime=()=>document.dispatchEvent(new Event('magic-chime'));
+const animations=new Set();
+function play(element,frames,duration=700,delay=0){
+ if(!moving()||!element.animate)return;
+ const a=element.animate(frames,{duration,delay,fill:'backwards',easing:'cubic-bezier(.18,.7,.21,1)'});
+ animations.add(a);a.onfinish=a.oncancel=()=>animations.delete(a);
+ return a
+}
+new MutationObserver(()=>{if(!moving())animations.forEach(a=>a.cancel())}).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
+const tabs=all('[data-hall]'),stage=q('.theatre'),rooms=all('.room'),copy=q('.scene-text');
+const descriptions=[copy.querySelector('p').textContent,
+ 'За высокими окнами зеленеет озеро. Приглядитесь к бликам на стенах. Кто проплыл мимо?',
+ 'В этой башне легко засидеться за книгами до рассвета. С какой полки начнёте?',
+ 'Поставьте чайник и найдите самое уютное кресло среди сотен горшков с травами.'
+];
+let current=0,swipe=null,changes=[];
+function openHall(index){
+ const next=(index+rooms.length)%rooms.length;
+ if(next===current)return;
+ changes.forEach(a=>a?.cancel());
+ const before=rooms[current],after=rooms[next];
+ stage.dataset.room=String(next);
+ tabs.forEach((tab,i)=>{tab.setAttribute('aria-pressed',String(i===next));rooms[i].classList.toggle('active',i===next)});
+ copy.querySelector('h3').textContent=tabs[next].textContent;
+ copy.querySelector('p').textContent=descriptions[next];
+ q('#counter').textContent='0'+(next+1)+' / 04';
+ changes=[
+  play(before,[{opacity:1},{opacity:1,offset:.46},{opacity:0}],1040),
+  play(after,[{clipPath:'circle(0% at 50% 46%)',zIndex:2},{clipPath:'circle(88% at 50% 46%)',zIndex:2}],1050),
+  play(q('.lit'),[{opacity:0},{opacity:1,offset:.34},{opacity:.4}],1060),
+  play(copy,[{opacity:0,transform:'translateY(17px)'},{opacity:1,transform:'none'}],620,105)
+ ];
+ current=next;chime()
+}
+tabs.forEach((tab,i)=>{
+ tab.addEventListener('click',()=>openHall(i));
+ tab.addEventListener('keydown',e=>{
+  if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;
+  e.preventDefault();openHall(e.key==='Home'?0:e.key==='End'?3:i+(e.key==='ArrowRight'?1:-1));tabs[current].focus({preventScroll:true})
+ })
+});
+q('#next').onclick=()=>openHall(current+1);
+q('#prev').onclick=()=>openHall(current-1);
+stage.addEventListener('pointerdown',e=>{if(e.isPrimary&&!e.target.closest('button'))swipe=[e.clientX,e.clientY]});
+stage.addEventListener('pointercancel',()=>swipe=null);
+stage.addEventListener('pointerup',e=>{
+ if(!swipe||!e.isPrimary)return;
+ const dx=e.clientX-swipe[0],dy=e.clientY-swipe[1];swipe=null;
+ if(Math.abs(dx)>Math.max(46,Math.abs(dy)*1.5))openHall(current+(dx<0?1:-1))
+});
+const rates=[['Экскурсия','1 час',1390,1490],['Без гида','30 минут',890,990],['Мастер-класс','45 минут',1890,2090]];
+const minus=q('#minus'),plus=q('#plus'),cta=q('#visit-cta'),tickets=cta.href;
+let count=1,flip;
+function calc(){
+ const type=Number(q('[name="format"]:checked').value),day=Number(q('[name="day"]:checked').value),rate=rates[type];
+ const hadFocus=document.activeElement;
+ q('#count').value=count;minus.disabled=count<=1;plus.disabled=count>=8;
+ if(hadFocus===minus&&minus.disabled)plus.focus({preventScroll:true});
+ if(hadFocus===plus&&plus.disabled)minus.focus({preventScroll:true});
+ q('#visit-name').textContent=rate[0];
+ q('#duration').textContent=rate[1]+' · '+(day?'Выходные':'Будни');
+ q('#sum').textContent=new Intl.NumberFormat('ru-RU').format(rate[2+day]*count)+' ₽';
+ cta.href=type?'https://xn--80afcsrlra.xn--p1ai/#bron':tickets;
+ cta.firstChild.nodeValue=type?'Перейти к записи ':'Купить на Qtickets ';
+ q('#visit-info').textContent=type?'Укажите дату и число гостей в заявке на сайте Дома Гарри':'Дату и места выберите на Qtickets';
+ flip?.cancel();flip=play(q('#sum'),[{transform:'perspective(400px) rotateX(-62deg)',opacity:.45},{transform:'none',opacity:1}],410)
+}
+minus.onclick=()=>{count=Math.max(1,count-1);calc()};
+plus.onclick=()=>{count=Math.min(8,count+1);calc()};
+q('.preferences').addEventListener('change',()=>{calc();chime()});calc();
+all('details').forEach(el=>el.addEventListener('toggle',()=>{if(el.open)play(el.querySelector('p'),[{opacity:0,transform:'translateY(-8px)'},{opacity:1,transform:'none'}],450)}));
+for(const area of all('.embers')){
+ const n=area.closest('.theatre')?45:24;
+ for(let j=0;j<n;j++){
+  const light=document.createElement('i');
+  light.style.cssText='--x:'+Math.random()*100+'%;--size:'+(1+Math.random()*2.2)+'px;--time:'+(4+Math.random()*8)+'s;--delay:-'+Math.random()*12+'s;--drift:'+(Math.random()-.5)*140+'px';
+  area.appendChild(light)
+ }
+}
+if('IntersectionObserver' in window){
+ const once=new IntersectionObserver(entries=>{
+  for(const entry of entries){
+   if(!entry.isIntersecting)continue;
+   const node=entry.target;
+   once.unobserve(node);
+   if(node.matches('.theatre,.door-scene')){
+    play(node,[{opacity:.24,clipPath:'inset(5% 13% round 28%)'},{opacity:1,clipPath:'inset(0 0 round 0%)'}],1450)
+   }else if(node.matches('.stub')){
+    play(node,[{transform:'perspective(850px) rotateY(-70deg)',transformOrigin:'left center',opacity:.1},{transform:'none',transformOrigin:'left center',opacity:1}],1040,80)
+   }else{
+    play(node,[{opacity:0,transform:'translateY(34px)'},{opacity:1,transform:'none'}],850)
+   }
+  }
+ },{threshold:.12});
+ all('.chapter h2,.theatre,.preferences,.stub,.volume,.questions details,.door-scene,.directions p').forEach(node=>once.observe(node));
+ const nearby=new IntersectionObserver(entries=>entries.forEach(e=>{e.target.querySelectorAll('.embers i').forEach(i=>i.style.animationPlayState=e.isIntersecting?'':'paused')}),{rootMargin:'140px'});
+ all('.theatre,.door-scene,.volume').forEach(node=>nearby.observe(node))
+}
+})();

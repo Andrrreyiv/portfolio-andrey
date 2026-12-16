@@ -1,0 +1,74 @@
+/* Prologue: fog parts around the lettering; navigation is available throughout. */
+.mist{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.mist:before,.mist:after{content:"";position:absolute;inset:-25%;opacity:0;background:radial-gradient(ellipse at 32% 51%,#3b5c72e6,transparent 36%),radial-gradient(ellipse at 59% 21%,#344557,transparent 32%),radial-gradient(ellipse at 70% 59%,#62808f99,transparent 23%),radial-gradient(ellipse at 40% 74%,#0d2941,transparent 52%),#061322be}
+@media(prefers-reduced-motion:no-preference){
+ html:not(.still) .mist:before{animation:clearing 2.45s cubic-bezier(.36,0,.25,1) both}
+ html:not(.still) .mist:after{animation:clearing 2.15s cubic-bezier(.36,0,.25,1) both;--to:38%;--up:-17%}
+}
+@keyframes clearing{0%{opacity:.91;transform:scale(.91)}100%{opacity:0;transform:translate(var(--to,-33%),var(--up,21%)) scale(1.34)}}
+.passage:not([hidden]){position:fixed;top:0;inset-inline:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:8px var(--edge);background:linear-gradient(100deg,#030d17,#0b1925,#050d18);border-bottom:1px solid #dcb27170;color:var(--paper);animation:enter-bar .42s var(--ease)}
+.passage[hidden]{display:none}
+.passage [data-call=menu]{display:flex;align-items:center;gap:12px;padding:12px 0;font:600 23px/1 Manor,serif}
+.passage [data-call=menu]:hover{color:var(--gold)}
+.passage a{position:absolute;left:50%;transform:translateX(-50%);padding:4px 10px}
+.passage img{height:41px;width:auto}
+.passage .outline{padding:10px 24px;color:#fff4d5}
+.passage .outline:before{background:linear-gradient(135deg,#73271e,#912c23,#5c1516)}
+.passage .outline:hover:before{background:#a33c23}
+.passage .outline:focus-visible{background:white}
+@keyframes enter-bar{from{transform:translateY(-100%)}to{transform:none}}
+#programs,.chapter{scroll-margin-top:74px}
+html{scroll-padding-bottom:12px}
+.turn,.faces{display:block;width:100%;position:relative}
+.turn{perspective:1300px}
+.faces{transform-style:preserve-3d;transition:transform .91s cubic-bezier(.18,.61,.23,1)}
+.portal,.reverse{backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.reverse{position:absolute;inset:0;transform:rotateY(-180deg);display:flex;flex-direction:column;justify-content:center;align-items:center;border-radius:48% 48% 4px 4px/39% 39% 4px 4px;gap:clamp(15px,1.4vw,27px);padding:13% 10% 5%;font:600 clamp(20px,1.67vw,32px)/1.17 Manor,serif;text-align:center;text-wrap:balance;color:#fff2cf;background:radial-gradient(ellipse at 44% 15%,#943b2b,#451619 78%,#2c1213);border:1px solid #d9b677}
+.reverse:before{content:"";position:absolute;inset:7px;border-radius:inherit;border:1px solid #c6945980}
+.reverse .icon{color:var(--gold);width:clamp(23px,2.1vw,39px);height:clamp(23px,2.1vw,39px)}
+@media(min-width:1021px) and (max-width:1220px){.reverse{font-size:18px;gap:12px;padding:14% 9% 5%}}
+@media(min-width:1021px){
+ .theatre{height:clamp(446px,min(48vw,100svh - 312px),875px)}
+ .scene-text h3{font-size:clamp(56px, min(6.6vw,10svh),110px)}
+ .house-tabs{margin:26px auto}
+}
+@media(min-width:721px) and (max-width:1020px){.reverse{padding-inline:13%;font-size:24px}}
+@media(max-width:680px){#visit:target{scroll-margin-top:44px}}
+
+.reverse b{font:700 clamp(13px,1vw,17px)/1.3 Manrope,sans-serif;color:#ffe1a0;border-bottom:1px solid #d2a35a;padding-bottom:4px}
+@media(hover:hover) and (pointer:fine) and (min-width:720px) and (prefers-reduced-motion:no-preference){
+ html:not(.still) .program:hover .faces{transition-delay:.19s;transform:rotateY(180deg)}
+}
+.flight{position:relative;height:clamp(134px,12vw,200px);pointer-events:none;overflow:hidden;margin:12px 0 0}
+.route{position:absolute;inset:0;mask-image:linear-gradient(90deg,transparent 0%,black 22%,black 77%,transparent)}
+.dotted{stroke:#d9b472;opacity:.63}
+.trace{stroke:#ffe5a0;stroke-dasharray:.052 1;filter:drop-shadow(0 1px 5px #ffd070)}
+.flying{width:clamp(100px,9vw,162px);position:absolute;left:0;top:0;filter:drop-shadow(0 8px 11px #d9943038)}
+.flying svg{display:block;width:100%;height:auto;transform-origin:50% 46%;animation:tilt-key 3.3s ease-in-out infinite alternate}
+.flutter{animation:beat .39s ease-in-out infinite alternate;transform-origin:0 -4px}
+@keyframes beat{0%{transform:scaleY(.21)}100%{transform:scaleY(1.03)}}
+@keyframes tilt-key{from{transform:translateY(3%) rotate(-12deg)}to{transform:translateY(-5%) rotate(9deg)}}
+.halls{margin-top:0}
+.house-tabs [aria-pressed=true] i{outline:2px solid #edc580;outline-offset:3px}
+.directions p{color:#f3eee6;text-shadow:0 2px 6px #020913}
+.room-fire{position:absolute;inset:0;pointer-events:none;width:100%;height:100%;z-index:0}
+.theatre .scene-text,.theatre .controls{z-index:1}
+@media(max-width:720px){
+ .passage:not([hidden]){padding:6px 5%}
+ .passage [data-call=menu]{font-size:19px;gap:5px}
+ .passage .outline{gap:7px;padding:10px 15px;font-size:13px}
+ .passage img{height:36px}
+ .passage a{left:44%}
+ .flight{height:114px;margin-top:8px}
+ .flying{width:86px}
+ #programs,.chapter{scroll-margin-top:62px}
+}
+@media(max-width:380px){.passage .outline .icon{display:none}.passage .outline{padding:13px 15px}.passage a{left:43%}}
+@media(prefers-reduced-motion:reduce){
+ .mist,.trace{display:none}
+ .flutter,.flying svg,.passage:not([hidden]){animation:none}
+}
+.still .trace,.still .mist{display:none}
+.still .passage:not([hidden]){animation:none}
+.still .flutter,.still .flying svg{animation:none}
+
