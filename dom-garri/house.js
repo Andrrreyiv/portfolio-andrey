@@ -16,8 +16,9 @@ const page=(title,body,cta='',url='',sub='')=>{
  return '<h2 id="dialog-name">'+title+'</h2>'+body+link+(sub?'<small class="out">'+sub+'</small>':'')
 };
 function view(kind){
- if(kind==='letter')return mark+page('Вам пришло письмо!','<p>Дорогой гость!</p><p>В Москве есть дверь, которую легко пропустить. Во дворе дома № 21 на Верхней Масловке ищите красную дверь с метлой.</p><p>За ней вас ждут четыре зала факультетов. Мантию мы приготовили. Осталось решить, с чего начнётся ваше приключение.</p>','Выбрать приключение','#programs');
- if(kind==='menu')return page('Дом Гарри','<div class="options"><a href="#programs">Программы'+arrow+'</a><a href="#halls">Залы факультетов'+arrow+'</a><a href="#visit">Билеты и цены'+arrow+'</a><a href="#occasions">Праздники и свидания'+arrow+'</a><a href="#places">Все площадки'+arrow+'</a><a href="#answers">Вопросы и ответы'+arrow+'</a><a href="#guests">Отзывы и фото'+arrow+'</a><a href="#where">Как добраться'+arrow+'</a><button data-open="tickets">Запись онлайн'+arrow+'</button></div>');
+ if(kind==='souvenir')return '<h2 id="dialog-name">Открытка на память</h2><img class="keepsake" width="1248" height="832" src="assets/souvenir.webp" alt="Юный волшебник с письмом и седобородый наставник у окна библиотеки"><a href="assets/souvenir.webp" class="gold-link" target="_blank" rel="noopener noreferrer">Открыть в полном размере'+arrow+'</a>';
+ if(kind==='letter')return mark+page('Вам пришло письмо!','<p>Дорогой гость!</p><p>В Москве есть дверь, которую легко пропустить. Во дворе дома № 21 на Верхней Масловке ищите красную дверь с метлой.</p><p>За ней вас ждут четыре зала факультетов. Мантию мы приготовили. Осталось решить, с чего начнётся ваше приключение.</p>','Выбрать приключение','#programs')+'<button type="button" class="enclosure" data-open="souvenir">Открыть вложенную открытку</button>';
+ if(kind==='menu')return page('Дом Гарри','<div class="options"><a href="#programs">Программы'+arrow+'</a><a href="#halls">Залы факультетов'+arrow+'</a><a href="#portraits">Живые портреты'+arrow+'</a><a href="#visit">Билеты и цены'+arrow+'</a><a href="#occasions">Праздники и свидания'+arrow+'</a><a href="#places">Все площадки'+arrow+'</a><a href="#answers">Вопросы и ответы'+arrow+'</a><a href="#guests">Отзывы и фото'+arrow+'</a><a href="#where">Как добраться'+arrow+'</a><button data-open="tickets">Запись онлайн'+arrow+'</button></div>');
  if(kind==='about')return mark+page('Дом Гарри','<p>Недалеко от метро «Динамо» спрятался дом с четырьмя залами по мотивам факультетов Хогвартса.</p><p>Примерьте мантию, выберите волшебную палочку и отправляйтесь на экскурсию. А если хотите исследовать комнаты в своём темпе, запишитесь на самостоятельное посещение.</p>','Посмотреть программы','#programs');
  if(kind==='where')return mark+page('Как добраться','<p>Москва, ул. Верхняя Масловка, 21</p><p>От метро «Петровский парк» около 5 минут пешком, выход № 4. От «Динамо» около 8 минут, выход № 1.</p><p>Войдите во двор и найдите красную дверь с метлой между вторым и третьим подъездами.</p>','Открыть на карте','https://yandex.ru/maps/org/dom_garri/217734579381/');
  if(kind==='tickets')return mark+page('Билеты и запись','<div class="options">'+option('Экскурсия с гидом','Купить на Qtickets · от 1 390 ₽',tour)+option('Самостоятельный визит','Заявка на сайте · от 890 ₽',booking)+option('Мастер-класс','Заявка на сайте · от 1 890 ₽',booking)+'<a href="#visit">Рассчитать стоимость'+arrow+'</a><a href="#occasions">Праздники и группы'+arrow+'</a></div>','','','Предварительную запись подтверждает администратор.');
@@ -30,7 +31,7 @@ function show(kind){
  const wasOpen=modal.open;modal.dataset.page=kind;content.innerHTML=view(kind);
  if(!wasOpen)modal.showModal();close.focus({preventScroll:true});q('.sheet').scrollTop=0;
  modal.getAnimations({subtree:true}).forEach(a=>a.cancel());
- if(!motion())return;
+ if(!motion()||kind==='souvenir')return;
  const sheet=q('.sheet'),ease='cubic-bezier(.18,.8,.25,1)';
  if(kind==='letter'){
   const dest=sheet.getBoundingClientRect(),dx=before.x+before.width/2-dest.x-dest.width/2,dy=before.y+before.height/2-dest.y-dest.height/2;

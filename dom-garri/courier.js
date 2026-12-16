@@ -46,98 +46,150 @@ function vane(n){
  return c
 }
 let vanes=[],sparkles=[],prior=0,wasFlying=false;
-function wing(a,side,phase,beat,spread,bank){
- a.save();a.scale(side,1);
- const bend=0;
- const up=(k)=>beat*sin(phase-k);
- const sweep=(lift,len,sag)=>[len*cos(lift)*cos(sag),len*sin(lift),len*cos(lift)*sin(sag)];
- const add=(p,v)=>p.map((n,i)=>n+v[i]);
- const joint=[.138,-.46,.01];
- const elbow=add(joint,sweep(.59*up(0)-.12+.72*bend,.43,.24+.63*bend));
- const wrist=add(elbow,sweep(.81*up(.69)-.23+1.35*bend,.47,-.28+1.2*bend));
- const tip=add(wrist,sweep(.95*up(1.13)-.04+1.9*bend,.47,.10+.54*bend));
- const bones=[joint,elbow,wrist,tip];
+const ramp=(t,a,b)=>ease((t-a)/(b-a));
+const bell=(t,c,r)=>exp(-(((t-c)/r)**2));
+// Rigid sections of the existing portrait. Neck and hip rotate independently.
+// The wings, fan and flight silhouette are built directly in camera space.
+function cut(path){
+ const c=document.createElement('canvas');c.width=512;c.height=768;
+ const g=c.getContext('2d');g.clip(new Path2D(path));g.drawImage(owl,0,0,512,768);
+ return c
+}
+let head,breast,feet;
+function rig(){
+ head=cut('M0 0H512V220L408 214Q352 292 258 296Q135 282 85 213H0Z');
+ breast=cut('M0 248L110 202Q262 154 395 198L512 240V550L350 547Q300 584 257 580Q186 566 159 547L0 534Z');
+ feet=cut('M169 504Q198 493 224 532L221 568L240 608L231 646L200 639L204 655L130 655L126 607L164 572Z M294 507L329 507L339 567L368 602L367 652L290 656L304 632L273 640L258 615L280 577Z');
+}
+function plume(g,index,x,y,u,v,width){
+ const dx=u-x,dy=v-y,len=Math.hypot(dx,dy);
+ if(len<.007)return;
+ g.save();g.transform(dy/len,-dx/len,dx/len,dy/len,x,y);
+ g.drawImage(vanes[index],-width*.5,-len*.032,width,len*1.04);g.restore()
+}
+// Positive y points down and positive z away from the viewer. During recovery
+// the elbow sweeps aft while the wrist leads and the outer fingers trail.
+function wing(g,side,phase,beat,bank,yaw,brake,fold,small){
+ g.save();g.scale(side,1);
+ const turn=side*yaw, inner=side*bank;
+ // The near wing presents its full span on approach. The far one sweeps back.
+ const swept=small&&side<0?.58*brake*(1-fold):0;
+ const p=phase+.07*side+inner*.24;
+ const recovery=beat*pow(.5-.5*cos(p-.21),2);
+ const stroke=(lag)=>beat*sin(p-lag)*(1+.29*inner);
+ const root=[.125,0,.03];
+ function joint(base,l,r,s){
+  const pitch=mix(r,.27,fold),sweep=mix(s+swept,1.52,fold);
+  return [base[0]+l*cos(pitch)*cos(sweep),base[1]+l*sin(pitch),base[2]+l*cos(pitch)*sin(sweep)]
+ }
+ const elbow=joint(root,.39,stroke(0)*.62-.14-.22*brake,.32+.65*recovery);
+ const wrist=joint(elbow,.46,stroke(.41)*.88-.17-.27*brake,-.38-.26*recovery+swept*.66);
+ const hand=joint(wrist,.32,stroke(.85)*1.01+.045-.14*brake,.16+.6*recovery);
+ const bones=[root,elbow,wrist,hand];
  function project(x,y,z){
-  const k=1/(1+.24*z);
-  const f=1-spread;
-  return [mix(x*k,.16+.115*cos(x*2.35)+z*.06,f),mix((y+.39*z)*k,-.46+.266*x+.16*z,f)]
+  const k=1/(1+.24*(z*cos(turn)-x*sin(turn)));
+  return [(x*cos(turn)+z*sin(turn))*k,(y+.18*z)*k]
  }
  function edge(u){
-  const j=min(2,Math.floor(u*3)),p=bones[j],s=bones[j+1],f=u*3-j;
-  return [mix(p[0],s[0],f),mix(p[1],s[1],f),mix(p[2],s[2],f)]
+  const j=min(2,Math.floor(u*3)),a=bones[j],b=bones[j+1],f=u*3-j;
+  return [mix(a[0],b[0],f),mix(a[1],b[1],f),mix(a[2],b[2],f)]
  }
- const feather=(n,x,y,u,v,width)=>{
-  const dx=u-x,dy=v-y,len=Math.hypot(dx,dy);
-  if(len<.007)return;
-  a.save();a.translate(x,y);
-  a.rotate(Math.atan2(-dx,dy));a.drawImage(vanes[(n%4)+(side===1?4:0)+(n>32?8:0)],-width*.5,-len*.032,width,len*1.04);a.restore()
- };
- // Broad primaries separate at the tips. Secondaries remain interlocked.
- for(let row=0;row<4;row++){
-  const num=[20,21,24,27][row],ratio=[1,.72,.47,.29][row];
-  for(let i=num-1;i>=0;i--){
-   const f=i/(num-1),distal=ease((f-.44)/.56);
-   const v=edge(f*(.74+.06*row));
-   const chord=(.66+.07*sin(PI*f)-.06*distal+.025*sin(i*1.35))*ratio;
-   const theta=.10+.36*f+distal*1.16+.065*sin(i*2.42);
-   const flex=.8*up(.72+f*.86)-.1;
+ const rows=small?[17,18,21]:[19,21,23,24];
+ for(let row=0;row<rows.length;row++){
+  const n=rows[row],ratio=(small?[1,.66,.36]:[1,.74,.5,.31])[row];
+  for(let i=n-1;i>=0;i--){
+   const f=i/(n-1),fan=ease((f-.47)/.53);
+   const v=edge(f*(.82+.048*row));
+   const chord=(.553+.085*sin(PI*f)+.155*fan+.014*sin(i*1.35))*ratio;
+   const theta=.15+.22*f+1.01*fan+.028*sin(2.42*i);
+   const flex=mix(.96*stroke(.61+f*.79)+.13-.23*brake,.28,fold);
+   const sweep=mix(.1+.54*recovery*fan+swept,1.6,fold);
+   const twist=.39+.29*brake+.13*stroke(1.33)-.13*recovery;
    const outward=chord*sin(theta),back=chord*cos(theta);
-   const start=project(v[0],v[1]-.052+.08*row*.15,v[2]);
-   const end=project(v[0]+outward*cos(flex),v[1]+outward*sin(flex)+back*(.35+.14*up(1.4)),v[2]+back*.84);
-   feather(i+row*2+(row>=2?36:0),...start,...end,(.195-.038*f+.069*distal)*[1,.96,.89,.75][row]*(.49+.51*spread))
+   const a=project(v[0],v[1]-.04+.006*row,v[2]);
+   const b=project(v[0]+outward*cos(flex)*cos(sweep),
+      v[1]+outward*sin(flex)+back*sin(twist),
+      v[2]+back*cos(twist)+outward*cos(flex)*sin(sweep));
+   const width=(.197-.034*f+.019*fan)*(1-row*.075)*(1-.29*fold);
+   plume(g,(i+2*row)%4+(side>0?4:0)+(row>=2?8:0),...a,...b,width)
   }
  }
- // The leading edge is a continuous cushion of short, pale coverts.
- for(let j=25;j>=0;j--){
-  const v=edge(.92*j/25),o=project(v[0],v[1]-.053,v[2]);
-  feather(j+38,...o,o[0]+.042,o[1]+.075+.03*sin(j*.099),.115*(.45+.55*spread))
+ for(let j=20;j>=0;j--){
+  const v=edge(.96*j/20),o=project(v[0],v[1]-.055,v[2]);
+  plume(g,8+j%4+(side===1?4:0),...o,o[0]+.04,o[1]+.09,.135)
  }
- a.restore()
+ g.restore()
 }
-const flight=(a)=>{
- const {ctx:g,t,still,w,h,small,ex,ey,lunar,pointer,point,star}=a;
- const u=still?8:t,land=4.75;
+function body(g,u,bank,yaw,brake,fold,reach,impact,live,pointer){
+ const hover=(1-brake);
+ const nod=live*(.009*sin(u*2.7)+.014*bell(u,5.35,.17));
+ const look=live*(.15*bell(u,5.58,.32)+.096*sin(u*.87)**9-.13*pointer.x);
+ // The tail opens into the slipstream as the feet come down.
+ const fan=.2+.37*brake-.45*fold;
+ for(let j=-5;j<=5;j++){
+  const r=j/5,theta=fan*r-yaw*.57;
+  const length=(.163+.29*brake-.112*fold-.043*r*r);
+  plume(g,(j+9)%4+8,.081*r,.087,.064*r+length*sin(theta),.087+length*cos(theta),.134)
+ }
+ function layer(image,x,y,angle,scale,cx,cy){
+  g.save();g.translate(x,y);g.rotate(angle);g.scale(scale/768,scale/768);
+  g.drawImage(image,-cx,-cy);g.restore()
+ }
+ // Feet lock in world space at contact. Chest settles against bent knees.
+ function talons(){if(reach>0){
+  g.save();g.globalAlpha*=ease(reach*2.5);
+  layer(feet,0,.356-.2*(1-reach),-.125*reach,.85+.15*reach,250,610);g.restore()}
+ }
+ g.save();g.translate(0,impact+nod);
+ const core=1-.09*hover;
+ layer(breast,-.038*yaw,-.031*hover,-yaw*.24,core,256,342);
+
+ const tilt=.178*hover-.83*bank+.25*yaw+look-.08*bell(u,4.59,.18);
+ layer(head,.17*yaw,-.235+.103*hover+impact*.42+nod,tilt,1-.036*hover,250,161);
+ g.restore();talons()
+}
+function flight({ctx:g,t,still,w,h,small,ex,ey,lunar,pointer,point,star}){
+ const u=still?8:t,land=4.44;
+ if(u<.015)return;
  const width=post.offsetWidth;
- const rest=min(width*(small?.91:.86),h*(small?.113:.166));
- const xEnd=ex-width*.026,yEnd=ey-.181*width;
- const wingroom=min(w*.24,h*.40);
- const body=min(wingroom,rest*(small?1.32:1.55));
- const clock=u/land,s=ease(clock),peak=sin(PI*s);
- const flightDir=small?-1:1;
- const wind=sin(s*PI*2);
- const sway=small?-.097:.081;
- const x=mix(min(w*.9,max(w*.57,lunar[0])),xEnd,s)+w*peak*sway*(wind+.10)+(small?.068*w*sin(PI*s):0);
- const y=mix(lunar[1],yEnd,s)+(small?.063:.115)*h*peak*(.25-sin(PI*2*s-.52)*.39);
- const size=mix(rest*.112,rest,ease(clock*1.31))+(body-rest)*ease((clock-.18)*2.1)*ease((1-clock)*3.1);
- const fold=ease((u-4.05)/.64);
- const spread=1-fold;
- const phase=u*11.8+.65*sin(4*u)+2.4*ease((u-3.5)*1.4);
- const beat=(.92-.77*ease((u-1.28)*2)*ease((2.72-u)*3))*(1-fold);
- const roll=flightDir*peak*(.43*cos(2*PI*s)-.06)+.014*(still?0:sin(u*2.7));
- const center=y+.044*size*beat*cos(phase)-.065*size*exp(-((u-4.41)**2)/.022);
- const contact=clamp((u-4.28)/.44);
- const transform=(c)=>{
-  c.translate(x,center);c.scale(size,size);
-  c.rotate(roll)
- };
- if(u<.02)return;
+ const rest=min(width*.86,h*(small?.115:.166));
+ const xEnd=ex-.015*width,yEnd=ey-.249*width;
+ const glide=ramp(u,1.26,1.81)*(1-ramp(u,2.88,3.54));
+ const brake=ramp(u,3.31,4.27),reach=ramp(u,3.73,4.29);
+ const contact=ramp(u,4.14,land),fold=ramp(u,4.38,5.19);
+ const live=still?0:ramp(u,4.84,5.27);
+ const since=max(u-land,0);
+ const impact=.114*sin(since*12.7)*exp(-since*6.38);
+ const s=ramp(u,.05,land);
+ const turn=bell(u,1.49,.89)-.42*bell(u,3.46,.65);
+ const bank=(-.37*turn+.038*sin(4*u))*(1-contact);
+ const yaw=(.069-.28*bell(u,2.26,1.08))*(1-brake)+(small?.28*brake*(1-fold):0);
+ const peak=sin(PI*s);
+ const startX=min(w*.865,max(w*.57,lunar[0]));
+ const x=mix(startX,xEnd,s)+w*peak*(small?.088+.021*sin(1.7*u):.032+.046*sin(1.75*u));
+ const maxSize=small?min(w*.216,h*.115):min(w*.115,h*.238);
+ const size=mix(rest*.113,rest,ramp(u,0,3.3))+(maxSize-rest)*ramp(u,.8,2.56)*(1-ramp(u,3,4.4));
+ const phase=(u<3.12?u*12.53+.47*sin(u*3.86)+.05:38.91+(u-3.12)*9.44-2.65*max(0,u-3.63)**2);
+ const beat=(.95-.9*glide)*(1-ramp(u,4.4,4.85));
+ const height=mix(lunar[1],yEnd-size*.356,s)+peak*h*(small?-.016:.028)*sin(2.48*u)
+   -rest*(.31*bell(u,4.06,.33)+.093)*(1-contact);
+ const center=height+.049*size*beat*(-sin(phase-.83))*(1-contact);
  const dt=min(.055,max(0,t-prior));prior=t;
  if(still)sparkles=[];
- if(!still&&u<4.64){
-   if(!vanes.length)vanes=Array.from({length:16},(_,n)=>vane(n));
-   const n=Math.ceil(dt*85);
+ if(!still&&u<land){
+   const n=Math.floor(dt*58+rand());
    for(let j=0;j<n;j++){
     const side=rand()<.5?1:-1,l=rand(),v=rand();
-    sparkles.push({x:x+size*side*l*spread,y:center-size*(.38-v*.32),vx:(rand()-.5)*size*.6,vy:(rand()-.56)*size*.39,b:t,d:.42+.98*rand(),z:1.4+rand()*size*.036})
+    sparkles.push({x:x+size*side*l,y:center+size*(.018+v*.17+side*l*bank),vx:(rand()-.5)*size*.6,vy:(rand()-.56)*size*.39,b:t,d:.42+.98*rand(),z:1.4+rand()*size*.029})
    }
  }
- if(!still&&u>=4.37&&wasFlying){
-  for(let j=0;j<52;j++){
+ if(!still&&u>=land&&wasFlying){
+  for(let j=0;j<36;j++){
    const k=2*PI*rand(),v=width*(.32+rand()*.77);
    sparkles.push({x:x+3*cos(k),y:yEnd,vx:v*cos(k),vy:v*sin(k)*.57,b:t,d:.5+rand()*.91,z:1.8+rand()*4})
   }
  }
- wasFlying=u<4.37;
+ wasFlying=u<land;
  if(sparkles.length){
   g.save();g.globalCompositeOperation='lighter';
   sparkles=sparkles.filter(m=>t-m.b<m.d&&t>=m.b);
@@ -150,26 +202,26 @@ const flight=(a)=>{
   }
   g.restore()
  }
- g.save();g.globalCompositeOperation='lighter';point(x,y-size*.51,size*.84,.23*ease(u*2)*(1-.43*contact));g.restore();
- g.save();g.globalAlpha=ease(u*2.3);transform(g);
- if(spread>.025){
-  g.save();g.globalAlpha*=ease(spread*2.8);
-  wing(g,-1,phase+.085,beat,spread,roll);wing(g,1,phase,beat,spread,roll);
+ g.save();g.globalCompositeOperation='lighter';point(x,center-size*.11,size*.84,.23*ease(u*2)*(1-.43*contact));g.restore();
+ g.save();g.globalAlpha=ease(u*2.3);g.translate(x,center);g.scale(size,size);g.rotate(bank);
+ if(fold<1){
+  g.save();g.translate(0,impact);
+  g.globalAlpha*=1-ramp(fold,.77,1);
+  wing(g,-1,phase,beat,bank,yaw,brake,fold,small);
+  wing(g,1,phase,beat,bank,yaw,brake,fold,small);
   g.restore()
  }
- // Feet stay locked to the letter while the head inclines toward the visitor.
- const tilt=still?0:contact*(.034*sin(t*1.24)+.125*sin(t*.71)**7+clamp(pointer.x+.5)*.064);
- const birdW=2/3;
- g.save();g.translate(0,-.492);g.rotate(tilt);g.translate(0,.492);
- g.drawImage(owl,-birdW/2,-.8,birdW,1);
- g.restore();g.restore()
-};
+ body(g,u,bank,yaw,brake,fold,reach,impact,live,pointer);
+ g.restore()
+}
+
 function restart(){
  prior=0;sparkles=[];wasFlying=false;
  hero.dispatchEvent(new Event('postflight'))
 }
 function ready(){
  if(!owl.naturalWidth||hero.courier)return;
+ rig();vanes=Array.from({length:16},(_,n)=>vane(n));
  post.classList.add('postal');hero.courier=flight;
  replay.hidden=false;replay.addEventListener('click',restart);
  restart()

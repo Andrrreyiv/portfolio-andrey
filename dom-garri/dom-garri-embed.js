@@ -8,8 +8,8 @@
   dgHost.append(dgCSS);
   const dgRoot = dgHost.attachShadow({mode: "open"});
   const dgStyle = document.createElement("style");
-  dgStyle.textContent = ".dg-page{all:initial;display:block;direction:ltr}\n\n\n\n*{box-sizing:border-box}\n.dg-page{--night:#040e19;--gold:#edc580;--warm:#ffe0a6;--paper:#fff6e3;--edge:clamp(22px,5.4vw,112px);--ease:cubic-bezier(.22,1,.36,1);color-scheme:dark;scroll-behavior:smooth}\n.dg-document{margin:0;background:var(--night);color:var(--paper);font:500 16px/1.5 DomGarriManrope,sans-serif}\n.dg-page:has(dialog[open]){overflow:hidden}\n.dg-document,button,a{-webkit-tap-highlight-color:transparent}\nbutton,a{color:inherit;font:inherit;cursor:pointer;touch-action:manipulation}\nbutton{border:0;background:none;padding:0}\na{text-decoration:none}\nbutton:focus-visible,a:focus-visible{outline:2px solid #ffc756;outline-offset:6px}\nbutton:active,a:active{filter:brightness(.88)}\np,h1,h2{margin:0}\nimg{display:block;max-width:100%;height:auto}\n.defs{position:absolute;width:0;height:0}\n.icon{width:24px;height:24px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}\n.skip,.noscript{position:fixed;top:14px;left:15px;z-index:20;background:#18364c;padding:12px}\n.skip:not(:focus){transform:translateY(-165%)}\n.hero{height:100vh;height:100svh;min-height:640px;position:relative;overflow:hidden;isolation:isolate;background:#021120}\n.landscape,.shade,#sky{position:absolute;inset:0;pointer-events:none;overflow:hidden}\n.landscape{z-index:-3}\n#sky{z-index:-1;width:100%;height:100%}\n#castle{position:absolute;max-width:none;top:8%;width:100%;height:94%;object-fit:cover;object-position:68% 0;mask-image:linear-gradient(180deg,transparent,#000 6%)}\n.shade{background:linear-gradient(180deg,rgba(0,8,18,.74),rgba(2,13,25,.25) 13%,transparent 27%,transparent 73%,rgba(1,10,19,.3) 87%,var(--night) 100%),linear-gradient(90deg,rgba(0,9,20,.43) 0%,rgba(1,12,25,.31) 35%,transparent 63%)}\n.mast,.bar,.tools,.brand,.mast nav,.switches,.address,#sound,.wave,.outline,.gold,.motif,.end,.more,.end a{display:flex;align-items:center}\n.mast,.bar{position:absolute;left:var(--edge);right:var(--edge);justify-content:space-between;z-index:3}\n.mast{top:0;height:clamp(86px,11.8svh,124px)}\n.brand{gap:12px;font:700 clamp(20px,1.53vw,26px)/.93 DomGarriManor,serif;text-transform:uppercase;letter-spacing:.045em}\n.brand img{width:clamp(42px,3.55vw,65px)}\n.mast nav,.down{position:absolute;left:50%;transform:translateX(-50%)}\n.mast nav{gap:clamp(14px,1.9vw,38px);font-size:clamp(14px,1.05vw,18px)}\n.mast nav .icon{width:10px;height:15px;color:var(--gold)}\n.mast nav button,.mast nav a,.bar button{padding-block:12px;transition:color .25s}\n.mast nav :is(a,button):hover,.bar button:hover,.end a:hover{color:var(--gold)}\n.outline,.gold,.cardlink{\n --cut:polygon(0 10px,10px 0,calc(100% - 10px) 0,100% 10px,100% calc(100% - 10px),calc(100% - 10px) 100%,10px 100%,0 calc(100% - 10px));\n position:relative;isolation:isolate;justify-content:center;gap:12px;clip-path:var(--cut);font-weight:700;transition:transform .35s var(--ease),filter .3s\n}\n.outline{padding:14px clamp(21px,1.9vw,32px);font-size:clamp(14px,1.06vw,18px);color:var(--warm);background:var(--gold)}\n.outline:before{content:\"\";position:absolute;inset:1px;z-index:-1;clip-path:var(--cut);background:#071827;transition:background .3s}\n.outline:hover:before{background:#193446}\n.outline .icon{width:21px;transform:rotate(-16deg)}\n.hamburger{display:none}\n.cover{position:absolute;left:5.25%;width:42%;max-width:850px;top:49.9%;transform:translateY(-50%);display:flex;align-items:center;flex-direction:column;text-align:center}\n.cover h1{width:min(100%,78svh);position:relative;filter:drop-shadow(0 8px 17px #0007)}\n.cover h1 img{width:100%}\n.glint{position:absolute;inset:0;overflow:hidden;mask:url(\"https://andrrreyiv.github.io/portfolio-andrey/dom-garri/assets/title.webp\") center/100% 100%}\n.glint:after{content:\"\";position:absolute;inset:-40% -50%;background:linear-gradient(106deg,transparent 37%,#fff5ce2b 44%,#fffbd9cc 49%,#fffddd47 51%,transparent 58%);animation:sheen 9s ease-in-out infinite}\n@keyframes sheen{0%{transform:translateX(-45%)}26%,100%{transform:translateX(51%)}}\n.cover p{font:500 clamp(22px,1.93vw,35px)/1.21 DomGarriManor,serif;letter-spacing:.005em;color:#fff4df;margin:clamp(10px,1.7svh,24px) auto clamp(23px,3.9svh,52px);text-shadow:0 2px 6px #000,0 1px 15px #03101a}\n.gold,.cardlink{width:max-content;padding:clamp(17px,2.1svh,26px) clamp(30px,2.75vw,57px);font-size:clamp(15px,1.16vw,20px);color:#281801;gap:21px;line-height:1.5;background:linear-gradient(113deg,#ba8645,#f7d99b 21%,#ffe4a8 47%,#dba857 88%,#f6d590)}\n.gold:before,.gold:after,.cardlink:before,.cardlink:after{content:\"\";position:absolute;inset:4px;clip-path:var(--cut);background:#805222b0;z-index:-1}\n.gold:after,.cardlink:after{inset:5px;background:inherit}\n.gold .icon,.cardlink .icon{width:28px;transition:transform .45s var(--ease)}\n.gold:hover,.cardlink:hover{transform:translateY(-3px);filter:brightness(1.09)}\n.gold:hover .icon,.cardlink:hover .icon,.program:hover .more .icon{transform:translateX(6px)}\n.outline:focus-visible,.gold:focus-visible,.cardlink:focus-visible{outline:3px solid #fff;outline-offset:-7px}\n#letter{position:absolute;left:68%;top:78%;width:clamp(126px,12.1vw,232px);aspect-ratio:1.65;transform:translate(-50%,-50%);perspective:700px}\n.envelope{display:block;position:relative;animation:hovering 6s ease-in-out infinite;filter:drop-shadow(0 8px 12px #0009)}\n.envelope img{transition:transform .5s var(--ease),filter .5s}\n#letter:hover img,#letter:focus-visible img{transform:scale(1.13) rotate(5deg);filter:brightness(1.1)}\n.envelope i{position:absolute;top:55%;left:51%;width:5%;height:8%;border-radius:50%;animation:pulse 3s ease-in-out infinite;background:#fff2cd;box-shadow:0 0 17px 7px #ffc644}\n@keyframes pulse{0%,32%,100%{opacity:0}15%{opacity:.9}}\n@keyframes hovering{0%,100%{transform:translateY(4px) rotate(-8deg) rotateY(8deg)}50%{transform:translateY(-9px) rotate(-4deg) rotateY(-7deg)}}\n.script{position:absolute;top:63%;left:108%;white-space:nowrap;font:400 clamp(22px,1.7vw,34px)/1.2 DomGarriInk,cursive;color:#ffe9bb;text-shadow:0 2px 6px black;transform:rotate(-7deg)}\n.script svg{position:absolute;top:88%;left:-22%;width:36%}\n.bar{bottom:clamp(19px,3.5svh,43px);font-size:clamp(13px,1vw,16px);font-weight:600;color:#f4ead7}\n.address,#sound{gap:10px}\n.address .icon{color:var(--gold);width:20px}\n.metro{display:none}\n.down{width:54px;height:54px;color:var(--gold)}\n.down svg{animation:drift 3s ease-in-out infinite}\n@keyframes drift{50%{transform:translateY(6px)}}\n.switches{gap:20px}\n.wave{height:24px;gap:3px}\n.wave i{background:var(--gold);width:2px;height:6px;border-radius:4px}\n.wave i:nth-child(even){height:13px;animation-delay:-.5s!important}\n.wave i:nth-child(3){height:21px;animation-delay:-.25s!important}\n.wave i:nth-child(5){height:17px;animation-delay:-.8s!important}\n#sound[aria-pressed=true] i{animation:play 1.15s ease-in-out infinite alternate}\n@keyframes play{from{transform:scaleY(.35)}to{transform:scaleY(1.2)}}\n#motion{position:relative;display:grid;place-items:center;min-height:44px;width:44px;border-radius:50%;border:1px solid #e6ca9266;color:var(--gold)}\n#motion span{width:9px;height:13px;border-inline:3px solid currentColor}\n#motion[aria-pressed=true] span{border:7px solid transparent;border-left:10px solid;width:0;height:0;transform:translateX(5px)}\n\n\n.programs{position:relative;padding:clamp(55px,6.8vw,130px) var(--edge) 0;background:radial-gradient(ellipse at 50% 47%,#122b3b,transparent 71%);outline:none}\n.motif{justify-content:center;gap:12px;color:var(--gold);margin-bottom:20px}\n.motif b{width:clamp(56px,8vw,140px);height:1px;background:linear-gradient(90deg,transparent,#b8965a)}\n.motif b:last-child{transform:rotate(180deg)}\n.motif svg:nth-of-type(odd){width:8px}\nh2{font:500 clamp(43px,5.1vw,99px)/1.04 DomGarriManor,serif;text-align:center;letter-spacing:-.025em;text-wrap:balance}\n.collection{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2.1vw,44px);max-width:1750px;margin:clamp(44px,5vw,97px) auto 0}\n.program{align-self:start;display:flex;flex-direction:column;align-items:center;position:relative;transition:transform .65s var(--ease);width:100%;isolation:isolate}\n.door-0{--place:0 0}.door-1{--place:100% 0}.door-2{--place:0 100%}.door-3{--place:100% 100%}\n.portal{display:block;width:100%;aspect-ratio:1/1.26;position:relative;border-radius:48% 48% 4px 4px/39% 39% 4px 4px;overflow:hidden;background:#102537}\n.picture,.arch,.portal:after{position:absolute;inset:0}\n.picture{background-image:url(\"https://andrrreyiv.github.io/portfolio-andrey/dom-garri/assets/stories.webp\");background-size:202% 202%;background-position:var(--place);aspect-ratio:1;height:100%;left:50%;transform:translateX(-50%);transition:transform 1.15s var(--ease),filter .65s}\n.portal:after{content:\"\";background:linear-gradient(transparent 53%,rgba(4,14,25,.35) 70%,var(--night) 100%)}\n.arch{z-index:1;inset:7px;border-radius:inherit;border:1px solid #ffdc97b0;mask-image:linear-gradient(black 42%,transparent 93%)}\n.portal:before{content:\"\";inset:0;position:absolute;border-radius:inherit;border:1px solid #d6ae6e;mask-image:linear-gradient(black 42%,transparent 93%);z-index:1}\n.crest{position:absolute;z-index:2;bottom:8%;display:grid;place-items:center;left:50%;width:44px;height:44px;color:#ffe1a3;background:#06131ff2;transform:translateX(-50%) rotate(45deg);border:1px solid #d0a25d}\n.crest svg{transform:rotate(-45deg);stroke-width:1.35}\n.caption{display:flex;align-items:center;position:relative;flex-direction:column;gap:8px;line-height:1.3;font-size:clamp(14px,1.05vw,19px);color:#bfced7}\n.caption strong{font:600 clamp(26px,2.46vw,51px)/1.15 DomGarriManor,serif;letter-spacing:-.025em;color:var(--paper)}\n.more{gap:16px;margin-top:12px;color:var(--gold);font-size:clamp(15px,1.15vw,20px)}\n.more svg{transition:transform .5s var(--ease)}\n@media(hover:hover){\n .program:hover{transform:translateY(-8px)}\n .program:hover .picture{transform:translateX(-50%) scale(1.075);filter:brightness(1.16)}\n}\n.end{justify-content:space-between;gap:15px;max-width:1750px;border-top:1px solid #dbcc9a36;padding:23px 0 32px;margin:clamp(60px,6vw,112px) auto 0;color:#acbdc8;font-size:13px}\n.end a{min-height:44px;gap:10px}\n.end .icon{width:16px;transform:rotate(-45deg)}\n.end a:last-child .icon{transform:rotate(-90deg)}\ndialog{background:transparent;padding:0;max-width:none;max-height:none;overflow:visible;width:min(528px,93vw);border:none;color:var(--paper);margin:auto}\ndialog::backdrop{background:#000911cb;backdrop-filter:blur(7px)}\n.sheet{position:relative;max-height:90svh;overflow:auto;overscroll-behavior:contain;background:#0b1c2a;border:1px solid #dbb977bb;outline:1px solid #ddbd784a;outline-offset:-7px;scrollbar-width:thin}\n#body{padding:61px clamp(27px,4vw,47px) 46px;line-height:1.65;text-align:center;text-wrap:pretty}\n#body h2{font-size:clamp(35px,4.2vw,51px);font-weight:600;margin-bottom:19px}\n#body p+p{margin-top:14px}\n#body h2+strong{display:block;color:var(--gold);margin:-7px auto 18px;font-size:16px}\n#body .art{position:relative;overflow:hidden;margin:-61px clamp(-47px,-4vw,-27px) 4px;height:clamp(135px,26svh,240px);mask-image:linear-gradient(#000 60%,transparent)}\n#body .art .picture{height:auto;width:100%;top:47%;transform:translate(-50%,-50%)}\n#body .out{display:block;font-size:13px;color:#bccee1;margin:20px 0 0}\n.cardlink{margin:28px auto 0;display:flex;padding:17px 30px;font-size:15px;max-width:100%;gap:13px}\n.close{z-index:2;display:grid;place-items:center;width:44px;height:44px;position:absolute;top:14px;right:14px;border:1px solid #d4b37a88;border-radius:50%;background:#02101edb;color:#ffdfa8}\n.close:hover{background:#244159}\n#body .sheet-mark{width:54px;margin:-20px auto 18px}\n#body .options{display:grid;margin-top:26px;gap:2px}\n#body .options>*{display:flex;align-items:center;text-align:left;justify-content:space-between;gap:14px;min-height:50px;border-bottom:1px solid #ffebb22e;font-weight:600;padding:12px 0}\n#body .options .icon{color:var(--gold)}\n#body .options>*:hover{color:var(--gold)}\n#body .options small{font-weight:500;display:block;font-size:13px}\n#dialog[data-page=\"letter\"] .sheet{background:radial-gradient(ellipse at center,#fff6db,#efddbb 76%,#cea162);color:#301c0e;border:2px solid #95662d;outline:3px double #95662d;outline-offset:-12px}\n#dialog[data-page=\"letter\"] .close{background:transparent;color:inherit;border:0}\n#dialog[data-page=\"letter\"] .sheet-mark{filter:brightness(.38)}\n#dialog[data-page=\"letter\"] h2{font:400 clamp(35px,3.8vw,50px)/1 DomGarriInk,cursive;color:#732617}\n#dialog[data-page=\"letter\"] p{font:600 clamp(20px,1.8vw,24px)/1.21 DomGarriManor,serif}\n#dialog[data-page=\"letter\"] .cardlink{color:#fff3ce;background:#6c201b}\n#dialog[data-page=\"letter\"] .cardlink:before{background:#d19554}\n#dialog[data-page=\"letter\"] .cardlink:after{background:#6c201b}\n#status:not(:empty){position:fixed;bottom:7%;left:50%;transform:translateX(-50%);color:var(--warm);background:#071c2a;padding:14px 18px;z-index:10}\n@media(min-aspect-ratio:19/10) and (min-width:1100px){\n #castle{width:auto;left:auto;right:0;height:96%;top:6%;mask-image:linear-gradient(90deg,transparent,#000 22%),linear-gradient(180deg,transparent,#000 7%);mask-composite:intersect}\n .cover{left:8%}.cover p{font-size:min(3.55svh,33px)}\n}\n@media(max-width:1020px){\n .mast nav{gap:12px}.mast nav .icon{width:6px}\n .cover{left:3%;width:47%}.collection{grid-template-columns:repeat(2,minmax(0,1fr));gap:46px 32px;max-width:775px}\n .caption strong{font-size:34px}.mast{height:88px}.outline{padding:12px 17px}\n .programs{padding-top:48px}#letter{top:78%;left:68%}\n .script{top:110%;left:21%}.script svg{top:-58%;left:-24%}\n}\n@media(max-width:880px){\n .mast nav{display:none}.hamburger{display:grid;place-items:center;min-height:44px;width:44px;margin-right:-7px}.tools{gap:18px}\n #castle{height:89%;width:100%;top:9%;object-position:58% top}\n .shade{background:linear-gradient(0deg,#040e19,transparent 28%),linear-gradient(90deg,#010c1999,transparent 70%)}\n .bar{bottom:22px}.street{display:none}.metro{display:inline}\n}\n@media(max-width:680px),(max-aspect-ratio:4/5){\n .hero{min-height:675px}\n .mast{height:75px}.brand{gap:7px;font-size:17px}.brand img{width:37px}.tools{gap:10px}\n .outline{gap:8px;font-size:13px;padding:12px 16px}.outline .icon{width:18px;height:19px}\n #castle{inset:6.5% 0 auto;width:100%;height:55%;object-position:89% 0;mask-image:linear-gradient(transparent,#000 11%,#000 67%,transparent 100%)}\n .shade{background:linear-gradient(0deg,#040e19 0%,#051626 28%,transparent 55%,transparent 78%,#010b17bb)}\n .cover{width:100%;max-width:none;left:0;top:auto;bottom:12%;transform:none}\n .cover h1{width:min(82vw,41svh)}\n .cover p{font-size:clamp(20px,2.85svh,29px);line-height:1.15;margin:1.5svh auto 2.5svh}\n .cover .gold{padding:16px 27px;gap:17px;font-size:15px}\n #letter{left:21%;top:33%;width:clamp(88px,24vw,140px)}\n .script{font-size:clamp(18px,4vw,23px);left:9%;top:108%}\n .script svg{display:none}\n .bar{font-size:12px;bottom:15px}.switches{gap:9px}.word{display:none}.address{gap:6px}.address .icon{width:16px}\n .wave{gap:2px}#sound{min-width:44px;justify-content:center}\n .down{width:36px;height:40px}\n .collection{gap:33px 16px}.caption{font-size:14px;gap:4px}.caption strong{font-size:clamp(22px,4.8vw,31px)}\n .crest{width:32px;height:32px;bottom:12%}.crest .icon{width:19px}\n .more{font-size:14px;gap:9px;margin-top:6px}.more .icon{width:18px}\n .programs{padding-inline:4.7vw;padding-top:34px}.motif{margin-bottom:13px}.collection{margin-top:32px}\n .end{font-size:12px;text-align:left;padding-block:12px;margin-top:48px}.end a:first-child{max-width:180px}.end a:last-child{white-space:nowrap}\n .end .icon{flex-shrink:0}\n}\n@media(max-width:535px){\n .programs h2{font-size:clamp(36px,10.4vw,52px);max-width:9em;margin:auto}\n .caption>span:nth-child(2){font-size:13px;max-width:13ch;min-height:2.6em;text-wrap:balance}\n .portal{aspect-ratio:1/1.4}.picture{background-size:202% 202%}.arch{inset:5px}\n #body{font-size:15px}.cardlink{font-size:14px;padding:15px 20px}\n}\n@media(max-width:375px){\n .dg-page{--edge:15px}.brand{font-size:15px}.brand img{width:31px}.outline{font-size:12px;padding:12px}\n .mast{height:64px}.switches{gap:0}.address{font-size:11px}.cover h1{width:min(81vw,270px)}\n .caption strong{font-size:clamp(19px,5.7vw,22px)}.more{font-size:13px}.collection{gap:32px 10px}\n .cover p{font-size:19px;margin:12px 0 18px}.hero{min-height:630px}\n}\n@media(max-height:650px) and (min-width:681px){.hero{min-height:545px}.cover h1{width:min(100%,395px)}.mast{height:76px}.bar{bottom:12px}.cover p{margin:9px 0 17px}.gold{padding:15px 32px}}\n@media(prefers-reduced-motion:reduce){.dg-page{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}\n.dg-page.still{scroll-behavior:auto}\n.still *,.still *::before,.still *::after{animation-play-state:paused!important;transition:none!important}\n.still .glint,.still .envelope i{display:none}\n\n#home,#halls,#visit,#answers,#where{outline:none}\nh2,#heading{color:#fff3dc}\n.end{color:#d2dde6}\n.gold:focus-visible,.cardlink:focus-visible,#dialog[data-page=letter] .close:focus-visible{outline-color:#341f0c}\n#dialog[data-page=letter] .cardlink:focus-visible{outline-color:#fff}\n.mast nav{white-space:nowrap;gap:clamp(12px,1.35vw,29px)}\n.chapter,.programs,footer{background-color:var(--night)}\n.chapter{position:relative;isolation:isolate;overflow:hidden}\n.chapter h2{font-weight:550}\n.halls{margin-top:clamp(100px,10.5vw,214px);text-align:center}\n.house-tabs,.controls,.hall-links,.hall-links a,.types,.dates,.times,.step,.step>div,.stub,.foot-top,.foot-top div a,.preferences label span,.controls button,#visit-cta{display:flex;align-items:center}\n.house-tabs{gap:clamp(20px,4vw,82px);justify-content:center;margin:32px auto}\n.house-tabs button{font:600 clamp(21px,1.8vw,33px)/1.15 DomGarriManor,serif;position:relative;color:#c7cbd0;padding:13px 0;transition:color .25s}\n.house-tabs i{display:inline-block;width:10px;height:10px;background:var(--flag);transform:rotate(45deg);margin-right:15px;outline:1px solid #e6c27a70;outline-offset:3px}\n.house-tabs [data-hall=\"0\"]{--flag:#cb393c}\n.house-tabs [data-hall=\"1\"]{--flag:#26a786}\n.house-tabs [data-hall=\"2\"]{--flag:#478adf}\n.house-tabs [data-hall=\"3\"]{--flag:#fdbe3b}\n.house-tabs button:is([aria-pressed=true],:hover){color:var(--warm)}\n.house-tabs [aria-pressed=true] i{outline-color:var(--gold)}\n.house-tabs [aria-pressed=true]:after{content:\"\";position:absolute;inset:auto 0 0;height:1px;background:var(--gold)}\n.theatre{position:relative;height:clamp(480px,48vw,79svh);max-height:900px;isolation:isolate;overflow:hidden;touch-action:pan-y pinch-zoom}\n.rooms,.room,.lit,.embers,.theatre:after,.door-scene,.door-scene:after{position:absolute;inset:0;pointer-events:none}\n.rooms{z-index:-3}\n.room{overflow:hidden;opacity:0}\n.room.active,.theatre[data-room=\"0\"] .room0{opacity:1}\n.room i{position:absolute;top:50%;left:50%;width:100%;height:auto;min-width:854px;aspect-ratio:16/9;transform:translate(-50%,-50%);background:url(\"https://andrrreyiv.github.io/portfolio-andrey/dom-garri/assets/halls.webp\") 0 0/201% 201%}\n.room1 i{background-position:100% 0}\n.room2 i{background-position:0 100%}\n.room3 i{background-position:100% 100%}\n.theatre:after{content:\"\";z-index:-1;background:linear-gradient(180deg,var(--night) 0,transparent 16%,transparent 42%,#04101b99 74%,var(--night) 100%),linear-gradient(60deg,#040e19b8 0%,transparent 48%)}\n.lit{background:radial-gradient(ellipse at 18% 55%,#fc8c352e,transparent 28%);mix-blend-mode:screen;animation:flicker 2.4s ease-in-out infinite alternate}\n[data-room=\"1\"] .lit{background:radial-gradient(ellipse at 64% 38%,#46ffcb47,transparent 42%)}\n[data-room=\"2\"] .lit{background:radial-gradient(ellipse at 65% 40%,#ffc5685c,transparent 17%)}\n[data-room=\"3\"] .lit{background:radial-gradient(ellipse at 29% 42%,#fff5b447,transparent 29%)}\n@keyframes flicker{0%,32%,80%{opacity:.42}22%,60%,100%{opacity:.92}}\n.embers{overflow:hidden}\n.embers i{position:absolute;left:var(--x);bottom:0;background:#ffdd85;width:var(--size);height:var(--size);border-radius:50%;box-shadow:0 0 8px 2px #ffc14c8c;animation:rise var(--time) var(--delay) linear infinite;opacity:0}\n@keyframes rise{0%{transform:translate(0,0)}10%,40%{opacity:.8}30%,70%{opacity:.31}50%{transform:translate(var(--drift),-23vh)}100%{transform:translate(10px,-52vh);opacity:0}}\n.scene-text{position:absolute;left:calc(var(--edge)*1.32);bottom:10%;max-width:510px;text-align:left;text-shadow:0 1px 15px #03101a}\n.scene-text h3{margin:0 0 16px;font:600 clamp(59px,6.6vw,120px)/.95 DomGarriManor,serif}\n.scene-text p,.directions p{font-size:clamp(16px,1.23vw,22px);max-width:26em;line-height:1.55;text-wrap:pretty}\n.controls{position:absolute;bottom:10%;right:calc(var(--edge)*1.32);gap:22px}\n.controls button{justify-content:center;border:1px solid var(--gold);color:var(--warm);width:56px;height:56px;border-radius:50%;background:#08142091;transition:background .3s}\n.controls button:hover{background:#885425}\n#prev svg{transform:rotate(180deg)}\n#counter{font:600 22px/1 DomGarriManor,serif}\n.hall-links{justify-content:space-between;margin:0 calc(var(--edge)*1.32);font-size:13px;gap:12px;color:#b1c2ce}\n.hall-links a{gap:10px;min-height:44px;color:var(--warm)}\n.hall-links .icon,.foot-top .icon{width:17px;transform:rotate(-45deg)}\n.visit{padding:clamp(86px,9vw,162px) var(--edge) 60px;text-align:center;background:radial-gradient(ellipse at 50% 58%,#183140,transparent 68%)}\n.visit>p{margin-top:17px;color:#d4dee8;font-size:clamp(16px,1.27vw,22px)}\n.ticket-sheet{display:grid;grid-template-columns:1.45fr 1fr;max-width:1090px;margin:48px auto 0;color:#321b11;text-align:left;filter:drop-shadow(0 18px 26px #0005)}\n.preferences,.stub{background-color:#f6dfb4;background-image:repeating-linear-gradient(45deg,#93673209,#93673209 1px,transparent 1px,transparent 4px),linear-gradient(103deg,#c2945a73,#fff3d4a3 32%,#f7eac466 73%,#d1a96a7d);outline:3px double #936334;outline-offset:-12px;padding:48px 50px;mask:radial-gradient(circle at 0 0,transparent 15px,#000 16px) top left,radial-gradient(circle at 100% 0,transparent 15px,#000 16px) top right,radial-gradient(circle at 0 100%,transparent 15px,#000 16px) bottom left,radial-gradient(circle at 100% 100%,transparent 15px,#000 16px) bottom right;mask-size:51% 51%;mask-repeat:no-repeat}\n.preferences{display:grid;gap:24px}\n.preferences fieldset{margin:0;padding:0;border:0;min-width:0}\n.preferences legend,.step>span{font:700 25px/1.1 DomGarriManor,serif;letter-spacing:-.02em;padding:0}\n.preferences legend{margin-bottom:12px}\n.preferences label{position:relative;flex:1}\n.preferences label span{cursor:pointer;min-height:46px;justify-content:center;text-align:center;border:1px solid #89653eaa;font-weight:700;font-size:15px;padding:6px;transition:background .3s,color .3s}\n.preferences input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;margin:0}\n.preferences input:checked+span,#visit-cta{background:#692419;color:#fff4d8;border-color:#692419}\n.preferences input:focus-visible+span,.ticket-sheet :is(button,a):focus-visible{outline:2px solid #301505;outline-offset:2px}\n.types,.dates{gap:8px}.types label:last-child{flex:1.4}\n.step{justify-content:space-between;gap:10px}\n.step>div{gap:8px}\n.step button{width:44px;height:44px;border-radius:50%;border:1px solid #805333;font-size:24px}\n.step button:disabled{opacity:.44;cursor:default}\n.step button:not(:disabled):hover{background:#daa66570}\n#count{min-width:2ch;text-align:center;font-size:18px;font-weight:700}\n.ticket-sheet small{font-size:13px;line-height:1.46;color:#5a3620}\n.stub{border-left:2px dashed #996a40;flex-direction:column;justify-content:center;gap:17px;text-align:center;position:relative}\n.stub img{filter:brightness(.34)}\n.stub h3{font:700 34px/1.1 DomGarriManor,serif;margin:0 0 8px}\n.calculation>span{font-size:15px}\n.sum{margin-top:14px;font:700 49px/1 DomGarriManor,serif;font-variant-numeric:lining-nums;color:#732617}\n#visit-cta{padding:15px 26px;gap:18px;font-size:16px;font-weight:700}\n#visit-cta:hover{background:#8c3224}\n.answers{display:grid;grid-template-columns:.94fr 1fr;align-items:center;gap:7%;padding:clamp(74px,7vw,154px) 8% clamp(90px,9vw,170px);max-width:1740px;margin:auto}\n.volume{position:relative;isolation:isolate}\n.volume img{position:relative;animation:floatBook 8s ease-in-out infinite}\n.volume .embers{inset:-28% 5% 29%}\n@keyframes floatBook{0%,100%{transform:translateY(0)}50%{transform:translateY(-13px)}}\n.rings{position:absolute;inset:-4%;border:1px solid #ecc36950;border-radius:50%;background:radial-gradient(ellipse,#86502e4d,transparent 69%);animation:orbit 76s linear infinite}\n.rings:before,.rings:after{content:\"\";position:absolute;inset:4%;border-radius:50%;border:1px dashed #ecc36970}\n.rings:after{inset:-1.3% 48% auto;background:var(--gold);border:0;aspect-ratio:1;clip-path:polygon(50% 0,60% 41%,100% 50%,60% 59%,50% 100%,40% 59%,0 50%,40% 41%)}\n@keyframes orbit{to{transform:rotate(1turn)}}\n.questions h2,.directions h2{text-align:left;margin-bottom:32px}\ndetails{border-bottom:1px solid #e9c17745}\nsummary{display:flex;gap:16px;justify-content:space-between;align-items:center;font:600 clamp(22px,1.8vw,34px)/1.15 DomGarriManor,serif;list-style:none;padding-block:21px;cursor:pointer}\nsummary::-webkit-details-marker{display:none}\nsummary:focus-visible{outline:2px solid var(--gold);outline-offset:2px}\nsummary i{width:20px;height:20px;position:relative;flex-shrink:0;transition:transform .35s var(--ease)}\nsummary i:before,summary i:after{content:\"\";position:absolute;left:0;top:9px;width:100%;height:1.5px;background:var(--gold)}\nsummary i:after{transform:rotate(90deg)}\ndetails[open] i{transform:rotate(45deg)}\ndetails[open] summary,summary:hover{color:var(--gold)}\ndetails p{line-height:1.65;color:#d5e0e9;padding:0 24px 24px 0}\n.arrival{display:flex;align-items:center;min-height:max(660px,52vw);padding:100px 8%}\n.door-scene{background:url(\"https://andrrreyiv.github.io/portfolio-andrey/dom-garri/assets/door.webp\") 68% 50%/cover;z-index:-1;mask-image:linear-gradient(transparent,black 15%,black 85%,transparent)}\n.door-scene:after{content:\"\";background:linear-gradient(90deg,#010911b0,transparent 70%)}\n.door-scene i{position:absolute;inset:0;background:radial-gradient(circle at 77% 60%,#ffb12741,transparent 16%);mix-blend-mode:screen;animation:flicker 3.8s linear infinite}\n.door-scene .embers{left:54%;right:8%}\n.directions p{margin:15px 0}\n.directions p:first-of-type{font:600 clamp(24px,2.1vw,39px)/1.1 DomGarriManor,serif;color:var(--warm)}\n.times{gap:32px;color:#c8d6dd;font-size:14px;margin:28px 0 35px}\n.times b{display:block;color:#ffdea2;font-size:18px;margin-top:3px}\n.directions .gold{gap:12px}\nfooter{padding:72px var(--edge) 0}\n.foot-top{align-items:flex-start;justify-content:space-between;gap:24px;max-width:1750px;margin:auto}\n.foot-top div a{gap:9px;min-height:41px;font-size:15px;color:#d7e2e8}\n.foot-top div a:hover,.hall-links a:hover{color:var(--gold);text-decoration:underline}\n.foot-top div .phone{font:600 26px/1.15 DomGarriManor,serif;color:var(--warm);font-variant-numeric:lining-nums}\n.legal{margin-top:32px;display:flex;flex-wrap:wrap;gap:7px 30px;color:#cfdae1;font-size:13px}\n.legal a{padding:10px 0;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#edc58075}\n.legal a:hover{color:var(--gold)}\nfooter .end{margin-top:16px}\n@media(max-width:1050px){\n .mast nav{gap:10px}\n .preferences,.stub{padding:38px 29px}.preferences label span{font-size:14px}\n .theatre{height:56vw}\n .scene-text{max-width:53%}.scene-text h3{font-size:50px}\n .foot-top{display:grid;grid-template-columns:1fr 1fr;gap:32px}\n .foot-top>div:last-child{grid-row:1;grid-column:2}\n .arrival{padding:90px var(--edge)}.directions{max-width:55%}\n}\n@media(max-width:825px){\n .mast nav{display:none}.answers{gap:6%;padding-inline:6%;grid-template-columns:.72fr 1fr}\n .ticket-sheet{grid-template-columns:1fr;max-width:565px}\n .stub{border-left:0;border-top:2px dashed #936334;padding:30px}\n .stub img{display:none}.sum{font-size:40px}\n .theatre{height:510px}.room i{min-width:914px}\n .house-tabs{gap:18px}.house-tabs button{font-size:20px}\n .hall-links{margin:5px var(--edge);text-align:left}\n .controls{right:5%;gap:13px}.scene-text{left:5%}\n .directions{max-width:62%}.arrival{background:#040e19}.door-scene:after{background:linear-gradient(90deg,#020b17ee,#020b1796 54%,transparent 75%)}\n}\n@media(max-width:680px){\n .chapter h2{font-size:clamp(36px,10.4vw,52px);padding-inline:8px}\n .house-tabs{display:grid;grid-template-columns:auto auto;gap:6px 26px;margin:23px auto 8px;width:fit-content}\n .house-tabs button{text-align:left;min-height:47px;font-size:20px}\n .house-tabs i{width:8px;height:8px;margin-right:12px}\n .halls h2{max-width:9em;margin:auto}\n .theatre{height:clamp(400px,61svh,575px)}\n .room i{height:100%;width:auto;min-width:0}\n .controls{left:0;right:0;bottom:4%;justify-content:center;gap:25px}\n .controls button{width:46px;height:46px}\n .theatre:after{background:linear-gradient(180deg,var(--night),transparent 14%,transparent 29%,#040e19ba 58%,var(--night) 98%)}\n .scene-text{left:5%;right:5%;bottom:22%;text-align:center;max-width:none}\n .scene-text h3{font-size:clamp(41px,10.7vw,58px);margin-bottom:11px}\n .scene-text p{font-size:15px;margin:auto}\n .hall-links{flex-direction:column;gap:0;line-height:1.4;font-size:12px;text-align:center}\n .visit{padding:70px 4% 12px}.visit h2{max-width:9em;margin:auto}\n .visit>p{max-width:23em;text-wrap:balance;margin:14px auto 0}\n .ticket-sheet{margin-top:27px}.preferences{padding:32px 23px;gap:20px}\n .preferences legend,.step>span{font-size:21px}.types{gap:4px}.types label:last-child{flex:1.62}\n .types label span{font-size:clamp(12px,3.2vw,15px);padding:5px 1px}\n .step>div{gap:3px}.step button{font-size:22px}\n .ticket-sheet small{font-size:12px}.stub{gap:12px}.stub h3{font-size:31px}\n .answers{display:flex;flex-direction:column;align-items:stretch;gap:40px;padding-top:74px;padding-bottom:42px}\n .questions h2{text-align:center;margin-bottom:14px}\n .volume{margin:auto;width:min(64%,295px)}summary{font-size:22px;padding-block:18px}\n details p{font-size:15px;padding-right:4px}\n .arrival{display:block;padding:clamp(275px,78vw,440px) 6% 38px;min-height:0}\n .door-scene{bottom:auto;height:clamp(340px,93vw,530px);background-position:89% 55%;mask-image:linear-gradient(transparent,#000 16%,#000 60%,transparent)}\n .door-scene:after{display:none}\n .directions{text-align:center;max-width:none}.directions h2{text-align:center;margin-bottom:23px}\n .directions p{font-size:15px;max-width:27em;margin:15px auto;text-wrap:balance}\n .directions p:first-of-type{font-size:22px}.times{justify-content:center;margin:23px auto}.directions .gold{margin:auto}\n footer{padding-top:42px}.foot-top{gap:19px 13px}.foot-top div a{font-size:clamp(12px,3.25vw,16px);min-height:44px}\n .foot-top div .phone{font-size:clamp(16px,4.7vw,24px);white-space:nowrap}\n .foot-top .brand{align-self:center}\n footer .end{margin-top:19px}.end{font-size:12px}\n}\n@media(max-width:365px){.preferences{padding-inline:19px}.types label span{font-size:11.5px}.step>span{font-size:19px}.house-tabs{gap:4px 17px}}\n@media(prefers-reduced-motion:reduce){.embers i{display:none}}\n.still .embers i{display:none}\n\n/* Prologue: fog parts around the lettering; navigation is available throughout. */\n.mist{position:absolute;inset:0;pointer-events:none;overflow:hidden}\n.mist:before,.mist:after{content:\"\";position:absolute;inset:-25%;opacity:0;background:radial-gradient(ellipse at 32% 51%,#3b5c72e6,transparent 36%),radial-gradient(ellipse at 59% 21%,#344557,transparent 32%),radial-gradient(ellipse at 70% 59%,#62808f99,transparent 23%),radial-gradient(ellipse at 40% 74%,#0d2941,transparent 52%),#061322be}\n@media(prefers-reduced-motion:no-preference){\n .dg-page:not(.still) .mist:before{animation:clearing 2.45s cubic-bezier(.36,0,.25,1) both}\n .dg-page:not(.still) .mist:after{animation:clearing 2.15s cubic-bezier(.36,0,.25,1) both;--to:38%;--up:-17%}\n}\n@keyframes clearing{0%{opacity:.91;transform:scale(.91)}100%{opacity:0;transform:translate(var(--to,-33%),var(--up,21%)) scale(1.34)}}\n.passage:not([hidden]){position:fixed;top:0;inset-inline:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:8px var(--edge);background:linear-gradient(100deg,#030d17,#0b1925,#050d18);border-bottom:1px solid #dcb27170;color:var(--paper);animation:enter-bar .42s var(--ease)}\n.passage[hidden]{display:none}\n.passage [data-call=menu]{display:flex;align-items:center;gap:12px;padding:12px 0;font:600 23px/1 DomGarriManor,serif}\n.passage [data-call=menu]:hover{color:var(--gold)}\n.passage a{position:absolute;left:50%;transform:translateX(-50%);padding:4px 10px}\n.passage img{height:41px;width:auto}\n.passage .outline{padding:10px 24px;color:#fff4d5}\n.passage .outline:before{background:linear-gradient(135deg,#73271e,#912c23,#5c1516)}\n.passage .outline:hover:before{background:#a33c23}\n.passage .outline:focus-visible{background:white}\n@keyframes enter-bar{from{transform:translateY(-100%)}to{transform:none}}\n#programs,.chapter{scroll-margin-top:74px}\n.dg-page{scroll-padding-bottom:12px}\n.turn,.faces{display:block;width:100%;position:relative}\n.turn{perspective:1300px}\n.faces{transform-style:preserve-3d;transition:transform .91s cubic-bezier(.18,.61,.23,1)}\n.portal,.reverse{backface-visibility:hidden;-webkit-backface-visibility:hidden}\n.reverse{position:absolute;inset:0;transform:rotateY(-180deg);display:flex;flex-direction:column;justify-content:center;align-items:center;border-radius:48% 48% 4px 4px/39% 39% 4px 4px;gap:clamp(15px,1.4vw,27px);padding:13% 10% 5%;font:600 clamp(20px,1.67vw,32px)/1.17 DomGarriManor,serif;text-align:center;text-wrap:balance;color:#fff2cf;background:radial-gradient(ellipse at 44% 15%,#943b2b,#451619 78%,#2c1213);border:1px solid #d9b677}\n.reverse:before{content:\"\";position:absolute;inset:7px;border-radius:inherit;border:1px solid #c6945980}\n.reverse .icon{color:var(--gold);width:clamp(23px,2.1vw,39px);height:clamp(23px,2.1vw,39px)}\n@media(min-width:1021px) and (max-width:1220px){.reverse{font-size:18px;gap:12px;padding:14% 9% 5%}}\n@media(min-width:1021px){\n .theatre{height:clamp(446px,min(48vw,100svh - 312px),875px)}\n .scene-text h3{font-size:clamp(56px, min(6.6vw,10svh),110px)}\n .house-tabs{margin:26px auto}\n}\n@media(min-width:721px) and (max-width:1020px){.reverse{padding-inline:13%;font-size:24px}}\n@media(max-width:680px){#visit[data-dg-target]{scroll-margin-top:44px}}\n\n.reverse b{font:700 clamp(13px,1vw,17px)/1.3 DomGarriManrope,sans-serif;color:#ffe1a0;border-bottom:1px solid #d2a35a;padding-bottom:4px}\n@media(hover:hover) and (pointer:fine) and (min-width:720px) and (prefers-reduced-motion:no-preference){\n .dg-page:not(.still) .program:hover .faces{transition-delay:.19s;transform:rotateY(180deg)}\n}\n.flight{position:relative;height:clamp(134px,12vw,200px);pointer-events:none;overflow:hidden;margin:12px 0 0}\n.route{position:absolute;inset:0;mask-image:linear-gradient(90deg,transparent 0%,black 22%,black 77%,transparent)}\n.dotted{stroke:#d9b472;opacity:.63}\n.trace{stroke:#ffe5a0;stroke-dasharray:.052 1;filter:drop-shadow(0 1px 5px #ffd070)}\n.flying{width:clamp(100px,9vw,162px);position:absolute;left:0;top:0;filter:drop-shadow(0 8px 11px #d9943038)}\n.flying svg{display:block;width:100%;height:auto;transform-origin:50% 46%;animation:tilt-key 3.3s ease-in-out infinite alternate}\n.flutter{animation:beat .39s ease-in-out infinite alternate;transform-origin:0 -4px}\n@keyframes beat{0%{transform:scaleY(.21)}100%{transform:scaleY(1.03)}}\n@keyframes tilt-key{from{transform:translateY(3%) rotate(-12deg)}to{transform:translateY(-5%) rotate(9deg)}}\n.halls{margin-top:0}\n.house-tabs [aria-pressed=true] i{outline:2px solid #edc580;outline-offset:3px}\n.directions p{color:#f3eee6;text-shadow:0 2px 6px #020913}\n.room-fire{position:absolute;inset:0;pointer-events:none;width:100%;height:100%;z-index:0}\n.theatre .scene-text,.theatre .controls{z-index:1}\n@media(max-width:720px){\n .passage:not([hidden]){padding:6px 5%}\n .passage [data-call=menu]{font-size:19px;gap:5px}\n .passage .outline{gap:7px;padding:10px 15px;font-size:13px}\n .passage img{height:36px}\n .passage a{left:44%}\n .flight{height:114px;margin-top:8px}\n .flying{width:86px}\n #programs,.chapter{scroll-margin-top:62px}\n}\n@media(max-width:380px){.passage .outline .icon{display:none}.passage .outline{padding:13px 15px}.passage a{left:43%}}\n@media(prefers-reduced-motion:reduce){\n .mist,.trace{display:none}\n .flutter,.flying svg,.passage:not([hidden]){animation:none}\n}\n.still .trace,.still .mist{display:none}\n.still .passage:not([hidden]){animation:none}\n.still .flutter,.still .flying svg{animation:none}\n\n\n/* Additional chapters designed for a full-width HTML block. */\n#occasions,#places,#guests{outline:none}\n.from,.questions details a{color:var(--warm);text-decoration:underline;text-underline-offset:.2em;text-decoration-color:#c08e53bb}\n.from{white-space:nowrap;display:inline-block;position:relative;font-variant-numeric:lining-nums;font-weight:600}\n.from:after{content:\"\";position:absolute;inset:-8px 0}\n.from:hover,.questions details a:hover{color:white;text-decoration-color:var(--warm)}\n.hall-links a{min-height:44px}\n.hall-links a[href=\"#visit\"]{font-weight:700;color:var(--warm);font-size:16px}\n.hall-links a[href=\"#visit\"] .icon{transform:rotate(90deg)}\n.hall-links a[href=\"#visit\"]:hover{color:white}\n.passage [hidden],#adults[hidden]{display:none}\n.passage a.order-now{position:relative;left:auto;transform:none;font-variant-numeric:tabular-nums;font-size:15px;min-height:44px;white-space:nowrap}\n.passage a.order-now:focus-visible{background:var(--warm)}\n.stub{gap:13px}.stub img{width:49px}\n#math{display:block;color:#542919;font-weight:600;margin-top:8px;font-size:15px}\n#visit-info{max-width:31ch}\n#chaperones{min-width:2ch;text-align:center;font-size:18px;font-weight:700}\n#adults small{font:600 13px/1.45 DomGarriManrope,sans-serif;display:block;margin-top:5px}\n.preferences{gap:21px}\n.preferences label span{border-color:#795636}\n.caption small{font-size:clamp(13px,.95vw,17px)}\n@media(min-width:1500px){.scene-text{max-width:min(640px,62vw)}}\n#visit{padding-top:clamp(48px,5vw,86px)}\n#visit .ticket-sheet{margin-top:32px}\n#dialog[data-page=\"menu\"] #body{padding:42px 36px 29px}\n#dialog[data-page=\"menu\"] .options>*{min-height:46px;padding:12px 0}\n#dialog[data-page=\"menu\"] .options{margin-top:14px}\n#dialog[data-page=\"tickets\"] .options{margin-top:10px}\n#dialog[data-page=\"tickets\"] .options>*{padding-block:12px}\n#dialog[data-page=\"tickets\"] #body{padding-block:42px 34px}\n#dialog[data-page=\"tickets\"] .sheet-mark{width:41px;margin-bottom:12px}\n.direct,.gold-link,.direct a,.guest-links{display:flex;align-items:center}\n.gold-link,.direct a{gap:12px;min-height:46px;font-weight:700;font-size:16px;color:var(--warm);text-decoration:underline;text-decoration-color:#a38050;text-underline-offset:6px}\n.gold-link{width:max-content;max-width:100%}\n.gold-link svg,.direct svg{width:18px;transform:rotate(-44deg);transition:transform .32s}\n.gold-link[href^=\"#\"] svg{transform:rotate(90deg)}\n.gold-link:hover,.direct a:hover{color:white;text-decoration-color:currentColor}\n.gold-link:hover svg{transform:translateX(4px)}\n.direct{flex-wrap:wrap;gap:0 25px;margin-top:24px}\n.direct a{font-size:15px}\n.direct a:first-child{font-size:18px;font-variant-numeric:lining-nums}\n.foot-top div a{min-height:44px}\n.guests{padding:24px var(--edge) clamp(55px,7vw,122px);text-align:center}\n.guests h2{font-size:clamp(42px,4.6vw,82px)}\n.guests p,.gazette>p{font-size:clamp(16px,1.17vw,21px);line-height:1.55;color:#d9e3ed;text-wrap:pretty}\n.guests p{max-width:52ch;margin:22px auto 16px;text-wrap:balance}\n.guest-links{justify-content:center;gap:4px 38px;flex-wrap:wrap}\n.feast{position:relative;display:grid;align-items:center;padding:clamp(88px,8vw,164px) 7%;min-height:clamp(660px,48vw,950px);margin-top:44px}\n.banquet,.banquet:after,.lanterns,.banquet img{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}\n.banquet{z-index:-1;mask-image:linear-gradient(transparent,#000 15%,#000 85%,transparent);overflow:hidden}\n.banquet img{object-fit:cover;object-position:61% 57%}\n.banquet:after{content:\"\";background:linear-gradient(90deg,#030d17f2 0%,#030f19ba 31%,#030f1900 64%),linear-gradient(0deg,#020913aa,transparent 28%)}\n.oc-body{width:min(47vw,714px)}\n.oc-body h2,.gazette h2{text-align:left;line-height:.98}\n.oc-tabs{display:grid;grid-template-columns:max-content max-content;gap:0 34px;margin:32px 0 23px;width:fit-content}\n.oc-tabs button,.streets button{display:flex;align-items:center;gap:12px;text-align:left;position:relative;font-weight:600;font-size:clamp(16px,1.17vw,23px);color:#e1e7eb;min-height:48px;padding:12px 0;transition:color .25s}\n.oc-tabs button:before,.streets button:before{content:\"\";display:block;width:9px;height:9px;flex-shrink:0;transform:rotate(45deg);border:1px solid #d5b686}\n.oc-tabs button[aria-pressed=true]:before,.streets button[aria-pressed=true]:before{background:#ffde9e;outline:1px solid #d5b686;outline-offset:3px}\n.oc-tabs button[aria-pressed=true],.streets button[aria-pressed=true],.oc-tabs button:hover,.streets button:hover{color:var(--warm)}\n.event-copy{max-width:39ch;min-height:10em;font-size:clamp(16px,1.22vw,21px);line-height:1.52;color:#fff4e3;text-shadow:0 2px 6px #030d17}\n.event-copy p,.place-info p{text-wrap:pretty}\n.event-copy strong,.place-info strong{display:block;font:600 clamp(26px,2.1vw,39px)/1.08 DomGarriManor,serif;font-variant-numeric:lining-nums;color:var(--warm)}\n.event-copy strong{margin:21px 0 29px}\n#event-go{max-width:100%}\n.lanterns i{position:absolute;width:clamp(10px,1vw,20px);height:clamp(50px,5vw,98px);border-radius:40% 40% 17% 12%/7% 7% 3% 3%;background:linear-gradient(180deg,#fff1bc,#ffc56790 20%,#84350f12 52%,#65250973),linear-gradient(90deg,#85552b,#ffe4b2 32%,#dd9b50 62%,#7e3917);animation:sway var(--period) ease-in-out var(--d) infinite alternate;transform:scale(var(--sz))}\n.lanterns i:after,.lanterns i:before{content:\"\";position:absolute;left:50%}\n.lanterns i:before{width:56%;height:30%;bottom:96%;border-radius:70% 30% 50% 50%/80% 75% 25% 20%;background:radial-gradient(ellipse at 50% 78%,white 8%,#ffe593 38%,#ff962f 72%);transform-origin:center bottom;animation:candle .57s ease-in-out var(--d) infinite alternate}\n.lanterns i:after{width:960%;aspect-ratio:1;transform:translate(-50%,-55%);background:radial-gradient(#ffe49c88,#ff962f35 23%,transparent 67%);mix-blend-mode:screen}\n@keyframes candle{from{transform:translateX(-50%) rotate(-7deg) scaleY(.88)}to{transform:translateX(-50%) rotate(9deg) scaleY(1.09)}}\n@keyframes sway{from{transform:translateY(-13px) rotate(-3deg) scale(var(--sz))}to{transform:translateY(15px) rotate(3deg) scale(var(--sz))}}\n.atlas{display:grid;grid-template-columns:1.14fr 1fr;align-items:center;gap:4%;padding:clamp(50px,6.8vw,140px) 7% 42px 4%;max-width:1990px;margin:auto}\n.town{position:relative;align-self:center;isolation:isolate}\n.town img{width:100%;mask-image:radial-gradient(ellipse 75% 69% at 50% 43%,#000 81%,transparent 97%);mix-blend-mode:lighten}\n.town:after{content:\"\";position:absolute;inset:0;background:linear-gradient(0deg,#040e19,transparent 19%,transparent 92%,#040e19)}\n.magic-ink,.town-light{position:absolute;pointer-events:none;z-index:1}\n.magic-ink{inset:0;width:100%;height:100%;overflow:visible}\n.magic-ink>path{fill:none;stroke:#ffdd9c;stroke-width:1.7;stroke-dasharray:2 8}\n.track path{opacity:0;fill:#fff0a1;stroke:#491b09;stroke-width:1.1;animation:steps-ink 9s linear infinite}\n@keyframes steps-ink{0%,30%,100%{opacity:0}2%,17%{opacity:1}}\n.town-light{left:49%;top:40%;width:17%;aspect-ratio:1;background:radial-gradient(#fffde6 0%,#ffcb5b88 17%,#ffc43235 35%,transparent 67%);translate:-50% -50%;transition:left 1s var(--ease),top 1s var(--ease);animation:beacon 2s ease-in-out infinite alternate}\n@keyframes beacon{to{scale:.68;opacity:.65}}\n.dormant *,.dormant *:before{animation-play-state:paused!important}\n.gazette>p{margin:19px 0 27px;max-width:42ch}\n.streets button{width:100%;border-bottom:1px solid #d6bd853e;padding:16px 3px;gap:15px}\n.streets button span{font:600 clamp(22px,1.92vw,37px)/1.17 DomGarriManor,serif}\n.streets button small{margin-left:auto;font-size:clamp(13px,1vw,18px);font-weight:500;white-space:nowrap;color:#c1ced7}\n.place-info{margin-top:29px;min-height:7em}\n.place-info p{max-width:42ch;line-height:1.55;margin-top:11px;color:#e3e7ea}\n.still .track,.still .lanterns i:before{animation:none}\n.still .lanterns i:before{transform:translateX(-50%)}\n@media(min-width:881px) and (max-width:1150px){\n .mast nav{gap:10px;font-size:13px}\n .mast nav .icon{width:6px}\n .mast nav button:first-child,.mast nav svg:first-of-type{display:none}\n}\n@media(max-width:1050px){\n .atlas{padding:65px 6% 40px 2%;gap:3%;grid-template-columns:.94fr 1fr}\n .oc-body{width:51vw}.banquet img{object-position:58% 50%}\n .preferences{padding-inline:29px}\n .streets button{gap:10px}\n .streets button span{font-size:22px}\n .streets button small{font-size:13px}\n .direct{display:grid;gap:0}\n}\n@media(max-width:825px){\n .atlas{display:flex;flex-direction:column;align-items:stretch;padding-inline:7%}\n .town{width:min(89%,460px);margin:0 auto -4%}\n .gazette h2{text-align:center}.gazette>p{text-align:center;max-width:40ch;margin-inline:auto}\n .gazette{position:relative;z-index:2;max-width:540px;width:100%;margin:auto}\n .feast{display:flex;flex-direction:column;padding:0 6%;min-height:auto;margin-top:56px}\n .banquet{position:relative;width:114%;height:clamp(278px,64vw,506px);mask-image:linear-gradient(transparent,#000 14%,#000 69%,transparent)}\n .banquet img{object-position:95% 50%}.banquet:after{display:none}\n .oc-body{width:100%;max-width:485px;margin-top:-32px}\n .oc-body h2,.event-copy{text-align:center}.oc-body h2 br{display:none}.oc-body h2 br:after{content:\" \"}\n .oc-body h2{line-height:1.07}.oc-tabs{margin:20px auto 18px}\n .event-copy{min-height:0;margin-inline:auto;max-width:41ch;text-wrap:balance}\n .event-copy strong{margin:16px 0 24px}\n #event-go{margin:auto}\n #visit{padding:33px 4% 5px}\n #visit>.motif,#visit>p{display:none}\n #visit .ticket-sheet{margin-top:23px}\n .preferences{padding:27px 25px;gap:15px}\n .preferences legend{margin-bottom:8px}\n .stub{gap:8px;padding:22px 24px 23px}\n .stub .calculation{width:100%;display:grid;grid-template-columns:minmax(0,1fr) max-content;align-items:center;column-gap:4px;row-gap:2px;text-align:left}\n .stub h3{margin:0;font-size:24px}\n .stub #duration{font-size:13px;grid-column:1}\n .stub .sum{grid-column:2;grid-row:1/3;font-size:clamp(28px,8.5vw,38px);margin:0}\n #math{grid-column:1/3;font-size:13px;margin:3px 0}\n #visit-cta{width:100%;padding:12px 16px;justify-content:center}\n #visit-info{max-width:46ch}\n .guests{padding-top:36px}\n}\n@media(max-width:680px){\n .oc-tabs{column-gap:22px}\n .oc-tabs button{font-size:15px;gap:10px}\n #adults small{font-size:12px}\n .step>span{font-size:20px}\n .step>div{flex-shrink:0}\n .preferences{gap:12px;padding:25px 22px}\n #visit h2{max-width:none;font-size:clamp(28px,8.6vw,43px)}\n #visit .ticket-sheet{margin-top:16px}\n .passage a.order-now{font-size:13px;padding:12px 14px}\n .passage:has(.order-now:not([hidden])) a[href=\"#home\"]{left:39%}\n .guest-links{flex-direction:column}\n .guests p{margin-block:15px}\n .hall-links{display:flex;flex-wrap:wrap;justify-content:center;gap:0 20px}\n .hall-links span{width:100%;text-align:center}\n .hall-links a,.hall-links a[href=\"#visit\"]{font-size:13px}\n .direct{justify-items:center;margin-top:12px}\n .town{width:108%;margin:0 -4% -6%}\n .gazette>p{font-size:15px;margin-bottom:14px}\n .streets button{padding:14px 2px;gap:10px}\n .streets button span{font-size:clamp(19px,5.25vw,24px)}\n .streets button small{font-size:12px}\n .place-info{min-height:0;margin-top:23px}\n .place-info strong{font-size:23px}\n .place-info p{margin:9px 0;font-size:15px}\n .foot-top div a{overflow-wrap:anywhere}\n #dialog[data-page=\"tickets\"] #body{padding:36px 23px 27px}\n}\n@media(max-width:380px){\n .oc-tabs button{font-size:14px}.oc-tabs{column-gap:14px}\n .preferences{padding-inline:18px}.step>span{font-size:18px}\n .step>div{gap:0}.step{gap:4px}\n #visit{padding-top:18px}#visit .ticket-sheet{margin-top:11px}\n .preferences{padding-block:18px;gap:8px}.stub{padding-block:16px;gap:6px}\n .stub{padding-inline:19px}.stub h3{font-size:20px}\n .stub .sum{font-size:26px}\n .passage:has(.order-now:not([hidden])) a[href=\"#home\"]{visibility:hidden}\n .places,.gazette{min-width:0}\n .streets button{flex-wrap:wrap;gap:6px 9px}\n .streets button small{white-space:normal}\n .foot-top div .phone{font-size:15px}\n .hall-links{column-gap:8px}\n .hall-links a,.hall-links a[href=\"#visit\"]{font-size:12px;gap:3px}\n}\n@media(max-height:700px){\n #body .art{height:92px}#body h2{margin-bottom:10px;font-size:32px}\n .sheet #body p{font-size:14px;line-height:1.44}\n .sheet #body .out{margin:11px 0 0}.sheet #body{padding-bottom:25px}\n .sheet #body .cardlink{margin-top:16px;padding:13px 15px}\n #dialog[data-page=\"tickets\"] .sheet-mark{display:none}\n #dialog[data-page=\"menu\"] .options>*{padding:9px 0}\n}\n@media(prefers-reduced-motion:reduce){.track{display:none}.lanterns i:before{animation:none;transform:translateX(-50%)}}\n\n\n#courier,#replay[hidden],.still #replay{display:none}\n#replay{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;min-width:44px;color:#ffe0ab}\n#replay svg{flex:none;transition:transform .65s var(--ease)}\n#replay:hover svg,#replay:focus-visible svg{transform:rotate(-225deg)}\n#replay span{font-size:14px}\n.cover p{line-height:1.32}\n#letter.postal .envelope{animation:none;transform:rotate(-5deg)}\n#letter.postal .envelope img{transform-origin:50% 12%}\n#letter.postal:hover img,#letter.postal:focus-visible img{transform:scale(1.055) rotate(3deg)}\n.arena{position:relative;isolation:isolate;width:100%;height:clamp(275px,34vw,670px);overflow:hidden;pointer-events:none;mask-image:linear-gradient(transparent,#000 17%,#000 85%,transparent);margin:18px auto 42px}\n.arena img,#race{position:absolute;inset:0;width:100%;height:100%}\n.arena img{object-fit:cover;object-position:70% 50%}\n@media(max-width:1100px){#replay span{display:none}}\n@media(max-width:680px),(max-aspect-ratio:4/5){\n .cover p{line-height:1.29}.switches{gap:4px}#sound{min-width:44px;justify-content:center}\n .arena{margin:0 auto 20px}\n}\n@media(max-width:380px){.switches{gap:0}.bar{left:4%;right:4%}.bar .down{display:none}.cover p{line-height:1.25}}\n@media(prefers-reduced-motion:reduce){#replay{display:none}}\n@media(max-width:380px),(max-height:700px){\n #dialog[data-page=\"tickets\"] #body{padding-top:59px}\n}\n@media(orientation:landscape) and (max-height:500px) and (min-width:560px){\n .hero{min-height:320px}\n .mast{height:56px}.mast nav{display:none}.brand,.mast .outline{font-size:13px}.brand img{width:29px;height:40px}\n .mast .outline{padding:10px 15px}.tools{gap:9px}\n .hamburger{display:grid;place-items:center;min-height:44px;width:44px}\n #castle{top:6%;width:100%;height:90%;object-position:70% 0;mask-image:linear-gradient(transparent,#000 17%,#000 85%,transparent)}\n .shade{background:linear-gradient(90deg,#010b18bd,transparent 58%),linear-gradient(0deg,#020b19,transparent 20%)}\n .cover{top:51%;left:3%;width:44%;bottom:auto;transform:translateY(-50%)}\n .cover h1{width:min(90%,57svh)}.cover p{font-size:clamp(15px,4.7svh,20px);line-height:1.15;margin:5px auto 10px}\n .cover .gold{font-size:12px;padding:12px 19px;min-height:40px}\n #letter{top:69%;left:68%;width:min(15vw,26svh)}\n .script{font-size:16px;left:103%;top:68%}.script svg{display:none}\n .bar{bottom:1px;font-size:11px}.bar .word,#replay span,.street{display:none}.metro{display:inline}\n .switches{gap:4px}.down{width:32px;height:34px}.bar .address{gap:6px}\n}\n\n#letter.postal:before{content:\"\";position:absolute;left:22%;bottom:87%;height:94%;width:55%}\n#sound{min-width:44px;justify-content:center}\n@media (max-width:535px) and (max-height:700px){\n .hero{min-height:568px}\n .cover{bottom:68px}.cover h1{width:min(77vw,39svh)}.cover p{font-size:clamp(17px,3.2svh,21px);margin:7px 0 11px}\n .cover .gold{padding:12px 21px;min-height:46px}\n #letter{top:33%;width:clamp(78px,23vw,100px)}\n .bar{bottom:6px}\n}\n\n";
-  dgRoot.innerHTML = "<div class=\"dg-page\"><div class=\"dg-document\">\n<svg class=\"defs\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\"><defs>\n<symbol id=\"i-spark\" viewBox=\"0 0 24 24\"><path fill=\"currentColor\" stroke=\"none\" d=\"M12 0C13 10 14 11 22 12 14 13 13 14 12 24 11 14 10 13 2 12 10 11 11 10 12 0Z\"/></symbol>\n<symbol id=\"i-ticket\" viewBox=\"0 0 24 24\"><path d=\"M2 5h20v4a3 3 0 0 0 0 6v4H2v-4a3 3 0 0 0 0-6ZM15 5v2m0 3v1m0 2v1m0 3v2\"/><path d=\"m9 8 1 3 3 1-3 1-1 3-1-3-3-1 3-1Z\" stroke-width=\".8\" fill=\"currentColor\"/></symbol>\n<symbol id=\"i-pin\" viewBox=\"0 0 24 24\"><path d=\"M19.5 9.5c0 5-7.5 12.5-7.5 12.5S4.5 14.5 4.5 9.5a7.5 7.5 0 1 1 15 0Z\"/><circle cx=\"12\" cy=\"9.5\" r=\"2.7\"/></symbol>\n<symbol id=\"i-x\" viewBox=\"0 0 24 24\"><path d=\"M5 5l14 14m0-14L5 19\"/></symbol>\n<symbol id=\"i-arrow\" viewBox=\"0 0 24 24\"><path d=\"M2 12h20m-7-6q1 4 7 6-6 2-7 6\"/></symbol>\n<symbol id=\"i-menu\" viewBox=\"0 0 24 24\"><path d=\"M2 6h20M2 12h20M8 18h14\"/></symbol>\n<symbol id=\"i-star\" viewBox=\"0 0 24 24\"><path d=\"M12 0 14 9 23 12 14 15 12 24 10 15 1 12 10 9Z\" stroke-width=\"1\"/><path d=\"m4 4 16 16M4 20 20 4\" stroke-width=\".8\"/></symbol>\n<symbol id=\"i-book\" viewBox=\"0 0 24 24\"><path d=\"M12 7C9 4.5 6 4 2 4v14q7 0 10 3 3-3 10-3V4q-6 0-10 3v14M5 9l4 1m-4 3 4 1m6-4 4-1m-4 5 4-1\"/></symbol>\n<symbol id=\"i-key\" viewBox=\"0 0 24 24\"><path d=\"m10 14-8 8m2-2 2 2m1-5 2 2m2-6q-5-6 3-7 1-7 6-3t-2 7q-1 8-7 3Z\"/><circle cx=\"16\" cy=\"8\" r=\"1.5\"/></symbol>\n<symbol id=\"i-potion\" viewBox=\"0 0 24 24\"><path d=\"M8 3h8v3H8zM10 6v4a6.6 6.6 0 1 0 4 0V6M6 15q3-2 6 0t6 0M12 18v1m8-13v5m-2-2h4M4 5v3M2 7h4\"/></symbol>\n<symbol id=\"i-party\" viewBox=\"0 0 24 24\"><path d=\"M3 19V9h18v10l-18 0ZM2 22h20M3 12c0 5 6 5 6 0 0 5 6 5 6 0 0 5 6 5 6 0M8 9V6m4 3V5m4 4V6M8 3v.1M12 2v.1M16 3v.1\"/></symbol>\n</defs></svg>\n<a class=\"skip\" href=\"#programs\">Перейти к программам</a>\n<main>\n<section class=\"hero\" id=\"home\" tabindex=\"-1\" aria-label=\"Дом Гарри в Москве\">\n  <div class=\"landscape\" aria-hidden=\"true\">\n    <img id=\"castle\" src=\"https://andrrreyiv.github.io/portfolio-andrey/dom-garri/assets/castle.webp\" alt=\"\" width=\"1672\" height=\"941\" fetchpriority=\"high\">\n    <div class=\"shade\"></div><div class=\"mist\"></div>\n  </div>\n  <img id=\"courier\" src=\"https://andrrreyiv.github.io/portfolio-andrey/dom-garri/assets/courier.webp\" width=\"512\" height=\"768\" alt=\"\" hidden>\n  <canvas id=\"sky\" aria-hidden=\"true\"></canvas>\n  <header class=\"mast\">\n    <a class=\"brand\" href=\"#home\" aria-label=\"Дом Гарри, в начало\"><img src=\"https://andrrreyiv.github.io/portfolio-andrey/dom-garri/tower.svg\" alt=\"\" width=\"53\" height=\"61\"><span>Дом<br>Гарри</span></a>\n    <nav aria-label=\"Главное меню\">\n      <button data-open=\"about\">О доме</button><svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-spark\"/></svg>\n      <a href=\"#programs\">Программы</a><svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-spark\"/></svg>\n      <a href=\"#halls\">Залы</a><svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-spark\"/></svg>\n      <a href=\"#visit\">Цены</a><svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-spark\"/></svg>\n      <a href=\"#where\">Как добраться</a>\n    </nav>\n    <div class=\"tools\">\n      <button class=\"outline\" data-open=\"tickets\"><svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-ticket\"/></svg><span>Купить билет</span></button>\n      <button class=\"hamburger\" data-open=\"menu\" aria-label=\"Открыть меню\"><svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-menu\"/></svg></button>\n    </div>\n  </header>\n  <div class=\"cover\">\n    <h1><img src=\"https://andrrreyiv.github.io/portfolio-andrey/dom-garri/assets/title.webp\" width=\"1250\" height=\"640\" alt=\"Мир Гарри Поттера\" fetchpriority=\"high\"><span class=\"glint\"></span></h1>\n    <p>Экскурсии, квесты и&nbsp;праздники<br> в Москве · <a href=\"#visit\" class=\"from\">Билеты от 890 ₽</a></p>\n    <a href=\"#programs\" class=\"gold\">Выбрать приключение <svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-arrow\"/></svg></a>\n  </div>\n  <button id=\"letter\" aria-label=\"Открыть письмо из Дома Гарри\" data-open=\"letter\">\n    <span class=\"envelope\"><img src=\"https://andrrreyiv.github.io/portfolio-andrey/dom-garri/assets/invitation.webp\" alt=\"\" width=\"450\" height=\"250\"><i></i></span>\n    <span class=\"script\">Вам письмо<svg viewBox=\"0 0 56 32\" fill=\"none\" aria-hidden=\"true\"><path d=\"M52 27C8 36 4 14 23 15 42 17 26 36 5 3M5 3l1 11M5 3l11 1\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-width=\"1.7\"/></svg></span>\n  </button>\n  <div class=\"bar\">\n    <button class=\"address\" data-open=\"where\"><svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-pin\"/></svg><span>Москва<span class=\"street\">, Верхняя Масловка, 21</span><span class=\"metro\"> · м. Динамо</span></span></button>\n    <a class=\"down\" href=\"#programs\" aria-label=\"Перейти к программам\"><svg viewBox=\"0 0 56 52\" fill=\"none\" stroke=\"currentColor\" aria-hidden=\"true\"><path d=\"m3 17 25 14 25-14M14 30l14 8 14-8M28 0v19\"/><path d=\"m28 7 4 7-4 8-4-8Z\" fill=\"currentColor\"/></svg></a>\n    <div class=\"switches\">\n      <button id=\"replay\" type=\"button\" aria-label=\"Повторить полёт совы\" title=\"Повторить полёт совы\" hidden><svg aria-hidden=\"true\" width=\"21\" height=\"21\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.55\"><path d=\"M3.3 10a9 9 0 1 1 1.8 7.7M3.3 4v6h6\"/><path d=\"m9.5 13 3.4-3.5 3.4 3.5-3.4 3.5z\" fill=\"currentColor\" stroke-width=\".5\"/></svg><span>Полёт совы</span></button>\n      <button id=\"sound\" aria-label=\"Включить звук\" aria-pressed=\"false\"><span class=\"wave\"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class=\"word\">Включить звук</span></button>\n      <button id=\"motion\" aria-label=\"Остановить анимацию\" aria-pressed=\"false\" title=\"Остановить анимацию\"><span></span></button>\n    </div>\n  </div>\n</section>\n<section class=\"programs\" id=\"programs\" aria-labelledby=\"heading\" tabindex=\"-1\">\n  <div class=\"motif\" aria-hidden=\"true\"><b></b><svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-spark\"/></svg><svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-star\"/></svg><svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-spark\"/></svg><b></b></div>\n  <h2 id=\"heading\">Выберите приключение</h2>\n  <div class=\"collection\">\n    <button type=\"button\" class=\"program door-0\" data-open=\"0\" aria-haspopup=\"dialog\">\n      <span class=\"turn\"><span class=\"faces\"><span class=\"portal\"><span class=\"picture\"></span><span class=\"arch\"></span><span class=\"crest\"><svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-book\"/></svg></span></span><span class=\"reverse\" aria-hidden=\"true\"><svg class=\"icon\"><use href=\"#i-star\"/></svg><span>Примерьте мантию и прогуляйтесь по гостиным четырёх факультетов.</span><b>Подробнее</b></span></span></span>\n      <span class=\"caption\"><strong>Экскурсии</strong><span>Четыре зала факультетов</span><span class=\"more\">от&nbsp;1&nbsp;390&nbsp;₽<svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-arrow\"/></svg></span><small>за гостя</small></span>\n    </button>\n    <button type=\"button\" class=\"program door-1\" data-open=\"1\" aria-haspopup=\"dialog\">\n      <span class=\"turn\"><span class=\"faces\"><span class=\"portal\"><span class=\"picture\"></span><span class=\"arch\"></span><span class=\"crest\"><svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-key\"/></svg></span></span><span class=\"reverse\" aria-hidden=\"true\"><svg class=\"icon\"><use href=\"#i-star\"/></svg><span>Найдите потайные ключи и откройте последний замок вместе с командой.</span><b>Подробнее</b></span></span></span>\n      <span class=\"caption\"><strong>Квесты</strong><span>Тайны за семью замками</span><span class=\"more\">от&nbsp;5&nbsp;900&nbsp;₽<svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-arrow\"/></svg></span><small>за команду</small></span>\n    </button>\n    <button type=\"button\" class=\"program door-2\" data-open=\"2\" aria-haspopup=\"dialog\">\n      <span class=\"turn\"><span class=\"faces\"><span class=\"portal\"><span class=\"picture\"></span><span class=\"arch\"></span><span class=\"crest\"><svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-potion\"/></svg></span></span><span class=\"reverse\" aria-hidden=\"true\"><svg class=\"icon\"><use href=\"#i-star\"/></svg><span>Выберите палочку, зелья или древние руны для своего первого урока.</span><b>Подробнее</b></span></span></span>\n      <span class=\"caption\"><strong>Мастер-классы</strong><span>Зелья, палочки и руны</span><span class=\"more\">от&nbsp;1&nbsp;890&nbsp;₽<svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-arrow\"/></svg></span><small>за гостя</small></span>\n    </button>\n    <button type=\"button\" class=\"program door-3\" data-open=\"3\" aria-haspopup=\"dialog\">\n      <span class=\"turn\"><span class=\"faces\"><span class=\"portal\"><span class=\"picture\"></span><span class=\"arch\"></span><span class=\"crest\"><svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-party\"/></svg></span></span><span class=\"reverse\" aria-hidden=\"true\"><svg class=\"icon\"><use href=\"#i-star\"/></svg><span>Пригласите друзей на день рождения за праздничным столом.</span><b>Подробнее</b></span></span></span>\n      <span class=\"caption\"><strong>Праздники</strong><span>День рождения в Хогвартсе</span><span class=\"more\">от&nbsp;19&nbsp;900&nbsp;₽<svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-arrow\"/></svg></span><small>за праздник</small></span>\n    </button>\n  </div>\n</section>\n<div class=\"flight\" aria-hidden=\"true\">\n  <svg class=\"route\" width=\"100%\" height=\"100%\" fill=\"none\"><path class=\"dotted\" stroke-width=\"1.5\" stroke-dasharray=\"4 9\" stroke-linecap=\"round\"/><path class=\"trace\" stroke-width=\"2\" stroke-linecap=\"round\" pathLength=\"1\"/></svg>\n  <div class=\"flying\"><svg viewBox=\"-80 -50 160 110\" width=\"160\" height=\"110\" fill=\"none\">\n    <defs>\n      <linearGradient id=\"metal\" x2=\".28\" y2=\"1\"><stop stop-color=\"#ab5f1a\"/><stop offset=\".24\" stop-color=\"#ffe39b\"/><stop offset=\".38\" stop-color=\"#fff5c3\"/><stop offset=\".66\" stop-color=\"#b36720\"/><stop offset=\".82\" stop-color=\"#ffe180\"/><stop offset=\"1\" stop-color=\"#9f5319\"/></linearGradient>\n      <g id=\"plume\" stroke=\"#ba8035\" stroke-width=\".85\" stroke-linejoin=\"round\">\n        <path d=\"M5-5Q28-8 39-21Q51-28 76-43Q71-29 56-23L71-28Q66-19 51-14L62-16Q53-6 44-6L53-7Q43 1 32-1L39 2Q24 10 5 1Z\" fill=\"url(#metal)\"/>\n        <path d=\"M6-3Q37-3 72-40M19-4Q29 4 41-1M29-9L48-10M38-14L56-19M48-20L62-26M25-7L37-19M36-11L46-23\" stroke=\"#814314\"/>\n        <path d=\"M8-7Q18-14 30-13Q27-9 22-8Q18 0 10 2Z\" fill=\"url(#metal)\"/>\n      </g>\n    </defs>\n    <g class=\"flutter\"><use href=\"#plume\"/><use href=\"#plume\" transform=\"scale(-1 1)\"/></g>\n    <g transform=\"rotate(-27)\" stroke=\"url(#metal)\" stroke-width=\"5\" stroke-linejoin=\"round\">\n      <path d=\"M0 10V46M0 34H13V43H9M-6 17H6M-5 25H5\"/><path d=\"M0-15C-10-28-19-10-12-6C-22 4-6 14 0 7C6 14 22 4 12-6C19-10 10-28 0-15Z\" fill=\"#391319\"/>\n      <path d=\"m0-14 8 10-8 10-8-10Z\" fill=\"#a32413\" stroke-width=\"2\"/><path d=\"m-4-4 4-6\" stroke=\"#fff9cd\" stroke-width=\"1.5\"/>\n    </g>\n    <path d=\"M-25 16q0 12 10 12-10 0-10 12 0-12-10-12 10 0 10-12M32-27q0 8 8 8-8 0-8 8 0-8-8-8 8 0 8-8\" fill=\"#fff9cc\"/>\n  </svg></div>\n</div>\n<section class=\"halls chapter\" id=\"halls\" aria-labelledby=\"halls-title\" tabindex=\"-1\">\n  <h2 id=\"halls-title\">Четыре зала факультетов</h2>\n  <div class=\"house-tabs\" role=\"group\" aria-label=\"Выберите зал\">\n  <button data-hall=\"0\" aria-pressed=\"true\"><i></i>Гриффиндор</button>\n  <button data-hall=\"1\" aria-pressed=\"false\"><i></i>Слизерин</button>\n  <button data-hall=\"2\" aria-pressed=\"false\"><i></i>Когтевран</button>\n  <button data-hall=\"3\" aria-pressed=\"false\"><i></i>Пуффендуй</button>\n  </div>\n  <div class=\"theatre\" data-room=\"0\">\n    <div class=\"rooms\" aria-hidden=\"true\"><div class=\"room room0\"><i></i></div><div class=\"room room1\"><i></i></div><div class=\"room room2\"><i></i></div><div class=\"room room3\"><i></i></div></div>\n    <div class=\"lit\" aria-hidden=\"true\"></div>\n    <div class=\"embers\" aria-hidden=\"true\"></div>\n    <div class=\"scene-text\" aria-live=\"polite\">\n      <h3>Гриффиндор</h3><p>Устройтесь у камина и придумайте пароль для входа в гостиную. Его знают только свои.</p>\n    </div>\n    <div class=\"controls\"><button aria-label=\"Предыдущий зал\" id=\"prev\"><svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-arrow\"/></svg></button><span id=\"counter\">01 / 04</span><button aria-label=\"Следующий зал\" id=\"next\"><svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-arrow\"/></svg></button></div>\n  </div>\n  <div class=\"hall-links\"><span>Художественные образы залов</span><a href=\"#visit\">Подобрать билет <svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-arrow\"/></svg></a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://xn--80afcsrlra.xn--p1ai/halls\">Реальные фотографии <svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-arrow\"/></svg></a></div>\n</section>\n<section id=\"visit\" class=\"visit chapter\" aria-labelledby=\"visit-title\" tabindex=\"-1\">\n  <div class=\"motif\" aria-hidden=\"true\"><b></b><svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-spark\"/></svg><svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-star\"/></svg><svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-spark\"/></svg><b></b></div>\n  <h2 id=\"visit-title\">Ваш билет в Хогвартс</h2>\n  <p>Рассчитайте стоимость и перейдите к выбору даты.</p>\n  <div class=\"ticket-sheet\">\n    <div class=\"preferences\">\n      <fieldset><legend>Формат посещения</legend>\n      <div class=\"types\">\n      <label><input type=\"radio\" name=\"format\" value=\"0\" checked><span>С гидом</span></label><label><input type=\"radio\" name=\"format\" value=\"1\"><span>Без гида</span></label><label><input type=\"radio\" name=\"format\" value=\"2\"><span>Мастер-класс</span></label>\n      </div></fieldset>\n      <fieldset><legend>Когда придёте?</legend>\n      <div class=\"dates\"><label><input type=\"radio\" name=\"day\" value=\"0\" checked><span>В будни</span></label><label><input type=\"radio\" name=\"day\" value=\"1\"><span>В выходные</span></label></div></fieldset>\n      <div class=\"step\"><span>Полные билеты</span><div><button id=\"minus\" aria-label=\"Убрать полный билет\" disabled>−</button><output id=\"count\" aria-label=\"Полных билетов\">1</output><button id=\"plus\" aria-label=\"Добавить полный билет\">+</button></div></div>\n      <div class=\"step\" id=\"adults\"><span>Сопровождающие<small>Взрослый с ребёнком 4–14 лет · 500 ₽</small></span><div><button id=\"less\" aria-label=\"Убрать сопровождающего\" disabled>−</button><output id=\"chaperones\" aria-label=\"Сопровождающих\">0</output><button id=\"more\" aria-label=\"Добавить сопровождающего\">+</button></div></div>\n      <small id=\"rules\">До 15 мест. Группам от 10 человек доступен отдельный тариф по запросу.</small>\n    </div>\n    <div class=\"stub\">\n      <img src=\"https://andrrreyiv.github.io/portfolio-andrey/dom-garri/tower.svg\" alt=\"\" width=\"58\" height=\"66\">\n      <div class=\"calculation\" aria-live=\"polite\" aria-atomic=\"true\">\n        <h3 id=\"visit-name\">Экскурсия</h3><span id=\"duration\">1 час · Будни</span>\n        <div class=\"sum\" id=\"sum\">1 390 ₽</div><small id=\"math\"></small>\n      </div>\n      <a id=\"visit-cta\" href=\"https://qtickets.ru/event/215202?base_color=1481a8\" target=\"_blank\" rel=\"noopener noreferrer\">Купить на Qtickets <svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-arrow\"/></svg></a>\n      <small id=\"visit-info\">Укажите дату и билеты на Qtickets. Расчёт предварительный.</small>\n    </div>\n  </div>\n</section>\n<section class=\"chapter feast\" id=\"occasions\" aria-labelledby=\"oc-title\" tabindex=\"-1\">\n  <div class=\"banquet\" aria-hidden=\"true\">\n    <img src=\"https://andrrreyiv.github.io/portfolio-andrey/dom-garri/assets/feast.webp\" loading=\"lazy\" decoding=\"async\" alt=\"\" width=\"1942\" height=\"809\">\n    <div class=\"lanterns\"></div>\n  </div>\n  <div class=\"oc-body\">\n    <h2 id=\"oc-title\">По особому <br>поводу</h2>\n    <div class=\"oc-tabs\" role=\"group\" aria-label=\"Событие\">\n      <button data-occasion=\"0\" aria-pressed=\"true\">День рождения</button>\n      <button data-occasion=\"1\" aria-pressed=\"false\">Свидание</button>\n      <button data-occasion=\"2\" aria-pressed=\"false\">Аренда зала</button>\n      <button data-occasion=\"3\" aria-pressed=\"false\">С классом</button>\n    </div>\n    <div class=\"event-copy\" aria-live=\"polite\" aria-atomic=\"true\">\n      <p>Соберите друзей за праздничным столом. Добавьте к чаепитию квест или урок зельеварения. Угощение можно принести с собой.</p>\n      <strong>от 19 900 ₽ за праздник</strong>\n    </div>\n    <a class=\"gold\" id=\"event-go\" target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://xn--80afcsrlra.xn--p1ai/event\"><span>Подобрать праздник</span><svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-arrow\"/></svg></a>\n  </div>\n</section>\n<section class=\"chapter atlas\" id=\"places\" tabindex=\"-1\" aria-labelledby=\"places-title\">\n  <div class=\"town\">\n    <img src=\"https://andrrreyiv.github.io/portfolio-andrey/dom-garri/assets/atlas.webp\" loading=\"lazy\" decoding=\"async\" alt=\"Сказочная миниатюра Москвы на карте из пергамента\" width=\"1254\" height=\"1254\">\n    <svg viewBox=\"0 0 1000 1000\" class=\"magic-ink\" aria-hidden=\"true\"><path d=\"M491 408 Q336 434 304 389 T309 279 Q372 258 414 373 C448 493 296 469 219 565 S402 642 500 600 S681 638 788 482\"/><g class=\"track\"></g></svg>\n    <div class=\"town-light\" aria-hidden=\"true\"></div>\n  </div>\n  <div class=\"gazette\">\n    <h2 id=\"places-title\">Волшебная Москва</h2>\n    <p>У каждой двери своя история. Выберите место, чтобы узнать, что ждёт внутри.</p>\n    <div class=\"streets\" role=\"group\" aria-label=\"Площадки в Москве\">\n      <button data-place=\"0\" aria-pressed=\"true\"><span>Дом Гарри</span><small>Динамо</small></button>\n      <button data-place=\"1\" aria-pressed=\"false\"><span>Музей Гарри Поттера</span><small>ВДНХ</small></button>\n      <button data-place=\"2\" aria-pressed=\"false\"><span>Подземелье Слизерин</span><small>Проспект Мира</small></button>\n      <button data-place=\"3\" aria-pressed=\"false\"><span>Кофейня «Три метлы»</span><small>ЗИЛ</small></button>\n    </div>\n    <div class=\"place-info\" aria-live=\"polite\" aria-atomic=\"true\"><strong>ул. Верхняя Масловка, 21</strong><p>Четыре гостиные факультетов, мантии и настольные игры за чашкой чая.</p></div>\n    <a class=\"gold-link\" id=\"place-go\" href=\"#where\"><span>Найти вход</span><svg aria-hidden=\"true\" class=\"icon\"><use href=\"#i-arrow\"/></svg></a>\n  </div>\n</section>\n<section id=\"answers\" class=\"answers chapter\" aria-labelledby=\"answers-title\" tabindex=\"-1\">\n  <div class=\"volume\" aria-hidden=\"true\"><div class=\"rings\"></div><img src=\"https://andrrreyiv.github.io/portfolio-andrey/dom-garri/assets/book.webp\" loading=\"lazy\" width=\"830\" height=\"830\" alt=\"\"><div class=\"embers\"></div></div>\n  <div class=\"questions\">\n    <h2 id=\"answers-title\">Перед визитом</h2>\n    <details><summary>Как подтвердить запись?<i></i></summary><p>Для самостоятельной прогулки или урока укажите формат и дату в <a href=\"https://xn--80afcsrlra.xn--p1ai/#bron\" target=\"_blank\" rel=\"noopener noreferrer\">форме Дома Гарри</a>. Дождитесь сообщения или звонка администратора. Билет на экскурсию с гидом можно купить на Qtickets.</p></details>\n    <details><summary>Что входит в визит без гида?<i></i></summary><p>За полчаса можно примерить мантию, выбрать палочку, поиграть в настольные игры или выпить чаю с печеньем. Требуется предварительная запись.</p></details>\n    <details><summary>Можно совместить экскурсию с уроком?<i></i></summary><p>Да, в Доме Гарри есть совместная программа от 2 590 ₽. Можно выбрать зельеварение, рунологию или создание волшебной палочки. Уточните стоимость на выбранную дату у администратора.</p></details>\n    <details><summary>Где купить сувениры?<i></i></summary><p>На площадках есть мантии, шарфы, волшебные палочки и сувениры ручной работы. Наличие конкретной вещи уточните перед поездкой.</p></details>\n    <details><summary>Что входит в билет на экскурсию?<i></i></summary><p>Полчаса с гидом и ещё полчаса для самостоятельной прогулки. Можно взять мантию и палочку, сделать снимки и выпить чаю с печеньем.</p></details>\n    <details><summary>Можно ли прийти с ребёнком?<i></i></summary><p>Детям от 4 до 14 лет нужен сопровождающий взрослый. На экскурсии и мастер-классе его билет стоит 500 ₽. На самостоятельное посещение дети младше трёх лет проходят бесплатно со взрослым.</p></details>\n    <details><summary>Можно ли фотографировать?<i></i></summary><p>Да, для фотографий можно взять мантии и палочки. В доме есть лампа для селфи. Для отдельной фотосессии можно арендовать зал.</p></details>\n    <details><summary>Как устроить день рождения?<i></i></summary><p>Выберите программу и согласуйте время с администратором. Залы для праздников лучше бронировать за 3–4 недели. Можно принести угощение и безалкогольные напитки.</p></details>\n    <details><summary>Что взять с собой?<i></i></summary><p>Возьмите сменную обувь, если так удобнее. В доме также есть тапочки и бахилы.</p></details>\n  </div>\n</section>\n<div class=\"arena\" aria-hidden=\"true\">\n  <img src=\"https://andrrreyiv.github.io/portfolio-andrey/dom-garri/assets/arena.webp\" width=\"2172\" height=\"724\" alt=\"\" loading=\"lazy\" decoding=\"async\">\n  <canvas id=\"race\"></canvas>\n</div>\n<section id=\"guests\" class=\"chapter guests\" tabindex=\"-1\" aria-labelledby=\"guest-heading\">\n  <div class=\"motif\" aria-hidden=\"true\"><b></b><svg class=\"icon\"><use href=\"#i-star\"/></svg><b></b></div>\n  <h2 id=\"guest-heading\">Дом глазами гостей</h2>\n  <p>Посмотрите, как выглядят настоящие залы, и прочитайте впечатления тех, кто уже побывал за красной дверью.</p>\n  <div class=\"guest-links\">\n    <a class=\"gold-link\" target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://xn--80afcsrlra.xn--p1ai/#otzyv\">Отзывы посетителей <svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-arrow\"/></svg></a>\n    <a class=\"gold-link\" target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://xn--80afcsrlra.xn--p1ai/halls\">Фотографии залов <svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-arrow\"/></svg></a>\n  </div>\n</section>\n<section id=\"where\" class=\"arrival chapter\" aria-labelledby=\"address-title\" tabindex=\"-1\">\n  <div class=\"door-scene\" aria-hidden=\"true\"><i></i><div class=\"embers\"></div></div>\n  <div class=\"directions\">\n    <h2 id=\"address-title\">Ищите красную<br>дверь с метлой</h2>\n    <p>Москва, ул. Верхняя Масловка, 21</p>\n    <p>5 минут от м. «Петровский парк», выход № 4.<br>8 минут от м. «Динамо», выход № 1.</p>\n    <p>Войдите во двор и пройдите между вторым и третьим подъездами. Во дворе есть бесплатная парковка.</p>\n    <div class=\"times\"><span>Будни<b>12:00–22:00</b></span><span>Выходные<b>10:00–21:00</b></span></div>\n    <a class=\"gold\" href=\"https://yandex.ru/maps/org/dom_garri/217734579381/\" target=\"_blank\" rel=\"noopener noreferrer\"><svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-pin\"/></svg> Открыть на карте</a>\n    <div class=\"direct\"><a href=\"tel:+79309374704\">+7 (930) 937-47-04</a><a href=\"https://t.me/MirGarry\" target=\"_blank\" rel=\"noopener noreferrer\">Написать в Telegram <svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-arrow\"/></svg></a></div>\n  </div>\n</section>\n</main>\n<div class=\"passage\" hidden>\n  <button data-call=\"menu\"><svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-menu\"/></svg>Меню</button>\n  <a href=\"#home\" aria-label=\"В начало страницы\"><img src=\"https://andrrreyiv.github.io/portfolio-andrey/dom-garri/tower.svg\" width=\"36\" height=\"40\" alt=\"\"></a>\n  <a href=\"#visit\" class=\"outline order-now\" id=\"quick-order\" target=\"_blank\" rel=\"noopener noreferrer\" hidden>Билеты</a>\n  <button class=\"outline\" data-call=\"tickets\"><svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-ticket\"/></svg>Купить билет</button>\n</div>\n<footer>\n  <div class=\"foot-top\">\n   <a class=\"brand\" href=\"#home\" aria-label=\"Дом Гарри, в начало\"><img src=\"https://andrrreyiv.github.io/portfolio-andrey/dom-garri/tower.svg\" alt=\"\" width=\"53\" height=\"61\"><span>Дом<br>Гарри</span></a>\n   <div><a href=\"#halls\">Залы факультетов</a><a href=\"#programs\">Программы</a><a href=\"#visit\">Билеты и запись</a><a href=\"#occasions\">Особые события</a><a href=\"#answers\">Вопросы и ответы</a></div>\n   <div><a href=\"#places\">Все площадки</a><a href=\"https://xn--80afcsrlra.xn--p1ai/museum\" target=\"_blank\" rel=\"noopener noreferrer\">Музей на ВДНХ</a><a href=\"https://xn--80afcsrlra.xn--p1ai/slytherin\" target=\"_blank\" rel=\"noopener noreferrer\">Подземелье Слизерин</a><a href=\"https://xn--80afcsrlra.xn--p1ai/cafe\" target=\"_blank\" rel=\"noopener noreferrer\">Кофейня «Три метлы»</a><a href=\"https://xn--80afcsrlra.xn--p1ai/halls\" target=\"_blank\" rel=\"noopener noreferrer\">Аренда залов</a></div>\n   <div><a class=\"phone\" href=\"tel:+79309374704\">+7 (930) 937-47-04</a><a href=\"mailto:domgarry@yandex.ru\">domgarry@yandex.ru</a><a href=\"#where\">Как добраться</a><a href=\"#guests\">Отзывы и фото</a><a href=\"https://xn--80afcsrlra.xn--p1ai/#phone\" target=\"_blank\" rel=\"noopener noreferrer\">Все контакты <svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-arrow\"/></svg></a></div>\n  </div>\n  <div class=\"legal\"><a href=\"https://xn--80afcsrlra.xn--p1ai/oferta\" target=\"_blank\" rel=\"noopener noreferrer\">Договор оферты</a><a href=\"https://xn--80afcsrlra.xn--p1ai/policy\" target=\"_blank\" rel=\"noopener noreferrer\">Политика конфиденциальности</a></div>\n  <div class=\"end\" style=\"color:#e1ebf2;background-color:#040e19\"><a href=\"https://xn--80afcsrlra.xn--p1ai/\" rel=\"noopener noreferrer\" target=\"_blank\">Дизайн-концепция · Официальный сайт <svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-arrow\"/></svg></a><a href=\"#home\">Наверх <svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-arrow\"/></svg></a></div>\n</footer>\n<dialog id=\"dialog\" aria-labelledby=\"dialog-name\">\n  <div class=\"sheet\"><button type=\"button\" class=\"close\" aria-label=\"Закрыть\" autofocus><svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-x\"/></svg></button><div id=\"body\"></div></div>\n</dialog>\n<div id=\"status\" role=\"status\" aria-live=\"polite\"></div>\n<audio id=\"score\" preload=\"none\" loop src=\"https://andrrreyiv.github.io/portfolio-andrey/dom-garri/assets/waltz.mp3\"></audio>\n<noscript><a class=\"noscript\" href=\"https://xn--80afcsrlra.xn--p1ai/\">Программы и билеты на сайте Дома Гарри</a></noscript>\n</div></div>";
+  dgStyle.textContent = ".dg-page{all:initial;display:block;direction:ltr}\n\n\n\n*{box-sizing:border-box}\n.dg-page{--night:#040e19;--gold:#edc580;--warm:#ffe0a6;--paper:#fff6e3;--edge:clamp(22px,5.4vw,112px);--ease:cubic-bezier(.22,1,.36,1);color-scheme:dark;scroll-behavior:smooth}\n.dg-document{margin:0;background:var(--night);color:var(--paper);font:500 16px/1.5 DomGarriManrope,sans-serif}\n.dg-page:has(dialog[open]){overflow:hidden}\n.dg-document,button,a{-webkit-tap-highlight-color:transparent}\nbutton,a{color:inherit;font:inherit;cursor:pointer;touch-action:manipulation}\nbutton{border:0;background:none;padding:0}\na{text-decoration:none}\nbutton:focus-visible,a:focus-visible{outline:2px solid #ffc756;outline-offset:6px}\nbutton:active,a:active{filter:brightness(.88)}\np,h1,h2{margin:0}\nimg{display:block;max-width:100%;height:auto}\n.defs{position:absolute;width:0;height:0}\n.icon{width:24px;height:24px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}\n.skip,.noscript{position:fixed;top:14px;left:15px;z-index:20;background:#18364c;padding:12px}\n.skip:not(:focus){transform:translateY(-165%)}\n.hero{height:100vh;height:100svh;min-height:640px;position:relative;overflow:hidden;isolation:isolate;background:#021120}\n.landscape,.shade,#sky{position:absolute;inset:0;pointer-events:none;overflow:hidden}\n.landscape{z-index:-3}\n#sky{z-index:-1;width:100%;height:100%}\n#castle{position:absolute;max-width:none;top:8%;width:100%;height:94%;object-fit:cover;object-position:68% 0;mask-image:linear-gradient(180deg,transparent,#000 6%)}\n.shade{background:linear-gradient(180deg,rgba(0,8,18,.74),rgba(2,13,25,.25) 13%,transparent 27%,transparent 73%,rgba(1,10,19,.3) 87%,var(--night) 100%),linear-gradient(90deg,rgba(0,9,20,.43) 0%,rgba(1,12,25,.31) 35%,transparent 63%)}\n.mast,.bar,.tools,.brand,.mast nav,.switches,.address,#sound,.wave,.outline,.gold,.motif,.end,.more,.end a{display:flex;align-items:center}\n.mast,.bar{position:absolute;left:var(--edge);right:var(--edge);justify-content:space-between;z-index:3}\n.mast{top:0;height:clamp(86px,11.8svh,124px)}\n.brand{gap:12px;font:700 clamp(20px,1.53vw,26px)/.93 DomGarriManor,serif;text-transform:uppercase;letter-spacing:.045em}\n.brand img{width:clamp(42px,3.55vw,65px)}\n.mast nav,.down{position:absolute;left:50%;transform:translateX(-50%)}\n.mast nav{gap:clamp(14px,1.9vw,38px);font-size:clamp(14px,1.05vw,18px)}\n.mast nav .icon{width:10px;height:15px;color:var(--gold)}\n.mast nav button,.mast nav a,.bar button{padding-block:12px;transition:color .25s}\n.mast nav :is(a,button):hover,.bar button:hover,.end a:hover{color:var(--gold)}\n.outline,.gold,.cardlink{\n --cut:polygon(0 10px,10px 0,calc(100% - 10px) 0,100% 10px,100% calc(100% - 10px),calc(100% - 10px) 100%,10px 100%,0 calc(100% - 10px));\n position:relative;isolation:isolate;justify-content:center;gap:12px;clip-path:var(--cut);font-weight:700;transition:transform .35s var(--ease),filter .3s\n}\n.outline{padding:14px clamp(21px,1.9vw,32px);font-size:clamp(14px,1.06vw,18px);color:var(--warm);background:var(--gold)}\n.outline:before{content:\"\";position:absolute;inset:1px;z-index:-1;clip-path:var(--cut);background:#071827;transition:background .3s}\n.outline:hover:before{background:#193446}\n.outline .icon{width:21px;transform:rotate(-16deg)}\n.hamburger{display:none}\n.cover{position:absolute;left:5.25%;width:42%;max-width:850px;top:49.9%;transform:translateY(-50%);display:flex;align-items:center;flex-direction:column;text-align:center}\n.cover h1{width:min(100%,78svh);position:relative;filter:drop-shadow(0 8px 17px #0007)}\n.cover h1 img{width:100%}\n.glint{position:absolute;inset:0;overflow:hidden;mask:url(\"https://andrrreyiv.github.io/portfolio-andrey/dom-garri/assets/title.webp\") center/100% 100%}\n.glint:after{content:\"\";position:absolute;inset:-40% -50%;background:linear-gradient(106deg,transparent 37%,#fff5ce2b 44%,#fffbd9cc 49%,#fffddd47 51%,transparent 58%);animation:sheen 9s ease-in-out infinite}\n@keyframes sheen{0%{transform:translateX(-45%)}26%,100%{transform:translateX(51%)}}\n.cover p{font:500 clamp(22px,1.93vw,35px)/1.21 DomGarriManor,serif;letter-spacing:.005em;color:#fff4df;margin:clamp(10px,1.7svh,24px) auto clamp(23px,3.9svh,52px);text-shadow:0 2px 6px #000,0 1px 15px #03101a}\n.gold,.cardlink{width:max-content;padding:clamp(17px,2.1svh,26px) clamp(30px,2.75vw,57px);font-size:clamp(15px,1.16vw,20px);color:#281801;gap:21px;line-height:1.5;background:linear-gradient(113deg,#ba8645,#f7d99b 21%,#ffe4a8 47%,#dba857 88%,#f6d590)}\n.gold:before,.gold:after,.cardlink:before,.cardlink:after{content:\"\";position:absolute;inset:4px;clip-path:var(--cut);background:#805222b0;z-index:-1}\n.gold:after,.cardlink:after{inset:5px;background:inherit}\n.gold .icon,.cardlink .icon{width:28px;transition:transform .45s var(--ease)}\n.gold:hover,.cardlink:hover{transform:translateY(-3px);filter:brightness(1.09)}\n.gold:hover .icon,.cardlink:hover .icon,.program:hover .more .icon{transform:translateX(6px)}\n.outline:focus-visible,.gold:focus-visible,.cardlink:focus-visible{outline:3px solid #fff;outline-offset:-7px}\n#letter{position:absolute;left:68%;top:78%;width:clamp(126px,12.1vw,232px);aspect-ratio:1.65;transform:translate(-50%,-50%);perspective:700px}\n.envelope{display:block;position:relative;animation:hovering 6s ease-in-out infinite;filter:drop-shadow(0 8px 12px #0009)}\n.envelope img{transition:transform .5s var(--ease),filter .5s}\n#letter:hover img,#letter:focus-visible img{transform:scale(1.13) rotate(5deg);filter:brightness(1.1)}\n.envelope i{position:absolute;top:55%;left:51%;width:5%;height:8%;border-radius:50%;animation:pulse 3s ease-in-out infinite;background:#fff2cd;box-shadow:0 0 17px 7px #ffc644}\n@keyframes pulse{0%,32%,100%{opacity:0}15%{opacity:.9}}\n@keyframes hovering{0%,100%{transform:translateY(4px) rotate(-8deg) rotateY(8deg)}50%{transform:translateY(-9px) rotate(-4deg) rotateY(-7deg)}}\n.script{position:absolute;top:63%;left:108%;white-space:nowrap;font:400 clamp(22px,1.7vw,34px)/1.2 DomGarriInk,cursive;color:#ffe9bb;text-shadow:0 2px 6px black;transform:rotate(-7deg)}\n.script svg{position:absolute;top:88%;left:-22%;width:36%}\n.bar{bottom:clamp(19px,3.5svh,43px);font-size:clamp(13px,1vw,16px);font-weight:600;color:#f4ead7}\n.address,#sound{gap:10px}\n.address .icon{color:var(--gold);width:20px}\n.metro{display:none}\n.down{width:54px;height:54px;color:var(--gold)}\n.down svg{animation:drift 3s ease-in-out infinite}\n@keyframes drift{50%{transform:translateY(6px)}}\n.switches{gap:20px}\n.wave{height:24px;gap:3px}\n.wave i{background:var(--gold);width:2px;height:6px;border-radius:4px}\n.wave i:nth-child(even){height:13px;animation-delay:-.5s!important}\n.wave i:nth-child(3){height:21px;animation-delay:-.25s!important}\n.wave i:nth-child(5){height:17px;animation-delay:-.8s!important}\n#sound[aria-pressed=true] i{animation:play 1.15s ease-in-out infinite alternate}\n@keyframes play{from{transform:scaleY(.35)}to{transform:scaleY(1.2)}}\n#motion{position:relative;display:grid;place-items:center;min-height:44px;width:44px;border-radius:50%;border:1px solid #e6ca9266;color:var(--gold)}\n#motion span{width:9px;height:13px;border-inline:3px solid currentColor}\n#motion[aria-pressed=true] span{border:7px solid transparent;border-left:10px solid;width:0;height:0;transform:translateX(5px)}\n\n\n.programs{position:relative;padding:clamp(55px,6.8vw,130px) var(--edge) 0;background:radial-gradient(ellipse at 50% 47%,#122b3b,transparent 71%);outline:none}\n.motif{justify-content:center;gap:12px;color:var(--gold);margin-bottom:20px}\n.motif b{width:clamp(56px,8vw,140px);height:1px;background:linear-gradient(90deg,transparent,#b8965a)}\n.motif b:last-child{transform:rotate(180deg)}\n.motif svg:nth-of-type(odd){width:8px}\nh2{font:500 clamp(43px,5.1vw,99px)/1.04 DomGarriManor,serif;text-align:center;letter-spacing:-.025em;text-wrap:balance}\n.collection{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2.1vw,44px);max-width:1750px;margin:clamp(44px,5vw,97px) auto 0}\n.program{align-self:start;display:flex;flex-direction:column;align-items:center;position:relative;transition:transform .65s var(--ease);width:100%;isolation:isolate}\n.door-0{--place:0 0}.door-1{--place:100% 0}.door-2{--place:0 100%}.door-3{--place:100% 100%}\n.portal{display:block;width:100%;aspect-ratio:1/1.26;position:relative;border-radius:48% 48% 4px 4px/39% 39% 4px 4px;overflow:hidden;background:#102537}\n.picture,.arch,.portal:after{position:absolute;inset:0}\n.picture{background-image:url(\"https://andrrreyiv.github.io/portfolio-andrey/dom-garri/assets/stories.webp\");background-size:202% 202%;background-position:var(--place);aspect-ratio:1;height:100%;left:50%;transform:translateX(-50%);transition:transform 1.15s var(--ease),filter .65s}\n.portal:after{content:\"\";background:linear-gradient(transparent 53%,rgba(4,14,25,.35) 70%,var(--night) 100%)}\n.arch{z-index:1;inset:7px;border-radius:inherit;border:1px solid #ffdc97b0;mask-image:linear-gradient(black 42%,transparent 93%)}\n.portal:before{content:\"\";inset:0;position:absolute;border-radius:inherit;border:1px solid #d6ae6e;mask-image:linear-gradient(black 42%,transparent 93%);z-index:1}\n.crest{position:absolute;z-index:2;bottom:8%;display:grid;place-items:center;left:50%;width:44px;height:44px;color:#ffe1a3;background:#06131ff2;transform:translateX(-50%) rotate(45deg);border:1px solid #d0a25d}\n.crest svg{transform:rotate(-45deg);stroke-width:1.35}\n.caption{display:flex;align-items:center;position:relative;flex-direction:column;gap:8px;line-height:1.3;font-size:clamp(14px,1.05vw,19px);color:#bfced7}\n.caption strong{font:600 clamp(26px,2.46vw,51px)/1.15 DomGarriManor,serif;letter-spacing:-.025em;color:var(--paper)}\n.more{gap:16px;margin-top:12px;color:var(--gold);font-size:clamp(15px,1.15vw,20px)}\n.more svg{transition:transform .5s var(--ease)}\n@media(hover:hover){\n .program:hover{transform:translateY(-8px)}\n .program:hover .picture{transform:translateX(-50%) scale(1.075);filter:brightness(1.16)}\n}\n.end{justify-content:space-between;gap:15px;max-width:1750px;border-top:1px solid #dbcc9a36;padding:23px 0 32px;margin:clamp(60px,6vw,112px) auto 0;color:#acbdc8;font-size:13px}\n.end a{min-height:44px;gap:10px}\n.end .icon{width:16px;transform:rotate(-45deg)}\n.end a:last-child .icon{transform:rotate(-90deg)}\ndialog{background:transparent;padding:0;max-width:none;max-height:none;overflow:visible;width:min(528px,93vw);border:none;color:var(--paper);margin:auto}\ndialog::backdrop{background:#000911cb;backdrop-filter:blur(7px)}\n.sheet{position:relative;max-height:90svh;overflow:auto;overscroll-behavior:contain;background:#0b1c2a;border:1px solid #dbb977bb;outline:1px solid #ddbd784a;outline-offset:-7px;scrollbar-width:thin}\n#body{padding:61px clamp(27px,4vw,47px) 46px;line-height:1.65;text-align:center;text-wrap:pretty}\n#body h2{font-size:clamp(35px,4.2vw,51px);font-weight:600;margin-bottom:19px}\n#body p+p{margin-top:14px}\n#body h2+strong{display:block;color:var(--gold);margin:-7px auto 18px;font-size:16px}\n#body .art{position:relative;overflow:hidden;margin:-61px clamp(-47px,-4vw,-27px) 4px;height:clamp(135px,26svh,240px);mask-image:linear-gradient(#000 60%,transparent)}\n#body .art .picture{height:auto;width:100%;top:47%;transform:translate(-50%,-50%)}\n#body .out{display:block;font-size:13px;color:#bccee1;margin:20px 0 0}\n.cardlink{margin:28px auto 0;display:flex;padding:17px 30px;font-size:15px;max-width:100%;gap:13px}\n.close{z-index:2;display:grid;place-items:center;width:44px;height:44px;position:absolute;top:14px;right:14px;border:1px solid #d4b37a88;border-radius:50%;background:#02101edb;color:#ffdfa8}\n.close:hover{background:#244159}\n#body .sheet-mark{width:54px;margin:-20px auto 18px}\n#body .options{display:grid;margin-top:26px;gap:2px}\n#body .options>*{display:flex;align-items:center;text-align:left;justify-content:space-between;gap:14px;min-height:50px;border-bottom:1px solid #ffebb22e;font-weight:600;padding:12px 0}\n#body .options .icon{color:var(--gold)}\n#body .options>*:hover{color:var(--gold)}\n#body .options small{font-weight:500;display:block;font-size:13px}\n#dialog[data-page=\"letter\"] .sheet{background:radial-gradient(ellipse at center,#fff6db,#efddbb 76%,#cea162);color:#301c0e;border:2px solid #95662d;outline:3px double #95662d;outline-offset:-12px}\n#dialog[data-page=\"letter\"] .close{background:transparent;color:inherit;border:0}\n#dialog[data-page=\"letter\"] .sheet-mark{filter:brightness(.38)}\n#dialog[data-page=\"letter\"] h2{font:400 clamp(35px,3.8vw,50px)/1 DomGarriInk,cursive;color:#732617}\n#dialog[data-page=\"letter\"] p{font:600 clamp(20px,1.8vw,24px)/1.21 DomGarriManor,serif}\n#dialog[data-page=\"letter\"] .cardlink{color:#fff3ce;background:#6c201b}\n#dialog[data-page=\"letter\"] .cardlink:before{background:#d19554}\n#dialog[data-page=\"letter\"] .cardlink:after{background:#6c201b}\n#status:not(:empty){position:fixed;bottom:7%;left:50%;transform:translateX(-50%);color:var(--warm);background:#071c2a;padding:14px 18px;z-index:10}\n@media(min-aspect-ratio:19/10) and (min-width:1100px){\n #castle{width:auto;left:auto;right:0;height:96%;top:6%;mask-image:linear-gradient(90deg,transparent,#000 22%),linear-gradient(180deg,transparent,#000 7%);mask-composite:intersect}\n .cover{left:8%}.cover p{font-size:min(3.55svh,33px)}\n}\n@media(max-width:1020px){\n .mast nav{gap:12px}.mast nav .icon{width:6px}\n .cover{left:3%;width:47%}.collection{grid-template-columns:repeat(2,minmax(0,1fr));gap:46px 32px;max-width:775px}\n .caption strong{font-size:34px}.mast{height:88px}.outline{padding:12px 17px}\n .programs{padding-top:48px}#letter{top:78%;left:68%}\n .script{top:110%;left:21%}.script svg{top:-58%;left:-24%}\n}\n@media(max-width:880px){\n .mast nav{display:none}.hamburger{display:grid;place-items:center;min-height:44px;width:44px;margin-right:-7px}.tools{gap:18px}\n #castle{height:89%;width:100%;top:9%;object-position:58% top}\n .shade{background:linear-gradient(0deg,#040e19,transparent 28%),linear-gradient(90deg,#010c1999,transparent 70%)}\n .bar{bottom:22px}.street{display:none}.metro{display:inline}\n}\n@media(max-width:680px),(max-aspect-ratio:4/5){\n .hero{min-height:675px}\n .mast{height:75px}.brand{gap:7px;font-size:17px}.brand img{width:37px}.tools{gap:10px}\n .outline{gap:8px;font-size:13px;padding:12px 16px}.outline .icon{width:18px;height:19px}\n #castle{inset:6.5% 0 auto;width:100%;height:55%;object-position:89% 0;mask-image:linear-gradient(transparent,#000 11%,#000 67%,transparent 100%)}\n .shade{background:linear-gradient(0deg,#040e19 0%,#051626 28%,transparent 55%,transparent 78%,#010b17bb)}\n .cover{width:100%;max-width:none;left:0;top:auto;bottom:12%;transform:none}\n .cover h1{width:min(82vw,41svh)}\n .cover p{font-size:clamp(20px,2.85svh,29px);line-height:1.15;margin:1.5svh auto 2.5svh}\n .cover .gold{padding:16px 27px;gap:17px;font-size:15px}\n #letter{left:21%;top:33%;width:clamp(88px,24vw,140px)}\n .script{font-size:clamp(18px,4vw,23px);left:9%;top:108%}\n .script svg{display:none}\n .bar{font-size:12px;bottom:15px}.switches{gap:9px}.word{display:none}.address{gap:6px}.address .icon{width:16px}\n .wave{gap:2px}#sound{min-width:44px;justify-content:center}\n .down{width:36px;height:40px}\n .collection{gap:33px 16px}.caption{font-size:14px;gap:4px}.caption strong{font-size:clamp(22px,4.8vw,31px)}\n .crest{width:32px;height:32px;bottom:12%}.crest .icon{width:19px}\n .more{font-size:14px;gap:9px;margin-top:6px}.more .icon{width:18px}\n .programs{padding-inline:4.7vw;padding-top:34px}.motif{margin-bottom:13px}.collection{margin-top:32px}\n .end{font-size:12px;text-align:left;padding-block:12px;margin-top:48px}.end a:first-child{max-width:180px}.end a:last-child{white-space:nowrap}\n .end .icon{flex-shrink:0}\n}\n@media(max-width:535px){\n .programs h2{font-size:clamp(36px,10.4vw,52px);max-width:9em;margin:auto}\n .caption>span:nth-child(2){font-size:13px;max-width:13ch;min-height:2.6em;text-wrap:balance}\n .portal{aspect-ratio:1/1.4}.picture{background-size:202% 202%}.arch{inset:5px}\n #body{font-size:15px}.cardlink{font-size:14px;padding:15px 20px}\n}\n@media(max-width:375px){\n .dg-page{--edge:15px}.brand{font-size:15px}.brand img{width:31px}.outline{font-size:12px;padding:12px}\n .mast{height:64px}.switches{gap:0}.address{font-size:11px}.cover h1{width:min(81vw,270px)}\n .caption strong{font-size:clamp(19px,5.7vw,22px)}.more{font-size:13px}.collection{gap:32px 10px}\n .cover p{font-size:19px;margin:12px 0 18px}.hero{min-height:630px}\n}\n@media(max-height:650px) and (min-width:681px){.hero{min-height:545px}.cover h1{width:min(100%,395px)}.mast{height:76px}.bar{bottom:12px}.cover p{margin:9px 0 17px}.gold{padding:15px 32px}}\n@media(prefers-reduced-motion:reduce){.dg-page{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}\n.dg-page.still{scroll-behavior:auto}\n.still *,.still *::before,.still *::after{animation-play-state:paused!important;transition:none!important}\n.still .glint,.still .envelope i{display:none}\n\n#home,#halls,#visit,#answers,#where{outline:none}\nh2,#heading{color:#fff3dc}\n.end{color:#d2dde6}\n.gold:focus-visible,.cardlink:focus-visible,#dialog[data-page=letter] .close:focus-visible{outline-color:#341f0c}\n#dialog[data-page=letter] .cardlink:focus-visible{outline-color:#fff}\n.mast nav{white-space:nowrap;gap:clamp(12px,1.35vw,29px)}\n.chapter,.programs,footer{background-color:var(--night)}\n.chapter{position:relative;isolation:isolate;overflow:hidden}\n.chapter h2{font-weight:550}\n.halls{margin-top:clamp(100px,10.5vw,214px);text-align:center}\n.house-tabs,.controls,.hall-links,.hall-links a,.types,.dates,.times,.step,.step>div,.stub,.foot-top,.foot-top div a,.preferences label span,.controls button,#visit-cta{display:flex;align-items:center}\n.house-tabs{gap:clamp(20px,4vw,82px);justify-content:center;margin:32px auto}\n.house-tabs button{font:600 clamp(21px,1.8vw,33px)/1.15 DomGarriManor,serif;position:relative;color:#c7cbd0;padding:13px 0;transition:color .25s}\n.house-tabs i{display:inline-block;width:10px;height:10px;background:var(--flag);transform:rotate(45deg);margin-right:15px;outline:1px solid #e6c27a70;outline-offset:3px}\n.house-tabs [data-hall=\"0\"]{--flag:#cb393c}\n.house-tabs [data-hall=\"1\"]{--flag:#26a786}\n.house-tabs [data-hall=\"2\"]{--flag:#478adf}\n.house-tabs [data-hall=\"3\"]{--flag:#fdbe3b}\n.house-tabs button:is([aria-pressed=true],:hover){color:var(--warm)}\n.house-tabs [aria-pressed=true] i{outline-color:var(--gold)}\n.house-tabs [aria-pressed=true]:after{content:\"\";position:absolute;inset:auto 0 0;height:1px;background:var(--gold)}\n.theatre{position:relative;height:clamp(480px,48vw,79svh);max-height:900px;isolation:isolate;overflow:hidden;touch-action:pan-y pinch-zoom}\n.rooms,.room,.lit,.embers,.theatre:after,.door-scene,.door-scene:after{position:absolute;inset:0;pointer-events:none}\n.rooms{z-index:-3}\n.room{overflow:hidden;opacity:0}\n.room.active,.theatre[data-room=\"0\"] .room0{opacity:1}\n.room i{position:absolute;top:50%;left:50%;width:100%;height:auto;min-width:854px;aspect-ratio:16/9;transform:translate(-50%,-50%);background:url(\"https://andrrreyiv.github.io/portfolio-andrey/dom-garri/assets/halls.webp\") 0 0/201% 201%}\n.room1 i{background-position:100% 0}\n.room2 i{background-position:0 100%}\n.room3 i{background-position:100% 100%}\n.theatre:after{content:\"\";z-index:-1;background:linear-gradient(180deg,var(--night) 0,transparent 16%,transparent 42%,#04101b99 74%,var(--night) 100%),linear-gradient(60deg,#040e19b8 0%,transparent 48%)}\n.lit{background:radial-gradient(ellipse at 18% 55%,#fc8c352e,transparent 28%);mix-blend-mode:screen;animation:flicker 2.4s ease-in-out infinite alternate}\n[data-room=\"1\"] .lit{background:radial-gradient(ellipse at 64% 38%,#46ffcb47,transparent 42%)}\n[data-room=\"2\"] .lit{background:radial-gradient(ellipse at 65% 40%,#ffc5685c,transparent 17%)}\n[data-room=\"3\"] .lit{background:radial-gradient(ellipse at 29% 42%,#fff5b447,transparent 29%)}\n@keyframes flicker{0%,32%,80%{opacity:.42}22%,60%,100%{opacity:.92}}\n.embers{overflow:hidden}\n.embers i{position:absolute;left:var(--x);bottom:0;background:#ffdd85;width:var(--size);height:var(--size);border-radius:50%;box-shadow:0 0 8px 2px #ffc14c8c;animation:rise var(--time) var(--delay) linear infinite;opacity:0}\n@keyframes rise{0%{transform:translate(0,0)}10%,40%{opacity:.8}30%,70%{opacity:.31}50%{transform:translate(var(--drift),-23vh)}100%{transform:translate(10px,-52vh);opacity:0}}\n.scene-text{position:absolute;left:calc(var(--edge)*1.32);bottom:10%;max-width:510px;text-align:left;text-shadow:0 1px 15px #03101a}\n.scene-text h3{margin:0 0 16px;font:600 clamp(59px,6.6vw,120px)/.95 DomGarriManor,serif}\n.scene-text p,.directions p{font-size:clamp(16px,1.23vw,22px);max-width:26em;line-height:1.55;text-wrap:pretty}\n.controls{position:absolute;bottom:10%;right:calc(var(--edge)*1.32);gap:22px}\n.controls button{justify-content:center;border:1px solid var(--gold);color:var(--warm);width:56px;height:56px;border-radius:50%;background:#08142091;transition:background .3s}\n.controls button:hover{background:#885425}\n#prev svg{transform:rotate(180deg)}\n#counter{font:600 22px/1 DomGarriManor,serif}\n.hall-links{justify-content:space-between;margin:0 calc(var(--edge)*1.32);font-size:13px;gap:12px;color:#b1c2ce}\n.hall-links a{gap:10px;min-height:44px;color:var(--warm)}\n.hall-links .icon,.foot-top .icon{width:17px;transform:rotate(-45deg)}\n.visit{padding:clamp(86px,9vw,162px) var(--edge) 60px;text-align:center;background:radial-gradient(ellipse at 50% 58%,#183140,transparent 68%)}\n.visit>p{margin-top:17px;color:#d4dee8;font-size:clamp(16px,1.27vw,22px)}\n.ticket-sheet{display:grid;grid-template-columns:1.45fr 1fr;max-width:1090px;margin:48px auto 0;color:#321b11;text-align:left;filter:drop-shadow(0 18px 26px #0005)}\n.preferences,.stub{background-color:#f6dfb4;background-image:repeating-linear-gradient(45deg,#93673209,#93673209 1px,transparent 1px,transparent 4px),linear-gradient(103deg,#c2945a73,#fff3d4a3 32%,#f7eac466 73%,#d1a96a7d);outline:3px double #936334;outline-offset:-12px;padding:48px 50px;mask:radial-gradient(circle at 0 0,transparent 15px,#000 16px) top left,radial-gradient(circle at 100% 0,transparent 15px,#000 16px) top right,radial-gradient(circle at 0 100%,transparent 15px,#000 16px) bottom left,radial-gradient(circle at 100% 100%,transparent 15px,#000 16px) bottom right;mask-size:51% 51%;mask-repeat:no-repeat}\n.preferences{display:grid;gap:24px}\n.preferences fieldset{margin:0;padding:0;border:0;min-width:0}\n.preferences legend,.step>span{font:700 25px/1.1 DomGarriManor,serif;letter-spacing:-.02em;padding:0}\n.preferences legend{margin-bottom:12px}\n.preferences label{position:relative;flex:1}\n.preferences label span{cursor:pointer;min-height:46px;justify-content:center;text-align:center;border:1px solid #89653eaa;font-weight:700;font-size:15px;padding:6px;transition:background .3s,color .3s}\n.preferences input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;margin:0}\n.preferences input:checked+span,#visit-cta{background:#692419;color:#fff4d8;border-color:#692419}\n.preferences input:focus-visible+span,.ticket-sheet :is(button,a):focus-visible{outline:2px solid #301505;outline-offset:2px}\n.types,.dates{gap:8px}.types label:last-child{flex:1.4}\n.step{justify-content:space-between;gap:10px}\n.step>div{gap:8px}\n.step button{width:44px;height:44px;border-radius:50%;border:1px solid #805333;font-size:24px}\n.step button:disabled{opacity:.44;cursor:default}\n.step button:not(:disabled):hover{background:#daa66570}\n#count{min-width:2ch;text-align:center;font-size:18px;font-weight:700}\n.ticket-sheet small{font-size:13px;line-height:1.46;color:#5a3620}\n.stub{border-left:2px dashed #996a40;flex-direction:column;justify-content:center;gap:17px;text-align:center;position:relative}\n.stub img{filter:brightness(.34)}\n.stub h3{font:700 34px/1.1 DomGarriManor,serif;margin:0 0 8px}\n.calculation>span{font-size:15px}\n.sum{margin-top:14px;font:700 49px/1 DomGarriManor,serif;font-variant-numeric:lining-nums;color:#732617}\n#visit-cta{padding:15px 26px;gap:18px;font-size:16px;font-weight:700}\n#visit-cta:hover{background:#8c3224}\n.answers{display:grid;grid-template-columns:.94fr 1fr;align-items:center;gap:7%;padding:clamp(74px,7vw,154px) 8% clamp(90px,9vw,170px);max-width:1740px;margin:auto}\n.volume{position:relative;isolation:isolate}\n.volume img{position:relative;animation:floatBook 8s ease-in-out infinite}\n.volume .embers{inset:-28% 5% 29%}\n@keyframes floatBook{0%,100%{transform:translateY(0)}50%{transform:translateY(-13px)}}\n.rings{position:absolute;inset:-4%;border:1px solid #ecc36950;border-radius:50%;background:radial-gradient(ellipse,#86502e4d,transparent 69%);animation:orbit 76s linear infinite}\n.rings:before,.rings:after{content:\"\";position:absolute;inset:4%;border-radius:50%;border:1px dashed #ecc36970}\n.rings:after{inset:-1.3% 48% auto;background:var(--gold);border:0;aspect-ratio:1;clip-path:polygon(50% 0,60% 41%,100% 50%,60% 59%,50% 100%,40% 59%,0 50%,40% 41%)}\n@keyframes orbit{to{transform:rotate(1turn)}}\n.questions h2,.directions h2{text-align:left;margin-bottom:32px}\ndetails{border-bottom:1px solid #e9c17745}\nsummary{display:flex;gap:16px;justify-content:space-between;align-items:center;font:600 clamp(22px,1.8vw,34px)/1.15 DomGarriManor,serif;list-style:none;padding-block:21px;cursor:pointer}\nsummary::-webkit-details-marker{display:none}\nsummary:focus-visible{outline:2px solid var(--gold);outline-offset:2px}\nsummary i{width:20px;height:20px;position:relative;flex-shrink:0;transition:transform .35s var(--ease)}\nsummary i:before,summary i:after{content:\"\";position:absolute;left:0;top:9px;width:100%;height:1.5px;background:var(--gold)}\nsummary i:after{transform:rotate(90deg)}\ndetails[open] i{transform:rotate(45deg)}\ndetails[open] summary,summary:hover{color:var(--gold)}\ndetails p{line-height:1.65;color:#d5e0e9;padding:0 24px 24px 0}\n.arrival{display:flex;align-items:center;min-height:max(660px,52vw);padding:100px 8%}\n.door-scene{background:url(\"https://andrrreyiv.github.io/portfolio-andrey/dom-garri/assets/door.webp\") 68% 50%/cover;z-index:-1;mask-image:linear-gradient(transparent,black 15%,black 85%,transparent)}\n.door-scene:after{content:\"\";background:linear-gradient(90deg,#010911b0,transparent 70%)}\n.door-scene i{position:absolute;inset:0;background:radial-gradient(circle at 77% 60%,#ffb12741,transparent 16%);mix-blend-mode:screen;animation:flicker 3.8s linear infinite}\n.door-scene .embers{left:54%;right:8%}\n.directions p{margin:15px 0}\n.directions p:first-of-type{font:600 clamp(24px,2.1vw,39px)/1.1 DomGarriManor,serif;color:var(--warm)}\n.times{gap:32px;color:#c8d6dd;font-size:14px;margin:28px 0 35px}\n.times b{display:block;color:#ffdea2;font-size:18px;margin-top:3px}\n.directions .gold{gap:12px}\nfooter{padding:72px var(--edge) 0}\n.foot-top{align-items:flex-start;justify-content:space-between;gap:24px;max-width:1750px;margin:auto}\n.foot-top div a{gap:9px;min-height:41px;font-size:15px;color:#d7e2e8}\n.foot-top div a:hover,.hall-links a:hover{color:var(--gold);text-decoration:underline}\n.foot-top div .phone{font:600 26px/1.15 DomGarriManor,serif;color:var(--warm);font-variant-numeric:lining-nums}\n.legal{margin-top:32px;display:flex;flex-wrap:wrap;gap:7px 30px;color:#cfdae1;font-size:13px}\n.legal a{padding:10px 0;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#edc58075}\n.legal a:hover{color:var(--gold)}\nfooter .end{margin-top:16px}\n@media(max-width:1050px){\n .mast nav{gap:10px}\n .preferences,.stub{padding:38px 29px}.preferences label span{font-size:14px}\n .theatre{height:56vw}\n .scene-text{max-width:53%}.scene-text h3{font-size:50px}\n .foot-top{display:grid;grid-template-columns:1fr 1fr;gap:32px}\n .foot-top>div:last-child{grid-row:1;grid-column:2}\n .arrival{padding:90px var(--edge)}.directions{max-width:55%}\n}\n@media(max-width:825px){\n .mast nav{display:none}.answers{gap:6%;padding-inline:6%;grid-template-columns:.72fr 1fr}\n .ticket-sheet{grid-template-columns:1fr;max-width:565px}\n .stub{border-left:0;border-top:2px dashed #936334;padding:30px}\n .stub img{display:none}.sum{font-size:40px}\n .theatre{height:510px}.room i{min-width:914px}\n .house-tabs{gap:18px}.house-tabs button{font-size:20px}\n .hall-links{margin:5px var(--edge);text-align:left}\n .controls{right:5%;gap:13px}.scene-text{left:5%}\n .directions{max-width:62%}.arrival{background:#040e19}.door-scene:after{background:linear-gradient(90deg,#020b17ee,#020b1796 54%,transparent 75%)}\n}\n@media(max-width:680px){\n .chapter h2{font-size:clamp(36px,10.4vw,52px);padding-inline:8px}\n .house-tabs{display:grid;grid-template-columns:auto auto;gap:6px 26px;margin:23px auto 8px;width:fit-content}\n .house-tabs button{text-align:left;min-height:47px;font-size:20px}\n .house-tabs i{width:8px;height:8px;margin-right:12px}\n .halls h2{max-width:9em;margin:auto}\n .theatre{height:clamp(400px,61svh,575px)}\n .room i{height:100%;width:auto;min-width:0}\n .controls{left:0;right:0;bottom:4%;justify-content:center;gap:25px}\n .controls button{width:46px;height:46px}\n .theatre:after{background:linear-gradient(180deg,var(--night),transparent 14%,transparent 29%,#040e19ba 58%,var(--night) 98%)}\n .scene-text{left:5%;right:5%;bottom:22%;text-align:center;max-width:none}\n .scene-text h3{font-size:clamp(41px,10.7vw,58px);margin-bottom:11px}\n .scene-text p{font-size:15px;margin:auto}\n .hall-links{flex-direction:column;gap:0;line-height:1.4;font-size:12px;text-align:center}\n .visit{padding:70px 4% 12px}.visit h2{max-width:9em;margin:auto}\n .visit>p{max-width:23em;text-wrap:balance;margin:14px auto 0}\n .ticket-sheet{margin-top:27px}.preferences{padding:32px 23px;gap:20px}\n .preferences legend,.step>span{font-size:21px}.types{gap:4px}.types label:last-child{flex:1.62}\n .types label span{font-size:clamp(12px,3.2vw,15px);padding:5px 1px}\n .step>div{gap:3px}.step button{font-size:22px}\n .ticket-sheet small{font-size:12px}.stub{gap:12px}.stub h3{font-size:31px}\n .answers{display:flex;flex-direction:column;align-items:stretch;gap:40px;padding-top:74px;padding-bottom:42px}\n .questions h2{text-align:center;margin-bottom:14px}\n .volume{margin:auto;width:min(64%,295px)}summary{font-size:22px;padding-block:18px}\n details p{font-size:15px;padding-right:4px}\n .arrival{display:block;padding:clamp(275px,78vw,440px) 6% 38px;min-height:0}\n .door-scene{bottom:auto;height:clamp(340px,93vw,530px);background-position:89% 55%;mask-image:linear-gradient(transparent,#000 16%,#000 60%,transparent)}\n .door-scene:after{display:none}\n .directions{text-align:center;max-width:none}.directions h2{text-align:center;margin-bottom:23px}\n .directions p{font-size:15px;max-width:27em;margin:15px auto;text-wrap:balance}\n .directions p:first-of-type{font-size:22px}.times{justify-content:center;margin:23px auto}.directions .gold{margin:auto}\n footer{padding-top:42px}.foot-top{gap:19px 13px}.foot-top div a{font-size:clamp(12px,3.25vw,16px);min-height:44px}\n .foot-top div .phone{font-size:clamp(16px,4.7vw,24px);white-space:nowrap}\n .foot-top .brand{align-self:center}\n footer .end{margin-top:19px}.end{font-size:12px}\n}\n@media(max-width:365px){.preferences{padding-inline:19px}.types label span{font-size:11.5px}.step>span{font-size:19px}.house-tabs{gap:4px 17px}}\n@media(prefers-reduced-motion:reduce){.embers i{display:none}}\n.still .embers i{display:none}\n\n/* Prologue: fog parts around the lettering; navigation is available throughout. */\n.mist{position:absolute;inset:0;pointer-events:none;overflow:hidden}\n.mist:before,.mist:after{content:\"\";position:absolute;inset:-25%;opacity:0;background:radial-gradient(ellipse at 32% 51%,#3b5c72e6,transparent 36%),radial-gradient(ellipse at 59% 21%,#344557,transparent 32%),radial-gradient(ellipse at 70% 59%,#62808f99,transparent 23%),radial-gradient(ellipse at 40% 74%,#0d2941,transparent 52%),#061322be}\n@media(prefers-reduced-motion:no-preference){\n .dg-page:not(.still) .mist:before{animation:clearing 2.45s cubic-bezier(.36,0,.25,1) both}\n .dg-page:not(.still) .mist:after{animation:clearing 2.15s cubic-bezier(.36,0,.25,1) both;--to:38%;--up:-17%}\n}\n@keyframes clearing{0%{opacity:.91;transform:scale(.91)}100%{opacity:0;transform:translate(var(--to,-33%),var(--up,21%)) scale(1.34)}}\n.passage:not([hidden]){position:fixed;top:0;inset-inline:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:8px var(--edge);background:linear-gradient(100deg,#030d17,#0b1925,#050d18);border-bottom:1px solid #dcb27170;color:var(--paper);animation:enter-bar .42s var(--ease)}\n.passage[hidden]{display:none}\n.passage [data-call=menu]{display:flex;align-items:center;gap:12px;padding:12px 0;font:600 23px/1 DomGarriManor,serif}\n.passage [data-call=menu]:hover{color:var(--gold)}\n.passage a{position:absolute;left:50%;transform:translateX(-50%);padding:4px 10px}\n.passage img{height:41px;width:auto}\n.passage .outline{padding:10px 24px;color:#fff4d5}\n.passage .outline:before{background:linear-gradient(135deg,#73271e,#912c23,#5c1516)}\n.passage .outline:hover:before{background:#a33c23}\n.passage .outline:focus-visible{background:white}\n@keyframes enter-bar{from{transform:translateY(-100%)}to{transform:none}}\n#programs,.chapter{scroll-margin-top:74px}\n.dg-page{scroll-padding-bottom:12px}\n.turn,.faces{display:block;width:100%;position:relative}\n.turn{perspective:1300px}\n.faces{transform-style:preserve-3d;transition:transform .91s cubic-bezier(.18,.61,.23,1)}\n.portal,.reverse{backface-visibility:hidden;-webkit-backface-visibility:hidden}\n.reverse{position:absolute;inset:0;transform:rotateY(-180deg);display:flex;flex-direction:column;justify-content:center;align-items:center;border-radius:48% 48% 4px 4px/39% 39% 4px 4px;gap:clamp(15px,1.4vw,27px);padding:13% 10% 5%;font:600 clamp(20px,1.67vw,32px)/1.17 DomGarriManor,serif;text-align:center;text-wrap:balance;color:#fff2cf;background:radial-gradient(ellipse at 44% 15%,#943b2b,#451619 78%,#2c1213);border:1px solid #d9b677}\n.reverse:before{content:\"\";position:absolute;inset:7px;border-radius:inherit;border:1px solid #c6945980}\n.reverse .icon{color:var(--gold);width:clamp(23px,2.1vw,39px);height:clamp(23px,2.1vw,39px)}\n@media(min-width:1021px) and (max-width:1220px){.reverse{font-size:18px;gap:12px;padding:14% 9% 5%}}\n@media(min-width:1021px){\n .theatre{height:clamp(446px,min(48vw,100svh - 312px),875px)}\n .scene-text h3{font-size:clamp(56px, min(6.6vw,10svh),110px)}\n .house-tabs{margin:26px auto}\n}\n@media(min-width:721px) and (max-width:1020px){.reverse{padding-inline:13%;font-size:24px}}\n@media(max-width:680px){#visit[data-dg-target]{scroll-margin-top:44px}}\n\n.reverse b{font:700 clamp(13px,1vw,17px)/1.3 DomGarriManrope,sans-serif;color:#ffe1a0;border-bottom:1px solid #d2a35a;padding-bottom:4px}\n@media(hover:hover) and (pointer:fine) and (min-width:720px) and (prefers-reduced-motion:no-preference){\n .dg-page:not(.still) .program:hover .faces{transition-delay:.19s;transform:rotateY(180deg)}\n}\n.flight{position:relative;height:clamp(134px,12vw,200px);pointer-events:none;overflow:hidden;margin:12px 0 0}\n.route{position:absolute;inset:0;mask-image:linear-gradient(90deg,transparent 0%,black 22%,black 77%,transparent)}\n.dotted{stroke:#d9b472;opacity:.63}\n.trace{stroke:#ffe5a0;stroke-dasharray:.052 1;filter:drop-shadow(0 1px 5px #ffd070)}\n.flying{width:clamp(100px,9vw,162px);position:absolute;left:0;top:0;filter:drop-shadow(0 8px 11px #d9943038)}\n.flying svg{display:block;width:100%;height:auto;transform-origin:50% 46%;animation:tilt-key 3.3s ease-in-out infinite alternate}\n.flutter{animation:beat .39s ease-in-out infinite alternate;transform-origin:0 -4px}\n@keyframes beat{0%{transform:scaleY(.21)}100%{transform:scaleY(1.03)}}\n@keyframes tilt-key{from{transform:translateY(3%) rotate(-12deg)}to{transform:translateY(-5%) rotate(9deg)}}\n.halls{margin-top:0}\n.house-tabs [aria-pressed=true] i{outline:2px solid #edc580;outline-offset:3px}\n.directions p{color:#f3eee6;text-shadow:0 2px 6px #020913}\n.room-fire{position:absolute;inset:0;pointer-events:none;width:100%;height:100%;z-index:0}\n.theatre .scene-text,.theatre .controls{z-index:1}\n@media(max-width:720px){\n .passage:not([hidden]){padding:6px 5%}\n .passage [data-call=menu]{font-size:19px;gap:5px}\n .passage .outline{gap:7px;padding:10px 15px;font-size:13px}\n .passage img{height:36px}\n .passage a{left:44%}\n .flight{height:114px;margin-top:8px}\n .flying{width:86px}\n #programs,.chapter{scroll-margin-top:62px}\n}\n@media(max-width:380px){.passage .outline .icon{display:none}.passage .outline{padding:13px 15px}.passage a{left:43%}}\n@media(prefers-reduced-motion:reduce){\n .mist,.trace{display:none}\n .flutter,.flying svg,.passage:not([hidden]){animation:none}\n}\n.still .trace,.still .mist{display:none}\n.still .passage:not([hidden]){animation:none}\n.still .flutter,.still .flying svg{animation:none}\n\n\n/* Additional chapters designed for a full-width HTML block. */\n#occasions,#places,#guests{outline:none}\n.from,.questions details a{color:var(--warm);text-decoration:underline;text-underline-offset:.2em;text-decoration-color:#c08e53bb}\n.from{white-space:nowrap;display:inline-block;position:relative;font-variant-numeric:lining-nums;font-weight:600}\n.from:after{content:\"\";position:absolute;inset:-8px 0}\n.from:hover,.questions details a:hover{color:white;text-decoration-color:var(--warm)}\n.hall-links a{min-height:44px}\n.hall-links a[href=\"#visit\"]{font-weight:700;color:var(--warm);font-size:16px}\n.hall-links a[href=\"#visit\"] .icon{transform:rotate(90deg)}\n.hall-links a[href=\"#visit\"]:hover{color:white}\n.passage [hidden],#adults[hidden]{display:none}\n.passage a.order-now{position:relative;left:auto;transform:none;font-variant-numeric:tabular-nums;font-size:15px;min-height:44px;white-space:nowrap}\n.passage a.order-now:focus-visible{background:var(--warm)}\n.stub{gap:13px}.stub img{width:49px}\n#math{display:block;color:#542919;font-weight:600;margin-top:8px;font-size:15px}\n#visit-info{max-width:31ch}\n#chaperones{min-width:2ch;text-align:center;font-size:18px;font-weight:700}\n#adults small{font:600 13px/1.45 DomGarriManrope,sans-serif;display:block;margin-top:5px}\n.preferences{gap:21px}\n.preferences label span{border-color:#795636}\n.caption small{font-size:clamp(13px,.95vw,17px)}\n@media(min-width:1500px){.scene-text{max-width:min(640px,62vw)}}\n#visit{padding-top:clamp(48px,5vw,86px)}\n#visit .ticket-sheet{margin-top:32px}\n#dialog[data-page=\"menu\"] #body{padding:42px 36px 29px}\n#dialog[data-page=\"menu\"] .options>*{min-height:46px;padding:12px 0}\n#dialog[data-page=\"menu\"] .options{margin-top:14px}\n#dialog[data-page=\"tickets\"] .options{margin-top:10px}\n#dialog[data-page=\"tickets\"] .options>*{padding-block:12px}\n#dialog[data-page=\"tickets\"] #body{padding-block:42px 34px}\n#dialog[data-page=\"tickets\"] .sheet-mark{width:41px;margin-bottom:12px}\n.direct,.gold-link,.direct a,.guest-links{display:flex;align-items:center}\n.gold-link,.direct a{gap:12px;min-height:46px;font-weight:700;font-size:16px;color:var(--warm);text-decoration:underline;text-decoration-color:#a38050;text-underline-offset:6px}\n.gold-link{width:max-content;max-width:100%}\n.gold-link svg,.direct svg{width:18px;transform:rotate(-44deg);transition:transform .32s}\n.gold-link[href^=\"#\"] svg{transform:rotate(90deg)}\n.gold-link:hover,.direct a:hover{color:white;text-decoration-color:currentColor}\n.gold-link:hover svg{transform:translateX(4px)}\n.direct{flex-wrap:wrap;gap:0 25px;margin-top:24px}\n.direct a{font-size:15px}\n.direct a:first-child{font-size:18px;font-variant-numeric:lining-nums}\n.foot-top div a{min-height:44px}\n.guests{padding:24px var(--edge) clamp(55px,7vw,122px);text-align:center}\n.guests h2{font-size:clamp(42px,4.6vw,82px)}\n.guests p,.gazette>p{font-size:clamp(16px,1.17vw,21px);line-height:1.55;color:#d9e3ed;text-wrap:pretty}\n.guests p{max-width:52ch;margin:22px auto 16px;text-wrap:balance}\n.guest-links{justify-content:center;gap:4px 38px;flex-wrap:wrap}\n.feast{position:relative;display:grid;align-items:center;padding:clamp(88px,8vw,164px) 7%;min-height:clamp(660px,48vw,950px);margin-top:44px}\n.banquet,.banquet:after,.lanterns,.banquet img{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}\n.banquet{z-index:-1;mask-image:linear-gradient(transparent,#000 15%,#000 85%,transparent);overflow:hidden}\n.banquet img{object-fit:cover;object-position:61% 57%}\n.banquet:after{content:\"\";background:linear-gradient(90deg,#030d17f2 0%,#030f19ba 31%,#030f1900 64%),linear-gradient(0deg,#020913aa,transparent 28%)}\n.oc-body{width:min(47vw,714px)}\n.oc-body h2,.gazette h2{text-align:left;line-height:.98}\n.oc-tabs{display:grid;grid-template-columns:max-content max-content;gap:0 34px;margin:32px 0 23px;width:fit-content}\n.oc-tabs button,.streets button{display:flex;align-items:center;gap:12px;text-align:left;position:relative;font-weight:600;font-size:clamp(16px,1.17vw,23px);color:#e1e7eb;min-height:48px;padding:12px 0;transition:color .25s}\n.oc-tabs button:before,.streets button:before{content:\"\";display:block;width:9px;height:9px;flex-shrink:0;transform:rotate(45deg);border:1px solid #d5b686}\n.oc-tabs button[aria-pressed=true]:before,.streets button[aria-pressed=true]:before{background:#ffde9e;outline:1px solid #d5b686;outline-offset:3px}\n.oc-tabs button[aria-pressed=true],.streets button[aria-pressed=true],.oc-tabs button:hover,.streets button:hover{color:var(--warm)}\n.event-copy{max-width:39ch;min-height:10em;font-size:clamp(16px,1.22vw,21px);line-height:1.52;color:#fff4e3;text-shadow:0 2px 6px #030d17}\n.event-copy p,.place-info p{text-wrap:pretty}\n.event-copy strong,.place-info strong{display:block;font:600 clamp(26px,2.1vw,39px)/1.08 DomGarriManor,serif;font-variant-numeric:lining-nums;color:var(--warm)}\n.event-copy strong{margin:21px 0 29px}\n#event-go{max-width:100%}\n.lanterns i{position:absolute;width:clamp(10px,1vw,20px);height:clamp(50px,5vw,98px);border-radius:40% 40% 17% 12%/7% 7% 3% 3%;background:linear-gradient(180deg,#fff1bc,#ffc56790 20%,#84350f12 52%,#65250973),linear-gradient(90deg,#85552b,#ffe4b2 32%,#dd9b50 62%,#7e3917);animation:sway var(--period) ease-in-out var(--d) infinite alternate;transform:scale(var(--sz))}\n.lanterns i:after,.lanterns i:before{content:\"\";position:absolute;left:50%}\n.lanterns i:before{width:56%;height:30%;bottom:96%;border-radius:70% 30% 50% 50%/80% 75% 25% 20%;background:radial-gradient(ellipse at 50% 78%,white 8%,#ffe593 38%,#ff962f 72%);transform-origin:center bottom;animation:candle .57s ease-in-out var(--d) infinite alternate}\n.lanterns i:after{width:960%;aspect-ratio:1;transform:translate(-50%,-55%);background:radial-gradient(#ffe49c88,#ff962f35 23%,transparent 67%);mix-blend-mode:screen}\n@keyframes candle{from{transform:translateX(-50%) rotate(-7deg) scaleY(.88)}to{transform:translateX(-50%) rotate(9deg) scaleY(1.09)}}\n@keyframes sway{from{transform:translateY(-13px) rotate(-3deg) scale(var(--sz))}to{transform:translateY(15px) rotate(3deg) scale(var(--sz))}}\n.atlas{display:grid;grid-template-columns:1.14fr 1fr;align-items:center;gap:4%;padding:clamp(50px,6.8vw,140px) 7% 42px 4%;max-width:1990px;margin:auto}\n.town{position:relative;align-self:center;isolation:isolate}\n.town img{width:100%;mask-image:radial-gradient(ellipse 75% 69% at 50% 43%,#000 81%,transparent 97%);mix-blend-mode:lighten}\n.town:after{content:\"\";position:absolute;inset:0;background:linear-gradient(0deg,#040e19,transparent 19%,transparent 92%,#040e19)}\n.magic-ink,.town-light{position:absolute;pointer-events:none;z-index:1}\n.magic-ink{inset:0;width:100%;height:100%;overflow:visible}\n.magic-ink>path{fill:none;stroke:#ffdd9c;stroke-width:1.7;stroke-dasharray:2 8}\n.track path{opacity:0;fill:#fff0a1;stroke:#491b09;stroke-width:1.1;animation:steps-ink 9s linear infinite}\n@keyframes steps-ink{0%,30%,100%{opacity:0}2%,17%{opacity:1}}\n.town-light{left:49%;top:40%;width:17%;aspect-ratio:1;background:radial-gradient(#fffde6 0%,#ffcb5b88 17%,#ffc43235 35%,transparent 67%);translate:-50% -50%;transition:left 1s var(--ease),top 1s var(--ease);animation:beacon 2s ease-in-out infinite alternate}\n@keyframes beacon{to{scale:.68;opacity:.65}}\n.dormant *,.dormant *:before{animation-play-state:paused!important}\n.gazette>p{margin:19px 0 27px;max-width:42ch}\n.streets button{width:100%;border-bottom:1px solid #d6bd853e;padding:16px 3px;gap:15px}\n.streets button span{font:600 clamp(22px,1.92vw,37px)/1.17 DomGarriManor,serif}\n.streets button small{margin-left:auto;font-size:clamp(13px,1vw,18px);font-weight:500;white-space:nowrap;color:#c1ced7}\n.place-info{margin-top:29px;min-height:7em}\n.place-info p{max-width:42ch;line-height:1.55;margin-top:11px;color:#e3e7ea}\n.still .track,.still .lanterns i:before{animation:none}\n.still .lanterns i:before{transform:translateX(-50%)}\n@media(min-width:881px) and (max-width:1150px){\n .mast nav{gap:10px;font-size:13px}\n .mast nav .icon{width:6px}\n .mast nav button:first-child,.mast nav svg:first-of-type{display:none}\n}\n@media(max-width:1050px){\n .atlas{padding:65px 6% 40px 2%;gap:3%;grid-template-columns:.94fr 1fr}\n .oc-body{width:51vw}.banquet img{object-position:58% 50%}\n .preferences{padding-inline:29px}\n .streets button{gap:10px}\n .streets button span{font-size:22px}\n .streets button small{font-size:13px}\n .direct{display:grid;gap:0}\n}\n@media(max-width:825px){\n .atlas{display:flex;flex-direction:column;align-items:stretch;padding-inline:7%}\n .town{width:min(89%,460px);margin:0 auto -4%}\n .gazette h2{text-align:center}.gazette>p{text-align:center;max-width:40ch;margin-inline:auto}\n .gazette{position:relative;z-index:2;max-width:540px;width:100%;margin:auto}\n .feast{display:flex;flex-direction:column;padding:0 6%;min-height:auto;margin-top:56px}\n .banquet{position:relative;width:114%;height:clamp(278px,64vw,506px);mask-image:linear-gradient(transparent,#000 14%,#000 69%,transparent)}\n .banquet img{object-position:95% 50%}.banquet:after{display:none}\n .oc-body{width:100%;max-width:485px;margin-top:-32px}\n .oc-body h2,.event-copy{text-align:center}.oc-body h2 br{display:none}.oc-body h2 br:after{content:\" \"}\n .oc-body h2{line-height:1.07}.oc-tabs{margin:20px auto 18px}\n .event-copy{min-height:0;margin-inline:auto;max-width:41ch;text-wrap:balance}\n .event-copy strong{margin:16px 0 24px}\n #event-go{margin:auto}\n #visit{padding:33px 4% 5px}\n #visit>.motif,#visit>p{display:none}\n #visit .ticket-sheet{margin-top:23px}\n .preferences{padding:27px 25px;gap:15px}\n .preferences legend{margin-bottom:8px}\n .stub{gap:8px;padding:22px 24px 23px}\n .stub .calculation{width:100%;display:grid;grid-template-columns:minmax(0,1fr) max-content;align-items:center;column-gap:4px;row-gap:2px;text-align:left}\n .stub h3{margin:0;font-size:24px}\n .stub #duration{font-size:13px;grid-column:1}\n .stub .sum{grid-column:2;grid-row:1/3;font-size:clamp(28px,8.5vw,38px);margin:0}\n #math{grid-column:1/3;font-size:13px;margin:3px 0}\n #visit-cta{width:100%;padding:12px 16px;justify-content:center}\n #visit-info{max-width:46ch}\n .guests{padding-top:36px}\n}\n@media(max-width:680px){\n .oc-tabs{column-gap:22px}\n .oc-tabs button{font-size:15px;gap:10px}\n #adults small{font-size:12px}\n .step>span{font-size:20px}\n .step>div{flex-shrink:0}\n .preferences{gap:12px;padding:25px 22px}\n #visit h2{max-width:none;font-size:clamp(28px,8.6vw,43px)}\n #visit .ticket-sheet{margin-top:16px}\n .passage a.order-now{font-size:13px;padding:12px 14px}\n .passage:has(.order-now:not([hidden])) a[href=\"#home\"]{left:39%}\n .guest-links{flex-direction:column}\n .guests p{margin-block:15px}\n .hall-links{display:flex;flex-wrap:wrap;justify-content:center;gap:0 20px}\n .hall-links span{width:100%;text-align:center}\n .hall-links a,.hall-links a[href=\"#visit\"]{font-size:13px}\n .direct{justify-items:center;margin-top:12px}\n .town{width:108%;margin:0 -4% -6%}\n .gazette>p{font-size:15px;margin-bottom:14px}\n .streets button{padding:14px 2px;gap:10px}\n .streets button span{font-size:clamp(19px,5.25vw,24px)}\n .streets button small{font-size:12px}\n .place-info{min-height:0;margin-top:23px}\n .place-info strong{font-size:23px}\n .place-info p{margin:9px 0;font-size:15px}\n .foot-top div a{overflow-wrap:anywhere}\n #dialog[data-page=\"tickets\"] #body{padding:36px 23px 27px}\n}\n@media(max-width:380px){\n .oc-tabs button{font-size:14px}.oc-tabs{column-gap:14px}\n .preferences{padding-inline:18px}.step>span{font-size:18px}\n .step>div{gap:0}.step{gap:4px}\n #visit{padding-top:18px}#visit .ticket-sheet{margin-top:11px}\n .preferences{padding-block:18px;gap:8px}.stub{padding-block:16px;gap:6px}\n .stub{padding-inline:19px}.stub h3{font-size:20px}\n .stub .sum{font-size:26px}\n .passage:has(.order-now:not([hidden])) a[href=\"#home\"]{visibility:hidden}\n .places,.gazette{min-width:0}\n .streets button{flex-wrap:wrap;gap:6px 9px}\n .streets button small{white-space:normal}\n .foot-top div .phone{font-size:15px}\n .hall-links{column-gap:8px}\n .hall-links a,.hall-links a[href=\"#visit\"]{font-size:12px;gap:3px}\n}\n@media(max-height:700px){\n #body .art{height:92px}#body h2{margin-bottom:10px;font-size:32px}\n .sheet #body p{font-size:14px;line-height:1.44}\n .sheet #body .out{margin:11px 0 0}.sheet #body{padding-bottom:25px}\n .sheet #body .cardlink{margin-top:16px;padding:13px 15px}\n #dialog[data-page=\"tickets\"] .sheet-mark{display:none}\n #dialog[data-page=\"menu\"] .options>*{padding:9px 0}\n}\n@media(prefers-reduced-motion:reduce){.track{display:none}.lanterns i:before{animation:none;transform:translateX(-50%)}}\n\n\n#courier,#replay[hidden],.still #replay{display:none}\n#replay{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;min-width:44px;color:#ffe0ab}\n#replay svg{flex:none;transition:transform .65s var(--ease)}\n#replay:hover svg,#replay:focus-visible svg{transform:rotate(-225deg)}\n#replay span{font-size:14px}\n.cover p{line-height:1.32}\n#letter.postal .envelope{animation:none;transform:rotate(-5deg)}\n#letter.postal .envelope img{transform-origin:50% 12%}\n#letter.postal:hover img,#letter.postal:focus-visible img{transform:scale(1.055) rotate(3deg)}\n.arena{position:relative;isolation:isolate;width:100%;height:clamp(275px,34vw,670px);overflow:hidden;pointer-events:none;mask-image:linear-gradient(transparent,#000 17%,#000 85%,transparent);margin:18px auto 42px}\n.arena img,#race{position:absolute;inset:0;width:100%;height:100%}\n.arena img{object-fit:cover;object-position:70% 50%}\n@media(max-width:1100px){#replay span{display:none}}\n@media(max-width:680px),(max-aspect-ratio:4/5){\n .cover p{line-height:1.29}.switches{gap:4px}#sound{min-width:44px;justify-content:center}\n .arena{margin:0 auto 20px}\n}\n@media(max-width:380px){.switches{gap:0}.bar{left:4%;right:4%}.bar .down{display:none}.cover p{line-height:1.25}}\n@media(prefers-reduced-motion:reduce){#replay{display:none}}\n@media(max-width:380px),(max-height:700px){\n #dialog[data-page=\"tickets\"] #body{padding-top:59px}\n}\n@media(orientation:landscape) and (max-height:500px) and (min-width:560px){\n .hero{min-height:320px}\n .mast{height:56px}.mast nav{display:none}.brand,.mast .outline{font-size:13px}.brand img{width:29px;height:40px}\n .mast .outline{padding:10px 15px}.tools{gap:9px}\n .hamburger{display:grid;place-items:center;min-height:44px;width:44px}\n #castle{top:6%;width:100%;height:90%;object-position:70% 0;mask-image:linear-gradient(transparent,#000 17%,#000 85%,transparent)}\n .shade{background:linear-gradient(90deg,#010b18bd,transparent 58%),linear-gradient(0deg,#020b19,transparent 20%)}\n .cover{top:51%;left:3%;width:44%;bottom:auto;transform:translateY(-50%)}\n .cover h1{width:min(90%,57svh)}.cover p{font-size:clamp(15px,4.7svh,20px);line-height:1.15;margin:5px auto 10px}\n .cover .gold{font-size:12px;padding:12px 19px;min-height:40px}\n #letter{top:69%;left:68%;width:min(15vw,26svh)}\n .script{font-size:16px;left:103%;top:68%}.script svg{display:none}\n .bar{bottom:1px;font-size:11px}.bar .word,#replay span,.street{display:none}.metro{display:inline}\n .switches{gap:4px}.down{width:32px;height:34px}.bar .address{gap:6px}\n}\n\n#letter.postal:before{content:\"\";position:absolute;left:22%;bottom:87%;height:94%;width:55%}\n#sound{min-width:44px;justify-content:center}\n@media (max-width:535px) and (max-height:700px){\n .hero{min-height:568px}\n .cover{bottom:68px}.cover h1{width:min(77vw,39svh)}.cover p{font-size:clamp(17px,3.2svh,21px);margin:7px 0 11px}\n .cover .gold{padding:12px 21px;min-height:46px}\n #letter{top:33%;width:clamp(78px,23vw,100px)}\n .bar{bottom:6px}\n}\n\n\n/* Stage controls stay outside the masked image and clear of touch gestures. */\n.match{position:relative;isolation:isolate;margin:18px auto 42px;scroll-margin-top:94px}\n.match .arena{margin:0}\n.match-tools:not([hidden]){display:flex;align-items:center;justify-content:center;gap:14px;position:relative;margin:-33px auto 0;width:fit-content}\n.match-tools button{display:inline-flex;align-items:center;justify-content:center;min-height:46px;color:var(--warm);font-size:15px;font-weight:650;transition:color .25s,background .25s}\n#race-again{gap:10px;padding:8px 4px 8px 10px}\n#race-again svg{transition:transform .65s var(--ease)}\n#race-again:is(:hover,:focus-visible) svg{transform:rotate(-225deg)}\n#race-hold{width:46px;border:1px solid #e8ca8e88;border-radius:50%;background:#030e1bd9}\n#race-hold[aria-pressed=false] path:nth-child(2),#race-hold[aria-pressed=true] path:first-child,.still #race-again{display:none}\n.match-tools button:is(:hover,:focus-visible){color:#fff7d9}\n#race-hold:is(:hover,:focus-visible){background:#403627}\n@media(max-width:680px){.match{margin:0 auto 18px}.match-tools:not([hidden]){margin-top:-17px}}\n@media(prefers-reduced-motion:reduce){.match-tools:not([hidden]){display:none}}\n.scene-ink{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;user-select:none}\n.portal .scene-ink{mix-blend-mode:screen}\n.banquet .scene-ink{z-index:1}\n.town .scene-ink,.volume .scene-ink{z-index:2}\n.door-scene .scene-ink{z-index:1}\n.still .scene-ink{display:none}\n@media(prefers-reduced-motion:reduce){.scene-ink{display:none}}\n.gallery{padding:clamp(72px,7vw,140px) var(--edge) 10px;text-align:center;scroll-margin-top:70px}\n.gallery h2{margin:auto;line-height:1.04;text-wrap:balance}\n.wall{margin:clamp(35px,4.2vw,86px) auto 0;max-width:1280px;display:grid;grid-template-columns:1fr .74fr 1fr;align-items:center;gap:clamp(18px,4vw,82px);position:relative}\n.wall:before{content:\"\";position:absolute;inset:-10% -14%;z-index:-1;background:repeating-linear-gradient(90deg,transparent 0 42px,#deb66312 43px,transparent 44px 48px),linear-gradient(180deg,#302125,#110f17);mask-image:radial-gradient(ellipse,black 30%,transparent 71%)}\n.portrait{position:relative;display:grid;justify-items:center;width:100%;isolation:isolate}\n.frame{width:100%;position:relative;padding:4.7%;border:1px solid #c2924d;background:linear-gradient(134deg,#512c1a 3%,#e0ad5d 15%,#663914 40%,#4c230c 60%,#c48633 74%,#281606 98%);box-shadow:0 12px 25px #000b,inset 0 0 0 3px #44220e,inset 0 0 0 4px #bf9251,inset 0 0 0 6px #231206}\n.frame:before,.frame:after{content:\"\";position:absolute;pointer-events:none}\n.frame:before{inset:2.4%;border:2px dotted #e8ba74;outline:1px solid #593c1c;outline-offset:1px}\n.frame:after{inset:4%;border:2px ridge #aa7831;box-shadow:inset 0 2px 16px #000c;z-index:2}\n.painting{display:block;position:relative;width:100%;aspect-ratio:1;overflow:hidden;background:#362515 url(\"https://andrrreyiv.github.io/portfolio-andrey/dom-garri/assets/gallery.webp\") 0 50% / 200% 100% no-repeat}\n[data-portrait=\"2\"] .painting{background-position:100% 50%}\n.portrait .brass{display:block;position:relative;padding:7px 18px;font:700 clamp(17px,1.5vw,25px)/1.28 DomGarriManor,serif;color:#ffdea6;background:linear-gradient(90deg,#211308,#573617 48%,#23130b);border:1px solid #c59b5e;outline:1px solid #2e1b09;box-shadow:0 3px 8px #0009;z-index:2;margin-top:-3%}\n.portrait:is(:hover,:focus-visible) .brass{color:#fffce2;border-color:#fff1b3}\n.orrery{width:100%;aspect-ratio:1;align-self:center;position:relative;z-index:3}\n.dial{display:block;width:100%;height:auto}\n#whisper{margin:26px auto 0;min-height:2.6em;font:500 clamp(20px,1.8vw,30px)/1.3 DomGarriManor,serif;font-style:italic;max-width:39em;color:#ffe1ab;text-wrap:balance}\n@media(max-width:720px){\n .gallery{padding:60px 4% 2px}\n .gallery h2{max-width:11em}\n .wall{grid-template-columns:1fr 1fr;gap:14px 10px}\n .portrait{grid-row:1}\n .orrery{grid-row:2;grid-column:1/-1;width:clamp(106px,32vw,160px);justify-self:center}\n .portrait .brass{padding:6px 3px;font-size:clamp(13px,3.8vw,18px);width:94%;margin-top:0}\n .frame{padding:5.7%;box-shadow:0 5px 16px #0008,inset 0 0 0 2px #402008}\n .frame:before{border-width:1px}.frame:after{inset:4.6%}\n #whisper{font-size:20px;margin-top:12px;min-height:4em}\n}\n.banquet img{object-position:72% 45%}\n.banquet:after{background:linear-gradient(92deg,#030b17f9 2%,#030f19dc 28%,#030f199e 42%,transparent 67%),linear-gradient(0deg,#020913b8,transparent 30%)}\n@media(max-width:760px){.banquet img{object-position:77% 42%}.banquet:after{background:none}}\n@media(max-width:1024px) and (min-width:761px){.banquet:after{background:linear-gradient(93deg,#030b17f7 4%,#030f19c9 46%,transparent 83%)}}\n@media(prefers-reduced-motion:no-preference){\n .chapter:not(.onscreen) .volume img,.chapter:not(.onscreen) .rings,.chapter:not(.onscreen) .door-scene i{animation-play-state:paused}\n}\n.souvenir,.enclosure{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:44px;font-weight:600;line-height:1.55;font-size:clamp(14px,1.14vw,18px);color:var(--warm);padding:10px 12px}\n.souvenir:is(:hover,:focus-visible),.enclosure:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:5px}\n.souvenir svg{flex:none}\n.enclosure{color:#62211b;margin:7px auto -12px;font-size:15px}\n#dialog[data-page=\"souvenir\"]{width:min(94vw,103svh,950px)}\n#dialog[data-page=\"souvenir\"] #body{padding:19px 18px 13px}\n#dialog[data-page=\"souvenir\"] #body h2{padding:0 50px;font-size:clamp(24px,3vw,36px);line-height:1.16;margin-bottom:16px}\n#dialog[data-page=\"souvenir\"] .gold-link{justify-content:center;margin:8px auto 0;min-height:42px}\n.keepsake{width:100%;height:auto;display:block}\n@media(max-height:500px){#dialog[data-page=\"souvenir\"]{width:92svh}#dialog[data-page=\"souvenir\"] #body{padding:12px}#dialog[data-page=\"souvenir\"] #body h2{font-size:20px;margin:6px auto 16px}}\n@media(max-width:540px){#dialog[data-page=\"souvenir\"] #body h2{padding-inline:29px}#dialog[data-page=\"souvenir\"] .close{top:8px;right:9px}.souvenir{gap:9px;padding-inline:0}}\n";
+  dgRoot.innerHTML = "<div class=\"dg-page\"><div class=\"dg-document\">\n<svg class=\"defs\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\"><defs>\n<symbol id=\"i-spark\" viewBox=\"0 0 24 24\"><path fill=\"currentColor\" stroke=\"none\" d=\"M12 0C13 10 14 11 22 12 14 13 13 14 12 24 11 14 10 13 2 12 10 11 11 10 12 0Z\"/></symbol>\n<symbol id=\"i-ticket\" viewBox=\"0 0 24 24\"><path d=\"M2 5h20v4a3 3 0 0 0 0 6v4H2v-4a3 3 0 0 0 0-6ZM15 5v2m0 3v1m0 2v1m0 3v2\"/><path d=\"m9 8 1 3 3 1-3 1-1 3-1-3-3-1 3-1Z\" stroke-width=\".8\" fill=\"currentColor\"/></symbol>\n<symbol id=\"i-pin\" viewBox=\"0 0 24 24\"><path d=\"M19.5 9.5c0 5-7.5 12.5-7.5 12.5S4.5 14.5 4.5 9.5a7.5 7.5 0 1 1 15 0Z\"/><circle cx=\"12\" cy=\"9.5\" r=\"2.7\"/></symbol>\n<symbol id=\"i-x\" viewBox=\"0 0 24 24\"><path d=\"M5 5l14 14m0-14L5 19\"/></symbol>\n<symbol id=\"i-arrow\" viewBox=\"0 0 24 24\"><path d=\"M2 12h20m-7-6q1 4 7 6-6 2-7 6\"/></symbol>\n<symbol id=\"i-menu\" viewBox=\"0 0 24 24\"><path d=\"M2 6h20M2 12h20M8 18h14\"/></symbol>\n<symbol id=\"i-star\" viewBox=\"0 0 24 24\"><path d=\"M12 0 14 9 23 12 14 15 12 24 10 15 1 12 10 9Z\" stroke-width=\"1\"/><path d=\"m4 4 16 16M4 20 20 4\" stroke-width=\".8\"/></symbol>\n<symbol id=\"i-book\" viewBox=\"0 0 24 24\"><path d=\"M12 7C9 4.5 6 4 2 4v14q7 0 10 3 3-3 10-3V4q-6 0-10 3v14M5 9l4 1m-4 3 4 1m6-4 4-1m-4 5 4-1\"/></symbol>\n<symbol id=\"i-key\" viewBox=\"0 0 24 24\"><path d=\"m10 14-8 8m2-2 2 2m1-5 2 2m2-6q-5-6 3-7 1-7 6-3t-2 7q-1 8-7 3Z\"/><circle cx=\"16\" cy=\"8\" r=\"1.5\"/></symbol>\n<symbol id=\"i-potion\" viewBox=\"0 0 24 24\"><path d=\"M8 3h8v3H8zM10 6v4a6.6 6.6 0 1 0 4 0V6M6 15q3-2 6 0t6 0M12 18v1m8-13v5m-2-2h4M4 5v3M2 7h4\"/></symbol>\n<symbol id=\"i-party\" viewBox=\"0 0 24 24\"><path d=\"M3 19V9h18v10l-18 0ZM2 22h20M3 12c0 5 6 5 6 0 0 5 6 5 6 0 0 5 6 5 6 0M8 9V6m4 3V5m4 4V6M8 3v.1M12 2v.1M16 3v.1\"/></symbol>\n</defs></svg>\n<a class=\"skip\" href=\"#programs\">Перейти к программам</a>\n<main>\n<section class=\"hero\" id=\"home\" tabindex=\"-1\" aria-label=\"Дом Гарри в Москве\">\n  <div class=\"landscape\" aria-hidden=\"true\">\n    <img id=\"castle\" src=\"https://andrrreyiv.github.io/portfolio-andrey/dom-garri/assets/castle.webp\" alt=\"\" width=\"1672\" height=\"941\" fetchpriority=\"high\">\n    <div class=\"shade\"></div><div class=\"mist\"></div>\n  </div>\n  <img id=\"courier\" src=\"https://andrrreyiv.github.io/portfolio-andrey/dom-garri/assets/courier.webp\" width=\"512\" height=\"768\" alt=\"\" hidden>\n  <canvas id=\"sky\" aria-hidden=\"true\"></canvas>\n  <header class=\"mast\">\n    <a class=\"brand\" href=\"#home\" aria-label=\"Дом Гарри, в начало\"><img src=\"https://andrrreyiv.github.io/portfolio-andrey/dom-garri/tower.svg\" alt=\"\" width=\"53\" height=\"61\"><span>Дом<br>Гарри</span></a>\n    <nav aria-label=\"Главное меню\">\n      <button data-open=\"about\">О доме</button><svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-spark\"/></svg>\n      <a href=\"#programs\">Программы</a><svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-spark\"/></svg>\n      <a href=\"#halls\">Залы</a><svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-spark\"/></svg>\n      <a href=\"#visit\">Цены</a><svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-spark\"/></svg>\n      <a href=\"#where\">Как добраться</a>\n    </nav>\n    <div class=\"tools\">\n      <button class=\"outline\" data-open=\"tickets\"><svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-ticket\"/></svg><span>Купить билет</span></button>\n      <button class=\"hamburger\" data-open=\"menu\" aria-label=\"Открыть меню\"><svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-menu\"/></svg></button>\n    </div>\n  </header>\n  <div class=\"cover\">\n    <h1><img src=\"https://andrrreyiv.github.io/portfolio-andrey/dom-garri/assets/title.webp\" width=\"1250\" height=\"640\" alt=\"Мир Гарри Поттера\" fetchpriority=\"high\"><span class=\"glint\"></span></h1>\n    <p>Экскурсии, квесты и&nbsp;праздники<br> в Москве · <a href=\"#visit\" class=\"from\">Билеты от 890 ₽</a></p>\n    <a href=\"#programs\" class=\"gold\">Выбрать приключение <svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-arrow\"/></svg></a>\n  </div>\n  <button id=\"letter\" aria-label=\"Открыть письмо из Дома Гарри\" data-open=\"letter\">\n    <span class=\"envelope\"><img src=\"https://andrrreyiv.github.io/portfolio-andrey/dom-garri/assets/invitation.webp\" alt=\"\" width=\"450\" height=\"250\"><i></i></span>\n    <span class=\"script\">Вам письмо<svg viewBox=\"0 0 56 32\" fill=\"none\" aria-hidden=\"true\"><path d=\"M52 27C8 36 4 14 23 15 42 17 26 36 5 3M5 3l1 11M5 3l11 1\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-width=\"1.7\"/></svg></span>\n  </button>\n  <div class=\"bar\">\n    <button class=\"address\" data-open=\"where\"><svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-pin\"/></svg><span>Москва<span class=\"street\">, Верхняя Масловка, 21</span><span class=\"metro\"> · м. Динамо</span></span></button>\n    <a class=\"down\" href=\"#programs\" aria-label=\"Перейти к программам\"><svg viewBox=\"0 0 56 52\" fill=\"none\" stroke=\"currentColor\" aria-hidden=\"true\"><path d=\"m3 17 25 14 25-14M14 30l14 8 14-8M28 0v19\"/><path d=\"m28 7 4 7-4 8-4-8Z\" fill=\"currentColor\"/></svg></a>\n    <div class=\"switches\">\n      <button id=\"replay\" type=\"button\" aria-label=\"Повторить полёт совы\" title=\"Повторить полёт совы\" hidden><svg aria-hidden=\"true\" width=\"21\" height=\"21\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.55\"><path d=\"M3.3 10a9 9 0 1 1 1.8 7.7M3.3 4v6h6\"/><path d=\"m9.5 13 3.4-3.5 3.4 3.5-3.4 3.5z\" fill=\"currentColor\" stroke-width=\".5\"/></svg><span>Полёт совы</span></button>\n      <button id=\"sound\" aria-label=\"Включить звук\" aria-pressed=\"false\"><span class=\"wave\"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class=\"word\">Включить звук</span></button>\n      <button id=\"motion\" aria-label=\"Остановить анимацию\" aria-pressed=\"false\" title=\"Остановить анимацию\"><span></span></button>\n    </div>\n  </div>\n</section>\n<section class=\"programs\" id=\"programs\" aria-labelledby=\"heading\" tabindex=\"-1\">\n  <div class=\"motif\" aria-hidden=\"true\"><b></b><svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-spark\"/></svg><svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-star\"/></svg><svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-spark\"/></svg><b></b></div>\n  <h2 id=\"heading\">Выберите приключение</h2>\n  <div class=\"collection\">\n    <button type=\"button\" class=\"program door-0\" data-open=\"0\" aria-haspopup=\"dialog\">\n      <span class=\"turn\"><span class=\"faces\"><span class=\"portal\"><span class=\"picture\"></span><span class=\"arch\"></span><span class=\"crest\"><svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-book\"/></svg></span></span><span class=\"reverse\" aria-hidden=\"true\"><svg class=\"icon\"><use href=\"#i-star\"/></svg><span>Примерьте мантию и прогуляйтесь по гостиным четырёх факультетов.</span><b>Подробнее</b></span></span></span>\n      <span class=\"caption\"><strong>Экскурсии</strong><span>Четыре зала факультетов</span><span class=\"more\">от&nbsp;1&nbsp;390&nbsp;₽<svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-arrow\"/></svg></span><small>за гостя · 1 час</small></span>\n    </button>\n    <button type=\"button\" class=\"program door-1\" data-open=\"1\" aria-haspopup=\"dialog\">\n      <span class=\"turn\"><span class=\"faces\"><span class=\"portal\"><span class=\"picture\"></span><span class=\"arch\"></span><span class=\"crest\"><svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-key\"/></svg></span></span><span class=\"reverse\" aria-hidden=\"true\"><svg class=\"icon\"><use href=\"#i-star\"/></svg><span>Найдите потайные ключи и откройте последний замок вместе с командой.</span><b>Подробнее</b></span></span></span>\n      <span class=\"caption\"><strong>Квесты</strong><span>Тайны за семью замками</span><span class=\"more\">от&nbsp;5&nbsp;900&nbsp;₽<svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-arrow\"/></svg></span><small>за команду</small></span>\n    </button>\n    <button type=\"button\" class=\"program door-2\" data-open=\"2\" aria-haspopup=\"dialog\">\n      <span class=\"turn\"><span class=\"faces\"><span class=\"portal\"><span class=\"picture\"></span><span class=\"arch\"></span><span class=\"crest\"><svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-potion\"/></svg></span></span><span class=\"reverse\" aria-hidden=\"true\"><svg class=\"icon\"><use href=\"#i-star\"/></svg><span>Выберите палочку, зелья или древние руны для своего первого урока.</span><b>Подробнее</b></span></span></span>\n      <span class=\"caption\"><strong>Мастер-классы</strong><span>Зелья, палочки и руны</span><span class=\"more\">от&nbsp;1&nbsp;890&nbsp;₽<svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-arrow\"/></svg></span><small>за гостя · 45 минут</small></span>\n    </button>\n    <button type=\"button\" class=\"program door-3\" data-open=\"3\" aria-haspopup=\"dialog\">\n      <span class=\"turn\"><span class=\"faces\"><span class=\"portal\"><span class=\"picture\"></span><span class=\"arch\"></span><span class=\"crest\"><svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-party\"/></svg></span></span><span class=\"reverse\" aria-hidden=\"true\"><svg class=\"icon\"><use href=\"#i-star\"/></svg><span>Пригласите друзей на день рождения за праздничным столом.</span><b>Подробнее</b></span></span></span>\n      <span class=\"caption\"><strong>Праздники</strong><span>День рождения в Хогвартсе</span><span class=\"more\">от&nbsp;19&nbsp;900&nbsp;₽<svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-arrow\"/></svg></span><small>за праздник</small></span>\n    </button>\n  </div>\n</section>\n<div class=\"flight\" aria-hidden=\"true\">\n  <svg class=\"route\" width=\"100%\" height=\"100%\" fill=\"none\"><path class=\"dotted\" stroke-width=\"1.5\" stroke-dasharray=\"4 9\" stroke-linecap=\"round\"/><path class=\"trace\" stroke-width=\"2\" stroke-linecap=\"round\" pathLength=\"1\"/></svg>\n  <div class=\"flying\"><svg viewBox=\"-80 -50 160 110\" width=\"160\" height=\"110\" fill=\"none\">\n    <defs>\n      <linearGradient id=\"metal\" x2=\".28\" y2=\"1\"><stop stop-color=\"#ab5f1a\"/><stop offset=\".24\" stop-color=\"#ffe39b\"/><stop offset=\".38\" stop-color=\"#fff5c3\"/><stop offset=\".66\" stop-color=\"#b36720\"/><stop offset=\".82\" stop-color=\"#ffe180\"/><stop offset=\"1\" stop-color=\"#9f5319\"/></linearGradient>\n      <g id=\"plume\" stroke=\"#ba8035\" stroke-width=\".85\" stroke-linejoin=\"round\">\n        <path d=\"M5-5Q28-8 39-21Q51-28 76-43Q71-29 56-23L71-28Q66-19 51-14L62-16Q53-6 44-6L53-7Q43 1 32-1L39 2Q24 10 5 1Z\" fill=\"url(#metal)\"/>\n        <path d=\"M6-3Q37-3 72-40M19-4Q29 4 41-1M29-9L48-10M38-14L56-19M48-20L62-26M25-7L37-19M36-11L46-23\" stroke=\"#814314\"/>\n        <path d=\"M8-7Q18-14 30-13Q27-9 22-8Q18 0 10 2Z\" fill=\"url(#metal)\"/>\n      </g>\n    </defs>\n    <g class=\"flutter\"><use href=\"#plume\"/><use href=\"#plume\" transform=\"scale(-1 1)\"/></g>\n    <g transform=\"rotate(-27)\" stroke=\"url(#metal)\" stroke-width=\"5\" stroke-linejoin=\"round\">\n      <path d=\"M0 10V46M0 34H13V43H9M-6 17H6M-5 25H5\"/><path d=\"M0-15C-10-28-19-10-12-6C-22 4-6 14 0 7C6 14 22 4 12-6C19-10 10-28 0-15Z\" fill=\"#391319\"/>\n      <path d=\"m0-14 8 10-8 10-8-10Z\" fill=\"#a32413\" stroke-width=\"2\"/><path d=\"m-4-4 4-6\" stroke=\"#fff9cd\" stroke-width=\"1.5\"/>\n    </g>\n    <path d=\"M-25 16q0 12 10 12-10 0-10 12 0-12-10-12 10 0 10-12M32-27q0 8 8 8-8 0-8 8 0-8-8-8 8 0 8-8\" fill=\"#fff9cc\"/>\n  </svg></div>\n</div>\n<section class=\"halls chapter\" id=\"halls\" aria-labelledby=\"halls-title\" tabindex=\"-1\">\n  <h2 id=\"halls-title\">Четыре зала факультетов</h2>\n  <div class=\"house-tabs\" role=\"group\" aria-label=\"Выберите зал\">\n  <button data-hall=\"0\" aria-pressed=\"true\"><i></i>Гриффиндор</button>\n  <button data-hall=\"1\" aria-pressed=\"false\"><i></i>Слизерин</button>\n  <button data-hall=\"2\" aria-pressed=\"false\"><i></i>Когтевран</button>\n  <button data-hall=\"3\" aria-pressed=\"false\"><i></i>Пуффендуй</button>\n  </div>\n  <div class=\"theatre\" data-room=\"0\">\n    <div class=\"rooms\" aria-hidden=\"true\"><div class=\"room room0\"><i></i></div><div class=\"room room1\"><i></i></div><div class=\"room room2\"><i></i></div><div class=\"room room3\"><i></i></div></div>\n    <div class=\"lit\" aria-hidden=\"true\"></div>\n    <div class=\"embers\" aria-hidden=\"true\"></div>\n    <div class=\"scene-text\" aria-live=\"polite\">\n      <h3>Гриффиндор</h3><p>Устройтесь у камина и придумайте пароль для входа в гостиную. Его знают только свои.</p>\n    </div>\n    <div class=\"controls\"><button aria-label=\"Предыдущий зал\" id=\"prev\"><svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-arrow\"/></svg></button><span id=\"counter\">01 / 04</span><button aria-label=\"Следующий зал\" id=\"next\"><svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-arrow\"/></svg></button></div>\n  </div>\n  <div class=\"hall-links\"><span>Художественные образы залов</span><a href=\"#visit\">Подобрать билет <svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-arrow\"/></svg></a><a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://xn--80afcsrlra.xn--p1ai/halls\">Реальные фотографии <svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-arrow\"/></svg></a></div>\n</section>\n<section class=\"chapter gallery\" id=\"portraits\" tabindex=\"-1\" aria-labelledby=\"gallery-title\">\n  <h2 id=\"gallery-title\">Галерея живых портретов</h2>\n  <div class=\"wall\">\n    <button class=\"portrait\" data-portrait=\"1\" type=\"button\" aria-label=\"Спросить хранителя ключей\" aria-controls=\"whisper\">\n      <span class=\"frame\"><span class=\"painting\" aria-hidden=\"true\"></span></span>\n      <span class=\"brass\">Хранитель ключей</span>\n    </button>\n    <button class=\"orrery\" type=\"button\" aria-label=\"Перевести волшебные часы\" aria-controls=\"whisper\">\n      <canvas class=\"dial\" width=\"520\" height=\"520\" aria-hidden=\"true\"></canvas>\n    </button>\n    <button class=\"portrait\" data-portrait=\"2\" type=\"button\" aria-label=\"Спросить мастера зелий\" aria-controls=\"whisper\">\n      <span class=\"frame\"><span class=\"painting\" aria-hidden=\"true\"></span></span>\n      <span class=\"brass\">Мастер зелий</span>\n    </button>\n  </div>\n  <p id=\"whisper\" aria-live=\"polite\" aria-atomic=\"true\">Коснитесь портрета или переведите часы</p>\n  <button type=\"button\" class=\"souvenir\" data-open=\"souvenir\" aria-haspopup=\"dialog\">\n    <svg aria-hidden=\"true\" viewBox=\"0 0 34 25\" width=\"31\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\"><rect x=\"1\" y=\"2\" width=\"32\" height=\"21\" rx=\"1\"/><path d=\"M1 3l16 12L33 3M1 22l12-10m8 0 12 10\"/><circle cx=\"17\" cy=\"14\" r=\"3\" fill=\"#762217\"/></svg>\n    Открытка с Гарри и Дамблдором\n  </button>\n</section>\n<section id=\"visit\" class=\"visit chapter\" aria-labelledby=\"visit-title\" tabindex=\"-1\">\n  <div class=\"motif\" aria-hidden=\"true\"><b></b><svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-spark\"/></svg><svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-star\"/></svg><svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-spark\"/></svg><b></b></div>\n  <h2 id=\"visit-title\">Ваш билет в Хогвартс</h2>\n  <p>Рассчитайте стоимость и перейдите к выбору даты.</p>\n  <div class=\"ticket-sheet\">\n    <div class=\"preferences\">\n      <fieldset><legend>Формат посещения</legend>\n      <div class=\"types\">\n      <label><input type=\"radio\" name=\"format\" value=\"0\" checked><span>С гидом</span></label><label><input type=\"radio\" name=\"format\" value=\"1\"><span>Без гида</span></label><label><input type=\"radio\" name=\"format\" value=\"2\"><span>Мастер-класс</span></label>\n      </div></fieldset>\n      <fieldset><legend>Когда придёте?</legend>\n      <div class=\"dates\"><label><input type=\"radio\" name=\"day\" value=\"0\" checked><span>В будни</span></label><label><input type=\"radio\" name=\"day\" value=\"1\"><span>В выходные</span></label></div></fieldset>\n      <div class=\"step\"><span>Полные билеты</span><div><button id=\"minus\" aria-label=\"Убрать полный билет\" disabled>−</button><output id=\"count\" aria-label=\"Полных билетов\">1</output><button id=\"plus\" aria-label=\"Добавить полный билет\">+</button></div></div>\n      <div class=\"step\" id=\"adults\"><span>Сопровождающие<small>Взрослый с ребёнком 4–14 лет · 500 ₽</small></span><div><button id=\"less\" aria-label=\"Убрать сопровождающего\" disabled>−</button><output id=\"chaperones\" aria-label=\"Сопровождающих\">0</output><button id=\"more\" aria-label=\"Добавить сопровождающего\">+</button></div></div>\n      <small id=\"rules\">До 15 мест. Группам от 10 человек доступен отдельный тариф по запросу.</small>\n    </div>\n    <div class=\"stub\">\n      <img src=\"https://andrrreyiv.github.io/portfolio-andrey/dom-garri/tower.svg\" alt=\"\" width=\"58\" height=\"66\">\n      <div class=\"calculation\" aria-live=\"polite\" aria-atomic=\"true\">\n        <h3 id=\"visit-name\">Экскурсия</h3><span id=\"duration\">1 час · Будни</span>\n        <div class=\"sum\" id=\"sum\">1 390 ₽</div><small id=\"math\"></small>\n      </div>\n      <a id=\"visit-cta\" href=\"https://qtickets.ru/event/215202?base_color=1481a8\" target=\"_blank\" rel=\"noopener noreferrer\">Купить на Qtickets <svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-arrow\"/></svg></a>\n      <small id=\"visit-info\">Укажите дату и билеты на Qtickets. Расчёт предварительный.</small>\n    </div>\n  </div>\n</section>\n<section class=\"chapter feast\" id=\"occasions\" aria-labelledby=\"oc-title\" tabindex=\"-1\">\n  <div class=\"banquet\" aria-hidden=\"true\">\n    <img src=\"https://andrrreyiv.github.io/portfolio-andrey/dom-garri/assets/hall.webp\" loading=\"lazy\" decoding=\"async\" alt=\"\" width=\"1942\" height=\"809\">\n    <div class=\"lanterns\"></div>\n  </div>\n  <div class=\"oc-body\">\n    <h2 id=\"oc-title\">По особому <br>поводу</h2>\n    <div class=\"oc-tabs\" role=\"group\" aria-label=\"Событие\">\n      <button data-occasion=\"0\" aria-pressed=\"true\">День рождения</button>\n      <button data-occasion=\"1\" aria-pressed=\"false\">Свидание</button>\n      <button data-occasion=\"2\" aria-pressed=\"false\">Аренда зала</button>\n      <button data-occasion=\"3\" aria-pressed=\"false\">С классом</button>\n    </div>\n    <div class=\"event-copy\" aria-live=\"polite\" aria-atomic=\"true\">\n      <p>Соберите друзей за праздничным столом. Добавьте к чаепитию квест или урок зельеварения. Угощение можно принести с собой.</p>\n      <strong>от 19 900 ₽ за праздник</strong>\n    </div>\n    <a class=\"gold\" id=\"event-go\" target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://xn--80afcsrlra.xn--p1ai/event\"><span>Подобрать праздник</span><svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-arrow\"/></svg></a>\n  </div>\n</section>\n<section class=\"chapter atlas\" id=\"places\" tabindex=\"-1\" aria-labelledby=\"places-title\">\n  <div class=\"town\">\n    <img src=\"https://andrrreyiv.github.io/portfolio-andrey/dom-garri/assets/atlas.webp\" loading=\"lazy\" decoding=\"async\" alt=\"Сказочная миниатюра Москвы на карте из пергамента\" width=\"1254\" height=\"1254\">\n    <svg viewBox=\"0 0 1000 1000\" class=\"magic-ink\" aria-hidden=\"true\"><path d=\"M491 408 Q336 434 304 389 T309 279 Q372 258 414 373 C448 493 296 469 219 565 S402 642 500 600 S681 638 788 482\"/><g class=\"track\"></g></svg>\n    <div class=\"town-light\" aria-hidden=\"true\"></div>\n  </div>\n  <div class=\"gazette\">\n    <h2 id=\"places-title\">Волшебная Москва</h2>\n    <p>У каждой двери своя история. Выберите место, чтобы узнать, что ждёт внутри.</p>\n    <div class=\"streets\" role=\"group\" aria-label=\"Площадки в Москве\">\n      <button data-place=\"0\" aria-pressed=\"true\"><span>Дом Гарри</span><small>Динамо</small></button>\n      <button data-place=\"1\" aria-pressed=\"false\"><span>Музей Гарри Поттера</span><small>ВДНХ</small></button>\n      <button data-place=\"2\" aria-pressed=\"false\"><span>Подземелье Слизерин</span><small>Проспект Мира</small></button>\n      <button data-place=\"3\" aria-pressed=\"false\"><span>Кофейня «Три метлы»</span><small>ЗИЛ</small></button>\n    </div>\n    <div class=\"place-info\" aria-live=\"polite\" aria-atomic=\"true\"><strong>ул. Верхняя Масловка, 21</strong><p>Четыре гостиные факультетов, мантии и настольные игры за чашкой чая.</p></div>\n    <a class=\"gold-link\" id=\"place-go\" href=\"#where\"><span>Найти вход</span><svg aria-hidden=\"true\" class=\"icon\"><use href=\"#i-arrow\"/></svg></a>\n  </div>\n</section>\n<section id=\"answers\" class=\"answers chapter\" aria-labelledby=\"answers-title\" tabindex=\"-1\">\n  <div class=\"volume\" aria-hidden=\"true\"><div class=\"rings\"></div><img src=\"https://andrrreyiv.github.io/portfolio-andrey/dom-garri/assets/book.webp\" loading=\"lazy\" width=\"830\" height=\"830\" alt=\"\"><div class=\"embers\"></div></div>\n  <div class=\"questions\">\n    <h2 id=\"answers-title\">Перед визитом</h2>\n    <details><summary>Как подтвердить запись?<i></i></summary><p>Для самостоятельной прогулки или урока укажите формат и дату в <a href=\"https://xn--80afcsrlra.xn--p1ai/#bron\" target=\"_blank\" rel=\"noopener noreferrer\">форме Дома Гарри</a>. Дождитесь сообщения или звонка администратора. Билет на экскурсию с гидом можно купить на Qtickets.</p></details>\n    <details><summary>Что входит в визит без гида?<i></i></summary><p>За полчаса можно примерить мантию, выбрать палочку, поиграть в настольные игры или выпить чаю с печеньем. Требуется предварительная запись.</p></details>\n    <details><summary>Можно совместить экскурсию с уроком?<i></i></summary><p>Да, в Доме Гарри есть совместная программа от 2 590 ₽. Можно выбрать зельеварение, рунологию или создание волшебной палочки. Уточните стоимость на выбранную дату у администратора.</p></details>\n    <details><summary>Где купить сувениры?<i></i></summary><p>На площадках есть мантии, шарфы, волшебные палочки и сувениры ручной работы. Наличие конкретной вещи уточните перед поездкой.</p></details>\n    <details><summary>Что входит в билет на экскурсию?<i></i></summary><p>Полчаса с гидом и ещё полчаса для самостоятельной прогулки. Можно взять мантию и палочку, сделать снимки и выпить чаю с печеньем.</p></details>\n    <details><summary>Можно ли прийти с ребёнком?<i></i></summary><p>Детям от 4 до 14 лет нужен сопровождающий взрослый. На экскурсии и мастер-классе его билет стоит 500 ₽. На самостоятельное посещение дети младше трёх лет проходят бесплатно со взрослым.</p></details>\n    <details><summary>Можно ли фотографировать?<i></i></summary><p>Да, для фотографий можно взять мантии и палочки. В доме есть лампа для селфи. Для отдельной фотосессии можно арендовать зал.</p></details>\n    <details><summary>Как устроить день рождения?<i></i></summary><p>Выберите программу и согласуйте время с администратором. Залы для праздников лучше бронировать за 3–4 недели. Можно принести угощение и безалкогольные напитки.</p></details>\n    <details><summary>Что взять с собой?<i></i></summary><p>Возьмите сменную обувь, если так удобнее. В доме также есть тапочки и бахилы.</p></details>\n  </div>\n</section>\n<div class=\"match\" id=\"stadium\" role=\"group\" aria-label=\"Полёт над стадионом\">\n  <div class=\"arena\" aria-hidden=\"true\">\n    <img src=\"https://andrrreyiv.github.io/portfolio-andrey/dom-garri/assets/arena.webp\" width=\"2172\" height=\"724\" alt=\"\" loading=\"eager\" decoding=\"async\">\n    <canvas id=\"race\"></canvas>\n  </div>\n  <div class=\"match-tools\" hidden>\n    <button id=\"race-again\" type=\"button\"><svg aria-hidden=\"true\" width=\"21\" height=\"21\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.55\"><path d=\"M3.3 10a9 9 0 1 1 1.8 7.7M3.3 4v6h6\"/><path d=\"m9.5 13 3.4-3.5 3.4 3.5-3.4 3.5z\" fill=\"currentColor\" stroke-width=\".5\"/></svg>Повторить погоню</button>\n    <button id=\"race-hold\" type=\"button\" aria-label=\"Остановить анимацию\" title=\"Остановить анимацию\" aria-pressed=\"false\">\n      <svg aria-hidden=\"true\" width=\"18\" height=\"18\" viewBox=\"0 0 18 18\" fill=\"currentColor\"><path d=\"M4 3h3v12H4zm7 0h3v12h-3z\"/><path d=\"m4 2 11 7-11 7z\"/></svg>\n    </button>\n  </div>\n</div>\n<section id=\"guests\" class=\"chapter guests\" tabindex=\"-1\" aria-labelledby=\"guest-heading\">\n  <div class=\"motif\" aria-hidden=\"true\"><b></b><svg class=\"icon\"><use href=\"#i-star\"/></svg><b></b></div>\n  <h2 id=\"guest-heading\">Дом глазами гостей</h2>\n  <p>Посмотрите, как выглядят настоящие залы, и прочитайте впечатления тех, кто уже побывал за красной дверью.</p>\n  <div class=\"guest-links\">\n    <a class=\"gold-link\" target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://xn--80afcsrlra.xn--p1ai/#otzyv\">Отзывы посетителей <svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-arrow\"/></svg></a>\n    <a class=\"gold-link\" target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://xn--80afcsrlra.xn--p1ai/halls\">Фотографии залов <svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-arrow\"/></svg></a>\n  </div>\n</section>\n<section id=\"where\" class=\"arrival chapter\" aria-labelledby=\"address-title\" tabindex=\"-1\">\n  <div class=\"door-scene\" aria-hidden=\"true\"><i></i><div class=\"embers\"></div></div>\n  <div class=\"directions\">\n    <h2 id=\"address-title\">Ищите красную<br>дверь с метлой</h2>\n    <p>Москва, ул. Верхняя Масловка, 21</p>\n    <p>5 минут от м. «Петровский парк», выход № 4.<br>8 минут от м. «Динамо», выход № 1.</p>\n    <p>Войдите во двор и пройдите между вторым и третьим подъездами. Во дворе есть бесплатная парковка.</p>\n    <div class=\"times\"><span>Будни<b>12:00–22:00</b></span><span>Выходные<b>10:00–21:00</b></span></div>\n    <a class=\"gold\" href=\"https://yandex.ru/maps/org/dom_garri/217734579381/\" target=\"_blank\" rel=\"noopener noreferrer\"><svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-pin\"/></svg> Открыть на карте</a>\n    <div class=\"direct\"><a href=\"tel:+79309374704\">+7 (930) 937-47-04</a><a href=\"https://t.me/MirGarry\" target=\"_blank\" rel=\"noopener noreferrer\">Написать в Telegram <svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-arrow\"/></svg></a></div>\n  </div>\n</section>\n</main>\n<div class=\"passage\" hidden>\n  <button data-call=\"menu\"><svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-menu\"/></svg>Меню</button>\n  <a href=\"#home\" aria-label=\"В начало страницы\"><img src=\"https://andrrreyiv.github.io/portfolio-andrey/dom-garri/tower.svg\" width=\"36\" height=\"40\" alt=\"\"></a>\n  <a href=\"#visit\" class=\"outline order-now\" id=\"quick-order\" target=\"_blank\" rel=\"noopener noreferrer\" hidden>Билеты</a>\n  <button class=\"outline\" data-call=\"tickets\"><svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-ticket\"/></svg>Купить билет</button>\n</div>\n<footer>\n  <div class=\"foot-top\">\n   <a class=\"brand\" href=\"#home\" aria-label=\"Дом Гарри, в начало\"><img src=\"https://andrrreyiv.github.io/portfolio-andrey/dom-garri/tower.svg\" alt=\"\" width=\"53\" height=\"61\"><span>Дом<br>Гарри</span></a>\n   <div><a href=\"#halls\">Залы факультетов</a><a href=\"#portraits\">Живые портреты</a><a href=\"#programs\">Программы</a><a href=\"#visit\">Билеты и запись</a><a href=\"#occasions\">Особые события</a><a href=\"#answers\">Вопросы и ответы</a></div>\n   <div><a href=\"#places\">Все площадки</a><a href=\"https://xn--80afcsrlra.xn--p1ai/museum\" target=\"_blank\" rel=\"noopener noreferrer\">Музей на ВДНХ</a><a href=\"https://xn--80afcsrlra.xn--p1ai/slytherin\" target=\"_blank\" rel=\"noopener noreferrer\">Подземелье Слизерин</a><a href=\"https://xn--80afcsrlra.xn--p1ai/cafe\" target=\"_blank\" rel=\"noopener noreferrer\">Кофейня «Три метлы»</a><a href=\"https://xn--80afcsrlra.xn--p1ai/halls\" target=\"_blank\" rel=\"noopener noreferrer\">Аренда залов</a></div>\n   <div><a class=\"phone\" href=\"tel:+79309374704\">+7 (930) 937-47-04</a><a href=\"mailto:domgarry@yandex.ru\">domgarry@yandex.ru</a><a href=\"#where\">Как добраться</a><a href=\"#guests\">Отзывы и фото</a><a href=\"https://xn--80afcsrlra.xn--p1ai/#phone\" target=\"_blank\" rel=\"noopener noreferrer\">Все контакты <svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-arrow\"/></svg></a></div>\n  </div>\n  <div class=\"legal\"><a href=\"https://xn--80afcsrlra.xn--p1ai/oferta\" target=\"_blank\" rel=\"noopener noreferrer\">Договор оферты</a><a href=\"https://xn--80afcsrlra.xn--p1ai/policy\" target=\"_blank\" rel=\"noopener noreferrer\">Политика конфиденциальности</a></div>\n  <div class=\"end\" style=\"color:#e1ebf2;background-color:#040e19\"><a href=\"https://xn--80afcsrlra.xn--p1ai/\" rel=\"noopener noreferrer\" target=\"_blank\">Дизайн-концепция · Официальный сайт <svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-arrow\"/></svg></a><a href=\"#home\">Наверх <svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-arrow\"/></svg></a></div>\n</footer>\n<dialog id=\"dialog\" aria-labelledby=\"dialog-name\">\n  <div class=\"sheet\"><button type=\"button\" class=\"close\" aria-label=\"Закрыть\" autofocus><svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-x\"/></svg></button><div id=\"body\"></div></div>\n</dialog>\n<div id=\"status\" role=\"status\" aria-live=\"polite\"></div>\n<audio id=\"score\" preload=\"none\" loop src=\"https://andrrreyiv.github.io/portfolio-andrey/dom-garri/assets/waltz.mp3\"></audio>\n<noscript><a class=\"noscript\" href=\"https://xn--80afcsrlra.xn--p1ai/\">Программы и билеты на сайте Дома Гарри</a></noscript>\n</div></div>";
   dgRoot.prepend(dgStyle);
   const dgPage = dgRoot.querySelector(".dg-page");
   const dgSyncDialog = () => dgHost.toggleAttribute("data-dg-modal", !!dgRoot.querySelector("dialog[open]"));
@@ -249,8 +249,9 @@ const page=(title,body,cta='',url='',sub='')=>{
  return '<h2 id="dialog-name">'+title+'</h2>'+body+link+(sub?'<small class="out">'+sub+'</small>':'')
 };
 function view(kind){
- if(kind==='letter')return mark+page('Вам пришло письмо!','<p>Дорогой гость!</p><p>В Москве есть дверь, которую легко пропустить. Во дворе дома № 21 на Верхней Масловке ищите красную дверь с метлой.</p><p>За ней вас ждут четыре зала факультетов. Мантию мы приготовили. Осталось решить, с чего начнётся ваше приключение.</p>','Выбрать приключение','#programs');
- if(kind==='menu')return page('Дом Гарри','<div class="options"><a href="#programs">Программы'+arrow+'</a><a href="#halls">Залы факультетов'+arrow+'</a><a href="#visit">Билеты и цены'+arrow+'</a><a href="#occasions">Праздники и свидания'+arrow+'</a><a href="#places">Все площадки'+arrow+'</a><a href="#answers">Вопросы и ответы'+arrow+'</a><a href="#guests">Отзывы и фото'+arrow+'</a><a href="#where">Как добраться'+arrow+'</a><button data-open="tickets">Запись онлайн'+arrow+'</button></div>');
+ if(kind==='souvenir')return '<h2 id="dialog-name">Открытка на память</h2><img class="keepsake" width="1248" height="832" src="https://andrrreyiv.github.io/portfolio-andrey/dom-garri/assets/souvenir.webp" alt="Юный волшебник с письмом и седобородый наставник у окна библиотеки"><a href="https://andrrreyiv.github.io/portfolio-andrey/dom-garri/assets/souvenir.webp" class="gold-link" target="_blank" rel="noopener noreferrer">Открыть в полном размере'+arrow+'</a>';
+ if(kind==='letter')return mark+page('Вам пришло письмо!','<p>Дорогой гость!</p><p>В Москве есть дверь, которую легко пропустить. Во дворе дома № 21 на Верхней Масловке ищите красную дверь с метлой.</p><p>За ней вас ждут четыре зала факультетов. Мантию мы приготовили. Осталось решить, с чего начнётся ваше приключение.</p>','Выбрать приключение','#programs')+'<button type="button" class="enclosure" data-open="souvenir">Открыть вложенную открытку</button>';
+ if(kind==='menu')return page('Дом Гарри','<div class="options"><a href="#programs">Программы'+arrow+'</a><a href="#halls">Залы факультетов'+arrow+'</a><a href="#portraits">Живые портреты'+arrow+'</a><a href="#visit">Билеты и цены'+arrow+'</a><a href="#occasions">Праздники и свидания'+arrow+'</a><a href="#places">Все площадки'+arrow+'</a><a href="#answers">Вопросы и ответы'+arrow+'</a><a href="#guests">Отзывы и фото'+arrow+'</a><a href="#where">Как добраться'+arrow+'</a><button data-open="tickets">Запись онлайн'+arrow+'</button></div>');
  if(kind==='about')return mark+page('Дом Гарри','<p>Недалеко от метро «Динамо» спрятался дом с четырьмя залами по мотивам факультетов Хогвартса.</p><p>Примерьте мантию, выберите волшебную палочку и отправляйтесь на экскурсию. А если хотите исследовать комнаты в своём темпе, запишитесь на самостоятельное посещение.</p>','Посмотреть программы','#programs');
  if(kind==='where')return mark+page('Как добраться','<p>Москва, ул. Верхняя Масловка, 21</p><p>От метро «Петровский парк» около 5 минут пешком, выход № 4. От «Динамо» около 8 минут, выход № 1.</p><p>Войдите во двор и найдите красную дверь с метлой между вторым и третьим подъездами.</p>','Открыть на карте','https://yandex.ru/maps/org/dom_garri/217734579381/');
  if(kind==='tickets')return mark+page('Билеты и запись','<div class="options">'+option('Экскурсия с гидом','Купить на Qtickets · от 1 390 ₽',tour)+option('Самостоятельный визит','Заявка на сайте · от 890 ₽',booking)+option('Мастер-класс','Заявка на сайте · от 1 890 ₽',booking)+'<a href="#visit">Рассчитать стоимость'+arrow+'</a><a href="#occasions">Праздники и группы'+arrow+'</a></div>','','','Предварительную запись подтверждает администратор.');
@@ -263,7 +264,7 @@ function show(kind){
  const wasOpen=modal.open;modal.dataset.page=kind;content.innerHTML=view(kind);
  if(!wasOpen)modal.showModal();close.focus({preventScroll:true});q('.sheet').scrollTop=0;
  modal.getAnimations({subtree:true}).forEach(a=>a.cancel());
- if(!motion())return;
+ if(!motion()||kind==='souvenir')return;
  const sheet=q('.sheet'),ease='cubic-bezier(.18,.8,.25,1)';
  if(kind==='letter'){
   const dest=sheet.getBoundingClientRect(),dx=before.x+before.width/2-dest.x-dest.width/2,dy=before.y+before.height/2-dest.y-dest.height/2;
@@ -639,98 +640,150 @@ function vane(n){
  return c
 }
 let vanes=[],sparkles=[],prior=0,wasFlying=false;
-function wing(a,side,phase,beat,spread,bank){
- a.save();a.scale(side,1);
- const bend=0;
- const up=(k)=>beat*sin(phase-k);
- const sweep=(lift,len,sag)=>[len*cos(lift)*cos(sag),len*sin(lift),len*cos(lift)*sin(sag)];
- const add=(p,v)=>p.map((n,i)=>n+v[i]);
- const joint=[.138,-.46,.01];
- const elbow=add(joint,sweep(.59*up(0)-.12+.72*bend,.43,.24+.63*bend));
- const wrist=add(elbow,sweep(.81*up(.69)-.23+1.35*bend,.47,-.28+1.2*bend));
- const tip=add(wrist,sweep(.95*up(1.13)-.04+1.9*bend,.47,.10+.54*bend));
- const bones=[joint,elbow,wrist,tip];
+const ramp=(t,a,b)=>ease((t-a)/(b-a));
+const bell=(t,c,r)=>exp(-(((t-c)/r)**2));
+// Rigid sections of the existing portrait. Neck and hip rotate independently.
+// The wings, fan and flight silhouette are built directly in camera space.
+function cut(path){
+ const c=document.createElement('canvas');c.width=512;c.height=768;
+ const g=c.getContext('2d');g.clip(new Path2D(path));g.drawImage(owl,0,0,512,768);
+ return c
+}
+let head,breast,feet;
+function rig(){
+ head=cut('M0 0H512V220L408 214Q352 292 258 296Q135 282 85 213H0Z');
+ breast=cut('M0 248L110 202Q262 154 395 198L512 240V550L350 547Q300 584 257 580Q186 566 159 547L0 534Z');
+ feet=cut('M169 504Q198 493 224 532L221 568L240 608L231 646L200 639L204 655L130 655L126 607L164 572Z M294 507L329 507L339 567L368 602L367 652L290 656L304 632L273 640L258 615L280 577Z');
+}
+function plume(g,index,x,y,u,v,width){
+ const dx=u-x,dy=v-y,len=Math.hypot(dx,dy);
+ if(len<.007)return;
+ g.save();g.transform(dy/len,-dx/len,dx/len,dy/len,x,y);
+ g.drawImage(vanes[index],-width*.5,-len*.032,width,len*1.04);g.restore()
+}
+// Positive y points down and positive z away from the viewer. During recovery
+// the elbow sweeps aft while the wrist leads and the outer fingers trail.
+function wing(g,side,phase,beat,bank,yaw,brake,fold,small){
+ g.save();g.scale(side,1);
+ const turn=side*yaw, inner=side*bank;
+ // The near wing presents its full span on approach. The far one sweeps back.
+ const swept=small&&side<0?.58*brake*(1-fold):0;
+ const p=phase+.07*side+inner*.24;
+ const recovery=beat*pow(.5-.5*cos(p-.21),2);
+ const stroke=(lag)=>beat*sin(p-lag)*(1+.29*inner);
+ const root=[.125,0,.03];
+ function joint(base,l,r,s){
+  const pitch=mix(r,.27,fold),sweep=mix(s+swept,1.52,fold);
+  return [base[0]+l*cos(pitch)*cos(sweep),base[1]+l*sin(pitch),base[2]+l*cos(pitch)*sin(sweep)]
+ }
+ const elbow=joint(root,.39,stroke(0)*.62-.14-.22*brake,.32+.65*recovery);
+ const wrist=joint(elbow,.46,stroke(.41)*.88-.17-.27*brake,-.38-.26*recovery+swept*.66);
+ const hand=joint(wrist,.32,stroke(.85)*1.01+.045-.14*brake,.16+.6*recovery);
+ const bones=[root,elbow,wrist,hand];
  function project(x,y,z){
-  const k=1/(1+.24*z);
-  const f=1-spread;
-  return [mix(x*k,.16+.115*cos(x*2.35)+z*.06,f),mix((y+.39*z)*k,-.46+.266*x+.16*z,f)]
+  const k=1/(1+.24*(z*cos(turn)-x*sin(turn)));
+  return [(x*cos(turn)+z*sin(turn))*k,(y+.18*z)*k]
  }
  function edge(u){
-  const j=min(2,Math.floor(u*3)),p=bones[j],s=bones[j+1],f=u*3-j;
-  return [mix(p[0],s[0],f),mix(p[1],s[1],f),mix(p[2],s[2],f)]
+  const j=min(2,Math.floor(u*3)),a=bones[j],b=bones[j+1],f=u*3-j;
+  return [mix(a[0],b[0],f),mix(a[1],b[1],f),mix(a[2],b[2],f)]
  }
- const feather=(n,x,y,u,v,width)=>{
-  const dx=u-x,dy=v-y,len=Math.hypot(dx,dy);
-  if(len<.007)return;
-  a.save();a.translate(x,y);
-  a.rotate(Math.atan2(-dx,dy));a.drawImage(vanes[(n%4)+(side===1?4:0)+(n>32?8:0)],-width*.5,-len*.032,width,len*1.04);a.restore()
- };
- // Broad primaries separate at the tips. Secondaries remain interlocked.
- for(let row=0;row<4;row++){
-  const num=[20,21,24,27][row],ratio=[1,.72,.47,.29][row];
-  for(let i=num-1;i>=0;i--){
-   const f=i/(num-1),distal=ease((f-.44)/.56);
-   const v=edge(f*(.74+.06*row));
-   const chord=(.66+.07*sin(PI*f)-.06*distal+.025*sin(i*1.35))*ratio;
-   const theta=.10+.36*f+distal*1.16+.065*sin(i*2.42);
-   const flex=.8*up(.72+f*.86)-.1;
+ const rows=small?[17,18,21]:[19,21,23,24];
+ for(let row=0;row<rows.length;row++){
+  const n=rows[row],ratio=(small?[1,.66,.36]:[1,.74,.5,.31])[row];
+  for(let i=n-1;i>=0;i--){
+   const f=i/(n-1),fan=ease((f-.47)/.53);
+   const v=edge(f*(.82+.048*row));
+   const chord=(.553+.085*sin(PI*f)+.155*fan+.014*sin(i*1.35))*ratio;
+   const theta=.15+.22*f+1.01*fan+.028*sin(2.42*i);
+   const flex=mix(.96*stroke(.61+f*.79)+.13-.23*brake,.28,fold);
+   const sweep=mix(.1+.54*recovery*fan+swept,1.6,fold);
+   const twist=.39+.29*brake+.13*stroke(1.33)-.13*recovery;
    const outward=chord*sin(theta),back=chord*cos(theta);
-   const start=project(v[0],v[1]-.052+.08*row*.15,v[2]);
-   const end=project(v[0]+outward*cos(flex),v[1]+outward*sin(flex)+back*(.35+.14*up(1.4)),v[2]+back*.84);
-   feather(i+row*2+(row>=2?36:0),...start,...end,(.195-.038*f+.069*distal)*[1,.96,.89,.75][row]*(.49+.51*spread))
+   const a=project(v[0],v[1]-.04+.006*row,v[2]);
+   const b=project(v[0]+outward*cos(flex)*cos(sweep),
+      v[1]+outward*sin(flex)+back*sin(twist),
+      v[2]+back*cos(twist)+outward*cos(flex)*sin(sweep));
+   const width=(.197-.034*f+.019*fan)*(1-row*.075)*(1-.29*fold);
+   plume(g,(i+2*row)%4+(side>0?4:0)+(row>=2?8:0),...a,...b,width)
   }
  }
- // The leading edge is a continuous cushion of short, pale coverts.
- for(let j=25;j>=0;j--){
-  const v=edge(.92*j/25),o=project(v[0],v[1]-.053,v[2]);
-  feather(j+38,...o,o[0]+.042,o[1]+.075+.03*sin(j*.099),.115*(.45+.55*spread))
+ for(let j=20;j>=0;j--){
+  const v=edge(.96*j/20),o=project(v[0],v[1]-.055,v[2]);
+  plume(g,8+j%4+(side===1?4:0),...o,o[0]+.04,o[1]+.09,.135)
  }
- a.restore()
+ g.restore()
 }
-const flight=(a)=>{
- const {ctx:g,t,still,w,h,small,ex,ey,lunar,pointer,point,star}=a;
- const u=still?8:t,land=4.75;
+function body(g,u,bank,yaw,brake,fold,reach,impact,live,pointer){
+ const hover=(1-brake);
+ const nod=live*(.009*sin(u*2.7)+.014*bell(u,5.35,.17));
+ const look=live*(.15*bell(u,5.58,.32)+.096*sin(u*.87)**9-.13*pointer.x);
+ // The tail opens into the slipstream as the feet come down.
+ const fan=.2+.37*brake-.45*fold;
+ for(let j=-5;j<=5;j++){
+  const r=j/5,theta=fan*r-yaw*.57;
+  const length=(.163+.29*brake-.112*fold-.043*r*r);
+  plume(g,(j+9)%4+8,.081*r,.087,.064*r+length*sin(theta),.087+length*cos(theta),.134)
+ }
+ function layer(image,x,y,angle,scale,cx,cy){
+  g.save();g.translate(x,y);g.rotate(angle);g.scale(scale/768,scale/768);
+  g.drawImage(image,-cx,-cy);g.restore()
+ }
+ // Feet lock in world space at contact. Chest settles against bent knees.
+ function talons(){if(reach>0){
+  g.save();g.globalAlpha*=ease(reach*2.5);
+  layer(feet,0,.356-.2*(1-reach),-.125*reach,.85+.15*reach,250,610);g.restore()}
+ }
+ g.save();g.translate(0,impact+nod);
+ const core=1-.09*hover;
+ layer(breast,-.038*yaw,-.031*hover,-yaw*.24,core,256,342);
+
+ const tilt=.178*hover-.83*bank+.25*yaw+look-.08*bell(u,4.59,.18);
+ layer(head,.17*yaw,-.235+.103*hover+impact*.42+nod,tilt,1-.036*hover,250,161);
+ g.restore();talons()
+}
+function flight({ctx:g,t,still,w,h,small,ex,ey,lunar,pointer,point,star}){
+ const u=still?8:t,land=4.44;
+ if(u<.015)return;
  const width=post.offsetWidth;
- const rest=min(width*(small?.91:.86),h*(small?.113:.166));
- const xEnd=ex-width*.026,yEnd=ey-.181*width;
- const wingroom=min(w*.24,h*.40);
- const body=min(wingroom,rest*(small?1.32:1.55));
- const clock=u/land,s=ease(clock),peak=sin(PI*s);
- const flightDir=small?-1:1;
- const wind=sin(s*PI*2);
- const sway=small?-.097:.081;
- const x=mix(min(w*.9,max(w*.57,lunar[0])),xEnd,s)+w*peak*sway*(wind+.10)+(small?.068*w*sin(PI*s):0);
- const y=mix(lunar[1],yEnd,s)+(small?.063:.115)*h*peak*(.25-sin(PI*2*s-.52)*.39);
- const size=mix(rest*.112,rest,ease(clock*1.31))+(body-rest)*ease((clock-.18)*2.1)*ease((1-clock)*3.1);
- const fold=ease((u-4.05)/.64);
- const spread=1-fold;
- const phase=u*11.8+.65*sin(4*u)+2.4*ease((u-3.5)*1.4);
- const beat=(.92-.77*ease((u-1.28)*2)*ease((2.72-u)*3))*(1-fold);
- const roll=flightDir*peak*(.43*cos(2*PI*s)-.06)+.014*(still?0:sin(u*2.7));
- const center=y+.044*size*beat*cos(phase)-.065*size*exp(-((u-4.41)**2)/.022);
- const contact=clamp((u-4.28)/.44);
- const transform=(c)=>{
-  c.translate(x,center);c.scale(size,size);
-  c.rotate(roll)
- };
- if(u<.02)return;
+ const rest=min(width*.86,h*(small?.115:.166));
+ const xEnd=ex-.015*width,yEnd=ey-.249*width;
+ const glide=ramp(u,1.26,1.81)*(1-ramp(u,2.88,3.54));
+ const brake=ramp(u,3.31,4.27),reach=ramp(u,3.73,4.29);
+ const contact=ramp(u,4.14,land),fold=ramp(u,4.38,5.19);
+ const live=still?0:ramp(u,4.84,5.27);
+ const since=max(u-land,0);
+ const impact=.114*sin(since*12.7)*exp(-since*6.38);
+ const s=ramp(u,.05,land);
+ const turn=bell(u,1.49,.89)-.42*bell(u,3.46,.65);
+ const bank=(-.37*turn+.038*sin(4*u))*(1-contact);
+ const yaw=(.069-.28*bell(u,2.26,1.08))*(1-brake)+(small?.28*brake*(1-fold):0);
+ const peak=sin(PI*s);
+ const startX=min(w*.865,max(w*.57,lunar[0]));
+ const x=mix(startX,xEnd,s)+w*peak*(small?.088+.021*sin(1.7*u):.032+.046*sin(1.75*u));
+ const maxSize=small?min(w*.216,h*.115):min(w*.115,h*.238);
+ const size=mix(rest*.113,rest,ramp(u,0,3.3))+(maxSize-rest)*ramp(u,.8,2.56)*(1-ramp(u,3,4.4));
+ const phase=(u<3.12?u*12.53+.47*sin(u*3.86)+.05:38.91+(u-3.12)*9.44-2.65*max(0,u-3.63)**2);
+ const beat=(.95-.9*glide)*(1-ramp(u,4.4,4.85));
+ const height=mix(lunar[1],yEnd-size*.356,s)+peak*h*(small?-.016:.028)*sin(2.48*u)
+   -rest*(.31*bell(u,4.06,.33)+.093)*(1-contact);
+ const center=height+.049*size*beat*(-sin(phase-.83))*(1-contact);
  const dt=min(.055,max(0,t-prior));prior=t;
  if(still)sparkles=[];
- if(!still&&u<4.64){
-   if(!vanes.length)vanes=Array.from({length:16},(_,n)=>vane(n));
-   const n=Math.ceil(dt*85);
+ if(!still&&u<land){
+   const n=Math.floor(dt*58+rand());
    for(let j=0;j<n;j++){
     const side=rand()<.5?1:-1,l=rand(),v=rand();
-    sparkles.push({x:x+size*side*l*spread,y:center-size*(.38-v*.32),vx:(rand()-.5)*size*.6,vy:(rand()-.56)*size*.39,b:t,d:.42+.98*rand(),z:1.4+rand()*size*.036})
+    sparkles.push({x:x+size*side*l,y:center+size*(.018+v*.17+side*l*bank),vx:(rand()-.5)*size*.6,vy:(rand()-.56)*size*.39,b:t,d:.42+.98*rand(),z:1.4+rand()*size*.029})
    }
  }
- if(!still&&u>=4.37&&wasFlying){
-  for(let j=0;j<52;j++){
+ if(!still&&u>=land&&wasFlying){
+  for(let j=0;j<36;j++){
    const k=2*PI*rand(),v=width*(.32+rand()*.77);
    sparkles.push({x:x+3*cos(k),y:yEnd,vx:v*cos(k),vy:v*sin(k)*.57,b:t,d:.5+rand()*.91,z:1.8+rand()*4})
   }
  }
- wasFlying=u<4.37;
+ wasFlying=u<land;
  if(sparkles.length){
   g.save();g.globalCompositeOperation='lighter';
   sparkles=sparkles.filter(m=>t-m.b<m.d&&t>=m.b);
@@ -743,26 +796,26 @@ const flight=(a)=>{
   }
   g.restore()
  }
- g.save();g.globalCompositeOperation='lighter';point(x,y-size*.51,size*.84,.23*ease(u*2)*(1-.43*contact));g.restore();
- g.save();g.globalAlpha=ease(u*2.3);transform(g);
- if(spread>.025){
-  g.save();g.globalAlpha*=ease(spread*2.8);
-  wing(g,-1,phase+.085,beat,spread,roll);wing(g,1,phase,beat,spread,roll);
+ g.save();g.globalCompositeOperation='lighter';point(x,center-size*.11,size*.84,.23*ease(u*2)*(1-.43*contact));g.restore();
+ g.save();g.globalAlpha=ease(u*2.3);g.translate(x,center);g.scale(size,size);g.rotate(bank);
+ if(fold<1){
+  g.save();g.translate(0,impact);
+  g.globalAlpha*=1-ramp(fold,.77,1);
+  wing(g,-1,phase,beat,bank,yaw,brake,fold,small);
+  wing(g,1,phase,beat,bank,yaw,brake,fold,small);
   g.restore()
  }
- // Feet stay locked to the letter while the head inclines toward the visitor.
- const tilt=still?0:contact*(.034*sin(t*1.24)+.125*sin(t*.71)**7+clamp(pointer.x+.5)*.064);
- const birdW=2/3;
- g.save();g.translate(0,-.492);g.rotate(tilt);g.translate(0,.492);
- g.drawImage(owl,-birdW/2,-.8,birdW,1);
- g.restore();g.restore()
-};
+ body(g,u,bank,yaw,brake,fold,reach,impact,live,pointer);
+ g.restore()
+}
+
 function restart(){
  prior=0;sparkles=[];wasFlying=false;
  hero.dispatchEvent(new Event('postflight'))
 }
 function ready(){
  if(!owl.naturalWidth||hero.courier)return;
+ rig();vanes=Array.from({length:16},(_,n)=>vane(n));
  post.classList.add('postal');hero.courier=flight;
  replay.hidden=false;replay.addEventListener('click',restart);
  restart()
@@ -958,232 +1011,811 @@ if('IntersectionObserver' in window){
   'use strict';
   const canvas = dgRoot.querySelector('#race');
   if (!canvas) return;
-  const ctx = canvas.getContext('2d');
-  if (!ctx) return;
+  const g = canvas.getContext('2d');
+  if (!g) return;
   const root = dgPage;
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  const {sin, cos, atan2, PI, min, max} = Math;
-  let seed = 3024;
-  const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
-  const colors = (g, values) => {
-    values.forEach((v, i) => g.addColorStop(i / (values.length-1), v));
-    return g;
+  const {sin,cos,PI,min,max,exp,abs} = Math;
+  const tau = 2*PI, period = 13.2;
+  const phase = t => t - Math.floor(t/period)*period;
+  const clamp = x => min(1,max(0,x));
+  let seed=6082;
+  const random = () => (seed=seed*16807%2147483647)/2147483647;
+  const samples = n => Array.from({length:n},()=>[random(),random(),random(),random()]);
+  const dust=samples(116), crowd=samples(240), twigs=samples(180);
+  const lamp=document.createElement('canvas');
+  lamp.width=lamp.height=96;
+  const l=lamp.getContext('2d');
+  const stops=(grad,colors)=>{
+    colors.forEach((v,i)=>grad.addColorStop(i/(colors.length-1),v));
+    return grad;
   };
-  function layer(w,h) {
-    const el = document.createElement('canvas');
-    el.width = w;
-    el.height = h;
-    return el;
-  }
-  const glow = layer(96,96), lamp = glow.getContext('2d');
-  lamp.fillStyle = colors(lamp.createRadialGradient(48,48,0,48,48,48),
-    ['#fff8bdff','#ffc45194','#ff8a2530','#ff672010','#ff501100']);
-  lamp.fillRect(0,0,96,96);
-  const dust = Array.from({length:155},()=>[rnd(),rnd(),rnd(),rnd()]);
-  let w,h,track,ring,broom,time=.58,frame=0,last=0,visible=false;
-  const still = () => motion.matches || root.classList.contains('still');
-  function resize() {
-    w=canvas.clientWidth; h=canvas.clientHeight;
-    if(!w||!h) return;
-    const d=min(devicePixelRatio,2,2880/w);
-    canvas.width=w*d; canvas.height=h*d;
-    ctx.setTransform(d,0,0,d,0,0);
-    const k=max(w/2172,h/724);
-    ring=[.7*w+(1651-2172*.7)*k,.5*h-96*k,47*k];
-    const close=min(w*.76,h*1.52);
-    track=[[-.36,.63,.24],[.06,.5,.32],[.36,.28,.4],[.59,.48,.31],
-      [ring[0]/w,ring[1]/h,.21],[.923,.28,.26],[.81,.61,.41],
-      [.56,.66,.54],[.255,.36,.38],[.185,.68,.52],
-      [.45,.55,.88],[.94,.37,1.35],[2.25,.67,2.4]]
-      .map(([x,y,z])=>[x*w,y*h,z*close]);
-    sync();
-  }
-  // Catmull-Rom interpolation in screen space, including apparent depth.
-  function point(t) {
-    t=max(0,min(11.999,t));
-    const j=Math.floor(t),u=t-j;
-    const a=track[max(j-1,0)],b=track[j],c=track[j+1],d=track[min(j+2,12)];
-    return b.map((v,i)=>v+.5*u*(c[i]-a[i]+u*(2*a[i]-5*v+4*c[i]-d[i]+u*(3*(v-c[i])+d[i]-a[i]))));
-  }
-  function pose(t) {
-    const [x,y,z]=point(t), a=point(t-.29), b=point(t+.19);
-    const angle=atan2(b[1]-a[1],b[0]-a[0]);
-    const span=z*(1-.53*sin(angle)**2);
-    return {x,y,z,angle,span};
-  }
-  function shine(x,y,r) {
-    ctx.drawImage(glow,x-r,y-r,r*2,r*2);
-  }
+  l.fillStyle=stops(l.createRadialGradient(48,48,0,48,48,48),
+    ['#fff8c7','#ffc55280','#ff902430','#fa69100e','#f9480800']);
+  l.fillRect(0,0,96,96);
+  const shine=(x,y,r,s=r)=>g.drawImage(lamp,x-r,y-s,2*r,2*s);
   function spark(x,y,r) {
     shine(x,y,r*5);
-    ctx.fillStyle='#ffedab';
-    ctx.fillRect(x-r*.5,y-r,r,r*2);
-    ctx.fillRect(x-r,y-r*.35,r*2,r*.7);
+    g.fillStyle='#fff7cc';
+    g.fillRect(x-r*.5,y-r,r,2*r);
+    g.fillRect(x-r,y-r*.35,2*r,.7*r);
   }
-  function firefly(t) {
-    const [x,y,z]=point(t);
-    const s=min(1.65,.53+z/600);
-    ctx.save(); ctx.translate(x,y);
-    ctx.scale(s,s);
-    shine(0,0,58);
-    ctx.rotate(.27*sin(t*9));
-    for (const side of [-1,1]) {
-      ctx.save(); ctx.scale(side,1); ctx.rotate(sin(t*47)*.44);
-      ctx.fillStyle='#d3faffad'; ctx.strokeStyle='#fffbcc';
-      ctx.beginPath(); ctx.moveTo(1,-2); ctx.bezierCurveTo(8,-27,34,-23,18,-11);
-      ctx.quadraticCurveTo(11,-5,1,-2); ctx.fill(); ctx.stroke();
-      ctx.beginPath(); ctx.moveTo(3,-4); ctx.lineTo(22,-18); ctx.stroke();
-      ctx.restore();
+  function line(color,width,...pts) {
+    g.beginPath();
+    g.moveTo(...pts[0]);
+    if(pts.length===4) g.bezierCurveTo(...pts[1],...pts[2],...pts[3]);
+    else if(pts.length===3) g.quadraticCurveTo(...pts[1],...pts[2]);
+    else g.lineTo(...pts[1]);
+    g.strokeStyle=color;g.lineWidth=width;g.stroke();
+  }
+  let w,h,unit,rx,ry,radius,ball,flight,time=0,frame=0,last=0,visible=false;
+  // Time-keyed Hermite curves. Off-screen breaks jump only while the props
+  // and their trails are clear of the crop. Endpoints share a tangent.
+  function curve(keys) {
+    const n=keys.length-1;
+    const slopes=keys.map((p,i)=>{
+      const a=keys[i===0?n-1:i-1],b=keys[i===n?1:i+1];
+      const dt=b[0]-a[0]+((i===0||i===n)?period:0);
+      return p.map((v,k)=>(b[k]-a[k])/dt);
+    });
+    return t=>{
+      t=phase(t);
+      let i=0;
+      while(i<n-1 && t>=keys[i+1][0]) i++;
+      const a=keys[i],b=keys[i+1],dt=b[0]-a[0],u=(t-a[0])/dt,v=1-u;
+      const at=k=>a[k]+(b[k]-a[k])*u*u*(3-2*u)+dt*u*v*(slopes[i][k]*v-slopes[i+1][k]*u);
+      return {x:w*at(1),y:h*at(2),size:unit*at(3),yaw:a.length>4?at(4):0};
+    };
+  }
+  function resize() {
+    w=canvas.clientWidth;h=canvas.clientHeight;
+    if(!w||!h) return;
+    const d=min(devicePixelRatio,2,2880/w);
+    canvas.width=w*d;canvas.height=h*d;
+    g.setTransform(d,0,0,d,0,0);
+    g.lineJoin=g.lineCap='round';
+    const k=max(w/2172,h/724);
+    rx=.7*w+(1651-2172*.7)*k;ry=.5*h-96*k;radius=47*k;
+    unit=min(w*.79,h*1.52);
+    const goal=rx/w;
+    ball=curve([
+      [0,.725,.34,.8],[.63,.812,.268,.51],[1.24,.937,.43,.32],
+      [1.73,.94,.495,.21],[2.30,goal,ry/h,.19],[2.86,.579,.275,.25],
+      [3.7,.32,.49,.33],[4.4,.103,.38,.43],[4.86,.12,.43,.51],
+      [5.48,.336,.655,.67],[6.26,.627,.372,.85],[6.92,.78,.284,1.19],
+      [7.56,1.121,.6,1.88],[8,1.58,.78,2],[8.65,1.6,.57,.4],
+      [9.58,1.24,.35,.3],[10.26,.755,.45,.365],[11.28,.208,.25,.42],
+      [11.77,.164,.39,.59],[12.35,.355,.57,.75],[period,.725,.34,.8]
+    ]);
+    // Radius of turn and timing differ from the ball. The handle aims into
+    // the bend while the brush is still travelling along its old heading.
+    flight=curve([
+      [0,.372,.525,.815,.18],[.8,.634,.365,.54,.49],
+      [1.42,.84,.443,.29,.88],[2.07,.913,.57,.212,1.62],
+      [2.91,goal,ry/h,.192,2.95],[3.57,.515,.36,.243,3.2],
+      [4.57,.234,.476,.353,3.49],[5.16,.135,.469,.448,4.14],
+      [5.51,.138,.545,.56,4.93],[6.22,.334,.588,.702,5.97],
+      [6.97,.497,.428,.924,6.17],[7.38,.614,.415,1.13,6.1],
+      [8.14,1.54,.668,1.89,6.22],[8.76,2.58,.6,2.01,6.25],
+      [9.4,2.62,.73,1.8,6.24],[10.17,-1.23,.77,.27,.1],
+      [10.8,-1.13,.77,.28,-.35],[11.5,-.35,.47,.42,-.45],
+      [12.13,.011,.526,.588,-.43],[12.65,.18,.62,.768,-.14],
+      [period,.372,.525,.815,.18]
+    ]);
+    sync();
+  }
+  // Local camera basis for the handle, brass hoops and the willow bundle.
+  // Normal and binormal exchange depth on a turn so the shaft never flips.
+  function pose(t) {
+    if(phase(t)>9.35 && phase(t)<10.3) return null;
+    const p=flight(t);
+    if(p.x<-.75*p.size||p.x>w+.75*p.size) return null;
+    const a=flight(t-.14), b=flight(t+.24);
+    const pitch=Math.atan2(b.y-a.y,Math.hypot(b.x-a.x,.068*w))*.86;
+    const sy=sin(p.yaw),cy=cos(p.yaw),cp=cos(pitch),sp=sin(pitch);
+    const s=p.size/680;
+    const project=(x,y=0,z=0)=>{
+      const u=x*cp-y*sp;
+      const k=s/(1+(sy*u+cy*z)*.00044);
+      return [p.x+k*(cy*u-sy*z),p.y+k*(x*sp+y*cp)];
+    };
+    const lag=flight(t-.22), lead=flight(t+.22);
+    const flex=(lead.y+lag.y-2*p.y)/h;
+    const tip=project(-321,12+132*flex,51*sin(lag.yaw-p.yaw));
+    return {...p,s,project,tip,flex,sy,cy,lag};
+  }
+  const wood=['#2c171d','#552323','#8b4329','#c87c44','#efb869','#a05632','#4b231b'];
+  const gold=['#27171a','#d1883b','#fff7cc','#b97028','#633315','#ffe8a0','#472114'];
+  function broom(p,t) {
+    const {s,project:P,flex,sy,cy,yaw,lag}=p;
+    const ring=(x,y,r,width)=>{
+      const [a,b]=P(x,y);
+      const grad=stops(g.createLinearGradient(a,b-r*s,a,b+r*s),gold);
+      g.beginPath();
+      g.ellipse(a,b,s*max(1,r*abs(sy)),s*r,0,0,tau);
+      g.fillStyle=grad;g.fill();g.strokeStyle='#321c18';g.lineWidth=(width+2.3)*s;g.stroke();
+      g.strokeStyle=grad;g.lineWidth=s*width;g.stroke();
+    };
+    function brush() {
+      const sway=51*sin(lag.yaw-yaw);
+      for(const [a,b,c,d] of twigs) {
+        const angle=a*tau,rad=42+20*b,u=cos(angle)*rad,v=sin(angle)*rad;
+        const x=-270-c*68-abs(u)*.32;
+        const tip=P(x,u+26*d+132*flex+6*sin(23*tau*t/period+d*10),v+sway);
+        const stroke=[P(-99,u*.16,v*.16),P(-177,u*1.35-17,v*1.16),
+          P(-213,u*.55+24*c+63*flex,v*.86+sway*.61),tip];
+        const shade=Math.floor(max(0,min(5,1.25+d*2.5-u*.022)));
+        line('#351a1b',s*(2.45+b*3.65),...stroke);
+        line(wood[shade],s*(.95+b*3.65),...stroke);
+        if(c>.41) line(u<0?'#ffe9a49c':'#daa15a80',s*.71,...stroke);
+        if(b>.74) line(wood[shade],s*1.13,tip,P(x-8,u+26*d+132*flex,v+sway),P(x-23,u*1.25+26*d+132*flex,v+sway));
+      }
     }
-    ctx.fillStyle='#fff9b8';
-    ctx.beginPath();ctx.ellipse(0,0,5,7,0,0,2*PI);ctx.fill();
-    shine(0,0,18);
-    ctx.restore();
+    function shaft() {
+      const shaftLine=(y,color,width)=>{
+        line(color,s*width,P(-122,y),P(-42,y-1),P(-15,y+42),P(92,y+9));
+        line(color,s*width,P(92,y+9),P(221,y-31),P(294,y-6),P(333,y-32));
+      };
+      shaftLine(0,'#2b1517',30);
+      for(let j=11;j>=-11;j-=2) {
+        const k=Math.round(2.5-j*.18+.59*cos(j*2.7));
+        shaftLine(j,wood[k],4.8);
+      }
+      shaftLine(-11.4,'#ffe5a4',2.2);
+      shaftLine(-5,'#733619',1.3);
+      for(let j=0;j<20;j++) {
+        const [a,b,c]=twigs[j],y=-10+j;
+        const colour=c<.51?'#ffc48380':'#4b1618a6';
+        line(colour,s*(.42+a*.8),P(-106,y),P(-43,y+7*b),P(-15,y+35+8*a),P(92,y+9));
+        line(colour,s*(.48+b*.73),P(92,y+9),P(221,y-33+5*b),P(294,y-6),P(333,y-32));
+      }
+      line('#c57a42',s*13,P(317,-21),P(330,-25),P(336,-34));
+      line('#ffe197',s*2,P(316,-27),P(332,-34),P(336,-40));
+      for(let j=0;j<10;j++) ring(201+6*j,-12-j*.35,14,4);
+      ring(196,-12,16,6);ring(262,-16,16,6);ring(305,-21,14,5);
+    }
+    if(sy>0) shaft();
+    brush();
+    ring(-154,-2,31,8);ring(-139,-2,27,6);ring(-110,0,21,19);
+    if(sy<=0) shaft();
+    ring(-92,0,17,6);
+    const [x,y]=P(-110,0,-22*cy);
+    g.save();g.globalCompositeOperation='lighter';
+    spark(x,y,s*(5+sin(7*t)));
+    g.restore();
+  }
+  function orb(t,p) {
+    const r=(4.3+p.size*.021)*min(1,w/640+.26);
+    const d=sin(52*tau*t/period);
+    const tilt=.27*sin(tau*t*6/period);
+    g.save();g.translate(p.x,p.y);g.rotate(tilt);g.scale(r,r);
+    g.save();g.globalCompositeOperation='lighter';shine(0,0,5.1);g.restore();
+    // Curved overlapping vanes with a flexible tip. The beat changes both
+    // span and elevation, with the rim catching light on the upstroke.
+    for(const side of [-1,1]) {
+      g.save();g.scale(side,1);g.translate(.74,-.23);g.rotate(.39*d-.26);
+      const sheen=stops(g.createLinearGradient(0,-2.4,1,.65),
+        ['#fff8d8','#e6fbfac9','#83c2e0be','#ffe4a8']);
+      for(let i=3;i>=0;i--) {
+        const x=3.35-i*.54,y=-1.52+i*.57+.3*sin(tau*52*t/period-.9);
+        g.beginPath();g.moveTo(0,0);
+        g.bezierCurveTo(.75,-.99,x-.93,y-.66,x,y);
+        g.bezierCurveTo(x-.47,y+.57,.98,.44,0,0);
+        g.fillStyle=sheen;g.fill();g.lineWidth=.055;g.strokeStyle='#fff3c2';g.stroke();
+        line('#92703a99',.034,[0,0],[1,-.28],[x,y]);
+      }
+      g.restore();
+    }
+    g.fillStyle=stops(g.createRadialGradient(-.38,-.48,.06,0,0,1.04),
+      ['#fffddc','#ffd569','#ed9223','#73320c','#ffbd3d']);
+    g.beginPath();g.arc(0,0,1,0,tau);g.fill();g.lineWidth=.056;g.strokeStyle='#ffeab0';g.stroke();
+    for(const k of [-1,1]) {
+      line('#692904',.061,[k*.97,-.24],[k*.42,-.19],[0,.49]);
+      line('#ffe795',.045,[k*.97,-.17],[k*.42,-.12],[0,.56]);
+    }
+    spark(-.41,-.49,.18+.07*cos(tau*9*t/period));
+    g.restore();
+  }
+  // Three heights of shell. Each ember has an initial velocity, drag
+  // and gravity. The field below catches only the warm light of the burst.
+  const shells=[
+    [2.30,0,0,.24],[3.32,.29,.315,.16],
+    [7.74,.34,.326,.286],[8.26,.726,.36,.25],
+    [8.83,.535,.316,.326],[9.13,.37,.45,.152],[9.63,.19,.425,.17],[10.19,.815,.29,.19],
+    [12.69,.258,.304,.197]
+  ];
+  function stands(t) {
+    const k=max(w/2172,h/724);
+    for(const [a,b,c,d] of crowd) {
+      const x=w*a;
+      const y=h*.5+k*(203+50*b-79*Math.pow(abs((x-.7*w)/k+434)/1086,5));
+      const wave=exp(-(((t-2.27-2*(1-a))/.32)**2))+exp(-(((t-8-2.6*a)/.63)**2));
+      g.globalAlpha=clamp(.19+.26*cos(d*19+tau*t*9/period)+wave*.89);
+      shine(x,y,(2+c*5)*min(1,w/700+.18)*(1+wave*.51));
+    }
+    for(const [start,x,y,size] of shells) {
+      const age=phase(t-start+.72)-.72;
+      if(age>2.05) continue;
+      const cx=x?x*w:rx,cy=x?y*h:ry,r=h*size;
+      if(age<0) {
+        if(x) {
+          const u=(age+.72)/.72;
+          for(let j=0;j<12;j++) {
+            const q=max(0,u-j*.012);
+            g.globalAlpha=clamp(q*7)*(1-j/12);
+            spark(cx+r*.35*(1-q),cy+(.79*h-cy)*(1-q)**1.39,1.8-j*.10);
+          }
+        }
+        continue;
+      }
+      const flash=exp(-3.9*age);
+      g.globalAlpha=.84*flash;shine(cx,cy,r*1.65);
+      g.globalAlpha=.49*exp(-2.2*age);shine(cx,.79*h,r*2.35,.27*h);
+      shine(cx,.865*h,r*1.5,.06*h);
+      if(!x) {
+        g.beginPath();g.arc(cx,cy,radius,0,tau);
+        g.strokeStyle='#ffdc78';g.lineWidth=3.4;g.globalAlpha=exp(-2*age);g.stroke();
+      }
+      const speed=(1-exp(-1.85*age))*r*1.14,fall=age*age*r*.19;
+      let j=0;
+      for(const [a,b,c,d] of dust) {
+        const f=clamp((1.11+c*.91-age)*1.13);
+        if(!f) continue;
+        const arc=(a+start)*tau, vx=cos(arc),vy=sin(arc);
+        const dist=(x?0:radius)+speed*(.24+.79*b);
+        const px=cx+vx*dist,py=cy+vy*dist+fall;
+        g.globalAlpha=f*(.75+.23*sin(age*12+d*32));
+        const trail=min(.81*dist,exp(-1.27*age)*r*(.15+.61*b));
+        if(j++%3!==0) line(c>.72?'#b4eaffcf':'#ffb54bcc',.62+d*.88,
+          [px,py],[px-vx*trail*.55,py-vy*trail*.55-age*r*.02],
+          [px-vx*trail,py-vy*trail-age*r*.032]);
+        spark(px,py,(.52+1.85*d)*(.52+.48*f)*min(1.17,w/950+.33));
+      }
+    }
   }
   function race(t) {
-    ctx.clearRect(0,0,w,h);
-    if(t>14 || !track) return;
-    if(!broom) {
-      // Prefilter distant views so fine grain and willow do not shimmer on turns.
-      broom=[makeBroom()];
-      for(const size of [810,405,202]) {
-        const view=layer(size,Math.round(size*224/720));
-        const brush=view.getContext('2d');
-        brush.imageSmoothingQuality='high';
-        brush.drawImage(broom[broom.length-1],0,0,size,view.height);
-        broom.push(view);
+    t=phase(t);
+    g.clearRect(0,0,w,h);
+    const p=pose(t),orbital=ball(t);
+    g.save();g.globalCompositeOperation='lighter';
+    stands(t);
+    // Stagger the emission times so the flecks drift after leaving the brush.
+    const trails=Array.from({length:29},(_,i)=>pose(t-i*.029));
+    for(let i=0;i<dust.length;i++) {
+      const [u,b,c,d]=dust[i],index=Math.floor(28*u);
+      const q=trails[index],next=trails[index+1],f=28*u-index;
+      g.globalAlpha=(1-u)**1.6*(.73+.26*cos(tau*t*27/period+d*32));
+      if(q && next) {
+        const x=q.tip[0]*(1-f)+next.tip[0]*f;
+        const y=q.tip[1]*(1-f)+next.tip[1]*f;
+        const spread=q.size*(.14+.24*u);
+        spark(x+(b-.5)*spread*.61,y+(c-.5)*spread+u*u*37,(.85+2.71*d)*min(1.35,.4+q.s));
+      }
+      if(i<58) {
+        const a=ball(t-u*.49);
+        spark(a.x+(b-.5)*18*u,a.y+(c-.5)*(7+25*u),.69+1.38*d);
       }
     }
-    const {x,y,z,angle,span}=pose(t);
-    ctx.save();
-    ctx.globalCompositeOperation='lighter';
-    const hit=t+.88-4;
-    if(hit>=0 && hit<1.6){
-      const [rx,ry,r]=ring;
-      ctx.globalAlpha=(1-hit/1.6)**2;
-      shine(rx,ry,3*r);
-      for (const [a,b,c] of dust) {
-        const dist=r*(1+3*b*hit);
-        spark(rx+cos(a*PI*2)*dist,ry+sin(a*PI*2)*dist+hit*hit*r, .6+c*1.7);
-      }
-    }
-    for (const [u,b,c,f] of dust) {
-      const age=u*1.6, p=pose(t-age);
-      const dx=cos(p.angle),dy=sin(p.angle);
-      const tail=p.span*(.39+f*.08), spread=p.z*(b-.5)*(.13+.33*age);
-      const px=p.x-tail*dx-spread*dy,py=p.y-tail*dy+spread*dx+age*age*28;
-      ctx.globalAlpha=(1-u)**1.5*(.74+.26*sin(t*15+b*32));
-      spark(px,py,(.7+c*2.7)*min(1.6,.45+p.z/670));
-      if(f<.48) {
-        const [fx,fy]=point(t+.88-u*.71);
-        spark(fx+(b-.5)*14,fy+(c-.5)*18,.65+c);
-      }
-    }
-    ctx.globalAlpha=.68;
-    shine(x-cos(angle)*span*.37,y-sin(angle)*span*.37,z*.27);
-    ctx.restore();
-    ctx.save();ctx.translate(x,y);ctx.rotate(angle);
-    ctx.scale(span/680,z/680);
-    const pixels=z*canvas.width/w;
-    ctx.drawImage(broom[pixels<193?3:pixels<386?2:pixels<772?1:0],-360,-112,720,224);
-    ctx.globalCompositeOperation='lighter';
-    shine(-114,0,15);
-    spark(-114,0,3.8);
-    ctx.restore();
-    if(t<11.12) firefly(t+.88);
+    g.restore();
+    if(p) broom(p,t);
+    if(orbital.x>-.44*w && orbital.x<1.44*w) orb(t,orbital);
   }
   function tick(now) {
-    if(last) time+=min(.07,(now-last)/1000);
-    last=now;
-    if(time>=14*.68+3.4) time=0;
-    if(time<=14*.68) race(time/.68);
+    if(last) time=phase(time+min(.055,(now-last)/1000));
+    last=now;race(time);
     frame=requestAnimationFrame(tick);
   }
   function sync() {
-    cancelAnimationFrame(frame);
-    last=0;
-    if(!visible || document.hidden || !w || !h) return;
-    if(still()) race(10);
-    else {
-      race(time/.68);
-      frame=requestAnimationFrame(tick);
-    }
+    cancelAnimationFrame(frame);last=0;
+    if(!w||!h||document.hidden||!visible) return;
+    if(motion.matches) time=0;
+    race(time);
+    if(!motion.matches && !root.classList.contains('still')) frame=requestAnimationFrame(tick);
   }
+  canvas.closest('.arena').addEventListener('race-replay',()=>{time=0;sync();});
   new ResizeObserver(resize).observe(canvas);
-  new IntersectionObserver(([entry])=>{
-    visible=entry.isIntersecting; sync();
-  }).observe(canvas);
+  new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync();}).observe(canvas);
   new MutationObserver(sync).observe(root,{attributes:true,attributeFilter:['class']});
   motion.addEventListener('change',sync);
   document.addEventListener('visibilitychange',sync);
-  // Draw the ash shaft, hand-bound willow and chased brass once at high resolution.
-  function makeBroom() {
-    const el = layer(1620, 504), g = el.getContext('2d');
-    g.scale(2.25, 2.25);
-    g.translate(360,112);
-    g.lineJoin = g.lineCap = 'round';
-    const path = (d, fill, line, w=1) => {
-      const p = new Path2D(d);
-      if (fill) {g.fillStyle=fill; g.fill(p);}
-      if (line) {g.strokeStyle=line; g.lineWidth=w; g.stroke(p);}
-      return p;
-    };
-    const metal = (r) => colors(g.createLinearGradient(0,-r,0,r),
-      ['#b76b26','#fffbd6','#e6a849','#854310','#ffe182','#673416','#281b17','#ecaa4a']);
-    const brass = (x,y,r,w,a) => {
-      g.save(); g.translate(x,y); g.rotate(a);
-      path('M-'+w+' -'+r+'Q'+(-w+7)+' 0 -'+w+' '+r+'h'+(2*w)+'Q'+(w+7)+' 0 '+w+' -'+r+'Z',
-        metal(r),'#371e18',1.3);
-      path('M'+(-w+2)+' -'+r+'q7 '+r+' 0 '+(2*r),null,'#fff0b0',1.2);
-      g.restore();
-    };
-    const twigs = ['#311621','#422126','#673223','#8c4629','#b1703b','#d79b52','#ffe097'];
-    path('M-100 0 Q-141 -54 -230 -48 Q-287 -40 -324 -54 Q-295 32 -332 70 Q-270 44 -211 56 Q-165 56 -100 0',
-      '#321e20');
-    for(let i=0;i<195;i++) {
-      const u=rnd()*2-1;
-      const tip=-280-rnd()*53-u*u*12;
-      const y=u*54+rnd()*39-9;
-      const d='M-95 '+(u*10)+'C-167 '+(u*89-17)+' -232 '+(u*34+13*rnd())+' '+tip+' '+y;
-      const w=rnd()*4+.9;
-      path(d,null,'#1f1016',w+1.5);
-      path(d,null,twigs[Math.floor(1+rnd()*3.8-u)],w);
-      if(i%3===0) path(d,null,u<0?'#fec884':'#bd6f3a',.6);
-      if(i%5===0) path('M'+tip+' '+y+'q-14 3 -23 '+(u*15),null,twigs[4],1);
-    }
-    for(let i=0;i<6;i++) {
-      const u=i/5;
-      path('M-118 -11 Q-211 '+(-71-u*19)+' -331 '+(-43-u*18),null,'#ffd991',.85);
-    }
-    const shaft='M-132 -16 C-43 -17 -16 28 85 1 S217 -36 278 -27 Q311 -25 326 -40 C350 -46 346 -14 320 -10 C243 -13 210 -15 118 16 C6 53 -49 5 -132 18 Z';
-    const outline=path(shaft,'#4e2319','#26121b',3);
-    g.save(); g.clip(outline);
-    const grain='M-135 0 C-47 -5 -8 42 100 8 S222 -21 278 -18 Q321 -15 345 -38';
-    for(let i=-21;i<=19;i+=.8){
-      g.save(); g.translate(0,i);
-      const k=max(0,min(6,Math.floor(4-i*.19+rnd()*1.8-1)));
-      path(grain,null,twigs[k],2);
-      g.restore();
-    }
-    for(let i=0;i<32;i++) {
-      g.save(); g.translate(rnd()*8-4,rnd()*29-14);
-      path(grain,null,i%3?'#3f15165c':'#ffe59890',rnd()*1.2);
-      g.restore();
-    }
-    g.restore();
-    path('M-122 -16 C-43 -17 -16 28 85 1 S217 -36 278 -27 Q311 -25 326 -40',null,'#ffecb3',2.4);
-    path('M-130 13 Q-100 -30 -54 -2 Q-32 19 -17 11 Q-22 23 -43 16 Q-86 -1 -130 13',metal(20),'#301514');
-    for(let i=0;i<10;i++) brass(202+i*6,-20-.2*i,10,3,-.24);
-    brass(199,-19,13,4,-.14); brass(263,-22,13,4,.02);
-    brass(300,-20,11,3,-.04);
-    brass(-159,2,38,5,.05); brass(-143,1,32,5,.05);
-    brass(-118,0,22,12,.01); brass(-96,0,18,4,.01);
-    path('M-136 1 L-114 -14 L-85 0 L-114 14Z',metal(15),'#401e20');
-    path('M-125 1L-114 -8 L-101 0 L-114 8Z','#12708a','#fff3b4',1.4);
-    path('M-124 0L-114 -7L-112 0Z','#b6ffff');
-    return el;
-  }
+})();
 
+;
+// effects.js
+(() => {
+ 'use strict';
+ const q=s=>dgRoot.querySelector(s),all=s=>[...dgRoot.querySelectorAll(s)];
+ const root=dgPage,reduce=matchMedia('(prefers-reduced-motion: reduce)');
+ const arena=q('.arena'),hold=q('#race-hold'),again=q('#race-again'),toggle=q('#motion'),tools=q('.match-tools');
+ const standing=()=>root.classList.contains('still');
+ const silent=()=>reduce.matches||standing();
+ function updateControls(){
+  const paused=standing(),set=paused?'Включить анимацию':'Остановить анимацию';
+  tools.hidden=reduce.matches;
+  hold.title=set;hold.setAttribute('aria-label',set);hold.setAttribute('aria-pressed',String(paused));
+ }
+ hold.addEventListener('click',()=>toggle.click());
+ again.addEventListener('click',()=>arena.dispatchEvent(new Event('race-replay')));
+ new MutationObserver(updateControls).observe(root,{attributes:true,attributeFilter:['class']});
+ reduce.addEventListener('change',updateControls);updateControls();
+ // Keep the decorative field ready for fast scrolling, without delaying the title.
+ const field=q('.arena img');
+ if(field.decode)field.decode().catch(()=>{});
+ // A single visibility-controlled scheduler for small local effects.
+ const {PI,sin,cos,min,max,exp,abs}=Math,turn=PI*2;
+ const clip=t=>max(0,min(1,t)),ease=t=>clip(t)**2*(3-2*clip(t)),frac=v=>v-Math.floor(v);
+ const scenes=new Map(),a11y=q('#dialog');
+ let timer=0,previous=0;
+ function schedule(){
+  if(document.hidden||silent()||a11y.open||![...scenes.values()].some(e=>e.show)){
+   cancelAnimationFrame(timer);timer=previous=0;return;
+  }
+  if(!timer)timer=requestAnimationFrame(loop)
+ }
+ function loop(now){
+  const dt=previous?min(.065,(now-previous)/1000):0;
+  previous=now;
+  for(const s of scenes.values()){
+   if(!s.show)continue;
+   s.t+=dt;
+   if(s.t-s.last<1/46)continue;
+   s.last=s.t;paint(s)
+  }
+  timer=requestAnimationFrame(loop)
+ }
+ function paint(s){
+  if(!s.w||!s.h)return;
+  s.g.clearRect(0,0,s.w,s.h);s.g.save();s.draw(s.g,s.t,s.w,s.h,s);s.g.restore()
+ }
+ function fit(s){
+  const w=s.el.clientWidth,h=s.el.clientHeight;if(!w||!h)return;
+  if(s.w!==w||s.h!==h){
+   s.w=w;s.h=h;
+   const d=min(devicePixelRatio,1.65,1520/w,910/h);
+   s.canvas.width=Math.round(w*d);s.canvas.height=Math.round(h*d);
+   s.g.setTransform(s.canvas.width/w,0,0,s.canvas.height/h,0,0);
+   s.pos=getComputedStyle(s.el.querySelector('img')||s.el).objectPosition.split(' ').map(v=>parseFloat(v)/100);
+   paint(s)
+  }
+ }
+ const observer=new IntersectionObserver(events=>{
+  for(const e of events){
+   const s=scenes.get(e.target);s.show=e.isIntersecting;
+   if(s.show)fit(s);
+   s.el.closest('.chapter')?.classList.toggle('onscreen',s.show);
+  }
+  schedule()
+ },{rootMargin:'35px'});
+ const sizing=new ResizeObserver(entries=>entries.forEach(e=>{const s=scenes.get(e.target);if(s.show)fit(s)}));
+ function scene(el,draw,canvas){
+  if(!canvas){
+   canvas=document.createElement('canvas');canvas.className='scene-ink';
+   canvas.setAttribute('aria-hidden','true');el.appendChild(canvas)
+  }
+  const s={el,draw,canvas,g:canvas.getContext('2d'),t:0,last:-1,flash:-8,id:0};
+  scenes.set(el,s);observer.observe(el);sizing.observe(el);return s
+ }
+ document.addEventListener('visibilitychange',schedule);
+ new MutationObserver(schedule).observe(a11y,{attributes:true,attributeFilter:['open']});
+ function reset(){schedule();for(const s of scenes.values())if(s.show)paint(s)}
+ new MutationObserver(reset).observe(root,{attributes:true,attributeFilter:['class']});
+ reduce.addEventListener('change',reset);
+ let seed=127;
+ const rand=()=>((seed=Math.imul(seed,48271)>>>0)/4294967296);
+ const motes=Array.from({length:100},()=>[rand(),rand(),rand(),rand()]);
+ const gold='#ffd384',icy='#9eeaff',mint='#78ffcd';
+ function tile(size){
+  const c=document.createElement('canvas');c.width=c.height=size;return c
+ }
+ const lights=new Map();
+ function glow(c,x,y,r,tint=gold,alpha=1){
+  if(r<.2||alpha<.004)return;
+  if(!lights.has(tint)){
+   const canvas=tile(100),b=canvas.getContext('2d'),g=b.createRadialGradient(50,50,0,50,50,50);
+   g.addColorStop(0,'#fffde4');g.addColorStop(.09,tint+'ed');g.addColorStop(.28,tint+'60');g.addColorStop(.62,tint+'13');g.addColorStop(1,tint+'00');
+   b.fillStyle=g;b.fillRect(0,0,100,100);lights.set(tint,canvas)
+  }
+  c.save();c.globalAlpha*=clip(alpha);c.drawImage(lights.get(tint),x-r,y-r,2*r,2*r);c.restore()
+ }
+ function glint(c,x,y,r,tint=gold,alpha=1){
+  if(r<.2||alpha<.005)return;
+  glow(c,x,y,r*3.1,tint,alpha*.67);
+  c.save();c.translate(x,y);c.globalAlpha*=clip(alpha);c.scale(r*.68,r);c.fillStyle='#fffee5';
+  c.beginPath();c.moveTo(0,-1);
+  for(let i=0;i<4;i++){c.quadraticCurveTo(.055,-.05,1,0);c.rotate(PI/2)}
+  c.fill();c.restore()
+ }
+ function circle(c,x,y,r,col,lw){
+  c.beginPath();c.arc(x,y,r,0,turn);
+  if(lw){c.lineWidth=lw;c.strokeStyle=col;c.stroke()}else{c.fillStyle=col;c.fill()}
+ }
+ function cover(c,w,h,sw,sh,px,py){
+  const k=max(w/sw,h/sh);c.translate((w-sw*k)*px,(h-sh*k)*py);c.scale(k,k)
+ }
+ // Engraved dial, fixed point sizes in the working coordinate system.
+ function clockFace(){
+  const b=tile(740),c=b.getContext('2d');c.translate(370,370);c.scale(2,2);
+  const brass=c.createLinearGradient(-94,-142,80,160);
+  ['#543615','#ffe0a2','#9f6422','#e1b45e','#533411','#f6c577'].forEach((a,i)=>brass.addColorStop(i/5,a));
+  const night=c.createRadialGradient(0,-24,18,0,0,152);
+  night.addColorStop(0,'#193d50');night.addColorStop(1,'#040f20');
+  for(const [r,color] of [[163,brass],[157,'#3b2312'],[152,brass],[148,night]])circle(c,0,0,r,color);
+  for(const r of [169,161,155,145,131,109,105,82,52])circle(c,0,0,r,brass,r===109?2:.85);
+  c.save();
+  for(let i=0;i<60;i++){
+   c.rotate(turn/60);
+   c.fillStyle=brass;c.fillRect(-.9,-143,1.8,i%5?7:12);
+   circle(c,0,-154,1.5,'#301908');
+   if(!(i%5)){glint(c,0,-168,6,gold,.82);circle(c,0,-98,3,brass)}
+  }
+  c.restore();c.font='bold 17px Georgia,serif';c.textAlign='center';c.textBaseline='middle';c.fillStyle='#f9d99b';
+  'XII I II III IV V VI VII VIII IX X XI'.split(' ').forEach((s,i)=>c.fillText(s,120*sin(i*PI/6),-119*cos(i*PI/6)));
+  for(const [a,d,z] of motes.slice(0,75))circle(c,98*a*cos(d*turn),98*a*sin(d*turn),z*.97+.2,'#dcd3b3');
+  for(let i=0;i<16;i++){
+   c.rotate(PI/8);c.fillStyle=i%2?'#a16a31':'#e9b766';
+   c.beginPath();c.moveTo(-6,-18);c.lineTo(0,i%2?-49:-79);c.lineTo(6,-18);c.closePath();c.fill();
+   c.beginPath();c.moveTo(0,-17);c.lineTo(0,i%2?-49:-79);c.lineTo(6,-18);c.fillStyle='#56301a';c.fill()
+  }
+  return b
+ }
+ let face,offset=0;
+ function horology(c,t,w,h,state){
+  face=face||clockFace();
+  c.translate(w*.5,h*.5);c.scale(w/370,h/370);
+  c.drawImage(face,-185,-185,370,370);
+  const pulse=t-state.flash;offset+=(state.id-offset)*(silent()?1:.12);
+  for(const [a,d,b] of [[t*.27+offset*2.7,82,13],[-t*.17+offset*3+2.6,52,6]]){
+   const x=d*cos(a),y=d*sin(a);
+   glow(c,x,y,b*3,b===13?icy:gold,.85);
+   circle(c,x,y,b,b===13?'#fff5ce':gold);
+   if(b===13)circle(c,x+5,y-3,b*.87,'#0e2736')
+  }
+  for(const [angle,len,wide] of [[t*.012+offset*.67-1.08,69,6],[t*.144+offset*8+.61,106,4.7],[Math.floor(t*2)*PI/60+offset*turn,134,1.4]]){
+   c.save();c.rotate(angle);
+   c.beginPath();c.moveTo(0,-len);c.lineTo(wide*1.35,-len*.78);c.lineTo(wide*.64,-len*.73);c.lineTo(wide,26);c.lineTo(-wide,26);c.lineTo(-wide*.64,-len*.73);c.lineTo(-wide*1.35,-len*.78);c.closePath();
+   c.fillStyle='#ffe2a0';c.strokeStyle='#321707';c.lineWidth=1.3;c.stroke();c.fill();c.restore()
+  }
+  circle(c,0,0,11,'#482615');circle(c,0,0,8,'#febf55');glint(c,-2,-2,7);
+  if(!silent()&&pulse<1.6){
+   for(const [a,d,b] of motes.slice(0,37)){
+    const r=(.4+.62*b)*176*ease(pulse/.86);
+    glint(c,cos(a*turn)*r,sin(a*turn)*r,3+6*d,gold,clip(1.3-pulse))
+   }
+  }
+ }
+ const dial=scene(q('.orrery'),horology,q('.dial'));
+ const whispers=[
+  ['В этих часах всегда найдётся время для приключения.','Ещё один поворот, и полночь настанет чуть раньше.'],
+  ['«Я спрятал ключ там, где книги достают до потолка».','«Чтобы найти дверь, прислушайся к шелесту страниц».'],
+  ['«Добавь в котёл щепотку звёздной пыли и отойди на шаг».','«Если зелье мурлычет, значит, всё получилось».']
+ ];
+ const taps=[0,0,0];
+ all('.wall button').forEach(button=>button.addEventListener('click',()=>{
+  const i=Number(button.dataset.portrait||0),n=taps[i]++%2;
+  q('#whisper').textContent=whispers[i][n];
+  dial.id+=i?.28:1;dial.flash=dial.t;
+  if(silent())paint(dial);
+  dgRoot.dispatchEvent(new Event('magic-chime'))
+ }));
+ // Four independent miniature effects, aligned to the artwork in each arch.
+ all('.portal').forEach((el,k)=>scene(el,(c,t,w,h)=>{
+  c.globalCompositeOperation='lighter';
+  if(k===0){
+   for(let j=0;j<3;j++){
+    const a=turn*j/3+t*.78;
+    glint(c,w*.52+w*.182*cos(a),h*.627-h*.086*sin(a+.45),w*.025,icy,.84)
+   }
+   for(const [a,d,v] of motes.slice(0,29)){
+    let u=frac(v+t*.096);
+    glow(c,w*(.25+a*.26+.16*u),h*(.67-.56*u),.8+d*3,icy,sin(u*PI)*.81)
+   }
+  }else if(k===1){
+   for(let j=0;j<29;j++){
+    const u=frac(t*.27-j*.007),angle=u*7.7;
+    const x=w*(.78-.36*u+.079*sin(angle)),y=h*(.59-.62*u);
+    glint(c,x,y,j?.8+w*.01:w*.039,gold,(1-j/29)*sin(u*PI))
+   }
+   glow(c,w*.804,h*.59,w*.14,gold,.4+.4*sin(3*t))
+  }else if(k===2){
+   for(const [a,d,v] of motes.slice(0,18)){
+    const u=frac(t*(.21+.18*d)+a);
+    const x=w*(.513+(v-.5)*.51*sin(PI*u)+.022*sin(t*4+a*9)),y=h*(.731-u*.412);
+    const r=(.005+.011*d)*w;
+    c.globalAlpha=sin(u*PI)*.71;circle(c,x,y,r,mint,.8);circle(c,x-r*.28,y-r*.4,.26*r,'#f1ffff');
+   }
+   c.globalAlpha=1;
+   for(let j=0;j<50;j++){
+    const u=frac(t*.52+j/50);
+    glow(c,w*(.51+sin(u*8.6-t*2)*(.032+.108*u)-.08*u),h*(.196-.208*u),w*(.025+.09*u),mint,.08*sin(u*PI))
+   }
+  }else{
+   for(let j=0;j<11;j++){
+    const a=j/10;
+    glow(c,w*(.22+a*.56),h*(.357+.064*sin(j*2.7)),w*(.045+.02*sin(4*t+j)),gold,.71+.2*sin(t*7+a*39))
+   }
+   for(const [a,b,d] of motes.slice(0,14)){
+    const u=frac(t*.22+b);
+    glint(c,w*(.12+a*.76),h*(.47-d*.08-u*.42),1.3+2*d,gold,sin(u*PI))
+   }
+  }
+ }));
+ // Four banners, four different shooting stars above the long tables.
+ const hall=scene(q('.banquet'),(c,t,w,h,s)=>{
+  cover(c,w,h,1942,809,s.pos[0],s.pos[1]);c.globalCompositeOperation='lighter';
+  const color=[gold,'#ffb68f',icy,mint][s.id],u=t-s.flash;
+  for(const [x,y] of [[1122,190],[1266,174],[1551,226],[1602,119],[1690,107],[1795,162],[1413,605],[1392,621],[1436,624],[1703,416]]){
+   glow(c,x,y,39+9*cos(t*5+x),gold,.4+.14*sin(y+t*7))
+  }
+  for(const [a,b,d] of motes.slice(0,39)){
+   const z=.5+.5*sin(t*(1+d)+b*75);
+   glint(c,1365+(a-.5)*385,51+(b-.5)*107,1+4*z,icy,z*.93)
+  }
+  for(let n=0;n<3;n++){
+   const k=t*(.54+n*.25)+n*2.15+.28*sin(t)+turn*ease(u/2.5);
+   for(let j=0;j<25;j++){
+    const a=k-j*.026;
+    const x=1702+cos(a)*(159-n*33),y=417+sin(a)*(48+n*18)-cos(a)*(36-33*n);
+    const opacity=(1-j/25)*(.67+.33*sin(a));
+    if(!j)glint(c,x,y,12+n*2,color,opacity);
+    else glow(c,x,y,6-j*.13,color,.46*opacity)
+   }
+  }
+  const p=u<3?u/3:frac((t-3.1)/7);
+  for(let j=0;j<52;j++){
+   const a=p-j*.0036;if(a<0)break;
+   const x=1070+a*610,y=139-118*sin(a*PI)+a*47;
+   if(!j)glint(c,x,y,17,color,sin(p*PI));
+   else glow(c,x,y+1.6*sin(j*8)*j/21,2.2+6*(1-j/52),color,(1-j/52)*sin(p*PI))
+  }
+ });
+ hall.flash=0;
+ all('[data-occasion]').forEach((btn,i)=>btn.addEventListener('click',()=>{hall.id=i;hall.flash=hall.t}));
+ const atlas=scene(q('.town'),(c,t,w,h,s)=>{
+  c.scale(w/1000,h/1000);
+  const a=s.route||[490,400,490,400],since=t-s.flash;
+  const [x,y,X,Y]=a,dx=X-x,dy=Y-y,u=ease(since/1.26),px=x+u*dx,py=y+u*dy-75*sin(u*PI);
+  c.save();c.globalCompositeOperation='lighter';
+  if(since<2.6){
+   for(let j=0;j<33;j++){
+    const v=max(0,u-j*.015);glow(c,x+dx*v,y+dy*v-75*sin(v*PI),13-j*.21,gold,.65*(1-j/33)*clip(2-since))
+   }
+  }
+  glint(c,px,py,22+5*sin(t*3));
+  for(let i=0;i<4;i++){const f=i*PI/2+t*.62;glow(c,px+cos(f)*40,py+sin(f)*20,7,gold,.8)}
+  c.restore();
+  const r=31+4*sin(t*2);circle(c,px,py,r,'#ffe898',2.4);
+  if(since<2.6)circle(c,X,Y,31+80*ease((since-1)/1.4),'rgba(255,232,158,'+clip(2.42-since)*ease(since-1)+')',3)
+ });
+ all('[data-place]').forEach(btn=>btn.addEventListener('click',()=>{
+  const lamp=q('.town-light'),prev=atlas.route?.slice(2)||[490,400];
+  atlas.route=prev.concat([parseFloat(lamp.style.left||'49%')*10,parseFloat(lamp.style.top||'40%')*10]);atlas.flash=atlas.t
+ }));
+ // A twisting trail rises from the crease of the open book, with each question.
+ const volume=scene(q('.volume'),(c,t,w,h,s)=>{
+  c.scale(w/500,h/500);c.globalCompositeOperation='lighter';
+  const v=t-s.flash;
+  for(let j=0;j<3;j++){
+   for(let k=0;k<52;k++){
+    const u=frac(t*.22+j/3-k*.0039),angle=u*10+t*.81,amp=28+84*u;
+    const x=236+sin(angle)*amp,y=219-u*214-9*cos(t*2+u*2);
+    const z=sin(u*PI)*(1-k/52);
+    if(k===0)glint(c,x,y,8+4*u,j===0?icy:gold,z);
+    else glow(c,x,y,2.8+1.8*z,j===0?icy:gold,z*.46)
+   }
+  }
+  if(v<2) for(const [a,b,d] of motes.slice(0,46)){
+   const f=clip(v*.63),x=225+sin(a*9)*(42+128*d)*ease(f*2),y=235-f*(295+b*120)+155*f*f;
+   glint(c,x,y,3.8+6*b,gold,clip(1.2-f*1.25))
+  }
+ });
+ volume.flash=0;all('details').forEach(el=>el.addEventListener('toggle',()=>{if(el.open)volume.flash=volume.t}));
+ // Thin highlights in the lamplight, rain and expanding puddle ripples.
+ scene(q('.door-scene'),(c,t,w,h)=>{
+  const left=w<680?.06:.49, span=1-left;
+  c.globalCompositeOperation='lighter';
+  for(const [a,b,z,f] of motes){
+   const u=frac(t*(.65+.6*z)+b);
+   const x=(left+span*frac(a-u*.082))*w,y=u*h*.91,l=h*(.008+.024*f);
+   c.beginPath();c.moveTo(x,y);c.lineTo(x-l*.21,y+l);c.strokeStyle=z>.65?'#ffe9b2':'#cae5fc';c.globalAlpha=(.07+.24*f)*sin(u*PI);c.lineWidth=.55+z*.55;c.stroke()
+  }
+  for(const [a,b,z] of motes.slice(0,18)){
+   const u=frac(t*.62+b);
+   c.beginPath();c.ellipse((left+span*a)*w,(.813+.102*z)*h,u*w*.036,u*h*.005,0,0,turn);
+   c.strokeStyle='#ffcb85';c.globalAlpha=sin(u*PI)*.26;c.lineWidth=.8;c.stroke()
+  }
+ });
+ // Follow the price link to the exact weekday offer. Ordinary navigation preserves choices.
+ q('a.from').addEventListener('click',e=>{
+  if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button)return;
+  q('[name="day"][value="0"]').checked=true;
+  const unguided=q('[name="format"][value="1"]');unguided.checked=true;
+  unguided.dispatchEvent(new Event('change',{bubbles:true}))
+ });
+ let flash;
+ new MutationObserver(()=>{
+  if(silent())return;
+  flash?.cancel();
+  const seal=q('.stub img');
+  flash=seal.animate([{transform:'scale(1.18) rotate(-8deg)',opacity:.5},{transform:'scale(.94) rotate(2deg)',offset:.52},{transform:'none',opacity:1}],{duration:420,easing:'ease-out'})
+ }).observe(q('#sum'),{childList:true});
+})();
+
+;
+// portrait.js
+/* One clock for the living gallery. All distances in pixels of one 724px panel. */
+(()=>{
+'use strict';
+const cards=[...dgRoot.querySelectorAll('button.portrait[data-portrait="1"],button.portrait[data-portrait="2"]')];
+if(!cards.length)return;
+const {sin,cos,min,max,PI,exp}=Math,clamp=x=>max(0,min(1,x)),ease=x=>clamp(x)**2*(3-2*clamp(x));
+const pulse=(t,c,r)=>exp(-(((t-c)/r)**2));
+const reduced=matchMedia('(prefers-reduced-motion: reduce)'),root=dgPage;
+function light(rgb){
+ const lamp=document.createElement('canvas');lamp.width=lamp.height=128;
+ const g=lamp.getContext('2d'),f=g.createRadialGradient(64,64,0,64,64,64);
+ for(const [x,a] of [[0,1],[.12,.77],[.38,.29],[.72,.062],[1,0]])f.addColorStop(x,'rgba('+rgb+','+a+')');
+ g.fillStyle=f;g.fillRect(0,0,128,128);return lamp
+}
+const gold=light('255,151,35'),jade=light('92,244,106');
+function glow(g,x,y,r,a,lamp=gold){
+ if(a<.006)return;
+ g.globalAlpha=clamp(a);g.drawImage(lamp,x-r,y-r,r*2,r*2);g.globalAlpha=1
+}
+function gleam(g,x,y,r,a,color,lamp){
+ if(a<.025)return;
+ glow(g,x,y,r*1.65,a*.77,lamp);
+ g.save();g.translate(x,y);g.rotate(-.29);g.globalAlpha=clamp(a);g.fillStyle=color;
+ g.beginPath();g.moveTo(-r,0);g.quadraticCurveTo(0,-.05*r,0,-r*1.26);
+ g.quadraticCurveTo(.04*r,0,r,0);g.quadraticCurveTo(0,.05*r,0,r*1.26);
+ g.quadraticCurveTo(-.04*r,0,-r,0);g.fill();g.restore()
+}
+function candle(g,x,y,t,r){
+ g.save();g.translate(x,y);g.scale(r,r);
+ const heat=.79+.08*sin(t*7)+.09*sin(t*13)+.03*cos(t*22);
+ const breeze=3*sin(t*5)+1.4*cos(t*13);
+ glow(g,breeze,-12,105,.34*heat);glow(g,0,-13,36,.57*heat);
+ g.fillStyle='#ffae49';g.globalAlpha=heat;
+ g.beginPath();g.moveTo(0,0);g.bezierCurveTo(-11,-9,breeze-1,-21,breeze,-37*heat);
+ g.bezierCurveTo(breeze+2,-25,10,-10,0,0);g.fill();
+ g.fillStyle='#fff9cc';g.beginPath();g.ellipse(.2,-9,3.8,9,.08,0,7);g.fill();g.restore()
+}
+function potion(g,t,boost){
+ g.save();g.clip(new Path2D('M603 260 Q595 224 627 205 Q656 216 710 201 Q733 232 715 277 L619 286 Z'));
+ glow(g,667,270,99,.31+.11*cos(t*3)+.29*boost,jade);
+ for(let i=0;i<19;i++){
+  const f=(t*(.22+.016*(i%9))+i*.613)%1;
+  const x=664+42*sin(16*i)+sin(i*7+f*10)*5,y=284-f*80;
+  const r=1.5+f*(2.5+i%4),a=ease(f*6)*ease((1-f)*4);
+  g.globalAlpha=a*.91;g.lineWidth=1.42;g.strokeStyle='#c9ff8d';
+  g.beginPath();g.arc(x,y,r,0,2*PI);g.stroke();
+  g.fillStyle='#ffffe3';g.beginPath();g.arc(x-r*.35,y-r*.52,r*.28,0,7);g.fill()
+ }
+ g.restore()
+}
+const eyes=[
+ null,
+ [[330.4,179.1,17,9.3,.28],[426.8,173.3,14,9.2,-.4]],
+ [[346.2,153.6,19.5,12,.24],[440.5,148.8,18,11.8,-.4]]
+];
+const irises=[null,['#211003','#884408','#ffc64b'],['#14200c','#45741d','#c4f968']];
+const lids=[null,['#3e1909','#a55b21'],['#261d18','#6c5a4d']];
+function eye(g,i,shape,closed,x,y,focus){
+ const [cx,cy,w,h,angle]=shape;
+ g.save();g.translate(cx,cy);g.rotate(angle);
+ 
+ function arc(height){g.bezierCurveTo(-w*.54,height*1.333,w*.55,height*1.333,w,0)}
+ const a=h*(.22*closed-1.03*(1-closed)),b=h*(.22*closed+1.03*(1-closed));
+ g.beginPath();g.moveTo(-w,0);arc(-h*1.09);
+ g.bezierCurveTo(w*.55,h*1.47,-w*.54,h*1.47,-w,0);g.closePath();g.clip();
+ const skin=g.createLinearGradient(0,-h,0,h);
+ skin.addColorStop(0,lids[i][0]);skin.addColorStop(.4,lids[i][1]);skin.addColorStop(1,lids[i][0]);
+ g.fillStyle=skin;g.fillRect(-w,-h*1.2,w*2,h*2.4);
+ g.save();g.beginPath();g.moveTo(-w,0);arc(a);
+ g.bezierCurveTo(w*.55,b*1.333,-w*.54,b*1.333,-w,0);g.closePath();g.clip();
+ g.fillStyle='#100b07';g.fillRect(-w,-h*1.2,w*2,h*2.4);
+ g.rotate(-angle);
+ const dx=x*4.6+(i===1?-1:0),dy=y*2.55-1.7,r=i===2?15.6:12.45;
+ const iris=g.createLinearGradient(0,-h,0,h);
+ irises[i].forEach((col,j)=>iris.addColorStop([0,.66,1][j],col));
+ g.fillStyle=iris;g.beginPath();g.arc(dx,dy,r,0,PI*2);g.fill();
+ // Radial fibres and limbal shading keep the gaze in the painted light.
+ g.save();g.clip();g.lineWidth=.85;
+ for(let j=0;j<37;j++){
+  const phi=j*(2*PI/37),v=.42+.17*sin(j*77);
+  g.strokeStyle=j%3?'#1e140d32':'#ffffa321';
+  g.beginPath();g.moveTo(dx+r*v*cos(phi),dy+r*v*sin(phi));
+  g.lineTo(dx+r*cos(phi),dy+r*sin(phi));g.stroke()
+ }
+ const rim=g.createRadialGradient(dx,dy,0,dx,dy,r);
+ rim.addColorStop(0,'#000000ad');rim.addColorStop(.71,'#160d0400');rim.addColorStop(1,'#080703b0');
+ g.fillStyle=rim;g.fillRect(dx-r,dy-r,2*r,2*r);g.restore();
+ g.fillStyle='#050403';g.beginPath();
+ if(i===2){
+  const slit=5+focus*2.6;
+  g.moveTo(dx,dy-12);g.bezierCurveTo(dx-slit,dy-7,dx-slit,dy+5,dx,dy+8);
+  g.bezierCurveTo(dx+slit,dy+5,dx+slit,dy-7,dx,dy-12)
+ }else g.arc(dx,dy,5.4+focus*.9,0,2*PI);
+ g.fill();const shade=g.createLinearGradient(0,-h,0,3);shade.addColorStop(0,'#090605e8');shade.addColorStop(1,'#0e070200');g.fillStyle=shade;g.fillRect(-w,-h,w*2,h+3);g.fillStyle='#fffffc';g.beginPath();g.ellipse(dx*.77+3,dy*.67-3.5,1.47,1.21,.32,0,7);g.fill();
+ g.restore();g.strokeStyle='#110b08';g.lineWidth=2.3;g.beginPath();g.moveTo(-w,0);arc(a);g.stroke();g.restore()
+}
+const jewels=[null,[[429,518],[441,600],[423,482],[267,384]],[[470,388],[454,363],[408,489],[270,460]]];
+function draw(s,dt){
+ const {g,i}=s,t=s.t+=dt;
+ const since=t-s.start,boost=pulse(since,.6,.81);
+ const follow=s.hover||s.focus;
+ const intent=follow||since<1.6;
+ const glance=ease((t%6.7-1)*7)*(1-ease((t%6.7-3.1)*5));
+ const dx=intent?(s.hover?s.mx:0):(.73*glance-.29)*cos(i*4+Math.floor(t/6.7)*3);
+ const dy=intent?(s.hover?s.my:.54):glance*.46-.1;
+ s.x+=(dx-s.x)*(1-exp(-dt*13));s.y+=(dy-s.y)*(1-exp(-dt*12));
+ if(t>=s.next){s.blink=t;s.next=t+3.3+2.9*(.5+.5*cos(17*t+i))}
+ const u=(t-s.blink)/(i===2?.52:.32);
+ const shut=ease(u*3.4)*(1-ease((u-.39)/.61));
+ g.clearRect(0,0,724,724);
+ for(const shape of eyes[i])eye(g,i,shape,shut,s.x,s.y,boost);
+ g.globalCompositeOperation='lighter';
+
+ if(i===1){
+  candle(g,631,101,t,1);candle(g,708,180,t+.91,.91);candle(g,9,210,t+2.3,.94);
+  glow(g,473,258,245,.045+.025*sin(8*t)+.07*boost)
+ }
+ if(i===2)potion(g,t,boost);
+ jewels[i].forEach(([x,y],j)=>{
+  const a=max(pulse((t+1.77*j)%6.3,2.4,.33),pulse(since,.22+j*.21,.19));
+  gleam(g,x,y,(j===0?25:16)*(1+boost*.49),a,'#fff6d2',i===2&&!j?jade:gold)
+ });
+ g.globalCompositeOperation='source-over'
+}
+let id=0,last=0;
+const stopped=()=>reduced.matches||root.classList.contains('still')||document.hidden;
+const panels=cards.map(card=>{
+ const box=card.querySelector('.painting'),canvas=document.createElement('canvas');
+ canvas.setAttribute('aria-hidden','true');canvas.style.cssText='position:absolute;inset:0;width:100%;height:100%;pointer-events:none';
+ box.append(canvas);const i=Number(card.dataset.portrait);
+ const s={card,box,canvas,i,g:canvas.getContext('2d'),t:0,x:0,y:0,mx:0,my:0,next:.35+i*1.14,blink:-9,start:-9};
+ function react(){
+  if(stopped())return;
+  s.start=s.t;s.blink=s.t+.06;s.next=s.t+3.53+i*.64
+ }
+ function track(e){
+  const rect=box.getBoundingClientRect();
+  s.mx=2*clamp((e.clientX-rect.left)/rect.width)-1;
+  s.my=2*clamp((e.clientY-rect.top)/rect.height)-1
+ }
+ card.addEventListener('pointerenter',e=>{s.hover=true;track(e);react()});
+ card.addEventListener('pointermove',track);
+ card.addEventListener('pointerleave',()=>s.hover=false);
+ card.addEventListener('focus',()=>{s.focus=true;react()});
+ card.addEventListener('blur',()=>s.focus=false);
+ card.addEventListener('click',react);
+ return s
+});
+function frame(now){
+ id=0;
+ if(stopped()||!panels.some(s=>s.visible))return;
+ id=requestAnimationFrame(frame);
+ if(now-last<30)return;
+ const dt=last?min(.065,(now-last)/1000):0;last=now;
+ for(const s of panels)if(s.visible)draw(s,dt)
+}
+function sync(){
+ cancelAnimationFrame(id);last=0;
+ if(stopped()){for(const s of panels)s.g.clearRect(0,0,724,724)}
+ else if(panels.some(s=>s.visible))id=requestAnimationFrame(frame)
+}
+const visibility=new IntersectionObserver(entries=>{
+ for(const e of entries)panels.find(s=>s.box===e.target).visible=e.isIntersecting;
+ sync()
+});
+const size=new ResizeObserver(entries=>{
+ for(const e of entries){
+  const s=panels.find(p=>p.box===e.target),px=max(1,min(724,Math.ceil(e.contentRect.width*min(devicePixelRatio||1,2))));
+  s.canvas.width=s.canvas.height=px;s.g.setTransform(px/724,0,0,px/724,0,0)
+ }
+});
+for(const p of panels){visibility.observe(p.box);size.observe(p.box)}
+new MutationObserver(sync).observe(root,{attributes:true,attributeFilter:['class']});
+reduced.addEventListener('change',sync);document.addEventListener('visibilitychange',sync)
 })();
 
   if (location.hash) requestAnimationFrame(() => dgAnchor(true));
