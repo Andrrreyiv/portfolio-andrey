@@ -12,6 +12,7 @@
 <meta property="og:image" content="https://andrrreyiv.github.io/portfolio-andrey/dom-garri/assets/castle.webp">
 <link rel="icon" href="tower.svg" type="image/svg+xml">
 <link rel="preload" href="assets/castle.webp" as="image" fetchpriority="high">
+<link rel="preload" href="assets/courier.webp" as="image">
 <link rel="preload" href="assets/title.webp" as="image" fetchpriority="high">
 <link rel="preload" href="assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
@@ -23,6 +24,10 @@
 <script src="journey.js" defer></script>
 <link rel="stylesheet" href="wonder.css">
 <script src="wonder.js" defer></script>
+<link rel="stylesheet" href="flight.css">
+<script src="courier.js" defer></script>
+<script src="spell.js" defer></script>
+<script src="race.js" defer></script>
 </head>
 <body>
 <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -45,6 +50,7 @@
     <img id="castle" src="assets/castle.webp" alt="" width="1672" height="941" fetchpriority="high">
     <div class="shade"></div><div class="mist"></div>
   </div>
+  <img id="courier" src="assets/courier.webp" width="512" height="768" alt="" hidden>
   <canvas id="sky" aria-hidden="true"></canvas>
   <header class="mast">
     <a class="brand" href="#home" aria-label="Дом Гарри, в начало"><img src="tower.svg" alt="" width="53" height="61"><span>Дом<br>Гарри</span></a>
@@ -73,6 +79,7 @@
     <button class="address" data-open="where"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><span>Москва<span class="street">, Верхняя Масловка, 21</span><span class="metro"> · м. Динамо</span></span></button>
     <a class="down" href="#programs" aria-label="Перейти к программам"><svg viewBox="0 0 56 52" fill="none" stroke="currentColor" aria-hidden="true"><path d="m3 17 25 14 25-14M14 30l14 8 14-8M28 0v19"/><path d="m28 7 4 7-4 8-4-8Z" fill="currentColor"/></svg></a>
     <div class="switches">
+      <button id="replay" type="button" aria-label="Повторить полёт совы" title="Повторить полёт совы" hidden><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.55"><path d="M3.3 10a9 9 0 1 1 1.8 7.7M3.3 4v6h6"/><path d="m9.5 13 3.4-3.5 3.4 3.5-3.4 3.5z" fill="currentColor" stroke-width=".5"/></svg><span>Полёт совы</span></button>
       <button id="sound" aria-label="Включить звук" aria-pressed="false"><span class="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="word">Включить звук</span></button>
       <button id="motion" aria-label="Остановить анимацию" aria-pressed="false" title="Остановить анимацию"><span></span></button>
     </div>
@@ -219,6 +226,10 @@
     <details><summary>Что взять с собой?<i></i></summary><p>Возьмите сменную обувь, если так удобнее. В доме также есть тапочки и бахилы.</p></details>
   </div>
 </section>
+<div class="arena" aria-hidden="true">
+  <img src="assets/arena.webp" width="2172" height="724" alt="" loading="lazy" decoding="async">
+  <canvas id="race"></canvas>
+</div>
 <section id="guests" class="chapter guests" tabindex="-1" aria-labelledby="guest-heading">
   <div class="motif" aria-hidden="true"><b></b><svg class="icon"><use href="#i-star"/></svg><b></b></div>
   <h2 id="guest-heading">Дом глазами гостей</h2>

@@ -5,7 +5,7 @@ const q=s=>document.querySelector(s), hero=q('.hero'),sky=q('#sky'), ctx=sky.get
       img=q('#castle'), post=q('#letter'), pause=q('#motion'), root=document.documentElement;
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');
 let still=reduce.matches, visible=true, suspended=false, w,h,iw,ih,ix,iy,ex,ey,small,dpr;
-let t=0,last=0,frameId=0,p={x:0,y:0,dx:0,dy:0}, trail=[], burst=[];
+let t=0,last=0,departure=0,frameId=0,p={x:0,y:0,dx:0,dy:0}, trail=[], burst=[];
 const {PI,sin,cos,pow,min,max,random:r}=Math, range=(a,b)=>a+r()*(b-a),clamp=x=>max(0,min(1,x));
 function bloom(stops) {
  const c=document.createElement('canvas');c.width=c.height=128;
@@ -37,7 +37,7 @@ function measure(){
  sky.width=Math.round(w*dpr);sky.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);
  const scale=max(ar.width/1672,ar.height/941),hold=parseFloat(getComputedStyle(img).objectPosition)/100;
  iw=1672*scale;ih=941*scale;iy=ar.top-rect.top;ix=ar.left-rect.left+(ar.width-iw)*hold;
- ex=b.left+b.width*.51-rect.left;ey=b.top+b.height*.53-rect.top;small=ex<w*.5;
+ ex=b.left+b.width*.50-rect.left;ey=b.top+b.height*.50-rect.top;small=ex<w*.5;
  if(still) render()
 }
 function place(x,y){return [ix+x*iw,iy+y*ih]}
@@ -80,7 +80,7 @@ function fly(u){
  return [x0*f+ex*u-X*sin(u*PI)*(.94+1.23*sin(u*PI*2)),y0*f+ey*u-Y*sin(2.8*u*PI)*sin(u*PI)]
 }
 function spell(){
- const s=(t+.25)%9.8, u=min(s/3.15,1);if(s>4.5)return;
+ const s=(t+.25-departure)%12.8, u=min(s/3.15,1);if(s>4.5)return;
  const power=clamp((4.5-s)*1.5)*clamp(s*2.7),scale=small?.69:1;
  if(u>0){
   for(let j=0;j<3;j++){
@@ -127,7 +127,12 @@ function flock(){
 }
 function render(){
  ctx.clearRect(0,0,w,h);ctx.globalCompositeOperation='lighter';atmosphere();flock();
- if(!still)spell();
+ if(!still&&(!hero.courier||t-departure>7.3))spell();
+ if(hero.courier){
+  ctx.save();ctx.globalCompositeOperation='source-over';ctx.globalAlpha=1;
+  hero.courier({ctx,t:t-departure,still,w,h,small,ex,ey,lunar:place(.823,.263),pointer:p,point,star});
+  ctx.restore()
+ }
  for(const pt of trail){
   const a=(t-pt.b)/.77;
   if(a<1)point(pt.x+pt.vx*a,pt.y+pt.vy*a+28*a*a,pt.s*(1-a*.68),clamp(1-a))
@@ -174,11 +179,12 @@ window.addEventListener('resize',measure);
 new IntersectionObserver(es=>{visible=es[0].isIntersecting;sync()}).observe(hero);
 document.addEventListener('visibilitychange',sync);
 new MutationObserver(()=>{suspended=q('dialog').open;sync()}).observe(q('dialog'),{attributes:true,attributeFilter:['open']});
+hero.addEventListener('postflight',()=>{departure=t;measure();if(!still)sync()});
 measure();setStill(still);
 if(!still){
  const ease='cubic-bezier(.18,.8,.24,1)';
  q('.cover h1').animate([{opacity:.55,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:1150,easing:ease});
- post.animate([{opacity:0,transform:'translate(-120%,-145%) rotate(-24deg)'},{opacity:1,transform:'translate(-50%,-50%) rotate(0)'}],{duration:1700,easing:ease})
+ post.animate([{opacity:.55},{opacity:1}],{duration:860,easing:ease})
 }
 const cards=new IntersectionObserver(entries=>{
  entries.forEach(e=>{
