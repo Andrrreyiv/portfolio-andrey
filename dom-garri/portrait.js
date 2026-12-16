@@ -71,7 +71,8 @@ function prepare(s,alt){
  const {photo,i,p}=s;
  const background=layer(),expression=layer();
  background.drawImage(photo,i*W,0,W,H,0,0,W,H);
- expression.drawImage(alt,i*W,0,W,H,0,0,W,H);
+ // Only the two expression patches cross the network. Restore their original registration.
+ expression.drawImage(alt,i*288,0,288,272,i?184:196,i?204:226,288,272);
  s.bg=background.canvas;s.face=masked(s.bg,mask(p.mask,13));
  s.beam=masked(expression.canvas,mask(p.smile,9));
  const lids=layer();lids.fillStyle='#fff';lids.filter='blur(3px)';
@@ -172,16 +173,23 @@ const size=new ResizeObserver(entries=>{
  }
  sync()
 });
-const sheet=new Image();
+const sheet=new Image(),exposure='assets/gallery.webp';
+function prime(){
+ if(!sheet.getAttribute('src')){
+  sheet.fetchPriority='low';
+  sheet.src=exposure.startsWith('data:')?exposure:exposure+'?faces=2'
+ }
+}
+if(!stop())prime();
 let loading=false;
 function warm(){
  if(loading||stop())return;
  loading=true;
- sheet.src='assets/gallery.webp';
+ prime();
  for(const s of panels){
   s.photo.loading='eager';
   Promise.all([s.photo.decode(),sheet.decode()]).then(()=>{
-    if(sheet.naturalWidth===W*2&&sheet.naturalHeight===H&&s.photo.naturalWidth===W*2)prepare(s,sheet);
+    if(sheet.naturalWidth===576&&sheet.naturalHeight===272&&s.photo.naturalWidth===W*2)prepare(s,sheet);
   }).catch(()=>{loading=false})
  }
 }
