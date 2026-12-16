@@ -104,8 +104,29 @@ function spell(){
   point(...fly(u),54*scale,power*.85)
  }
 }
+/* A small flock banks across the moon. Each bird has two articulated wings. */
+function flock(){
+ const phase=t%16;
+ if(still||phase>9.5)return;
+ ctx.save();ctx.globalCompositeOperation='source-over';ctx.fillStyle='#061320';
+ for(let i=0;i<7;i++){
+  const u=(phase-i*.27)/7.6;if(u<0||u>1)continue;
+  const z=1+.25*sin(5*i),x=.63+.43*u,y=.328-.14*u+.033*sin(i*3.4+u*5)-.048*sin(PI*u);
+  const [a,b]=place(x,y),size=ih*(small?.011:.0087)*z;
+  ctx.save();ctx.translate(a,b);ctx.rotate(-.24+.38*sin(u*6+i));ctx.scale(size,size);
+  ctx.globalAlpha=.92*clamp(u*8)*clamp((1-u)*7);
+  const beat=sin(t*(6.6+i*.28)+i*4.3)*(.64+.3*sin(u*14)),stretch=1-.28*Math.abs(beat);
+  ctx.beginPath();
+  ctx.moveTo(-.19,.07);ctx.quadraticCurveTo(-.44,-.38+beat*.6,-1.25*stretch,-.43+beat*.81);
+  ctx.quadraticCurveTo(-.43,-.62+beat*.75,.04,-.11);
+  ctx.quadraticCurveTo(.47,-.57+beat*.73,1.22*stretch,-.55+beat*.94);
+  ctx.quadraticCurveTo(.52,-.35+beat*.63,.15,.06);
+  ctx.lineTo(-.07,.2);ctx.lineTo(-.26,.24);ctx.closePath();ctx.fill();ctx.restore()
+ }
+ ctx.restore()
+}
 function render(){
- ctx.clearRect(0,0,w,h);ctx.globalCompositeOperation='lighter';atmosphere();
+ ctx.clearRect(0,0,w,h);ctx.globalCompositeOperation='lighter';atmosphere();flock();
  if(!still)spell();
  for(const pt of trail){
   const a=(t-pt.b)/.77;
@@ -133,7 +154,7 @@ function sync(){
 function setStill(v){
  still=v;root.classList.toggle('still',v);pause.setAttribute('aria-pressed',String(v));
  pause.title=v?'Включить анимацию':'Остановить анимацию';pause.setAttribute('aria-label',pause.title);
- document.querySelectorAll('.hero *, .programs *').forEach(el=>el.getAnimations().forEach(a=>{if(a instanceof Animation && !('animationName' in a))a.cancel()}));
+ document.querySelectorAll('.hero *, .programs *, #dialog *').forEach(el=>el.getAnimations().forEach(a=>{if(a instanceof Animation && !('animationName' in a))a.cancel()}));
  if(v){trail=[];burst=[];render()}sync();
 }
 hero.addEventListener('pointermove',ev=>{

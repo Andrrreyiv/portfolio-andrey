@@ -53,25 +53,50 @@ stage.addEventListener('pointerup',e=>{
  if(Math.abs(dx)>Math.max(46,Math.abs(dy)*1.5))openHall(current+(dx<0?1:-1))
 });
 const rates=[['Экскурсия','1 час',1390,1490],['Без гида','30 минут',890,990],['Мастер-класс','45 минут',1890,2090]];
-const minus=q('#minus'),plus=q('#plus'),cta=q('#visit-cta'),tickets=cta.href;
-let count=1,flip;
+const minus=q('#minus'),plus=q('#plus'),less=q('#less'),more=q('#more'),cta=q('#visit-cta'),tickets=cta.href,quick=q('#quick-order');
+const money=n=>new Intl.NumberFormat('ru-RU').format(n)+' ₽';
+let count=1,adults=0,flip;
 function calc(){
  const type=Number(q('[name="format"]:checked').value),day=Number(q('[name="day"]:checked').value),rate=rates[type];
- const hadFocus=document.activeElement;
- q('#count').value=count;minus.disabled=count<=1;plus.disabled=count>=8;
- if(hadFocus===minus&&minus.disabled)plus.focus({preventScroll:true});
- if(hadFocus===plus&&plus.disabled)minus.focus({preventScroll:true});
+ const hadFocus=document.activeElement,unit=rate[2+day];
+ if(type===1)adults=0;
+ const total=count*unit+adults*500,group=type===0&&count>=10;
+ q('#count').value=count;
+ q('#adults').hidden=type===1;q('#chaperones').value=adults;
+ minus.disabled=count<=1;less.disabled=adults===0;plus.disabled=more.disabled=count+adults>=15;
+ if(hadFocus?.disabled){
+  const next=hadFocus===minus?plus:hadFocus===plus?minus:hadFocus===more?less:more;
+  if(!next.disabled)next.focus({preventScroll:true});else (minus.disabled?less:minus).focus({preventScroll:true})
+ }
  q('#visit-name').textContent=rate[0];
  q('#duration').textContent=rate[1]+' · '+(day?'Выходные':'Будни');
- q('#sum').textContent=new Intl.NumberFormat('ru-RU').format(rate[2+day]*count)+' ₽';
- cta.href=type?'https://xn--80afcsrlra.xn--p1ai/#bron':tickets;
- cta.firstChild.nodeValue=type?'Перейти к записи ':'Купить на Qtickets ';
- q('#visit-info').textContent=type?'Укажите дату и число гостей в заявке на сайте Дома Гарри':'Дату и места выберите на Qtickets';
- flip?.cancel();flip=play(q('#sum'),[{transform:'perspective(400px) rotateX(-62deg)',opacity:.45},{transform:'none',opacity:1}],410)
+ q('#sum').textContent=money(total);
+ q('#math').textContent=count+' × '+money(unit)+(adults?' + '+adults+' × 500 ₽':'');
+ q('#rules').textContent=type===1?'Стоимость за 30 минут. Дети до 3 лет со взрослым проходят бесплатно. С 4 до 14 лет нужен взрослый.':type===2?'Выберите зельеварение, рунологию или создание палочки. Взрослый участник оплачивает полный билет.':group?'Здесь показана цена без скидки. От 10 участников есть групповой тариф от 1 190 ₽ на человека.':'До 15 мест. Группам от 10 участников доступен отдельный тариф по запросу.';
+ const book=type!==0||group;
+ cta.href=book?'https://xn--80afcsrlra.xn--p1ai/#bron':tickets;
+ cta.firstChild.nodeValue=group?'Уточнить тариф ':book?'Перейти к записи ':'Купить на Qtickets ';
+ q('#visit-info').textContent=book?'Укажите формат и дату на сайте Дома Гарри. Дождитесь подтверждения администратора.':'Расчёт предварительный. Дату и билеты выберите на Qtickets.';
+ quick.href=cta.href;
+ quick.textContent=(group?'Запросить тариф':(book?'Запись':'Билеты')+' · '+money(total));
+ quick.setAttribute('aria-label',quick.textContent+'. '+rate[0]+'. '+cta.textContent.trim()+'. Откроется в новой вкладке');
+ flip?.cancel();flip=play(q('#sum'),[{transform:'translateY(3px)',opacity:.8},{transform:'none',opacity:1}],190)
 }
 minus.onclick=()=>{count=Math.max(1,count-1);calc()};
-plus.onclick=()=>{count=Math.min(8,count+1);calc()};
+plus.onclick=()=>{count=Math.min(15-adults,count+1);calc()};
+less.onclick=()=>{adults=Math.max(0,adults-1);calc()};
+more.onclick=()=>{adults=Math.min(15-count,adults+1);calc()};
 q('.preferences').addEventListener('change',()=>{calc();chime()});calc();
+addEventListener('pageshow',calc);
+const regular=q('[data-call="tickets"]');
+function showTotal(){
+ const bounds=q('.ticket-sheet').getBoundingClientRect();
+ const inView=bounds.top<=innerHeight*.63&&bounds.bottom>104;
+ if(quick.hidden===!inView)return;
+ quick.hidden=!inView;regular.hidden=inView
+}
+addEventListener('scroll',showTotal,{passive:true});
+addEventListener('resize',showTotal);showTotal();
 all('details').forEach(el=>el.addEventListener('toggle',()=>{if(el.open)play(el.querySelector('p'),[{opacity:0,transform:'translateY(-8px)'},{opacity:1,transform:'none'}],450)}));
 for(const area of all('.embers')){
  const n=area.closest('.theatre')?45:24;

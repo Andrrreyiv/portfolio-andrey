@@ -1,0 +1,187 @@
+/* Additional chapters designed for a full-width HTML block. */
+#occasions,#places,#guests{outline:none}
+.from,.questions details a{color:var(--warm);text-decoration:underline;text-underline-offset:.2em;text-decoration-color:#c08e53bb}
+.from{white-space:nowrap;display:inline-block;position:relative;font-variant-numeric:lining-nums;font-weight:600}
+.from:after{content:"";position:absolute;inset:-8px 0}
+.from:hover,.questions details a:hover{color:white;text-decoration-color:var(--warm)}
+.hall-links a{min-height:44px}
+.hall-links a[href="#visit"]{font-weight:700;color:var(--warm);font-size:16px}
+.hall-links a[href="#visit"] .icon{transform:rotate(90deg)}
+.hall-links a[href="#visit"]:hover{color:white}
+.passage [hidden],#adults[hidden]{display:none}
+.passage a.order-now{position:relative;left:auto;transform:none;font-variant-numeric:tabular-nums;font-size:15px;min-height:44px;white-space:nowrap}
+.passage a.order-now:focus-visible{background:var(--warm)}
+.stub{gap:13px}.stub img{width:49px}
+#math{display:block;color:#542919;font-weight:600;margin-top:8px;font-size:15px}
+#visit-info{max-width:31ch}
+#chaperones{min-width:2ch;text-align:center;font-size:18px;font-weight:700}
+#adults small{font:600 13px/1.45 Manrope,sans-serif;display:block;margin-top:5px}
+.preferences{gap:21px}
+.preferences label span{border-color:#795636}
+.caption small{font-size:clamp(13px,.95vw,17px)}
+@media(min-width:1500px){.scene-text{max-width:min(640px,62vw)}}
+#visit{padding-top:clamp(48px,5vw,86px)}
+#visit .ticket-sheet{margin-top:32px}
+#dialog[data-page="menu"] #body{padding:42px 36px 29px}
+#dialog[data-page="menu"] .options>*{min-height:46px;padding:12px 0}
+#dialog[data-page="menu"] .options{margin-top:14px}
+#dialog[data-page="tickets"] .options{margin-top:10px}
+#dialog[data-page="tickets"] .options>*{padding-block:12px}
+#dialog[data-page="tickets"] #body{padding-block:42px 34px}
+#dialog[data-page="tickets"] .sheet-mark{width:41px;margin-bottom:12px}
+.direct,.gold-link,.direct a,.guest-links{display:flex;align-items:center}
+.gold-link,.direct a{gap:12px;min-height:46px;font-weight:700;font-size:16px;color:var(--warm);text-decoration:underline;text-decoration-color:#a38050;text-underline-offset:6px}
+.gold-link{width:max-content;max-width:100%}
+.gold-link svg,.direct svg{width:18px;transform:rotate(-44deg);transition:transform .32s}
+.gold-link[href^="#"] svg{transform:rotate(90deg)}
+.gold-link:hover,.direct a:hover{color:white;text-decoration-color:currentColor}
+.gold-link:hover svg{transform:translateX(4px)}
+.direct{flex-wrap:wrap;gap:0 25px;margin-top:24px}
+.direct a{font-size:15px}
+.direct a:first-child{font-size:18px;font-variant-numeric:lining-nums}
+.foot-top div a{min-height:44px}
+.guests{padding:24px var(--edge) clamp(55px,7vw,122px);text-align:center}
+.guests h2{font-size:clamp(42px,4.6vw,82px)}
+.guests p,.gazette>p{font-size:clamp(16px,1.17vw,21px);line-height:1.55;color:#d9e3ed;text-wrap:pretty}
+.guests p{max-width:52ch;margin:22px auto 16px;text-wrap:balance}
+.guest-links{justify-content:center;gap:4px 38px;flex-wrap:wrap}
+.feast{position:relative;display:grid;align-items:center;padding:clamp(88px,8vw,164px) 7%;min-height:clamp(660px,48vw,950px);margin-top:44px}
+.banquet,.banquet:after,.lanterns,.banquet img{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.banquet{z-index:-1;mask-image:linear-gradient(transparent,#000 15%,#000 85%,transparent);overflow:hidden}
+.banquet img{object-fit:cover;object-position:61% 57%}
+.banquet:after{content:"";background:linear-gradient(90deg,#030d17f2 0%,#030f19ba 31%,#030f1900 64%),linear-gradient(0deg,#020913aa,transparent 28%)}
+.oc-body{width:min(47vw,714px)}
+.oc-body h2,.gazette h2{text-align:left;line-height:.98}
+.oc-tabs{display:grid;grid-template-columns:max-content max-content;gap:0 34px;margin:32px 0 23px;width:fit-content}
+.oc-tabs button,.streets button{display:flex;align-items:center;gap:12px;text-align:left;position:relative;font-weight:600;font-size:clamp(16px,1.17vw,23px);color:#e1e7eb;min-height:48px;padding:12px 0;transition:color .25s}
+.oc-tabs button:before,.streets button:before{content:"";display:block;width:9px;height:9px;flex-shrink:0;transform:rotate(45deg);border:1px solid #d5b686}
+.oc-tabs button[aria-pressed=true]:before,.streets button[aria-pressed=true]:before{background:#ffde9e;outline:1px solid #d5b686;outline-offset:3px}
+.oc-tabs button[aria-pressed=true],.streets button[aria-pressed=true],.oc-tabs button:hover,.streets button:hover{color:var(--warm)}
+.event-copy{max-width:39ch;min-height:10em;font-size:clamp(16px,1.22vw,21px);line-height:1.52;color:#fff4e3;text-shadow:0 2px 6px #030d17}
+.event-copy p,.place-info p{text-wrap:pretty}
+.event-copy strong,.place-info strong{display:block;font:600 clamp(26px,2.1vw,39px)/1.08 Manor,serif;font-variant-numeric:lining-nums;color:var(--warm)}
+.event-copy strong{margin:21px 0 29px}
+#event-go{max-width:100%}
+.lanterns i{position:absolute;width:clamp(10px,1vw,20px);height:clamp(50px,5vw,98px);border-radius:40% 40% 17% 12%/7% 7% 3% 3%;background:linear-gradient(180deg,#fff1bc,#ffc56790 20%,#84350f12 52%,#65250973),linear-gradient(90deg,#85552b,#ffe4b2 32%,#dd9b50 62%,#7e3917);animation:sway var(--period) ease-in-out var(--d) infinite alternate;transform:scale(var(--sz))}
+.lanterns i:after,.lanterns i:before{content:"";position:absolute;left:50%}
+.lanterns i:before{width:56%;height:30%;bottom:96%;border-radius:70% 30% 50% 50%/80% 75% 25% 20%;background:radial-gradient(ellipse at 50% 78%,white 8%,#ffe593 38%,#ff962f 72%);transform-origin:center bottom;animation:candle .57s ease-in-out var(--d) infinite alternate}
+.lanterns i:after{width:960%;aspect-ratio:1;transform:translate(-50%,-55%);background:radial-gradient(#ffe49c88,#ff962f35 23%,transparent 67%);mix-blend-mode:screen}
+@keyframes candle{from{transform:translateX(-50%) rotate(-7deg) scaleY(.88)}to{transform:translateX(-50%) rotate(9deg) scaleY(1.09)}}
+@keyframes sway{from{transform:translateY(-13px) rotate(-3deg) scale(var(--sz))}to{transform:translateY(15px) rotate(3deg) scale(var(--sz))}}
+.atlas{display:grid;grid-template-columns:1.14fr 1fr;align-items:center;gap:4%;padding:clamp(50px,6.8vw,140px) 7% 42px 4%;max-width:1990px;margin:auto}
+.town{position:relative;align-self:center;isolation:isolate}
+.town img{width:100%;mask-image:radial-gradient(ellipse 75% 69% at 50% 43%,#000 81%,transparent 97%);mix-blend-mode:lighten}
+.town:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#040e19,transparent 19%,transparent 92%,#040e19)}
+.magic-ink,.town-light{position:absolute;pointer-events:none;z-index:1}
+.magic-ink{inset:0;width:100%;height:100%;overflow:visible}
+.magic-ink>path{fill:none;stroke:#ffdd9c;stroke-width:1.7;stroke-dasharray:2 8}
+.track path{opacity:0;fill:#fff0a1;stroke:#491b09;stroke-width:1.1;animation:steps-ink 9s linear infinite}
+@keyframes steps-ink{0%,30%,100%{opacity:0}2%,17%{opacity:1}}
+.town-light{left:49%;top:40%;width:17%;aspect-ratio:1;background:radial-gradient(#fffde6 0%,#ffcb5b88 17%,#ffc43235 35%,transparent 67%);translate:-50% -50%;transition:left 1s var(--ease),top 1s var(--ease);animation:beacon 2s ease-in-out infinite alternate}
+@keyframes beacon{to{scale:.68;opacity:.65}}
+.dormant *,.dormant *:before{animation-play-state:paused!important}
+.gazette>p{margin:19px 0 27px;max-width:42ch}
+.streets button{width:100%;border-bottom:1px solid #d6bd853e;padding:16px 3px;gap:15px}
+.streets button span{font:600 clamp(22px,1.92vw,37px)/1.17 Manor,serif}
+.streets button small{margin-left:auto;font-size:clamp(13px,1vw,18px);font-weight:500;white-space:nowrap;color:#c1ced7}
+.place-info{margin-top:29px;min-height:7em}
+.place-info p{max-width:42ch;line-height:1.55;margin-top:11px;color:#e3e7ea}
+.still .track,.still .lanterns i:before{animation:none}
+.still .lanterns i:before{transform:translateX(-50%)}
+@media(min-width:881px) and (max-width:1150px){
+ .mast nav{gap:10px;font-size:13px}
+ .mast nav .icon{width:6px}
+ .mast nav button:first-child,.mast nav svg:first-of-type{display:none}
+}
+@media(max-width:1050px){
+ .atlas{padding:65px 6% 40px 2%;gap:3%;grid-template-columns:.94fr 1fr}
+ .oc-body{width:51vw}.banquet img{object-position:58% 50%}
+ .preferences{padding-inline:29px}
+ .streets button{gap:10px}
+ .streets button span{font-size:22px}
+ .streets button small{font-size:13px}
+ .direct{display:grid;gap:0}
+}
+@media(max-width:825px){
+ .atlas{display:flex;flex-direction:column;align-items:stretch;padding-inline:7%}
+ .town{width:min(89%,460px);margin:0 auto -4%}
+ .gazette h2{text-align:center}.gazette>p{text-align:center;max-width:40ch;margin-inline:auto}
+ .gazette{position:relative;z-index:2;max-width:540px;width:100%;margin:auto}
+ .feast{display:flex;flex-direction:column;padding:0 6%;min-height:auto;margin-top:56px}
+ .banquet{position:relative;width:114%;height:clamp(278px,64vw,506px);mask-image:linear-gradient(transparent,#000 14%,#000 69%,transparent)}
+ .banquet img{object-position:95% 50%}.banquet:after{display:none}
+ .oc-body{width:100%;max-width:485px;margin-top:-32px}
+ .oc-body h2,.event-copy{text-align:center}.oc-body h2 br{display:none}.oc-body h2 br:after{content:" "}
+ .oc-body h2{line-height:1.07}.oc-tabs{margin:20px auto 18px}
+ .event-copy{min-height:0;margin-inline:auto;max-width:41ch;text-wrap:balance}
+ .event-copy strong{margin:16px 0 24px}
+ #event-go{margin:auto}
+ #visit{padding:33px 4% 5px}
+ #visit>.motif,#visit>p{display:none}
+ #visit .ticket-sheet{margin-top:23px}
+ .preferences{padding:27px 25px;gap:15px}
+ .preferences legend{margin-bottom:8px}
+ .stub{gap:8px;padding:22px 24px 23px}
+ .stub .calculation{width:100%;display:grid;grid-template-columns:minmax(0,1fr) max-content;align-items:center;column-gap:4px;row-gap:2px;text-align:left}
+ .stub h3{margin:0;font-size:24px}
+ .stub #duration{font-size:13px;grid-column:1}
+ .stub .sum{grid-column:2;grid-row:1/3;font-size:clamp(28px,8.5vw,38px);margin:0}
+ #math{grid-column:1/3;font-size:13px;margin:3px 0}
+ #visit-cta{width:100%;padding:12px 16px;justify-content:center}
+ #visit-info{max-width:46ch}
+ .guests{padding-top:36px}
+}
+@media(max-width:680px){
+ .oc-tabs{column-gap:22px}
+ .oc-tabs button{font-size:15px;gap:10px}
+ #adults small{font-size:12px}
+ .step>span{font-size:20px}
+ .step>div{flex-shrink:0}
+ .preferences{gap:12px;padding:25px 22px}
+ #visit h2{max-width:none;font-size:clamp(28px,8.6vw,43px)}
+ #visit .ticket-sheet{margin-top:16px}
+ .passage a.order-now{font-size:13px;padding:12px 14px}
+ .passage:has(.order-now:not([hidden])) a[href="#home"]{left:39%}
+ .guest-links{flex-direction:column}
+ .guests p{margin-block:15px}
+ .hall-links{display:flex;flex-wrap:wrap;justify-content:center;gap:0 20px}
+ .hall-links span{width:100%;text-align:center}
+ .hall-links a,.hall-links a[href="#visit"]{font-size:13px}
+ .direct{justify-items:center;margin-top:12px}
+ .town{width:108%;margin:0 -4% -6%}
+ .gazette>p{font-size:15px;margin-bottom:14px}
+ .streets button{padding:14px 2px;gap:10px}
+ .streets button span{font-size:clamp(19px,5.25vw,24px)}
+ .streets button small{font-size:12px}
+ .place-info{min-height:0;margin-top:23px}
+ .place-info strong{font-size:23px}
+ .place-info p{margin:9px 0;font-size:15px}
+ .foot-top div a{overflow-wrap:anywhere}
+ #dialog[data-page="tickets"] #body{padding:36px 23px 27px}
+}
+@media(max-width:380px){
+ .oc-tabs button{font-size:14px}.oc-tabs{column-gap:14px}
+ .preferences{padding-inline:18px}.step>span{font-size:18px}
+ .step>div{gap:0}.step{gap:4px}
+ #visit{padding-top:18px}#visit .ticket-sheet{margin-top:11px}
+ .preferences{padding-block:18px;gap:8px}.stub{padding-block:16px;gap:6px}
+ .stub{padding-inline:19px}.stub h3{font-size:20px}
+ .stub .sum{font-size:26px}
+ .passage:has(.order-now:not([hidden])) a[href="#home"]{visibility:hidden}
+ .places,.gazette{min-width:0}
+ .streets button{flex-wrap:wrap;gap:6px 9px}
+ .streets button small{white-space:normal}
+ .foot-top div .phone{font-size:15px}
+ .hall-links{column-gap:8px}
+ .hall-links a,.hall-links a[href="#visit"]{font-size:12px;gap:3px}
+}
+@media(max-height:700px){
+ #body .art{height:92px}#body h2{margin-bottom:10px;font-size:32px}
+ .sheet #body p{font-size:14px;line-height:1.44}
+ .sheet #body .out{margin:11px 0 0}.sheet #body{padding-bottom:25px}
+ .sheet #body .cardlink{margin-top:16px;padding:13px 15px}
+ #dialog[data-page="tickets"] .sheet-mark{display:none}
+ #dialog[data-page="menu"] .options>*{padding:9px 0}
+}
+@media(prefers-reduced-motion:reduce){.track{display:none}.lanterns i:before{animation:none;transform:translateX(-50%)}}
+

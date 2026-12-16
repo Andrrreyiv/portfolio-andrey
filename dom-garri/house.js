@@ -17,10 +17,10 @@ const page=(title,body,cta='',url='',sub='')=>{
 };
 function view(kind){
  if(kind==='letter')return mark+page('Вам пришло письмо!','<p>Дорогой гость!</p><p>В Москве есть дверь, которую легко пропустить. Во дворе дома № 21 на Верхней Масловке ищите красную дверь с метлой.</p><p>За ней вас ждут четыре зала факультетов. Мантию мы приготовили. Осталось решить, с чего начнётся ваше приключение.</p>','Выбрать приключение','#programs');
- if(kind==='menu')return mark+page('Дом Гарри','<div class="options"><button data-open="about">О доме'+arrow+'</button><a href="#programs">Программы'+arrow+'</a><a href="#halls">Залы факультетов'+arrow+'</a><a href="#visit">Стоимость визита'+arrow+'</a><a href="#answers">Вопросы и ответы'+arrow+'</a><a href="#where">Как добраться'+arrow+'</a><button data-open="tickets">Билеты и запись'+arrow+'</button></div>');
+ if(kind==='menu')return page('Дом Гарри','<div class="options"><a href="#programs">Программы'+arrow+'</a><a href="#halls">Залы факультетов'+arrow+'</a><a href="#visit">Билеты и цены'+arrow+'</a><a href="#occasions">Праздники и свидания'+arrow+'</a><a href="#places">Все площадки'+arrow+'</a><a href="#answers">Вопросы и ответы'+arrow+'</a><a href="#guests">Отзывы и фото'+arrow+'</a><a href="#where">Как добраться'+arrow+'</a><button data-open="tickets">Запись онлайн'+arrow+'</button></div>');
  if(kind==='about')return mark+page('Дом Гарри','<p>Недалеко от метро «Динамо» спрятался дом с четырьмя залами по мотивам факультетов Хогвартса.</p><p>Примерьте мантию, выберите волшебную палочку и отправляйтесь на экскурсию. А если хотите исследовать комнаты в своём темпе, запишитесь на самостоятельное посещение.</p>','Посмотреть программы','#programs');
  if(kind==='where')return mark+page('Как добраться','<p>Москва, ул. Верхняя Масловка, 21</p><p>От метро «Петровский парк» около 5 минут пешком, выход № 4. От «Динамо» около 8 минут, выход № 1.</p><p>Войдите во двор и найдите красную дверь с метлой между вторым и третьим подъездами.</p>','Открыть на карте','https://yandex.ru/maps/org/dom_garri/217734579381/');
- if(kind==='tickets')return mark+page('Билеты и запись','<p>На экскурсию можно купить билет сразу. Для самостоятельного визита оставьте заявку и дождитесь подтверждения.</p><div class="options">'+option('Экскурсия с гидом','Билеты на Qtickets от 1 390 ₽',tour)+option('Самостоятельный визит','Запись в Дом Гарри от 890 ₽',booking)+'<a href="#visit">Рассчитать стоимость'+arrow+'</a><a href="#programs">Другие программы'+arrow+'</a></div>','','','Покупка и запись доступны на сайтах организатора.');
+ if(kind==='tickets')return mark+page('Билеты и запись','<div class="options">'+option('Экскурсия с гидом','Купить на Qtickets · от 1 390 ₽',tour)+option('Самостоятельный визит','Заявка на сайте · от 890 ₽',booking)+option('Мастер-класс','Заявка на сайте · от 1 890 ₽',booking)+'<a href="#visit">Рассчитать стоимость'+arrow+'</a><a href="#occasions">Праздники и группы'+arrow+'</a></div>','','','Предварительную запись подтверждает администратор.');
  const [name,price,first,last,label,link,sub]=programs[Number(kind)];
  return '<div class="art door-'+kind+'" aria-hidden="true"><div class="picture"></div></div>'+page(name,'<strong>'+price+'</strong><p>'+first+'</p><p>'+last+'</p>',label,link,sub||'На официальном сайте Дома Гарри');
 }
@@ -36,8 +36,8 @@ function show(kind){
   const dest=sheet.getBoundingClientRect(),dx=before.x+before.width/2-dest.x-dest.width/2,dy=before.y+before.height/2-dest.y-dest.height/2;
   sheet.animate([{transform:'perspective(1200px) translate('+dx+'px,'+dy+'px) rotateZ(-11deg) rotateX(47deg) scale(.27)',clipPath:'inset(34% 0)',opacity:.3},{transform:'perspective(1200px) translate(0,0) rotateZ(2deg) rotateX(9deg) scale(.94)',clipPath:'inset(24% 0)',opacity:1,offset:.46},{transform:'perspective(1200px) rotateX(0deg)',clipPath:'inset(0% 0)',opacity:1}],{duration:860,easing:'cubic-bezier(.3,.02,.1,1)'});
   [...content.children].forEach((el,i)=>el.animate([{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:400,delay:345+i*70,easing:ease,fill:'backwards'}));
-  bells([659,988,1318,1568]);
- }else{sheet.animate([{opacity:.18,transform:'translateY(30px)'},{opacity:1,transform:'none'}],{duration:400,easing:ease});bells([659,988])}
+  bells([554.37,830.61,1108.73]);
+ }else{sheet.animate([{opacity:.18,transform:'translateY(30px)'},{opacity:1,transform:'none'}],{duration:400,easing:ease});bells([554.37,830.61])}
 }
 function hide(){modal.close()}
 close.addEventListener('click',hide);
@@ -48,12 +48,12 @@ document.addEventListener('click',ev=>{
  const link=ev.target.closest('a[href^="#"]');
  if(!link)return;
  const target=q(link.hash);if(!target)return;
- if(modal.open)hide();
  if(ev.ctrlKey||ev.metaKey||ev.shiftKey||ev.altKey)return;
+ if(modal.open)hide();
  ev.preventDefault();
  if(location.hash!==link.hash){try{history.pushState(null,'',link.hash)}catch{}}
  target.focus({preventScroll:true});target.scrollIntoView({behavior:motion()?'smooth':'instant'});
- if(target.id==='programs')bells([523,784,1046])
+ if(target.id==='programs')bells([440,659.26,880])
 });
 const sound=q('#sound'), track=q('#score'), word=q('.word'),status=q('#status');
 let on=false,ac,fadeId,seq=0;
@@ -61,7 +61,7 @@ function bells(notes){
  if(!ac||!on||ac.state!=='running')return;
  notes.forEach((f,i)=>{
   const osc=ac.createOscillator(),gain=ac.createGain(),now=ac.currentTime+i*.12;
-  osc.frequency.value=f;gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(.026/(1+i*.25),now+.023);gain.gain.exponentialRampToValueAtTime(.0001,now+1.6);
+  osc.frequency.value=f;gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(.011/(1+i*.35),now+.023);gain.gain.exponentialRampToValueAtTime(.0001,now+1.6);
   osc.connect(gain);gain.connect(ac.destination);osc.start(now);osc.stop(now+1.65)
  })
 }
@@ -75,13 +75,13 @@ sound.addEventListener('click',async()=>{
  try{
   if(window.AudioContext){ac=ac||new AudioContext();ac.resume().catch(()=>{})}
   await track.play();if(seq!==id)return;
-  bells([523,784,1046,1318]);const now=performance.now();
-  function fade(stamp){if(id!==seq)return;const u=Math.max(0,Math.min(1,(stamp-now)/730));track.volume=.01+u*.71;if(u<1)fadeId=requestAnimationFrame(fade)}
+  const now=performance.now();
+  function fade(stamp){if(id!==seq)return;const u=Math.max(0,Math.min(1,(stamp-now)/50));track.volume=.01+u*.61;if(u<1)fadeId=requestAnimationFrame(fade)}
   fadeId=requestAnimationFrame(fade)
  }catch(e){if(id===seq){state(false);status.textContent='Не удалось загрузить музыку. Попробуйте ещё раз.';setTimeout(()=>status.textContent='',4000)}}
 });
 document.querySelectorAll('[data-call]').forEach(b=>b.onclick=()=>show(b.dataset.call));
-document.addEventListener('magic-chime',()=>bells([587,880,1175]));
+document.addEventListener('magic-chime',()=>bells([440,659.26,880]));
 document.addEventListener('visibilitychange',()=>{
  if(document.hidden&&on)track.pause();
  else if(on)track.play().catch(()=>state(false))

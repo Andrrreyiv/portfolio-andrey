@@ -21,6 +21,8 @@
 <script src="chapters.js" defer></script>
 <link rel="stylesheet" href="journey.css">
 <script src="journey.js" defer></script>
+<link rel="stylesheet" href="wonder.css">
+<script src="wonder.js" defer></script>
 </head>
 <body>
 <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -50,6 +52,7 @@
       <button data-open="about">О доме</button><svg class="icon" aria-hidden="true"><use href="#i-spark"/></svg>
       <a href="#programs">Программы</a><svg class="icon" aria-hidden="true"><use href="#i-spark"/></svg>
       <a href="#halls">Залы</a><svg class="icon" aria-hidden="true"><use href="#i-spark"/></svg>
+      <a href="#visit">Цены</a><svg class="icon" aria-hidden="true"><use href="#i-spark"/></svg>
       <a href="#where">Как добраться</a>
     </nav>
     <div class="tools">
@@ -59,7 +62,7 @@
   </header>
   <div class="cover">
     <h1><img src="assets/title.webp" width="1250" height="640" alt="Мир Гарри Поттера" fetchpriority="high"><span class="glint"></span></h1>
-    <p>Экскурсии, квесты и&nbsp;праздники<br> в&nbsp;сердце волшебной Москвы</p>
+    <p>Экскурсии, квесты и&nbsp;праздники<br> в Москве · <a href="#visit" class="from">Билеты от 890 ₽</a></p>
     <a href="#programs" class="gold">Выбрать приключение <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
   </div>
   <button id="letter" aria-label="Открыть письмо из Дома Гарри" data-open="letter">
@@ -81,19 +84,19 @@
   <div class="collection">
     <button type="button" class="program door-0" data-open="0" aria-haspopup="dialog">
       <span class="turn"><span class="faces"><span class="portal"><span class="picture"></span><span class="arch"></span><span class="crest"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg></span></span><span class="reverse" aria-hidden="true"><svg class="icon"><use href="#i-star"/></svg><span>Примерьте мантию и прогуляйтесь по гостиным четырёх факультетов.</span><b>Подробнее</b></span></span></span>
-      <span class="caption"><strong>Экскурсии</strong><span>Четыре зала факультетов</span><span class="more">от&nbsp;1&nbsp;390&nbsp;₽<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span></span>
+      <span class="caption"><strong>Экскурсии</strong><span>Четыре зала факультетов</span><span class="more">от&nbsp;1&nbsp;390&nbsp;₽<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span><small>за гостя</small></span>
     </button>
     <button type="button" class="program door-1" data-open="1" aria-haspopup="dialog">
       <span class="turn"><span class="faces"><span class="portal"><span class="picture"></span><span class="arch"></span><span class="crest"><svg class="icon" aria-hidden="true"><use href="#i-key"/></svg></span></span><span class="reverse" aria-hidden="true"><svg class="icon"><use href="#i-star"/></svg><span>Найдите потайные ключи и откройте последний замок вместе с командой.</span><b>Подробнее</b></span></span></span>
-      <span class="caption"><strong>Квесты</strong><span>Тайны за семью замками</span><span class="more">от&nbsp;5&nbsp;900&nbsp;₽<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span></span>
+      <span class="caption"><strong>Квесты</strong><span>Тайны за семью замками</span><span class="more">от&nbsp;5&nbsp;900&nbsp;₽<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span><small>за команду</small></span>
     </button>
     <button type="button" class="program door-2" data-open="2" aria-haspopup="dialog">
       <span class="turn"><span class="faces"><span class="portal"><span class="picture"></span><span class="arch"></span><span class="crest"><svg class="icon" aria-hidden="true"><use href="#i-potion"/></svg></span></span><span class="reverse" aria-hidden="true"><svg class="icon"><use href="#i-star"/></svg><span>Выберите палочку, зелья или древние руны для своего первого урока.</span><b>Подробнее</b></span></span></span>
-      <span class="caption"><strong>Мастер-классы</strong><span>Зелья, палочки и руны</span><span class="more">от&nbsp;1&nbsp;890&nbsp;₽<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span></span>
+      <span class="caption"><strong>Мастер-классы</strong><span>Зелья, палочки и руны</span><span class="more">от&nbsp;1&nbsp;890&nbsp;₽<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span><small>за гостя</small></span>
     </button>
     <button type="button" class="program door-3" data-open="3" aria-haspopup="dialog">
       <span class="turn"><span class="faces"><span class="portal"><span class="picture"></span><span class="arch"></span><span class="crest"><svg class="icon" aria-hidden="true"><use href="#i-party"/></svg></span></span><span class="reverse" aria-hidden="true"><svg class="icon"><use href="#i-star"/></svg><span>Пригласите друзей на день рождения за праздничным столом.</span><b>Подробнее</b></span></span></span>
-      <span class="caption"><strong>Праздники</strong><span>День рождения в Хогвартсе</span><span class="more">от&nbsp;19&nbsp;900&nbsp;₽<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span></span>
+      <span class="caption"><strong>Праздники</strong><span>День рождения в Хогвартсе</span><span class="more">от&nbsp;19&nbsp;900&nbsp;₽<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span><small>за праздник</small></span>
     </button>
   </div>
 </section>
@@ -133,12 +136,12 @@
     </div>
     <div class="controls"><button aria-label="Предыдущий зал" id="prev"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button><span id="counter">01 / 04</span><button aria-label="Следующий зал" id="next"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
   </div>
-  <div class="hall-links"><span>Художественные образы залов</span><a target="_blank" rel="noopener noreferrer" href="https://xn--80afcsrlra.xn--p1ai/halls">Залы на сайте Дома Гарри <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+  <div class="hall-links"><span>Художественные образы залов</span><a href="#visit">Подобрать билет <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a><a target="_blank" rel="noopener noreferrer" href="https://xn--80afcsrlra.xn--p1ai/halls">Реальные фотографии <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
 </section>
 <section id="visit" class="visit chapter" aria-labelledby="visit-title" tabindex="-1">
   <div class="motif" aria-hidden="true"><b></b><svg class="icon" aria-hidden="true"><use href="#i-spark"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-spark"/></svg><b></b></div>
   <h2 id="visit-title">Ваш билет в Хогвартс</h2>
-  <p>Выберите, как пройдёт ваш день в Доме Гарри.</p>
+  <p>Рассчитайте стоимость и перейдите к выбору даты.</p>
   <div class="ticket-sheet">
     <div class="preferences">
       <fieldset><legend>Формат посещения</legend>
@@ -147,29 +150,82 @@
       </div></fieldset>
       <fieldset><legend>Когда придёте?</legend>
       <div class="dates"><label><input type="radio" name="day" value="0" checked><span>В будни</span></label><label><input type="radio" name="day" value="1"><span>В выходные</span></label></div></fieldset>
-      <div class="step"><span>Количество билетов</span><div><button id="minus" aria-label="Убрать билет" disabled>−</button><output id="count" aria-label="Билетов">1</output><button id="plus" aria-label="Добавить билет">+</button></div></div>
-      <small>Предварительный расчёт по полному тарифу. Льготы и билеты сопровождающих уточняйте у организатора.</small>
+      <div class="step"><span>Полные билеты</span><div><button id="minus" aria-label="Убрать полный билет" disabled>−</button><output id="count" aria-label="Полных билетов">1</output><button id="plus" aria-label="Добавить полный билет">+</button></div></div>
+      <div class="step" id="adults"><span>Сопровождающие<small>Взрослый с ребёнком 4–14 лет · 500 ₽</small></span><div><button id="less" aria-label="Убрать сопровождающего" disabled>−</button><output id="chaperones" aria-label="Сопровождающих">0</output><button id="more" aria-label="Добавить сопровождающего">+</button></div></div>
+      <small id="rules">До 15 мест. Группам от 10 человек доступен отдельный тариф по запросу.</small>
     </div>
     <div class="stub">
       <img src="tower.svg" alt="" width="58" height="66">
       <div class="calculation" aria-live="polite" aria-atomic="true">
         <h3 id="visit-name">Экскурсия</h3><span id="duration">1 час · Будни</span>
-        <div class="sum" id="sum">1 390 ₽</div>
+        <div class="sum" id="sum">1 390 ₽</div><small id="math"></small>
       </div>
       <a id="visit-cta" href="https://qtickets.ru/event/215202?base_color=1481a8" target="_blank" rel="noopener noreferrer">Купить на Qtickets <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-      <small id="visit-info">Дату и места выберите на Qtickets</small>
+      <small id="visit-info">Укажите дату и билеты на Qtickets. Расчёт предварительный.</small>
     </div>
+  </div>
+</section>
+<section class="chapter feast" id="occasions" aria-labelledby="oc-title" tabindex="-1">
+  <div class="banquet" aria-hidden="true">
+    <img src="assets/feast.webp" loading="lazy" decoding="async" alt="" width="1942" height="809">
+    <div class="lanterns"></div>
+  </div>
+  <div class="oc-body">
+    <h2 id="oc-title">По особому <br>поводу</h2>
+    <div class="oc-tabs" role="group" aria-label="Событие">
+      <button data-occasion="0" aria-pressed="true">День рождения</button>
+      <button data-occasion="1" aria-pressed="false">Свидание</button>
+      <button data-occasion="2" aria-pressed="false">Аренда зала</button>
+      <button data-occasion="3" aria-pressed="false">С классом</button>
+    </div>
+    <div class="event-copy" aria-live="polite" aria-atomic="true">
+      <p>Соберите друзей за праздничным столом. Добавьте к чаепитию квест или урок зельеварения. Угощение можно принести с собой.</p>
+      <strong>от 19 900 ₽ за праздник</strong>
+    </div>
+    <a class="gold" id="event-go" target="_blank" rel="noopener noreferrer" href="https://xn--80afcsrlra.xn--p1ai/event"><span>Подобрать праздник</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+  </div>
+</section>
+<section class="chapter atlas" id="places" tabindex="-1" aria-labelledby="places-title">
+  <div class="town">
+    <img src="assets/atlas.webp" loading="lazy" decoding="async" alt="Сказочная миниатюра Москвы на карте из пергамента" width="1254" height="1254">
+    <svg viewBox="0 0 1000 1000" class="magic-ink" aria-hidden="true"><path d="M491 408 Q336 434 304 389 T309 279 Q372 258 414 373 C448 493 296 469 219 565 S402 642 500 600 S681 638 788 482"/><g class="track"></g></svg>
+    <div class="town-light" aria-hidden="true"></div>
+  </div>
+  <div class="gazette">
+    <h2 id="places-title">Волшебная Москва</h2>
+    <p>У каждой двери своя история. Выберите место, чтобы узнать, что ждёт внутри.</p>
+    <div class="streets" role="group" aria-label="Площадки в Москве">
+      <button data-place="0" aria-pressed="true"><span>Дом Гарри</span><small>Динамо</small></button>
+      <button data-place="1" aria-pressed="false"><span>Музей Гарри Поттера</span><small>ВДНХ</small></button>
+      <button data-place="2" aria-pressed="false"><span>Подземелье Слизерин</span><small>Проспект Мира</small></button>
+      <button data-place="3" aria-pressed="false"><span>Кофейня «Три метлы»</span><small>ЗИЛ</small></button>
+    </div>
+    <div class="place-info" aria-live="polite" aria-atomic="true"><strong>ул. Верхняя Масловка, 21</strong><p>Четыре гостиные факультетов, мантии и настольные игры за чашкой чая.</p></div>
+    <a class="gold-link" id="place-go" href="#where"><span>Найти вход</span><svg aria-hidden="true" class="icon"><use href="#i-arrow"/></svg></a>
   </div>
 </section>
 <section id="answers" class="answers chapter" aria-labelledby="answers-title" tabindex="-1">
   <div class="volume" aria-hidden="true"><div class="rings"></div><img src="assets/book.webp" loading="lazy" width="830" height="830" alt=""><div class="embers"></div></div>
   <div class="questions">
     <h2 id="answers-title">Перед визитом</h2>
+    <details><summary>Как подтвердить запись?<i></i></summary><p>Для самостоятельной прогулки или урока укажите формат и дату в <a href="https://xn--80afcsrlra.xn--p1ai/#bron" target="_blank" rel="noopener noreferrer">форме Дома Гарри</a>. Дождитесь сообщения или звонка администратора. Билет на экскурсию с гидом можно купить на Qtickets.</p></details>
+    <details><summary>Что входит в визит без гида?<i></i></summary><p>За полчаса можно примерить мантию, выбрать палочку, поиграть в настольные игры или выпить чаю с печеньем. Требуется предварительная запись.</p></details>
+    <details><summary>Можно совместить экскурсию с уроком?<i></i></summary><p>Да, в Доме Гарри есть совместная программа от 2 590 ₽. Можно выбрать зельеварение, рунологию или создание волшебной палочки. Уточните стоимость на выбранную дату у администратора.</p></details>
+    <details><summary>Где купить сувениры?<i></i></summary><p>На площадках есть мантии, шарфы, волшебные палочки и сувениры ручной работы. Наличие конкретной вещи уточните перед поездкой.</p></details>
     <details><summary>Что входит в билет на экскурсию?<i></i></summary><p>Полчаса с гидом и ещё полчаса для самостоятельной прогулки. Можно взять мантию и палочку, сделать снимки и выпить чаю с печеньем.</p></details>
     <details><summary>Можно ли прийти с ребёнком?<i></i></summary><p>Детям от 4 до 14 лет нужен сопровождающий взрослый. На экскурсии и мастер-классе его билет стоит 500 ₽. На самостоятельное посещение дети младше трёх лет проходят бесплатно со взрослым.</p></details>
     <details><summary>Можно ли фотографировать?<i></i></summary><p>Да, для фотографий можно взять мантии и палочки. В доме есть лампа для селфи. Для отдельной фотосессии можно арендовать зал.</p></details>
     <details><summary>Как устроить день рождения?<i></i></summary><p>Выберите программу и согласуйте время с администратором. Залы для праздников лучше бронировать за 3–4 недели. Можно принести угощение и безалкогольные напитки.</p></details>
     <details><summary>Что взять с собой?<i></i></summary><p>Возьмите сменную обувь, если так удобнее. В доме также есть тапочки и бахилы.</p></details>
+  </div>
+</section>
+<section id="guests" class="chapter guests" tabindex="-1" aria-labelledby="guest-heading">
+  <div class="motif" aria-hidden="true"><b></b><svg class="icon"><use href="#i-star"/></svg><b></b></div>
+  <h2 id="guest-heading">Дом глазами гостей</h2>
+  <p>Посмотрите, как выглядят настоящие залы, и прочитайте впечатления тех, кто уже побывал за красной дверью.</p>
+  <div class="guest-links">
+    <a class="gold-link" target="_blank" rel="noopener noreferrer" href="https://xn--80afcsrlra.xn--p1ai/#otzyv">Отзывы посетителей <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    <a class="gold-link" target="_blank" rel="noopener noreferrer" href="https://xn--80afcsrlra.xn--p1ai/halls">Фотографии залов <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
   </div>
 </section>
 <section id="where" class="arrival chapter" aria-labelledby="address-title" tabindex="-1">
@@ -178,23 +234,25 @@
     <h2 id="address-title">Ищите красную<br>дверь с метлой</h2>
     <p>Москва, ул. Верхняя Масловка, 21</p>
     <p>5 минут от м. «Петровский парк», выход № 4.<br>8 минут от м. «Динамо», выход № 1.</p>
-    <p>Зайдите во двор. Нужная дверь прячется между вторым и третьим подъездами.</p>
+    <p>Войдите во двор и пройдите между вторым и третьим подъездами. Во дворе есть бесплатная парковка.</p>
     <div class="times"><span>Будни<b>12:00–22:00</b></span><span>Выходные<b>10:00–21:00</b></span></div>
     <a class="gold" href="https://yandex.ru/maps/org/dom_garri/217734579381/" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg> Открыть на карте</a>
+    <div class="direct"><a href="tel:+79309374704">+7 (930) 937-47-04</a><a href="https://t.me/MirGarry" target="_blank" rel="noopener noreferrer">Написать в Telegram <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
   </div>
 </section>
 </main>
 <div class="passage" hidden>
   <button data-call="menu"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg>Меню</button>
   <a href="#home" aria-label="В начало страницы"><img src="tower.svg" width="36" height="40" alt=""></a>
+  <a href="#visit" class="outline order-now" id="quick-order" target="_blank" rel="noopener noreferrer" hidden>Билеты</a>
   <button class="outline" data-call="tickets"><svg class="icon" aria-hidden="true"><use href="#i-ticket"/></svg>Купить билет</button>
 </div>
 <footer>
   <div class="foot-top">
    <a class="brand" href="#home" aria-label="Дом Гарри, в начало"><img src="tower.svg" alt="" width="53" height="61"><span>Дом<br>Гарри</span></a>
-   <div><a href="#halls">Залы факультетов</a><a href="#programs">Программы</a><a href="#visit">Билеты и запись</a><a href="#answers">Вопросы и ответы</a></div>
-   <div><a href="https://xn--80afcsrlra.xn--p1ai/museum" target="_blank" rel="noopener noreferrer">Музей на ВДНХ</a><a href="https://xn--80afcsrlra.xn--p1ai/slytherin" target="_blank" rel="noopener noreferrer">Подземелье Слизерин</a><a href="https://xn--80afcsrlra.xn--p1ai/cafe" target="_blank" rel="noopener noreferrer">Кофейня «Три метлы»</a><a href="https://xn--80afcsrlra.xn--p1ai/halls" target="_blank" rel="noopener noreferrer">Аренда залов</a></div>
-   <div><a class="phone" href="tel:+74956498428">+7 (495) 649-84-28</a><a href="https://xn--80afcsrlra.xn--p1ai/#otzyv" target="_blank" rel="noopener noreferrer">Отзывы гостей <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a><a href="https://xn--80afcsrlra.xn--p1ai/#phone" target="_blank" rel="noopener noreferrer">Все контакты <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+   <div><a href="#halls">Залы факультетов</a><a href="#programs">Программы</a><a href="#visit">Билеты и запись</a><a href="#occasions">Особые события</a><a href="#answers">Вопросы и ответы</a></div>
+   <div><a href="#places">Все площадки</a><a href="https://xn--80afcsrlra.xn--p1ai/museum" target="_blank" rel="noopener noreferrer">Музей на ВДНХ</a><a href="https://xn--80afcsrlra.xn--p1ai/slytherin" target="_blank" rel="noopener noreferrer">Подземелье Слизерин</a><a href="https://xn--80afcsrlra.xn--p1ai/cafe" target="_blank" rel="noopener noreferrer">Кофейня «Три метлы»</a><a href="https://xn--80afcsrlra.xn--p1ai/halls" target="_blank" rel="noopener noreferrer">Аренда залов</a></div>
+   <div><a class="phone" href="tel:+79309374704">+7 (930) 937-47-04</a><a href="mailto:domgarry@yandex.ru">domgarry@yandex.ru</a><a href="#where">Как добраться</a><a href="#guests">Отзывы и фото</a><a href="https://xn--80afcsrlra.xn--p1ai/#phone" target="_blank" rel="noopener noreferrer">Все контакты <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
   </div>
   <div class="legal"><a href="https://xn--80afcsrlra.xn--p1ai/oferta" target="_blank" rel="noopener noreferrer">Договор оферты</a><a href="https://xn--80afcsrlra.xn--p1ai/policy" target="_blank" rel="noopener noreferrer">Политика конфиденциальности</a></div>
   <div class="end" style="color:#e1ebf2;background-color:#040e19"><a href="https://xn--80afcsrlra.xn--p1ai/" rel="noopener noreferrer" target="_blank">Дизайн-концепция · Официальный сайт <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a><a href="#home">Наверх <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
@@ -203,7 +261,7 @@
   <div class="sheet"><button type="button" class="close" aria-label="Закрыть" autofocus><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button><div id="body"></div></div>
 </dialog>
 <div id="status" role="status" aria-live="polite"></div>
-<audio id="score" preload="none" loop src="assets/night.mp3"></audio>
+<audio id="score" preload="none" loop src="assets/waltz.mp3"></audio>
 <noscript><a class="noscript" href="https://xn--80afcsrlra.xn--p1ai/">Программы и билеты на сайте Дома Гарри</a></noscript>
 </body>
 </html>
