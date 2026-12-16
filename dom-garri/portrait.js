@@ -1,18 +1,25 @@
-/* One clock for the living gallery. All distances in pixels of one 724px panel. */
+/* The supplied diptych and one matching alternate exposure share the same 1344 × 756 registration.
+   Each portrait has an independent clock, a rigid articulated bust, a smile cel and two eyelids. */
 (()=>{
 'use strict';
-const cards=[...document.querySelectorAll('button.portrait[data-portrait="1"],button.portrait[data-portrait="2"]')];
+const q=s=>document.querySelector(s), cards=[...document.querySelectorAll('.wall button.portrait')];
 if(!cards.length)return;
-const {sin,cos,min,max,PI,exp}=Math,clamp=x=>max(0,min(1,x)),ease=x=>clamp(x)**2*(3-2*clamp(x));
-const pulse=(t,c,r)=>exp(-(((t-c)/r)**2));
 const reduced=matchMedia('(prefers-reduced-motion: reduce)'),root=document.documentElement;
+const {sin,cos,min,max,exp,PI}=Math,clamp=x=>max(0,min(1,x)),ease=x=>clamp(x)**2*(3-2*clamp(x));
+const pulse=(t,c,r)=>exp(-(((t-c)/r)**2));
+const W=672,H=756,cut=18,height=700;
+const stop=()=>reduced.matches||root.classList.contains('still');
+const still=()=>stop()||document.hidden;
+const stadium=q('#stadium');
+const winding=new IntersectionObserver(events=>events.forEach(e=>stadium.classList.toggle('visible-time',e.isIntersecting)),{threshold:.28});
+winding.observe(q('.time-route'));
 function light(rgb){
  const lamp=document.createElement('canvas');lamp.width=lamp.height=128;
  const g=lamp.getContext('2d'),f=g.createRadialGradient(64,64,0,64,64,64);
  for(const [x,a] of [[0,1],[.12,.77],[.38,.29],[.72,.062],[1,0]])f.addColorStop(x,'rgba('+rgb+','+a+')');
  g.fillStyle=f;g.fillRect(0,0,128,128);return lamp
 }
-const gold=light('255,151,35'),jade=light('92,244,106');
+const gold=light('255,151,35');
 function glow(g,x,y,r,a,lamp=gold){
  if(a<.006)return;
  g.globalAlpha=clamp(a);g.drawImage(lamp,x-r,y-r,r*2,r*2);g.globalAlpha=1
@@ -35,129 +42,123 @@ function candle(g,x,y,t,r){
  g.bezierCurveTo(breeze+2,-25,10,-10,0,0);g.fill();
  g.fillStyle='#fff9cc';g.beginPath();g.ellipse(.2,-9,3.8,9,.08,0,7);g.fill();g.restore()
 }
-function potion(g,t,boost){
- g.save();g.clip(new Path2D('M603 260 Q595 224 627 205 Q656 216 710 201 Q733 232 715 277 L619 286 Z'));
- glow(g,667,270,99,.31+.11*cos(t*3)+.29*boost,jade);
- for(let i=0;i<19;i++){
-  const f=(t*(.22+.016*(i%9))+i*.613)%1;
-  const x=664+42*sin(16*i)+sin(i*7+f*10)*5,y=284-f*80;
-  const r=1.5+f*(2.5+i%4),a=ease(f*6)*ease((1-f)*4);
-  g.globalAlpha=a*.91;g.lineWidth=1.42;g.strokeStyle='#c9ff8d';
-  g.beginPath();g.arc(x,y,r,0,2*PI);g.stroke();
-  g.fillStyle='#ffffe3';g.beginPath();g.arc(x-r*.35,y-r*.52,r*.28,0,7);g.fill()
+
+function layer(w=W,h=H){
+ const cv=document.createElement('canvas');cv.width=w;cv.height=h;return cv.getContext('2d')
+}
+const poses=[
+ {
+  pivot:[336,515],eyes:[[282,304,31,13],[391,304,31,13]],eyeLine:309,
+  mask:'M119 20H551V290Q539 331 465 375L444 445L392 480L335 510L280 480L226 450L217 385Q142 367 123 295Z',
+  smile:'M227 346 Q277 366 308 356 Q333 385 370 357 Q401 370 443 345 L434 416 Q350 494 252 437Z',
+  spark:[301,346],secondary:[434,300],period:7.65,delay:.22
+ },
+ {
+  pivot:[338,491],eyes:[[283,266,29,11],[383,266,30,11]],eyeLine:271,
+  mask:'M156 15H560L549 286L522 433Q459 491 452 521L383 580L394 612L404 738H302L300 594L203 511L148 409L135 230Z',
+  smile:'M218 325 Q269 310 294 338 Q330 363 354 335 Q383 318 438 329 L431 415 Q333 489 235 418Z',
+  spark:[255,313],secondary:[433,282],period:8.97,delay:1.55
+ }
+];
+// Keep the outer contour in deep shadow and feather the collar seam once, outside the paint loop.
+function mask(path,blur){
+ const g=layer();g.filter='blur('+blur+'px)';g.fillStyle='white';g.fill(new Path2D(path));return g.canvas
+}
+function masked(img,matte){
+ const g=layer();g.drawImage(img,0,0);g.globalCompositeOperation='destination-in';g.drawImage(matte,0,0);return g.canvas
+}
+function prepare(s,alt){
+ const {photo,i,p}=s;
+ const background=layer(),expression=layer();
+ background.drawImage(photo,i*W,0,W,H,0,0,W,H);
+ expression.drawImage(alt,i*W,0,W,H,0,0,W,H);
+ s.bg=background.canvas;s.face=masked(s.bg,mask(p.mask,13));
+ s.beam=masked(expression.canvas,mask(p.smile,9));
+ const lids=layer();lids.fillStyle='#fff';lids.filter='blur(3px)';
+ for(const [x,y,w,h] of p.eyes){
+  lids.beginPath();lids.ellipse(x,y+1,w+5,h+7,0,0,PI*2);lids.fill()
+ }
+ s.lids=masked(expression.canvas,lids.canvas);
+ s.ready=true;sync()
+}
+// The shutter follows the curved upper lash. During the blink the rims of the glasses remain still.
+function blink(g,s,phase){
+ if(phase<.004)return;
+ g.save();g.beginPath();
+ for(const [x,y,w,h] of s.p.eyes){
+  const u=w+13,edge=y-h-7+phase*(2*h+17);
+  g.moveTo(x-u,y-h-15);g.lineTo(x+u,y-h-15);g.lineTo(x+u,edge-4);
+  g.quadraticCurveTo(x,edge+4,x-u,edge-4);g.closePath()
+ }
+ g.clip();g.globalAlpha=clamp(phase*3.1);g.drawImage(s.lids,0,0);g.restore()
+}
+const beam=(t,n)=>ease(t/(n?.78:.51))*(1-ease((t-(n?2.45:2.08))/(n?1:.76)));
+function draw(s,dt){
+ const {g,i,p}=s,t=s.t+=dt;
+ const u=(t+p.period-p.delay)%p.period, response=t-s.action;
+ const smile=max(beam(u,i),beam(response,i));
+ if(t>=s.next){s.blink=t;s.next=t+2.85+.45*i+1.7*(.5+.5*sin(12*t+i))}
+ const phase=(t-s.blink)/(i?.298:.238);
+ const shutter=ease(phase*2.7)*(1-ease((phase-.48)/.52));
+ // The professor bows after a pause. The younger sitter tips his head with his grin.
+ const nod=max(pulse(u,1.08,.32),pulse(response,.82,.29));
+ const tilt=(i?-1:1)*(.012*sin(t*1.54+i)+smile*(i?.014:.022)+.007*s.look);
+ const dip=(i?7:3.3)*nod-smile*1.6+1.42*sin(t*2.4+.9*i);
+ s.look+=(s.follow-s.look)*(1-exp(-8*dt));
+ g.drawImage(s.bg,0,0);
+ g.save();g.translate(p.pivot[0]+s.look*2,p.pivot[1]+dip);
+ g.rotate(tilt);g.translate(-p.pivot[0],-p.pivot[1]);
+ g.drawImage(s.face,0,0);
+ if(smile>.003){g.globalAlpha=smile;g.drawImage(s.beam,0,0);g.globalAlpha=1}
+ blink(g,s,shutter);
+ g.globalCompositeOperation='lighter';
+ const shine=max(pulse(u,1.46,.195),pulse(response,.45,.16));
+ gleam(g,...p.spark,12,.76*shine,'#fffae2',gold);
+ gleam(g,...p.secondary,9,.43*shine,'#fff2bb',gold);
+ g.restore();
+ g.save();g.globalCompositeOperation='lighter';
+ if(!i){
+  for(const [x,y,v] of [[35,308,1.23],[95,322,.91],[146,371,.84],[596,402,1.15]])candle(g,x,y,t+x,v);
+  glow(g,153,372,205,.048+.02*sin(6*t));
+ }else{
+  candle(g,557,329,t,.96);candle(g,607,344,t+.85,.97);candle(g,111,493,t+1.7,.93);
+  glow(g,117,166,102,.14+.048*sin(t*2.85));
+  gleam(g,382,605,15,.63*pulse((t+1.3)%6.3,1.98,.32),'#fff',gold)
  }
  g.restore()
 }
-const eyes=[
- null,
- [[330.4,179.1,17,9.3,.28],[426.8,173.3,14,9.2,-.4]],
- [[346.2,153.6,19.5,12,.24],[440.5,148.8,18,11.8,-.4]]
-];
-const irises=[null,['#211003','#884408','#ffc64b'],['#14200c','#45741d','#c4f968']];
-const lids=[null,['#3e1909','#a55b21'],['#261d18','#6c5a4d']];
-function eye(g,i,shape,closed,x,y,focus){
- const [cx,cy,w,h,angle]=shape;
- g.save();g.translate(cx,cy);g.rotate(angle);
- 
- function arc(height){g.bezierCurveTo(-w*.54,height*1.333,w*.55,height*1.333,w,0)}
- const a=h*(.22*closed-1.03*(1-closed)),b=h*(.22*closed+1.03*(1-closed));
- g.beginPath();g.moveTo(-w,0);arc(-h*1.09);
- g.bezierCurveTo(w*.55,h*1.47,-w*.54,h*1.47,-w,0);g.closePath();g.clip();
- const skin=g.createLinearGradient(0,-h,0,h);
- skin.addColorStop(0,lids[i][0]);skin.addColorStop(.4,lids[i][1]);skin.addColorStop(1,lids[i][0]);
- g.fillStyle=skin;g.fillRect(-w,-h*1.2,w*2,h*2.4);
- g.save();g.beginPath();g.moveTo(-w,0);arc(a);
- g.bezierCurveTo(w*.55,b*1.333,-w*.54,b*1.333,-w,0);g.closePath();g.clip();
- g.fillStyle='#100b07';g.fillRect(-w,-h*1.2,w*2,h*2.4);
- g.rotate(-angle);
- const dx=x*4.6+(i===1?-1:0),dy=y*2.55-1.7,r=i===2?15.6:12.45;
- const iris=g.createLinearGradient(0,-h,0,h);
- irises[i].forEach((col,j)=>iris.addColorStop([0,.66,1][j],col));
- g.fillStyle=iris;g.beginPath();g.arc(dx,dy,r,0,PI*2);g.fill();
- // Radial fibres and limbal shading keep the gaze in the painted light.
- g.save();g.clip();g.lineWidth=.85;
- for(let j=0;j<37;j++){
-  const phi=j*(2*PI/37),v=.42+.17*sin(j*77);
-  g.strokeStyle=j%3?'#1e140d32':'#ffffa321';
-  g.beginPath();g.moveTo(dx+r*v*cos(phi),dy+r*v*sin(phi));
-  g.lineTo(dx+r*cos(phi),dy+r*sin(phi));g.stroke()
- }
- const rim=g.createRadialGradient(dx,dy,0,dx,dy,r);
- rim.addColorStop(0,'#000000ad');rim.addColorStop(.71,'#160d0400');rim.addColorStop(1,'#080703b0');
- g.fillStyle=rim;g.fillRect(dx-r,dy-r,2*r,2*r);g.restore();
- g.fillStyle='#050403';g.beginPath();
- if(i===2){
-  const slit=5+focus*2.6;
-  g.moveTo(dx,dy-12);g.bezierCurveTo(dx-slit,dy-7,dx-slit,dy+5,dx,dy+8);
-  g.bezierCurveTo(dx+slit,dy+5,dx+slit,dy-7,dx,dy-12)
- }else g.arc(dx,dy,5.4+focus*.9,0,2*PI);
- g.fill();const shade=g.createLinearGradient(0,-h,0,3);shade.addColorStop(0,'#090605e8');shade.addColorStop(1,'#0e070200');g.fillStyle=shade;g.fillRect(-w,-h,w*2,h+3);g.fillStyle='#fffffc';g.beginPath();g.ellipse(dx*.77+3,dy*.67-3.5,1.47,1.21,.32,0,7);g.fill();
- g.restore();g.strokeStyle='#110b08';g.lineWidth=2.3;g.beginPath();g.moveTo(-w,0);arc(a);g.stroke();g.restore()
-}
-const jewels=[null,[[429,518],[441,600],[423,482],[267,384]],[[470,388],[454,363],[408,489],[270,460]]];
-function draw(s,dt){
- const {g,i}=s,t=s.t+=dt;
- const since=t-s.start,boost=pulse(since,.6,.81);
- const follow=s.hover||s.focus;
- const intent=follow||since<1.6;
- const glance=ease((t%6.7-1)*7)*(1-ease((t%6.7-3.1)*5));
- const dx=intent?(s.hover?s.mx:0):(.73*glance-.29)*cos(i*4+Math.floor(t/6.7)*3);
- const dy=intent?(s.hover?s.my:.54):glance*.46-.1;
- s.x+=(dx-s.x)*(1-exp(-dt*13));s.y+=(dy-s.y)*(1-exp(-dt*12));
- if(t>=s.next){s.blink=t;s.next=t+3.3+2.9*(.5+.5*cos(17*t+i))}
- const u=(t-s.blink)/(i===2?.52:.32);
- const shut=ease(u*3.4)*(1-ease((u-.39)/.61));
- g.clearRect(0,0,724,724);
- for(const shape of eyes[i])eye(g,i,shape,shut,s.x,s.y,boost);
- g.globalCompositeOperation='lighter';
 
- if(i===1){
-  candle(g,631,101,t,1);candle(g,708,180,t+.91,.91);candle(g,9,210,t+2.3,.94);
-  glow(g,473,258,245,.045+.025*sin(8*t)+.07*boost)
- }
- if(i===2)potion(g,t,boost);
- jewels[i].forEach(([x,y],j)=>{
-  const a=max(pulse((t+1.77*j)%6.3,2.4,.33),pulse(since,.22+j*.21,.19));
-  gleam(g,x,y,(j===0?25:16)*(1+boost*.49),a,'#fff6d2',i===2&&!j?jade:gold)
- });
- g.globalCompositeOperation='source-over'
-}
 let id=0,last=0;
-const stopped=()=>reduced.matches||root.classList.contains('still')||document.hidden;
-const panels=cards.map(card=>{
- const box=card.querySelector('.painting'),canvas=document.createElement('canvas');
- canvas.setAttribute('aria-hidden','true');canvas.style.cssText='position:absolute;inset:0;width:100%;height:100%;pointer-events:none';
- box.append(canvas);const i=Number(card.dataset.portrait);
- const s={card,box,canvas,i,g:canvas.getContext('2d'),t:0,x:0,y:0,mx:0,my:0,next:.35+i*1.14,blink:-9,start:-9};
- function react(){
-  if(stopped())return;
-  s.start=s.t;s.blink=s.t+.06;s.next=s.t+3.53+i*.64
+const panels=cards.map((card,i)=>{
+ const box=card.querySelector('.painting'),photo=box.querySelector('img'),canvas=document.createElement('canvas');
+ canvas.setAttribute('aria-hidden','true');box.append(canvas);
+ const s={card,box,photo,canvas,i,p:poses[i],g:canvas.getContext('2d'),t:0,look:0,follow:0,
+          next:i?2.54:.98,action:-19,blink:-18,visible:false,ready:false};
+ function greet(){
+  if(still()||s.t-s.action<.43)return;
+  s.action=s.t;s.next=s.t+(i?.81:.59)
  }
- function track(e){
-  const rect=box.getBoundingClientRect();
-  s.mx=2*clamp((e.clientX-rect.left)/rect.width)-1;
-  s.my=2*clamp((e.clientY-rect.top)/rect.height)-1
- }
- card.addEventListener('pointerenter',e=>{s.hover=true;track(e);react()});
- card.addEventListener('pointermove',track);
- card.addEventListener('pointerleave',()=>s.hover=false);
- card.addEventListener('focus',()=>{s.focus=true;react()});
- card.addEventListener('blur',()=>s.focus=false);
- card.addEventListener('click',react);
+ card.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')greet()});
+ card.addEventListener('pointermove',ev=>{
+  if(ev.pointerType!=='mouse')return;
+  const rect=box.getBoundingClientRect();s.follow=clamp((ev.clientX-rect.left)/rect.width)*2-1
+ });
+ card.addEventListener('pointerleave',()=>s.follow=0);
+ card.addEventListener('focus',greet);card.addEventListener('click',greet);
  return s
 });
 function frame(now){
  id=0;
- if(stopped()||!panels.some(s=>s.visible))return;
+ if(still()||!panels.some(s=>s.visible&&s.ready))return;
  id=requestAnimationFrame(frame);
  if(now-last<30)return;
- const dt=last?min(.065,(now-last)/1000):0;last=now;
- for(const s of panels)if(s.visible)draw(s,dt)
+ const dt=last?min(.074,(now-last)/1000):0;last=now;
+ for(const s of panels)if(s.visible&&s.ready)draw(s,dt)
 }
 function sync(){
- cancelAnimationFrame(id);last=0;
- if(stopped()){for(const s of panels)s.g.clearRect(0,0,724,724)}
- else if(panels.some(s=>s.visible))id=requestAnimationFrame(frame)
+ cancelAnimationFrame(id);id=0;last=0;
+ if(stop()){for(const s of panels)s.g.clearRect(0,0,W,H)}
+ else if(!document.hidden&&panels.some(s=>s.visible&&s.ready))id=requestAnimationFrame(frame)
 }
 const visibility=new IntersectionObserver(entries=>{
  for(const e of entries)panels.find(s=>s.box===e.target).visible=e.isIntersecting;
@@ -165,11 +166,29 @@ const visibility=new IntersectionObserver(entries=>{
 });
 const size=new ResizeObserver(entries=>{
  for(const e of entries){
-  const s=panels.find(p=>p.box===e.target),px=max(1,min(724,Math.ceil(e.contentRect.width*min(devicePixelRatio||1,2))));
-  s.canvas.width=s.canvas.height=px;s.g.setTransform(px/724,0,0,px/724,0,0)
+  const s=panels.find(p=>p.box===e.target),px=max(1,min(W,Math.ceil(e.contentRect.width*min(devicePixelRatio||1,2))));
+  s.canvas.width=px;s.canvas.height=Math.round(px*height/W);
+  s.g.setTransform(px/W,0,0,s.canvas.height/height,0,-cut*s.canvas.height/height)
  }
+ sync()
 });
+const sheet=new Image();
+let loading=false;
+function warm(){
+ if(loading||stop())return;
+ loading=true;
+ sheet.src='assets/gallery.webp';
+ for(const s of panels){
+  s.photo.loading='eager';
+  Promise.all([s.photo.decode(),sheet.decode()]).then(()=>{
+    if(sheet.naturalWidth===W*2&&sheet.naturalHeight===H&&s.photo.naturalWidth===W*2)prepare(s,sheet);
+  }).catch(()=>{loading=false})
+ }
+}
+const near=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting))warm()},{rootMargin:'900px 0px'});
 for(const p of panels){visibility.observe(p.box);size.observe(p.box)}
-new MutationObserver(sync).observe(root,{attributes:true,attributeFilter:['class']});
-reduced.addEventListener('change',sync);document.addEventListener('visibilitychange',sync)
+near.observe(q('.wall'));
+function preference(){if(!stop()&&panels.some(s=>s.visible))warm();sync()}
+new MutationObserver(preference).observe(root,{attributes:true,attributeFilter:['class']});
+reduced.addEventListener('change',preference);document.addEventListener('visibilitychange',sync)
 })();

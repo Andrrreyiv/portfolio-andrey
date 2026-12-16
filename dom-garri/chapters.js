@@ -88,6 +88,14 @@ less.onclick=()=>{adults=Math.max(0,adults-1);calc()};
 more.onclick=()=>{adults=Math.min(15-count,adults+1);calc()};
 q('.preferences').addEventListener('change',()=>{calc();chime()});calc();
 addEventListener('pageshow',calc);
+// The three pocket watches reuse the real fare table and preserve the chosen day.
+all('.time-route a[data-minutes]').forEach(link=>link.addEventListener('click',ev=>{
+ if(ev.button||ev.altKey||ev.metaKey||ev.ctrlKey||ev.shiftKey)return;
+ const option=q('input[name="format"][value="'+link.dataset.minutes+'"]');
+ if(!option)return;
+ option.checked=true;
+ option.dispatchEvent(new Event('change',{bubbles:true}))
+}));
 const regular=q('[data-call="tickets"]');
 function showTotal(){
  const bounds=q('.ticket-sheet').getBoundingClientRect();

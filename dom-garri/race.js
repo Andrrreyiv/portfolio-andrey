@@ -13,7 +13,7 @@
   let seed=6082;
   const random = () => (seed=seed*16807%2147483647)/2147483647;
   const samples = n => Array.from({length:n},()=>[random(),random(),random(),random()]);
-  const dust=samples(116), crowd=samples(240), twigs=samples(180);
+  const dust=samples(116), crowd=samples(240), twigs=samples(116);
   const lamp=document.createElement('canvas');
   lamp.width=lamp.height=96;
   const l=lamp.getContext('2d');
@@ -104,7 +104,7 @@
     const a=flight(t-.14), b=flight(t+.24);
     const pitch=Math.atan2(b.y-a.y,Math.hypot(b.x-a.x,.068*w))*.86;
     const sy=sin(p.yaw),cy=cos(p.yaw),cp=cos(pitch),sp=sin(pitch);
-    const s=p.size/680;
+    const s=p.size/680*(.65+.08*clamp((720-w)/400));
     const project=(x,y=0,z=0)=>{
       const u=x*cp-y*sp;
       const k=s/(1+(sy*u+cy*z)*.00044);
@@ -115,96 +115,179 @@
     const tip=project(-321,12+132*flex,51*sin(lag.yaw-p.yaw));
     return {...p,s,project,tip,flex,sy,cy,lag};
   }
-  const wood=['#2c171d','#552323','#8b4329','#c87c44','#efb869','#a05632','#4b231b'];
-  const gold=['#27171a','#d1883b','#fff7cc','#b97028','#633315','#ffe8a0','#472114'];
+  const gold=['#613612','#e4a247','#fff6bd','#b56925','#55301b','#f2bf6a','#632c0e'];
+  const hide=['#291622','#9c4920','#c88341','#72301d','#37161b','#6d3021','#231419'];
+  const bark=['#321721','#53241b','#73301e','#894024','#a75b2c','#c17b3d','#ebb566'];
+  const blend=(a,b,f)=>[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f];
   function broom(p,t) {
-    const {s,project:P,flex,sy,cy,yaw,lag}=p;
-    const ring=(x,y,r,width)=>{
-      const [a,b]=P(x,y);
-      const grad=stops(g.createLinearGradient(a,b-r*s,a,b+r*s),gold);
-      g.beginPath();
-      g.ellipse(a,b,s*max(1,r*abs(sy)),s*r,0,0,tau);
-      g.fillStyle=grad;g.fill();g.strokeStyle='#321c18';g.lineWidth=(width+2.3)*s;g.stroke();
-      g.strokeStyle=grad;g.lineWidth=s*width;g.stroke();
-    };
+    const {s,project:P,flex,sy,yaw,lag}=p;
+    const fine=s>.35;
     function brush() {
-      const sway=51*sin(lag.yaw-yaw);
-      for(const [a,b,c,d] of twigs) {
-        const angle=a*tau,rad=42+20*b,u=cos(angle)*rad,v=sin(angle)*rad;
-        const x=-270-c*68-abs(u)*.32;
-        const tip=P(x,u+26*d+132*flex+6*sin(23*tau*t/period+d*10),v+sway);
-        const stroke=[P(-99,u*.16,v*.16),P(-177,u*1.35-17,v*1.16),
-          P(-213,u*.55+24*c+63*flex,v*.86+sway*.61),tip];
-        const shade=Math.floor(max(0,min(5,1.25+d*2.5-u*.022)));
-        line('#351a1b',s*(2.45+b*3.65),...stroke);
-        line(wood[shade],s*(.95+b*3.65),...stroke);
-        if(c>.41) line(u<0?'#ffe9a49c':'#daa15a80',s*.71,...stroke);
-        if(b>.74) line(wood[shade],s*1.13,tip,P(x-8,u+26*d+132*flex,v+sway),P(x-23,u*1.25+26*d+132*flex,v+sway));
+      const sway=51*sin(lag.yaw-yaw), bend=132*flex;
+      // The dense inner bundle carries the shadow. Longer switch tips split
+      // into separate sprays, lagging slightly behind the binding on a turn.
+      const base=P(-110,1), top=P(-191,-54), foot=P(-191,42);
+      g.fillStyle=stops(g.createLinearGradient(...top,...foot),
+        ['#a45222','#62311e','#3d1c19','#220f18','#763820']);
+      g.beginPath();g.moveTo(...base);
+      g.bezierCurveTo(...P(-166,-41),...P(-206,-53+bend*.3,sway*.4),...P(-293,12+bend*.81,sway*.85));
+      g.bezierCurveTo(...P(-223,44+bend*.5,sway*.5),...P(-178,32),...base);
+      g.fill();
+      for(let j=0;j<(fine?twigs.length:52);j++) {
+        const [a,b,c,d]=twigs[j], u=2*a-1, z=(2*b-1)*Math.sqrt(1-u*u);
+        const outer=j%7===0, r=outer?1.17:.96;
+        const x=-267-76*c+18*abs(u)-(outer?13:0);
+        const wind=sin(23*tau*t/period+10*d)*(outer?6:3);
+        const y=16+u*(52-27*c)*r+wind+bend-15*c*c;
+        const A=P(-107,1+u*11,z*10), B=P(-167,-20+u*49*r,z*39);
+        const C=P(-205,-13+u*64*r+19*d+bend*.5,z*43+sway*.5), D=P(x,y,z*22+sway);
+        const shade=min(6,max(0,Math.floor(2.5-u*1.95+d*2.7-1.6*b)));
+        const width=s*(1.9+2.2*b)*(fine?1:1.55);
+        line('#240f18b0',width+.38*s,A,B,C,D);
+        line(bark[shade],width*.76,A,B,C,D);
+        if(!fine && d>.68) line('#f8c07199',1.14*s,A,B,C,D);
+        if(fine && (d>.43||outer)) {
+          line(u<0?'#ffe5a986':'#e3995466',.79*s,A,B,C,D);
+          const E=P(x-11-18*b,y+(d-.5)*16-3,z*26+sway);
+          line(bark[shade],1.22*s,D,P(x-7,y+1,z*23+sway),E);
+          if(outer) line('#d68e4e',.86*s,D,P(x-11,y+2,z*22+sway),P(x-17,y+wind+3,z*23+sway));
+        }
       }
     }
-    function shaft() {
-      const shaftLine=(y,color,width)=>{
-        line(color,s*width,P(-122,y),P(-42,y-1),P(-15,y+42),P(92,y+9));
-        line(color,s*width,P(92,y+9),P(221,y-31),P(294,y-6),P(333,y-32));
-      };
-      shaftLine(0,'#2b1517',30);
-      for(let j=11;j>=-11;j-=2) {
-        const k=Math.round(2.5-j*.18+.59*cos(j*2.7));
-        shaftLine(j,wood[k],4.8);
+    // Project the ferrules onto the local tangent. The exposed end of each
+    // sleeve changes sides as the broom banks towards the viewer.
+    function band(x,y,slope,r,len,palette=gold,engraved=false) {
+      const [a,b]=P(x,y),[c,d]=P(x+1,y+slope);
+      const half=len*.5*Math.hypot(c-a,d-b)/s;
+      const cap=r*abs(sy)*.91;
+      g.save();g.translate(a,b);g.rotate(Math.atan2(d-b,c-a));g.scale(s,p.cy<0?-s:s);
+      const paint=stops(g.createLinearGradient(0,-r,0,r),palette);
+      g.fillStyle=paint;
+      g.beginPath();g.moveTo(-half,-r);g.lineTo(half,-r);
+      g.bezierCurveTo(half+1.33*cap,-r,half+1.33*cap,r,half,r);
+      g.lineTo(-half,r);
+      g.bezierCurveTo(-half-1.33*cap,r,-half-1.33*cap,-r,-half,-r);
+      g.closePath();g.lineWidth=1.65;g.strokeStyle='#24111a';g.stroke();g.fill();
+      if(cap>.55){
+        g.beginPath();g.ellipse(sy>0?-half:half,0,cap,r*.94,0,0,tau);
+        g.fillStyle='#2c101a82';g.fill();
       }
-      shaftLine(-11.4,'#ffe5a4',2.2);
-      shaftLine(-5,'#733619',1.3);
-      for(let j=0;j<20;j++) {
-        const [a,b,c]=twigs[j],y=-10+j;
-        const colour=c<.51?'#ffc48380':'#4b1618a6';
-        line(colour,s*(.42+a*.8),P(-106,y),P(-43,y+7*b),P(-15,y+35+8*a),P(92,y+9));
-        line(colour,s*(.48+b*.73),P(92,y+9),P(221,y-33+5*b),P(294,y-6),P(333,y-32));
-      }
-      line('#c57a42',s*13,P(317,-21),P(330,-25),P(336,-34));
-      line('#ffe197',s*2,P(316,-27),P(332,-34),P(336,-40));
-      for(let j=0;j<10;j++) ring(201+6*j,-12-j*.35,14,4);
-      ring(196,-12,16,6);ring(262,-16,16,6);ring(305,-21,14,5);
-    }
-    if(sy>0) shaft();
-    brush();
-    ring(-154,-2,31,8);ring(-139,-2,27,6);ring(-110,0,21,19);
-    if(sy<=0) shaft();
-    ring(-92,0,17,6);
-    const [x,y]=P(-110,0,-22*cy);
-    g.save();g.globalCompositeOperation='lighter';
-    spark(x,y,s*(5+sin(7*t)));
-    g.restore();
-  }
-  function orb(t,p) {
-    const r=(4.3+p.size*.021)*min(1,w/640+.26);
-    const d=sin(52*tau*t/period);
-    const tilt=.27*sin(tau*t*6/period);
-    g.save();g.translate(p.x,p.y);g.rotate(tilt);g.scale(r,r);
-    g.save();g.globalCompositeOperation='lighter';shine(0,0,5.1);g.restore();
-    // Curved overlapping vanes with a flexible tip. The beat changes both
-    // span and elevation, with the rim catching light on the upstroke.
-    for(const side of [-1,1]) {
-      g.save();g.scale(side,1);g.translate(.74,-.23);g.rotate(.39*d-.26);
-      const sheen=stops(g.createLinearGradient(0,-2.4,1,.65),
-        ['#fff8d8','#e6fbfac9','#83c2e0be','#ffe4a8']);
-      for(let i=3;i>=0;i--) {
-        const x=3.35-i*.54,y=-1.52+i*.57+.3*sin(tau*52*t/period-.9);
-        g.beginPath();g.moveTo(0,0);
-        g.bezierCurveTo(.75,-.99,x-.93,y-.66,x,y);
-        g.bezierCurveTo(x-.47,y+.57,.98,.44,0,0);
-        g.fillStyle=sheen;g.fill();g.lineWidth=.055;g.strokeStyle='#fff3c2';g.stroke();
-        line('#92703a99',.034,[0,0],[1,-.28],[x,y]);
+      if(engraved && fine) {
+        for(const side of [-1,1]) {
+          const k=side*(half-2.8);
+          line('#4f2116',1.8,[k,-r],[k+sy*r*.86,0],[k,r]);
+          line('#ffe4a6',.82,[k+1,-r],[k+1+sy*r*.86,0],[k+1,r]);
+        }
+        for(let j=-1;j<=1;j++){
+          const v=j*r*.52,h=sy*r*.37;
+          g.beginPath();g.moveTo(h,v-4);g.lineTo(h+4,v);
+          g.lineTo(h,v+4);g.lineTo(h-4,v);g.closePath();
+          g.fillStyle='#173944';g.fill();g.lineWidth=.9;g.strokeStyle='#fff7c0';g.stroke();
+        }
       }
       g.restore();
     }
-    g.fillStyle=stops(g.createRadialGradient(-.38,-.48,.06,0,0,1.04),
-      ['#fffddc','#ffd569','#ed9223','#73320c','#ffbd3d']);
-    g.beginPath();g.arc(0,0,1,0,tau);g.fill();g.lineWidth=.056;g.strokeStyle='#ffeab0';g.stroke();
-    for(const k of [-1,1]) {
-      line('#692904',.061,[k*.97,-.24],[k*.42,-.19],[0,.49]);
-      line('#ffe795',.045,[k*.97,-.17],[k*.42,-.12],[0,.56]);
+    function shaft() {
+      // Split walnut grain drifts around the crook, with a slender tip
+      // and a reflected amber line along the shadow side.
+      function grain(y,col,width,drift=0) {
+        g.beginPath();g.moveTo(...P(-114,y));
+        g.bezierCurveTo(...P(-49,y-2+drift),...P(-8,y+39),...P(92,y*.81+9));
+        g.bezierCurveTo(...P(196,y*.8-22+drift),...P(281,y-5),...P(329,y*.62-32));
+        g.lineWidth=width*s;g.strokeStyle=col;g.stroke();
+      }
+      grain(0,'#2c1218',20);
+      grain(-.8,'#70321b',17);
+      grain(-3,'#a85629',12);
+      grain(-5,'#ce8341',7);
+      grain(-7,'#ffd680',2.4);
+      grain(6,'#a85629',1.6);
+      if(fine) {
+        for(let j=0;j<14;j++){
+          const [a,b,c]=twigs[j];
+          grain(-7+15*a,c>.48?'#ffcf8180':'#3f12157d',.5+.81*c,(b-.5)*9);
+        }
+        for(const side of [-1,1]) {
+          line('#5c281c',1.3*s,P(-46,12),P(-7,17+side*7),P(6,23+side*2),P(48,18));
+          line('#ffe197',.8*s,P(15,13),P(29,12+side*3),P(50,12+side*2),P(83,5));
+        }
+      }
+      // Leather grip between milled brass stops.
+      for(let j=0;j<9;j++) band(197+j*7.1,-9-j*.42,-.19,11,7.1,hide);
+      band(188,-8,-.095,12.6,7);band(260,-13,-.09,12.6,7);
+      band(179,-7,-.1,10.6,2.4);band(268,-14,-.12,10.6,2.4);
+      band(316,-26,-.43,10.4,8);band(329,-32,-.51,9.3,9);
     }
-    spark(-.41,-.49,.18+.07*cos(tau*9*t/period));
+    function ferrules(){
+      band(-156,-3,.03,32,6);
+      for(let i=0;i<5;i++) band(-149+i*5,-3+i*.55,-.075,30-i*2.1,5,hide);
+      band(-123,0,.03,22,6);
+      band(-109,0,.035,19,19,gold,true);
+      band(-95,1,.05,14,5);
+      band(-85,2,.07,11.4,3);
+      const [x,y]=P(-112,-10,-14*p.cy);
+      g.save();g.globalCompositeOperation='lighter';
+      spark(x,y,s*(3.25+sin(15*tau*t/period)));
+      g.restore();
+    }
+    if(sy>.83){shaft();ferrules();brush();}
+    else{brush();shaft();ferrules();}
+  }
+  function orb(t,p) {
+    const r=(3.45+p.size*.0136)*min(1,w/640+.29);
+    const beat=52*tau*t/period, d=sin(beat), tilt=.27*sin(tau*t*6/period);
+    g.save();g.translate(p.x,p.y);g.rotate(tilt);g.scale(r,r);
+    g.save();g.globalCompositeOperation='lighter';shine(0,0,4.7);g.restore();
+    // Primaries fan around a brass hinge. Flexible tips trail the downbeat.
+    for(const side of [-1,1]) {
+      g.save();g.scale(side,1);g.translate(.78,-.18);g.rotate(.39*d-.26);
+      g.scale(.94+.06*cos(beat),.86+.14*d);
+      const moon=stops(g.createLinearGradient(0,.35,1.3,-1.62),
+        ['#ca8b45','#fff2c2','#a3ccdd','#efffff','#fff6c4']);
+      const lag=.39*sin(beat-1);
+      const n=r<7?5:7;
+      for(let i=n-1;i>=0;i--) {
+        const f=i/(n-1), x=3.36-f*1.94, y=-1.52+2.03*f+lag*(1-f);
+        const mid=[x*.56,y*.45-.38+f*.23];
+        g.beginPath();g.moveTo(0,0);
+        g.bezierCurveTo(.47,-.54+f*.46,x*.59,y-.34,x,y);
+        g.bezierCurveTo(x*.62,y+.54,.89,.26+f*.28,0,0);
+        g.fillStyle=moon;g.fill();g.lineWidth=.043;g.strokeStyle='#ffeab9';g.stroke();
+        line('#725325bf',.044,[0,0],mid,[x,y]);
+        line('#fffde4',.025,[0,-.035],[mid[0],mid[1]-.045],[x,y]);
+        if(r>9) {
+          g.beginPath();
+          for(let k=1;k<=5;k++){
+            const q=.22+k*.105;
+            const a=blend([0,0],mid,q), b=blend(mid,[x,y],q);
+            const [u,v]=blend(a,b,q);
+            g.moveTo(u,v);g.lineTo(u+.28,v+(b[1]-a[1])*.16+.116);
+          }
+          g.lineWidth=.022;g.strokeStyle='#69431d96';g.stroke();
+        }
+      }
+      line('#713915',.22,[0,0],[.31,-.29],[.85,-.35]);
+      line('#fff4ab',.11,[0,-.06],[.32,-.35],[.85,-.38]);
+      g.restore();
+    }
+    g.fillStyle=stops(g.createRadialGradient(-.36,-.46,.04,0,0,1.02),
+      ['#fffdf2','#ffe282','#df9121','#9d4c12','#54220b','#f7a930','#ffdf7b']);
+    g.beginPath();g.arc(0,0,1,0,tau);g.fill();g.lineWidth=.057;g.strokeStyle='#fff0bb';g.stroke();
+    g.save();g.clip();
+    for(const k of [-1,1]) {
+      line('#804008',.058,[k*.91,-.5],[k*.41,-.73],[k*.18,-.5],[0,-.25]);
+      line('#ffed9f',.034,[k*.91,-.46],[k*.41,-.69],[k*.18,-.46],[0,-.21]);
+      line('#532009',.11,[k*1.02,-.26],[k*.61,-.3],[k*.33,-.03],[0,.44]);
+      line('#fff6b8',.056,[k*1.02,-.19],[k*.61,-.23],[k*.33,.04],[0,.51]);
+      line('#ffbc4c',.041,[k*1.01,.04],[k*.49,.04],[0,.77]);
+      if(r>8) {
+        for(let i=0;i<4;i++){
+          g.fillStyle='#ffdc7f';g.beginPath();g.arc(k*(.3+i*.143),.49-.15*i+.018*i*i,.031,0,tau);g.fill();
+        }
+      }
+    }
+    g.restore();
+    spark(-.38,-.47,.15+.06*cos(tau*9*t/period));
     g.restore();
   }
   // Three heights of shell. Each ember has an initial velocity, drag
@@ -272,6 +355,7 @@
     stands(t);
     // Stagger the emission times so the flecks drift after leaving the brush.
     const trails=Array.from({length:29},(_,i)=>pose(t-i*.029));
+    const trailScale=.68+.32*clamp((w-320)/448);
     for(let i=0;i<dust.length;i++) {
       const [u,b,c,d]=dust[i],index=Math.floor(28*u);
       const q=trails[index],next=trails[index+1],f=28*u-index;
@@ -279,12 +363,12 @@
       if(q && next) {
         const x=q.tip[0]*(1-f)+next.tip[0]*f;
         const y=q.tip[1]*(1-f)+next.tip[1]*f;
-        const spread=q.size*(.14+.24*u);
-        spark(x+(b-.5)*spread*.61,y+(c-.5)*spread+u*u*37,(.85+2.71*d)*min(1.35,.4+q.s));
+        const spread=q.s*680*(.11+.23*u);
+        spark(x+(b-.5)*spread*.61,y+(c-.5)*spread+u*u*37,(.85+2.71*d)*min(1.35,.4+q.s)*trailScale);
       }
       if(i<58) {
         const a=ball(t-u*.49);
-        spark(a.x+(b-.5)*18*u,a.y+(c-.5)*(7+25*u),.69+1.38*d);
+        spark(a.x+(b-.5)*18*u,a.y+(c-.5)*(7+25*u),(.69+1.38*d)*trailScale);
       }
     }
     g.restore();
