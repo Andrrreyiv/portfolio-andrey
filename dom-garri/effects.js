@@ -16,7 +16,16 @@
  reduce.addEventListener('change',updateControls);updateControls();
  // Keep the decorative field ready for fast scrolling, without delaying the title.
  const field=q('.arena img');
- if(field.decode)field.decode().catch(()=>{});
+ function preparePitch(){
+  field.loading='eager';
+  if(field.decode)field.decode().catch(()=>{});
+ }
+ if('IntersectionObserver' in window){
+  const approach=new IntersectionObserver(entries=>{
+   if(entries.some(entry=>entry.isIntersecting)){approach.disconnect();preparePitch()}
+  },{rootMargin:'2200px 0px'});
+  approach.observe(arena)
+ }else preparePitch();
  // A single visibility-controlled scheduler for small local effects.
  const {PI,sin,cos,min,max,exp,abs}=Math,turn=PI*2;
  const clip=t=>max(0,min(1,t)),ease=t=>clip(t)**2*(3-2*clip(t)),frac=v=>v-Math.floor(v);

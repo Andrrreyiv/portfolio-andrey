@@ -103,8 +103,6 @@
 
 /* Motion follows visible sections only. All content is visible without scripts. */
 @media(prefers-reduced-motion:no-preference){
- html:not(.still) .hero .glint:after{animation:none;transform:translateX(-45%)}
- html:not(.still) .hero.in-light .glint:after{animation:sheen 9s 1.15s ease-in-out both;background:linear-gradient(107deg,transparent 39%,#ffda8544 46%,#fffde5e6 49%,#fff2b577 50%,transparent 52%,#fff2b54d 54%,transparent 57%)}
  html:not(.still) .house-tabs i{transition:transform .28s var(--ease)}
  html:not(.still) .house-tabs [aria-pressed=true] i{transform:rotate(135deg);box-shadow:0 0 15px var(--flag)}
  html:not(.still) .theatre.in-light :is(.room.active,.room0:first-child:not(.active)) i{animation:dg-settle 4.8s var(--ease) both}
