@@ -128,6 +128,7 @@ function flock(){
 function render(){
  ctx.clearRect(0,0,w,h);ctx.globalCompositeOperation='lighter';atmosphere();flock();
  if(!still&&(!hero.courier||t-departure>7.3))spell();
+ if(hero.mail)hero.mail({ctx,t,still,w,h,small,ex,ey,pointer:p});
  if(hero.courier){
   ctx.save();ctx.globalCompositeOperation='source-over';ctx.globalAlpha=1;
   hero.courier({ctx,t:t-departure,still,w,h,small,ex,ey,lunar:place(.823,.263),pointer:p,point,star});

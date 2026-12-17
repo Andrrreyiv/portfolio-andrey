@@ -24,7 +24,7 @@ h2,#heading{color:#fff3dc}
 .rooms{z-index:-3}
 .room{overflow:hidden;opacity:0}
 .room.active,.theatre[data-room="0"] .room0{opacity:1}
-.room i{position:absolute;top:50%;left:50%;width:100%;height:auto;min-width:854px;aspect-ratio:16/9;transform:translate(-50%,-50%);background:url(assets/halls.webp) 0 0/201% 201%}
+.room i{position:absolute;top:50%;left:50%;width:100%;height:auto;min-width:854px;aspect-ratio:16/9;transform:translate(-50%,-50%);background:#081420}
 .room1 i{background-position:100% 0}
 .room2 i{background-position:0 100%}
 .room3 i{background-position:100% 100%}
