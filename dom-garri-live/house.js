@@ -18,7 +18,7 @@ const page=(title,body,cta='',url='',sub='')=>{
 };
 function view(kind){
 if(kind==='letter')return mark+page('Вам письмо!','<p>Дорогой гость,</p><p>За красной дверью на Верхней Масловке вас ждут четыре гостиные. Мы уже приготовили для вас мантию. С чего начнём?</p><div class="options wishes"><button data-open="1">Найти тайник'+arrow+'</button><button data-open="2">Сварить зелье'+arrow+'</button><button data-open="3">Собрать друзей'+arrow+'</button></div><p class="signed">Ваш Дом Гарри</p>');
- if(kind==='menu')return page('Дом Гарри','<div class="options"><a href="#programs">Программы'+arrow+'</a><a href="#halls">Залы факультетов'+arrow+'</a><a href="#visit">Билеты и цены'+arrow+'</a><a href="#occasions">Праздники и свидания'+arrow+'</a><a href="#places">Все площадки'+arrow+'</a><a href="#answers">Вопросы и ответы'+arrow+'</a><a href="#guests">Отзывы и фото'+arrow+'</a><a href="#where">Как добраться'+arrow+'</a><button data-open="tickets">Запись онлайн'+arrow+'</button></div>');
+ if(kind==='menu')return page('Дом Гарри','<div class="options"><a href="#programs">Программы'+arrow+'</a><a href="#halls">Залы факультетов'+arrow+'</a><a href="#visit">Билеты и цены'+arrow+'</a><a href="#occasions">Праздники и свидания'+arrow+'</a><a href="#places">Все площадки'+arrow+'</a><a href="#answers">Вопросы и ответы'+arrow+'</a><a href="#guests">Фото гостей'+arrow+'</a><a href="#reviews">Отзывы'+arrow+'</a><a href="#where">Как добраться'+arrow+'</a><button data-open="tickets">Запись онлайн'+arrow+'</button></div>');
  if(kind==='about')return mark+page('Дом Гарри','<p>Недалеко от метро «Динамо» спрятался дом с четырьмя залами по мотивам факультетов Хогвартса.</p><p>Примерьте мантию, выберите волшебную палочку и отправляйтесь на экскурсию. А если хотите исследовать комнаты в своём темпе, запишитесь на самостоятельное посещение.</p>','Посмотреть программы','#programs');
  if(kind==='where')return mark+page('Как добраться','<p>Москва, ул. Верхняя Масловка, 21</p><p>От метро «Петровский парк» около 5 минут пешком, выход № 4. От «Динамо» около 8 минут, выход № 1.</p><p>Войдите во двор и найдите красную дверь с метлой между вторым и третьим подъездами.</p>','Открыть на карте','https://yandex.ru/maps/org/dom_garri/217734579381/');
  if(kind==='tickets')return mark+page('Билеты и запись','<div class="options">'+option('Экскурсия с гидом','Купить на Qtickets · от 1 390 ₽',tour)+option('Самостоятельный визит','Заявка на сайте · от 890 ₽',booking)+option('Мастер-класс','Заявка на сайте · от 1 890 ₽',booking)+'<a href="#visit">Рассчитать стоимость'+arrow+'</a><a href="#occasions">Праздники и группы'+arrow+'</a></div>','','','Предварительную запись подтверждает администратор.');
@@ -88,8 +88,6 @@ document.addEventListener('visibilitychange',()=>{
  else if(on)track.play().catch(()=>state(false))
 });
 })();
-
-
 /* album.js */
 (() => {
  'use strict';
@@ -98,9 +96,10 @@ document.addEventListener('visibilitychange',()=>{
  let index=0,from=0;
  const stage=book.querySelector('.dg-focus'), caption=book.querySelector('#dg-caption');
  function flip(n) {
+  stage.dataset.dir=n<index?'prev':'next';
   index=(n+photos.length)%photos.length;
   const src=photos[index], image=src.querySelector('img').cloneNode();
-  image.loading='eager';
+  image.loading='eager';image.removeAttribute('data-src');if(image.dataset.full)image.src=image.dataset.full;
   stage.replaceChildren(image);
   caption.textContent=src.querySelector('span').textContent+' · '+(index+1)+' / '+photos.length
  }
@@ -115,8 +114,6 @@ document.addEventListener('visibilitychange',()=>{
  stage.addEventListener('touchstart',e=>{from=e.touches[0].clientX},{passive:true});
  stage.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-from;if(Math.abs(dx)>50)flip(index+(dx<0?1:-1))},{passive:true});
 })();
-
-
 /* chapters.js */
 (() => {
 'use strict';
@@ -254,8 +251,6 @@ if('IntersectionObserver' in window){
  all('.theatre,.door-scene,.volume').forEach(node=>nearby.observe(node))
 }
 })();
-
-
 /* wonder.js */
 (() => {
  'use strict';
@@ -268,12 +263,6 @@ if('IntersectionObserver' in window){
   ['Квест для двоих, полчаса с фотографом и подарок для пары. Вся встреча занимает один час.','14 900 ₽ за двоих','Записаться вдвоём','#bron'],
   ['Соберите друзей в отдельной гостиной или устройте фотосессию. Зал для торжества лучше выбрать за три или четыре недели.','Стоимость зависит от зала','Посмотреть залы','halls'],
   ['Соберите от 10 участников на групповую экскурсию. На одном сеансе до 15 мест. Время и состав группы согласуйте с администратором.','от 1 190 ₽ с участника','Оставить заявку','#bron']
- ];
- const places=[
-  ['ул. Верхняя Масловка, 21',q('.place-info p').textContent,'Найти вход','#where','49%','40%'],
-  ['проспект Мира, 119, стр. 519','Загляните в кабинеты профессоров и большой зал. После прогулки можно попробовать сливочное пиво.','Зайти в музей',home+'museum','31%','28%'],
-  ['ул. Каланчёвская, 32','Спуститесь в подземелье и разыщите кабинет зельеварения.','Исследовать подземелье',home+'slytherin','22%','55%'],
-  ['ул. Автозаводская, 23Б, корпус 2','Попробуйте волшебные десерты и сливочное пиво. Для фотографий в кофейне есть реквизит.','Заглянуть в кофейню',home+'cafe','79%','48%']
  ];
  const running=new Map();
  function reveal(el){
@@ -313,34 +302,13 @@ if('IntersectionObserver' in window){
    })
   })
  });
- switcher('[data-place]',places,([addr,desc,label,href,x,y])=>{
-  q('.place-info strong').textContent=addr;q('.place-info p').textContent=desc;
-  const link=q('#place-go');link.querySelector('span').textContent=label;
-  link.setAttribute('href',href);
-  if(href.startsWith('#')){link.removeAttribute('target');link.removeAttribute('rel')}
-  else{link.target='_blank';link.rel='noopener noreferrer'}
-  const lantern=q('.town-light');lantern.style.left=x;lantern.style.top=y;
-  reveal(q('.place-info'))
- });
- /* Small alternating footprints follow the curved ink line on the miniature. */
- const line=q('.magic-ink path'),total=line.getTotalLength(),track=q('.track');
- for(let i=0;i<34;i++){
-  const t=(i+1)*total/35,pt=line.getPointAtLength(t),next=line.getPointAtLength(t+3);
-  const a=Math.atan2(next.y-pt.y,next.x-pt.x)*180/Math.PI;
-  const foot=document.createElementNS('http://www.w3.org/2000/svg','path');
-  foot.setAttribute('d','M-5-3Q-7 0-5 3L-9 3Q-11 0-9-3ZM-3-3C2-3 3-6 8-4Q13 1 8 4Q4 6-3 3Z');
-  foot.setAttribute('transform','translate('+pt.x+' '+pt.y+') rotate('+a+') translate(0 '+(i%2?7:-7)+')');
-  foot.style.animationDelay=(i*.185)+'s';track.appendChild(foot)
- }
  if('IntersectionObserver' in window){
   const io=new IntersectionObserver(entries=>{
    for(const e of entries)e.target.classList.toggle('dormant',!e.isIntersecting)
   },{rootMargin:'60px'});
-  all('.banquet,.town').forEach(el=>io.observe(el))
+  all('.banquet').forEach(el=>io.observe(el))
  }
 })();
-
-
 (()=>{const q=s=>document.querySelector(s);
 // Follow the price link to the exact weekday offer. Ordinary navigation preserves choices.
  q('a.from').addEventListener('click',e=>{
@@ -364,18 +332,25 @@ if('IntersectionObserver' in window){
    img.src=img.dataset.src;
    img.removeAttribute('data-src');
  }
- const lazy=new IntersectionObserver(entries=>{
-   for(const e of entries)if(e.isIntersecting){
-     paint(e.target);lazy.unobserve(e.target);
-   }
- },{rootMargin:'0px 0px 96px 0px'});
- all('img[data-src]').forEach(img=>lazy.observe(img));
+ const wanted=img=>!img.closest('.spot[hidden]') && (!img.closest('.room') || img.closest('.room0')&&!img.classList.contains('with-guests'));
+ let lazy;
+ function watch(margin){
+   lazy?.disconnect();
+   lazy=new IntersectionObserver((entries,observer)=>{
+     for(const e of entries)if(e.isIntersecting){
+       paint(e.target);observer.unobserve(e.target)
+     }
+   },{rootMargin:margin});
+   all('img[data-src]').filter(wanted).forEach(img=>lazy.observe(img))
+ }
+ watch('0px 0px 64px 0px');
+ window.addEventListener('scroll',()=>watch('340px 0px 490px 0px'),{passive:true,once:true});
  // Start the destination's photos on the same input frame as an anchor jump.
  document.addEventListener('click',e=>{
    const a=e.target.closest('a[href^="#"]');
    if(a && a.hash && /^#[a-z-]+$/.test(a.hash)){
      const section=q(a.hash);
-     section?.querySelectorAll('img[data-src]').forEach(paint);
+     section?.querySelectorAll('img[data-src]').forEach(img=>{if(wanted(img))paint(img)});
    }
    const photo=e.target.closest('.dg-print,.program')?.querySelector('img');
    if(photo)paint(photo);
@@ -394,6 +369,7 @@ if('IntersectionObserver' in window){
  reduced.addEventListener('change',stop);
  const hall=q('.theatre'), company=q('#company');
  function occupancy(yes){
+   paint(hall.querySelector('.room'+hall.dataset.room+(yes?' .with-guests':' img')));
    hall.classList.toggle('populated',yes);
    company.setAttribute('aria-pressed',String(yes));
    company.querySelector('span').textContent=yes?'Показать интерьер':'Показать с гостями';
@@ -407,8 +383,8 @@ if('IntersectionObserver' in window){
    document.dispatchEvent(new Event('magic-chime'));
  });
  const occasion=q('#occasions'), wish=q('#wish'), photo=q('.banquet img');
- const stills=['assets/birthday.webp','assets/red.webp','assets/table.webp','assets/blue.webp'];
- const titles=['День рождения','Вечер вдвоём','Зал для друзей','Всем классом'];
+ const stills=['assets/birthday.webp','assets/red-medium.webp','assets/table.webp','assets/blue.webp'];
+ const titles=['Праздник в Доме Гарри','Вечер вдвоём','Зал для друзей','Всем классом'];
  let serial=0;
  all('[data-occasion]').forEach((btn,i)=>btn.addEventListener('click',async ()=>{
    let current=++serial;
@@ -449,18 +425,17 @@ if('IntersectionObserver' in window){
    entrance.unobserve(el);
    if(el.classList.contains('dg-album')){
      all('.dg-print img').forEach((frame,i)=>shine(frame,[{opacity:.35,transform:'translateY(25px) rotate(-5deg)'},{opacity:1,transform:'none'}],730,i*74));
-   }else if(el.matches('.banquet,.theatre')){
+   }else if(el.matches('.banquet')){
      shine(el,[{clipPath:'inset(5% 10% round 44% 44% 0 0)'},{clipPath:'inset(0 round 0 0 0 0)'}],1120)
    }else shine(el,[{opacity:.42,transform:'translateY(18px)'},{opacity:1,transform:'none'}],740);
  }),{threshold:.12});
- all('.dg-album,.chapter h2,.banquet,.theatre,.ticket-sheet,.directions').forEach(el=>entrance.observe(el));
+ all('.dg-album,.banquet').forEach(el=>entrance.observe(el));
  const lightbox=q('#dg-viewer');
  new MutationObserver(()=>{
    const image=lightbox.querySelector('.dg-focus img');
-   if(image)shine(image,[{opacity:.5,transform:'translateX(12px) scale(.985)'},{opacity:1,transform:'none'}],360)
+   if(image)shine(image,[{opacity:.5,transform:image.parentElement.dataset.dir==='prev'?'translateX(-22px) scale(.99)':'translateX(22px) scale(.99)'},{opacity:1,transform:'none'}],360)
  }).observe(lightbox.querySelector('.dg-focus'),{childList:true});
 })();
-
 /* Leave the first paint to the photograph and controls. */
 (() => {
  let started = false;
@@ -542,8 +517,6 @@ hero.mail=({ctx:g,t,w,h,small,pointer})=>{
  }
 };
 })();
-
-
 /* scene.js */
 /* One canvas for atmospheric light. All coordinates refer to the uncut landscape. */
 (()=>{
@@ -682,8 +655,6 @@ const cards=new IntersectionObserver(entries=>{
 },{threshold:.08});
 document.querySelectorAll('.program').forEach(el=>cards.observe(el));
 })();
-
-
 /* courier.js */
 (()=>{
 'use strict';
@@ -851,8 +822,6 @@ function ready(){
 }
 if(owl.complete)ready();else owl.addEventListener('load',ready,{once:true})
 })();
-
-
 /* journey.js */
 /* The route is measured in CSS pixels. Its path, key and highlight share one curve. */
 (()=>{
@@ -908,8 +877,6 @@ addEventListener('popstate',()=>{
 });
 new MutationObserver(move).observe(root,{attributes:true,attributeFilter:['class']});
 })();
-
-
 /* spell.js */
 (()=>{
 'use strict';
@@ -1090,436 +1057,12 @@ if('IntersectionObserver' in window){
  io.observe(stage)
 }else{visible=true;check()}
 })();
-
-
-/* race.js */
-(() => {
-  'use strict';
-  const canvas = document.querySelector('#race');
-  if (!canvas) return;
-  const g = canvas.getContext('2d');
-  if (!g) return;
-  const root = document.documentElement;
-  const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  const {sin,cos,PI,min,max,exp,abs} = Math;
-  const tau = 2*PI, period = 13.2;
-  const phase = t => t - Math.floor(t/period)*period;
-  const clamp = x => min(1,max(0,x));
-  let seed=6082;
-  const random = () => (seed=seed*16807%2147483647)/2147483647;
-  const samples = n => Array.from({length:n},()=>[random(),random(),random(),random()]);
-  const dust=samples(116), crowd=samples(240), twigs=samples(116);
-  const lamp=document.createElement('canvas');
-  lamp.width=lamp.height=96;
-  const l=lamp.getContext('2d');
-  const stops=(grad,colors)=>{
-    colors.forEach((v,i)=>grad.addColorStop(i/(colors.length-1),v));
-    return grad;
-  };
-  l.fillStyle=stops(l.createRadialGradient(48,48,0,48,48,48),
-    ['#fff8c7','#ffc55280','#ff902430','#fa69100e','#f9480800']);
-  l.fillRect(0,0,96,96);
-  const shine=(x,y,r,s=r)=>g.drawImage(lamp,x-r,y-s,2*r,2*s);
-  function spark(x,y,r) {
-    shine(x,y,r*5);
-    g.fillStyle='#fff7cc';
-    g.fillRect(x-r*.5,y-r,r,2*r);
-    g.fillRect(x-r,y-r*.35,2*r,.7*r);
-  }
-  function line(color,width,...pts) {
-    g.beginPath();
-    g.moveTo(...pts[0]);
-    if(pts.length===4) g.bezierCurveTo(...pts[1],...pts[2],...pts[3]);
-    else if(pts.length===3) g.quadraticCurveTo(...pts[1],...pts[2]);
-    else g.lineTo(...pts[1]);
-    g.strokeStyle=color;g.lineWidth=width;g.stroke();
-  }
-  let w,h,unit,rx,ry,radius,ball,flight,time=0,frame=0,last=0,visible=false;
-  // Time-keyed Hermite curves. Off-screen breaks jump only while the props
-  // and their trails are clear of the crop. Endpoints share a tangent.
-  function curve(keys) {
-    const n=keys.length-1;
-    const slopes=keys.map((p,i)=>{
-      const a=keys[i===0?n-1:i-1],b=keys[i===n?1:i+1];
-      const dt=b[0]-a[0]+((i===0||i===n)?period:0);
-      return p.map((v,k)=>(b[k]-a[k])/dt);
-    });
-    return t=>{
-      t=phase(t);
-      let i=0;
-      while(i<n-1 && t>=keys[i+1][0]) i++;
-      const a=keys[i],b=keys[i+1],dt=b[0]-a[0],u=(t-a[0])/dt,v=1-u;
-      const at=k=>a[k]+(b[k]-a[k])*u*u*(3-2*u)+dt*u*v*(slopes[i][k]*v-slopes[i+1][k]*u);
-      return {x:w*at(1),y:h*at(2),size:unit*at(3),yaw:a.length>4?at(4):0};
-    };
-  }
-  function resize() {
-    w=canvas.clientWidth;h=canvas.clientHeight;
-    if(!w||!h) return;
-    const d=min(devicePixelRatio,2,2880/w);
-    canvas.width=w*d;canvas.height=h*d;
-    g.setTransform(d,0,0,d,0,0);
-    g.lineJoin=g.lineCap='round';
-    const k=max(w/2172,h/724);
-    rx=.7*w+(1651-2172*.7)*k;ry=.5*h-96*k;radius=47*k;
-    unit=min(w*.79,h*1.52);
-    const goal=rx/w;
-    ball=curve([
-      [0,.725,.34,.8],[.63,.812,.268,.51],[1.24,.937,.43,.32],
-      [1.73,.94,.495,.21],[2.30,goal,ry/h,.19],[2.86,.579,.275,.25],
-      [3.7,.32,.49,.33],[4.4,.103,.38,.43],[4.86,.12,.43,.51],
-      [5.48,.336,.655,.67],[6.26,.627,.372,.85],[6.92,.78,.284,1.19],
-      [7.56,1.121,.6,1.88],[8,1.58,.78,2],[8.65,1.6,.57,.4],
-      [9.58,1.24,.35,.3],[10.26,.755,.45,.365],[11.28,.208,.25,.42],
-      [11.77,.164,.39,.59],[12.35,.355,.57,.75],[period,.725,.34,.8]
-    ]);
-    // Radius of turn and timing differ from the ball. The handle aims into
-    // the bend while the brush is still travelling along its old heading.
-    flight=curve([
-      [0,.372,.525,.815,.18],[.8,.634,.365,.54,.49],
-      [1.42,.84,.443,.29,.88],[2.07,.913,.57,.212,1.62],
-      [2.91,goal,ry/h,.192,2.95],[3.57,.515,.36,.243,3.2],
-      [4.57,.234,.476,.353,3.49],[5.16,.135,.469,.448,4.14],
-      [5.51,.138,.545,.56,4.93],[6.22,.334,.588,.702,5.97],
-      [6.97,.497,.428,.924,6.17],[7.38,.614,.415,1.13,6.1],
-      [8.14,1.54,.668,1.89,6.22],[8.76,2.58,.6,2.01,6.25],
-      [9.4,2.62,.73,1.8,6.24],[10.17,-1.23,.77,.27,.1],
-      [10.8,-1.13,.77,.28,-.35],[11.5,-.35,.47,.42,-.45],
-      [12.13,.011,.526,.588,-.43],[12.65,.18,.62,.768,-.14],
-      [period,.372,.525,.815,.18]
-    ]);
-    sync();
-  }
-  // Local camera basis for the handle, brass hoops and the willow bundle.
-  // Normal and binormal exchange depth on a turn so the shaft never flips.
-  function pose(t) {
-    if(phase(t)>9.35 && phase(t)<10.3) return null;
-    const p=flight(t);
-    if(p.x<-.75*p.size||p.x>w+.75*p.size) return null;
-    const a=flight(t-.14), b=flight(t+.24);
-    const pitch=Math.atan2(b.y-a.y,Math.hypot(b.x-a.x,.068*w))*.86;
-    const sy=sin(p.yaw),cy=cos(p.yaw),cp=cos(pitch),sp=sin(pitch);
-    const s=p.size/680*(.65+.08*clamp((720-w)/400));
-    const project=(x,y=0,z=0)=>{
-      const u=x*cp-y*sp;
-      const k=s/(1+(sy*u+cy*z)*.00044);
-      return [p.x+k*(cy*u-sy*z),p.y+k*(x*sp+y*cp)];
-    };
-    const lag=flight(t-.22), lead=flight(t+.22);
-    const flex=(lead.y+lag.y-2*p.y)/h;
-    const tip=project(-321,12+132*flex,51*sin(lag.yaw-p.yaw));
-    return {...p,s,project,tip,flex,sy,cy,lag};
-  }
-  const gold=['#613612','#e4a247','#fff6bd','#b56925','#55301b','#f2bf6a','#632c0e'];
-  const hide=['#291622','#9c4920','#c88341','#72301d','#37161b','#6d3021','#231419'];
-  const bark=['#321721','#53241b','#73301e','#894024','#a75b2c','#c17b3d','#ebb566'];
-  const blend=(a,b,f)=>[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f];
-  function broom(p,t) {
-    const {s,project:P,flex,sy,yaw,lag}=p;
-    const fine=s>.35;
-    function brush() {
-      const sway=51*sin(lag.yaw-yaw), bend=132*flex;
-      // The dense inner bundle carries the shadow. Longer switch tips split
-      // into separate sprays, lagging slightly behind the binding on a turn.
-      const base=P(-110,1), top=P(-191,-54), foot=P(-191,42);
-      g.fillStyle=stops(g.createLinearGradient(...top,...foot),
-        ['#a45222','#62311e','#3d1c19','#220f18','#763820']);
-      g.beginPath();g.moveTo(...base);
-      g.bezierCurveTo(...P(-166,-41),...P(-206,-53+bend*.3,sway*.4),...P(-293,12+bend*.81,sway*.85));
-      g.bezierCurveTo(...P(-223,44+bend*.5,sway*.5),...P(-178,32),...base);
-      g.fill();
-      for(let j=0;j<(fine?twigs.length:52);j++) {
-        const [a,b,c,d]=twigs[j], u=2*a-1, z=(2*b-1)*Math.sqrt(1-u*u);
-        const outer=j%7===0, r=outer?1.17:.96;
-        const x=-267-76*c+18*abs(u)-(outer?13:0);
-        const wind=sin(23*tau*t/period+10*d)*(outer?6:3);
-        const y=16+u*(52-27*c)*r+wind+bend-15*c*c;
-        const A=P(-107,1+u*11,z*10), B=P(-167,-20+u*49*r,z*39);
-        const C=P(-205,-13+u*64*r+19*d+bend*.5,z*43+sway*.5), D=P(x,y,z*22+sway);
-        const shade=min(6,max(0,Math.floor(2.5-u*1.95+d*2.7-1.6*b)));
-        const width=s*(1.9+2.2*b)*(fine?1:1.55);
-        line('#240f18b0',width+.38*s,A,B,C,D);
-        line(bark[shade],width*.76,A,B,C,D);
-        if(!fine && d>.68) line('#f8c07199',1.14*s,A,B,C,D);
-        if(fine && (d>.43||outer)) {
-          line(u<0?'#ffe5a986':'#e3995466',.79*s,A,B,C,D);
-          const E=P(x-11-18*b,y+(d-.5)*16-3,z*26+sway);
-          line(bark[shade],1.22*s,D,P(x-7,y+1,z*23+sway),E);
-          if(outer) line('#d68e4e',.86*s,D,P(x-11,y+2,z*22+sway),P(x-17,y+wind+3,z*23+sway));
-        }
-      }
-    }
-    // Project the ferrules onto the local tangent. The exposed end of each
-    // sleeve changes sides as the broom banks towards the viewer.
-    function band(x,y,slope,r,len,palette=gold,engraved=false) {
-      const [a,b]=P(x,y),[c,d]=P(x+1,y+slope);
-      const half=len*.5*Math.hypot(c-a,d-b)/s;
-      const cap=r*abs(sy)*.91;
-      g.save();g.translate(a,b);g.rotate(Math.atan2(d-b,c-a));g.scale(s,p.cy<0?-s:s);
-      const paint=stops(g.createLinearGradient(0,-r,0,r),palette);
-      g.fillStyle=paint;
-      g.beginPath();g.moveTo(-half,-r);g.lineTo(half,-r);
-      g.bezierCurveTo(half+1.33*cap,-r,half+1.33*cap,r,half,r);
-      g.lineTo(-half,r);
-      g.bezierCurveTo(-half-1.33*cap,r,-half-1.33*cap,-r,-half,-r);
-      g.closePath();g.lineWidth=1.65;g.strokeStyle='#24111a';g.stroke();g.fill();
-      if(cap>.55){
-        g.beginPath();g.ellipse(sy>0?-half:half,0,cap,r*.94,0,0,tau);
-        g.fillStyle='#2c101a82';g.fill();
-      }
-      if(engraved && fine) {
-        for(const side of [-1,1]) {
-          const k=side*(half-2.8);
-          line('#4f2116',1.8,[k,-r],[k+sy*r*.86,0],[k,r]);
-          line('#ffe4a6',.82,[k+1,-r],[k+1+sy*r*.86,0],[k+1,r]);
-        }
-        for(let j=-1;j<=1;j++){
-          const v=j*r*.52,h=sy*r*.37;
-          g.beginPath();g.moveTo(h,v-4);g.lineTo(h+4,v);
-          g.lineTo(h,v+4);g.lineTo(h-4,v);g.closePath();
-          g.fillStyle='#173944';g.fill();g.lineWidth=.9;g.strokeStyle='#fff7c0';g.stroke();
-        }
-      }
-      g.restore();
-    }
-    function shaft() {
-      // Split walnut grain drifts around the crook, with a slender tip
-      // and a reflected amber line along the shadow side.
-      function grain(y,col,width,drift=0) {
-        g.beginPath();g.moveTo(...P(-114,y));
-        g.bezierCurveTo(...P(-49,y-2+drift),...P(-8,y+39),...P(92,y*.81+9));
-        g.bezierCurveTo(...P(196,y*.8-22+drift),...P(281,y-5),...P(329,y*.62-32));
-        g.lineWidth=width*s;g.strokeStyle=col;g.stroke();
-      }
-      grain(0,'#2c1218',20);
-      grain(-.8,'#70321b',17);
-      grain(-3,'#a85629',12);
-      grain(-5,'#ce8341',7);
-      grain(-7,'#ffd680',2.4);
-      grain(6,'#a85629',1.6);
-      if(fine) {
-        for(let j=0;j<14;j++){
-          const [a,b,c]=twigs[j];
-          grain(-7+15*a,c>.48?'#ffcf8180':'#3f12157d',.5+.81*c,(b-.5)*9);
-        }
-        for(const side of [-1,1]) {
-          line('#5c281c',1.3*s,P(-46,12),P(-7,17+side*7),P(6,23+side*2),P(48,18));
-          line('#ffe197',.8*s,P(15,13),P(29,12+side*3),P(50,12+side*2),P(83,5));
-        }
-      }
-      // Leather grip between milled brass stops.
-      for(let j=0;j<9;j++) band(197+j*7.1,-9-j*.42,-.19,11,7.1,hide);
-      band(188,-8,-.095,12.6,7);band(260,-13,-.09,12.6,7);
-      band(179,-7,-.1,10.6,2.4);band(268,-14,-.12,10.6,2.4);
-      band(316,-26,-.43,10.4,8);band(329,-32,-.51,9.3,9);
-    }
-    function ferrules(){
-      band(-156,-3,.03,32,6);
-      for(let i=0;i<5;i++) band(-149+i*5,-3+i*.55,-.075,30-i*2.1,5,hide);
-      band(-123,0,.03,22,6);
-      band(-109,0,.035,19,19,gold,true);
-      band(-95,1,.05,14,5);
-      band(-85,2,.07,11.4,3);
-      const [x,y]=P(-112,-10,-14*p.cy);
-      g.save();g.globalCompositeOperation='lighter';
-      spark(x,y,s*(3.25+sin(15*tau*t/period)));
-      g.restore();
-    }
-    if(sy>.83){shaft();ferrules();brush();}
-    else{brush();shaft();ferrules();}
-  }
-  function orb(t,p) {
-    const r=(3.45+p.size*.0136)*min(1,w/640+.29);
-    const beat=52*tau*t/period, d=sin(beat), tilt=.27*sin(tau*t*6/period);
-    g.save();g.translate(p.x,p.y);g.rotate(tilt);g.scale(r,r);
-    g.save();g.globalCompositeOperation='lighter';shine(0,0,4.7);g.restore();
-    // Primaries fan around a brass hinge. Flexible tips trail the downbeat.
-    for(const side of [-1,1]) {
-      g.save();g.scale(side,1);g.translate(.78,-.18);g.rotate(.39*d-.26);
-      g.scale(.94+.06*cos(beat),.86+.14*d);
-      const moon=stops(g.createLinearGradient(0,.35,1.3,-1.62),
-        ['#ca8b45','#fff2c2','#a3ccdd','#efffff','#fff6c4']);
-      const lag=.39*sin(beat-1);
-      const n=r<7?5:7;
-      for(let i=n-1;i>=0;i--) {
-        const f=i/(n-1), x=3.36-f*1.94, y=-1.52+2.03*f+lag*(1-f);
-        const mid=[x*.56,y*.45-.38+f*.23];
-        g.beginPath();g.moveTo(0,0);
-        g.bezierCurveTo(.47,-.54+f*.46,x*.59,y-.34,x,y);
-        g.bezierCurveTo(x*.62,y+.54,.89,.26+f*.28,0,0);
-        g.fillStyle=moon;g.fill();g.lineWidth=.043;g.strokeStyle='#ffeab9';g.stroke();
-        line('#725325bf',.044,[0,0],mid,[x,y]);
-        line('#fffde4',.025,[0,-.035],[mid[0],mid[1]-.045],[x,y]);
-        if(r>9) {
-          g.beginPath();
-          for(let k=1;k<=5;k++){
-            const q=.22+k*.105;
-            const a=blend([0,0],mid,q), b=blend(mid,[x,y],q);
-            const [u,v]=blend(a,b,q);
-            g.moveTo(u,v);g.lineTo(u+.28,v+(b[1]-a[1])*.16+.116);
-          }
-          g.lineWidth=.022;g.strokeStyle='#69431d96';g.stroke();
-        }
-      }
-      line('#713915',.22,[0,0],[.31,-.29],[.85,-.35]);
-      line('#fff4ab',.11,[0,-.06],[.32,-.35],[.85,-.38]);
-      g.restore();
-    }
-    g.fillStyle=stops(g.createRadialGradient(-.36,-.46,.04,0,0,1.02),
-      ['#fffdf2','#ffe282','#df9121','#9d4c12','#54220b','#f7a930','#ffdf7b']);
-    g.beginPath();g.arc(0,0,1,0,tau);g.fill();g.lineWidth=.057;g.strokeStyle='#fff0bb';g.stroke();
-    g.save();g.clip();
-    for(const k of [-1,1]) {
-      line('#804008',.058,[k*.91,-.5],[k*.41,-.73],[k*.18,-.5],[0,-.25]);
-      line('#ffed9f',.034,[k*.91,-.46],[k*.41,-.69],[k*.18,-.46],[0,-.21]);
-      line('#532009',.11,[k*1.02,-.26],[k*.61,-.3],[k*.33,-.03],[0,.44]);
-      line('#fff6b8',.056,[k*1.02,-.19],[k*.61,-.23],[k*.33,.04],[0,.51]);
-      line('#ffbc4c',.041,[k*1.01,.04],[k*.49,.04],[0,.77]);
-      if(r>8) {
-        for(let i=0;i<4;i++){
-          g.fillStyle='#ffdc7f';g.beginPath();g.arc(k*(.3+i*.143),.49-.15*i+.018*i*i,.031,0,tau);g.fill();
-        }
-      }
-    }
-    g.restore();
-    spark(-.38,-.47,.15+.06*cos(tau*9*t/period));
-    g.restore();
-  }
-  // Three heights of shell. Each ember has an initial velocity, drag
-  // and gravity. The field below catches only the warm light of the burst.
-  const shells=[
-    [2.30,0,0,.24],[3.32,.29,.315,.16],
-    [7.74,.34,.326,.286],[8.26,.726,.36,.25],
-    [8.83,.535,.316,.326],[9.13,.37,.45,.152],[9.63,.19,.425,.17],[10.19,.815,.29,.19],
-    [12.69,.258,.304,.197]
-  ];
-  function stands(t) {
-    const k=max(w/2172,h/724);
-    for(const [a,b,c,d] of crowd) {
-      const x=w*a;
-      const y=h*.5+k*(203+50*b-79*Math.pow(abs((x-.7*w)/k+434)/1086,5));
-      const wave=exp(-(((t-2.27-2*(1-a))/.32)**2))+exp(-(((t-8-2.6*a)/.63)**2));
-      g.globalAlpha=clamp(.19+.26*cos(d*19+tau*t*9/period)+wave*.89);
-      shine(x,y,(2+c*5)*min(1,w/700+.18)*(1+wave*.51));
-    }
-    for(const [start,x,y,size] of shells) {
-      const age=phase(t-start+.72)-.72;
-      if(age>2.05) continue;
-      const cx=x?x*w:rx,cy=x?y*h:ry,r=h*size;
-      if(age<0) {
-        if(x) {
-          const u=(age+.72)/.72;
-          for(let j=0;j<12;j++) {
-            const q=max(0,u-j*.012);
-            g.globalAlpha=clamp(q*7)*(1-j/12);
-            spark(cx+r*.35*(1-q),cy+(.79*h-cy)*(1-q)**1.39,1.8-j*.10);
-          }
-        }
-        continue;
-      }
-      const flash=exp(-3.9*age);
-      g.globalAlpha=.84*flash;shine(cx,cy,r*1.65);
-      g.globalAlpha=.49*exp(-2.2*age);shine(cx,.79*h,r*2.35,.27*h);
-      shine(cx,.865*h,r*1.5,.06*h);
-      if(!x) {
-        g.beginPath();g.arc(cx,cy,radius,0,tau);
-        g.strokeStyle='#ffdc78';g.lineWidth=3.4;g.globalAlpha=exp(-2*age);g.stroke();
-      }
-      const speed=(1-exp(-1.85*age))*r*1.14,fall=age*age*r*.19;
-      let j=0;
-      for(const [a,b,c,d] of dust) {
-        const f=clamp((1.11+c*.91-age)*1.13);
-        if(!f) continue;
-        const arc=(a+start)*tau, vx=cos(arc),vy=sin(arc);
-        const dist=(x?0:radius)+speed*(.24+.79*b);
-        const px=cx+vx*dist,py=cy+vy*dist+fall;
-        g.globalAlpha=f*(.75+.23*sin(age*12+d*32));
-        const trail=min(.81*dist,exp(-1.27*age)*r*(.15+.61*b));
-        if(j++%3!==0) line(c>.72?'#b4eaffcf':'#ffb54bcc',.62+d*.88,
-          [px,py],[px-vx*trail*.55,py-vy*trail*.55-age*r*.02],
-          [px-vx*trail,py-vy*trail-age*r*.032]);
-        spark(px,py,(.52+1.85*d)*(.52+.48*f)*min(1.17,w/950+.33));
-      }
-    }
-  }
-  function race(t) {
-    t=phase(t);
-    g.clearRect(0,0,w,h);
-    const p=pose(t),orbital=ball(t);
-    g.save();g.globalCompositeOperation='lighter';
-    stands(t);
-    // Stagger the emission times so the flecks drift after leaving the brush.
-    const trails=Array.from({length:29},(_,i)=>pose(t-i*.029));
-    const trailScale=.68+.32*clamp((w-320)/448);
-    for(let i=0;i<dust.length;i++) {
-      const [u,b,c,d]=dust[i],index=Math.floor(28*u);
-      const q=trails[index],next=trails[index+1],f=28*u-index;
-      g.globalAlpha=(1-u)**1.6*(.73+.26*cos(tau*t*27/period+d*32));
-      if(q && next) {
-        const x=q.tip[0]*(1-f)+next.tip[0]*f;
-        const y=q.tip[1]*(1-f)+next.tip[1]*f;
-        const spread=q.s*680*(.11+.23*u);
-        spark(x+(b-.5)*spread*.61,y+(c-.5)*spread+u*u*37,(.85+2.71*d)*min(1.35,.4+q.s)*trailScale);
-      }
-      if(i<58) {
-        const a=ball(t-u*.49);
-        spark(a.x+(b-.5)*18*u,a.y+(c-.5)*(7+25*u),(.69+1.38*d)*trailScale);
-      }
-    }
-    g.restore();
-    if(p) broom(p,t);
-    if(orbital.x>-.44*w && orbital.x<1.44*w) orb(t,orbital);
-  }
-  function tick(now) {
-    if(last) time=phase(time+min(.055,(now-last)/1000));
-    last=now;race(time);
-    frame=requestAnimationFrame(tick);
-  }
-  function sync() {
-    cancelAnimationFrame(frame);last=0;
-    if(!w||!h||document.hidden||!visible) return;
-    if(motion.matches) time=0;
-    race(time);
-    if(!motion.matches && !root.classList.contains('still')) frame=requestAnimationFrame(tick);
-  }
-  canvas.closest('.arena').addEventListener('race-replay',()=>{time=0;sync();});
-  new ResizeObserver(resize).observe(canvas);
-  new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync();}).observe(canvas);
-  new MutationObserver(sync).observe(root,{attributes:true,attributeFilter:['class']});
-  motion.addEventListener('change',sync);
-  document.addEventListener('visibilitychange',sync);
-})();
-
-
 /* effects.js */
 (() => {
  'use strict';
  const q=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
  const root=document.documentElement,reduce=matchMedia('(prefers-reduced-motion: reduce)');
- const arena=q('.arena'),hold=q('#race-hold'),again=q('#race-again'),toggle=q('#motion'),tools=q('.match-tools');
- const standing=()=>root.classList.contains('still');
- const silent=()=>reduce.matches||standing();
- function updateControls(){
-  const paused=standing(),set=paused?'Включить анимацию':'Остановить анимацию';
-  tools.hidden=reduce.matches;
-  hold.title=set;hold.setAttribute('aria-label',set);hold.setAttribute('aria-pressed',String(paused));
- }
- hold.addEventListener('click',()=>toggle.click());
- again.addEventListener('click',()=>arena.dispatchEvent(new Event('race-replay')));
- new MutationObserver(updateControls).observe(root,{attributes:true,attributeFilter:['class']});
- reduce.addEventListener('change',updateControls);updateControls();
- // Keep the decorative field ready for fast scrolling, without delaying the title.
- const field=q('.arena img');
- function preparePitch(){
-  field.loading='eager';
-  if(field.decode)field.decode().catch(()=>{});
- }
- if('IntersectionObserver' in window){
-  const approach=new IntersectionObserver(entries=>{
-   if(entries.some(entry=>entry.isIntersecting)){approach.disconnect();preparePitch()}
-  },{rootMargin:'2200px 0px'});
-  approach.observe(arena)
- }else preparePitch();
+ const silent=()=>reduce.matches||root.classList.contains('still');
  // A single visibility-controlled scheduler for small local effects.
  const {PI,sin,cos,min,max,exp,abs}=Math,turn=PI*2;
  const clip=t=>max(0,min(1,t)),ease=t=>clip(t)**2*(3-2*clip(t)),frac=v=>v-Math.floor(v);
@@ -1636,38 +1179,6 @@ if('IntersectionObserver' in window){
   c.globalCompositeOperation='lighter';
   lightArch(c,t,w,h,k);
 }));
- const lamp=q('.town-light');
- const atlas=scene(q('.town'),(c,t,w,h,s)=>{
-  c.scale(w/1000,h/1000);
-  const a=s.route||[490,400,490,400],since=t-s.flash;
-  const [x,y,X,Y]=a,dx=X-x,dy=Y-y,u=silent()?1:ease(since/.92);
-  const arc=min(99,Math.hypot(dx,dy)*.26),px=x+u*dx,py=y+u*dy-arc*sin(u*PI);
-  s.point=[px,py];
-  c.save();c.globalCompositeOperation='lighter';
-  glow(c,px,py,90+9*sin(t*2),gold,.73);
-  if(since<1.6){
-   for(let j=0;j<33;j++){
-    const v=max(0,u-j*.015);glow(c,x+dx*v,y+dy*v-arc*sin(v*PI),13-j*.21,gold,.65*(1-j/33)*clip(2-since))
-   }
-  }
-  glint(c,px,py,22+5*sin(t*3));
-  for(let i=0;i<4;i++){const f=i*PI/2+t*.62;glow(c,px+cos(f)*40,py+sin(f)*20,7,gold,.8)}
-  c.restore();
-  const r=31+4*sin(t*2);circle(c,px,py,r,'#ffe898',2.4);
-  // Follow the bearing along the engraved rim, leaving the printed needle visible.
-  const bearing=Math.atan2((py-688)/.74,px-816);
-  c.save();c.translate(816,688);c.scale(1,.74);c.rotate(bearing);
-  c.beginPath();c.arc(0,0,78,-.44,.44);c.strokeStyle='#ffde8a';c.lineWidth=3;c.stroke();
-  glint(c,78,0,14,gold,.9);c.restore();
-  if(since<2.6)circle(c,X,Y,31+80*ease((since-1)/1.4),'rgba(255,232,158,'+clip(2.42-since)*ease(since-1)+')',3)
- });
- all('[data-place]').forEach(btn=>btn.addEventListener('click',()=>{
-  const prev=atlas.point||[490,400],target=[parseFloat(lamp.style.left||'49%')*10,parseFloat(lamp.style.top||'40%')*10];
-  if(atlas.route?.[2]===target[0]&&atlas.route?.[3]===target[1])return;
-  atlas.route=prev.concat(target);atlas.flash=silent()?-8:atlas.t;
-  if(silent())atlas.point=target
- }));
- atlas.el.classList.add('atlas-lit');
  // A twisting trail rises from the crease of the open book, with each question.
  const volume=scene(q('.volume'),(c,t,w,h,s)=>{
   c.scale(w/500,h/500);c.globalCompositeOperation='lighter';
@@ -1717,12 +1228,111 @@ if('IntersectionObserver' in window){
   stub.classList.add('stamped')
  }).observe(q('#sum'),{childList:true});
 })();
-
-
  }
  function onInput(e){
    if(e.target.closest('#motion,#replay'))lightTheScene();
  }
  document.addEventListener('click',onInput,true);
  requestAnimationFrame(()=>requestAnimationFrame(lightTheScene));
+})();
+/* Local enhancements, scoped by the T123 shell. */
+(()=>{
+ 'use strict';
+ const q=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
+ const root=document.documentElement,reduce=matchMedia('(prefers-reduced-motion: reduce)');
+ const quiet=()=>reduce.matches||root.classList.contains('still');
+ const active=new Map();
+ function stop(){if(quiet()){active.forEach(a=>a.cancel());active.clear()}}
+ new MutationObserver(stop).observe(root,{attributes:true,attributeFilter:['class']});
+ reduce.addEventListener('change',stop);
+ function play(node,frames,ms,delay=0,ease='cubic-bezier(.19,.89,.26,1)'){
+   if(!node?.animate||quiet())return;
+   active.get(node)?.cancel();
+   const a=node.animate(frames,{duration:ms,delay,fill:'backwards',easing:ease});
+   active.set(node,a);
+   a.oncancel=a.onfinish=()=>{if(active.get(node)===a)active.delete(node)}
+ }
+ const arrive=(node,i=0)=>play(node,[{transform:'translateY(17px)',opacity:.18},{transform:'translateY(0)',opacity:1}],690,65*i);
+ const list=all('[data-place]'),pins=all('[data-pin]'),spots=all('.spot'),locations=q('.locations');
+ function paint(img){
+   if(!img?.dataset.src)return;
+   img.loading='eager';img.src=img.dataset.src;img.removeAttribute('data-src');
+ }
+ const sky=q('.sky-route'),arc=sky.querySelector('.arc'),star=sky.querySelector('.traveller');
+ function flight(from,to){
+   if(quiet()||from===to||!star.animate)return;
+   const point=n=>[parseFloat(pins[n].style.left)*10,parseFloat(pins[n].style.top)*10];
+   const [x,y]=point(from),[a,b]=point(to);
+   const cx=Math.max(100,Math.min(900,(x+a)/2+(b-y)*.34)),cy=Math.max(75,Math.min(920,(y+b)/2-(a-x)*.34));
+   arc.setAttribute('d','M'+x+' '+y+' Q'+cx+' '+cy+' '+a+' '+b);
+   const frames=[];
+   for(let i=0;i<=26;i++){
+     const t=i/26,u=1-t,tx=u*u*x+2*u*t*cx+t*t*a,ty=u*u*y+2*u*t*cy+t*t*b;
+     frames.push({transform:'translate('+tx+'px,'+ty+'px) rotate('+Math.round(155*t)+'deg)',opacity:Math.min(1,t*9,u*9)})
+   }
+   play(star,frames,890,0,'cubic-bezier(.36,0,.26,1)');
+   play(arc,[{opacity:.1,strokeDashoffset:1},{opacity:.95,strokeDashoffset:.28,offset:.46},{opacity:.65,strokeDashoffset:0,offset:.73},{opacity:0,strokeDashoffset:0}],1190,0,'linear');
+   play(pins[to],[{boxShadow:'0 0 0 0 #f4c778c2'},{boxShadow:'0 0 0 16px #f4c77800'}],670,690)
+ }
+ let revision=0;
+ function choose(i,source){
+   const next=spots[i],img=next.querySelector('img'),token=++revision;
+   const prev=Number(locations.dataset.active);
+   paint(img);
+   locations.dataset.active=i;
+   [list,pins].forEach(set=>set.forEach((b,k)=>b.setAttribute('aria-pressed',String(i===k))));
+   spots.forEach((node,k)=>node.hidden=i!==k);
+   play(pins[i].querySelector('span'),[{transform:'scale(.83)'},{transform:'scale(1.13)',offset:.46},{transform:'scale(1)'}],490);
+   if(i!==prev){
+     flight(prev,i);
+     arrive(next.querySelector('.spot-text'));
+     const display=()=>{if(token===revision)play(img,[{opacity:.42,transform:'scale(1.038)'},{opacity:1,transform:'scale(1)'}],760)};
+     if(img.decode)img.decode().then(display,()=>{});else display()
+   }
+   if(source&&innerWidth<=760){
+     const box=q('.map-box'),y=box.getBoundingClientRect(),bottom=next.getBoundingClientRect().bottom;
+     if(y.top<56||bottom>innerHeight+6)box.scrollIntoView({block:'start',behavior:quiet()?'instant':'smooth'})
+   }
+ }
+ [list,pins].forEach(set=>set.forEach((btn,i)=>{
+   btn.addEventListener('click',()=>choose(i,btn));
+   btn.addEventListener('keydown',e=>{
+     const dx={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];
+     if(!dx)return;
+     e.preventDefault();const n=(i+dx+set.length)%set.length;
+     set[n].focus({preventScroll:true});choose(n,btn)
+   })
+ }));
+ const more=q('.more-reviews'),holder=q('#ya-holder');
+ more.addEventListener('click',()=>{
+   const open=holder.hidden;
+   holder.hidden=!open;more.setAttribute('aria-expanded',String(open));
+   more.textContent=open?'Скрыть отзывы':'Показать здесь';
+   if(open){
+     if(!holder.firstChild){
+       const frame=document.createElement('iframe');
+       frame.title='Отзывы о Доме Гарри на Яндекс Картах';
+       frame.referrerPolicy='no-referrer';
+       frame.src='https://yandex.ru/maps-reviews-widget/217734579381?comments';
+       holder.appendChild(frame)
+     }
+     arrive(holder)
+   }
+ });
+ const targets=new Map();
+ const onview=(selector,fn)=>{const el=q(selector);if(el)targets.set(el,fn)};
+ onview('#duration-route',el=>el.classList.add('visible-time'));
+ onview('.map-box',()=>{if(!revision)flight(3,0);pins.forEach((pin,i)=>play(pin.querySelector('span'),[{transform:'scale(.55)',opacity:.2},{transform:'scale(1.09)',opacity:1,offset:.55},{transform:'scale(1)'}],580,i*105))});
+ onview('.quotes',el=>[...el.children].forEach((node,i)=>arrive(node,i)));
+ onview('.friends ul',el=>[...el.children].forEach((node,i)=>arrive(node,i)));
+ onview('footer',el=>arrive(el.querySelector('.brand')));
+ onview('#where',el=>play(el.querySelector('.gold .icon'),[{transform:'translateY(-9px)'},{transform:'translateY(1px)',offset:.65},{transform:'none'}],640,250));
+ const entries=new IntersectionObserver(items=>items.forEach(({target,isIntersecting})=>{
+   if(isIntersecting){entries.unobserve(target);targets.get(target)(target)}
+ }),{threshold:.08});
+ targets.forEach((fn,el)=>entries.observe(el));
+ all('.questions details').forEach(el=>el.addEventListener('toggle',()=>{
+   if(el.open)play(el.querySelector('p'),[{opacity:.35,transform:'translateY(-6px)'},{opacity:1,transform:'none'}],320)
+ }));
+ q('#visit').addEventListener('change',()=>play(q('.stub'),[{opacity:.65,transform:'translateX(-5px)'},{opacity:1,transform:'none'}],410));
 })();
