@@ -29,7 +29,7 @@
    b.onclick=()=>{
     if(b.getAttribute('aria-pressed')==='true')return;
     buttons.forEach((btn,j)=>btn.setAttribute('aria-pressed',String(i===j)));
-    update(arr[i]);document.dispatchEvent(new Event('magic-chime'))
+    update(arr[i],i);document.dispatchEvent(new Event('magic-chime'))
    };
    b.onkeydown=e=>{
     const d={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];
@@ -38,10 +38,21 @@
    }
   })
  }
- switcher('[data-occasion]',occasions,([desc,cost,label,slug])=>{
-  q('.event-copy p').textContent=desc;q('.event-copy strong').textContent=cost;
-  q('#event-go span').textContent=label;q('#event-go').href=home+slug;
-  reveal(q('.event-copy'))
+ // The two versions always compare the same occasion. Only the active one announces it.
+ const feasts=all('.feast');
+ feasts.forEach(panel=>{
+  switcher('#'+panel.id+' [data-occasion]',occasions,([desc,cost,label,slug],index)=>{
+   feasts.forEach(section=>{
+    const copy=section.querySelector('.event-copy'),link=section.querySelector('a.gold');
+    copy.setAttribute('aria-live',section===panel?'polite':'off');
+    section.querySelectorAll('[data-occasion]').forEach((button,j)=>{
+     button.setAttribute('aria-pressed',String(j===index))
+    });
+    copy.querySelector('p').textContent=desc;copy.querySelector('strong').textContent=cost;
+    link.querySelector('span').textContent=label;link.href=home+slug;
+    if(section===panel)reveal(copy)
+   })
+  })
  });
  switcher('[data-place]',places,([addr,desc,label,href,x,y])=>{
   q('.place-info strong').textContent=addr;q('.place-info p').textContent=desc;

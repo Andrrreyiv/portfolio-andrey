@@ -241,3 +241,57 @@ h2.dg-sign#gallery-title{font-size:clamp(30px,3.8vw,72px);color:var(--warm)}
  h2.dg-sign#answers-title,h2.dg-sign#visit-title{font-size:clamp(25px,7.8vw,40px)}
  .passage a[href="#home"] img{width:41px}
 }
+
+/* Both versions of the same invitation stay in the document. */
+:root:has(.feast:target){scroll-behavior:auto}
+#occasions-film{outline:none;margin-top:24px}
+.art-direction{
+ position:absolute;z-index:2;inset:12px 7% auto;display:flex;align-items:center;
+ gap:clamp(16px,2.4vw,48px);color:var(--warm);line-height:1.15
+}
+.art-direction>span,.art-direction a,.art-direction b{display:flex;align-items:center}
+.art-direction>span{gap:16px;font:600 clamp(23px,1.9vw,34px)/1.2 Manor,serif}
+.art-direction i{font:500 .78em/1 Manor,serif;letter-spacing:.035em;color:var(--gold)}
+.art-direction i:after{content:"";margin-left:16px;border-right:1px solid #edc58099}
+.art-direction b{flex:1;gap:12px;color:var(--gold)}
+.art-direction b:before,.art-direction b:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,#d9a96630,#edc58096)}
+.art-direction b:after{transform:rotate(180deg)}
+.art-direction b .icon{width:13px;height:20px}
+.art-direction a{min-height:44px;gap:12px;font-size:clamp(14px,1.06vw,17px);font-weight:600;color:var(--paper)}
+.art-direction a .icon{width:19px;height:19px;transform:rotate(90deg);color:var(--gold)}
+#occasions-film .art-direction a .icon{transform:rotate(-90deg)}
+.art-direction a:is(:hover,:focus-visible){color:var(--warm)}
+.banquet.film-still img{object-position:68% 46%}
+.banquet.film-still{mask-image:linear-gradient(transparent,#000 15%,#000 85%,transparent)}
+.banquet.film-still:after{
+ background:linear-gradient(90deg,#040e19ed,#030d17bd 29%,#05102069 42%,transparent 55%),
+ linear-gradient(0deg,#040e1966,transparent 23%)
+}
+#event-film-go{max-width:100%}
+@media(min-width:826px) and (max-width:1150px){
+ .banquet.film-still img{object-position:76% 45%}
+ .banquet.film-still:after{z-index:2;background:linear-gradient(90deg,#040d19f7,#030d17d9 32%,#03101ab8 41%,transparent 59%)}
+ #occasions-film .event-copy{width:37vw}
+}
+@media(max-width:825px){
+ .art-direction{position:relative;inset:auto;width:100%;gap:12px}
+ .art-direction>span{gap:10px;font-size:clamp(20px,5.2vw,26px)}
+ .art-direction i:after{margin-left:10px}
+ .art-direction a{font-size:13px;gap:6px}
+ .art-direction b{gap:6px}
+ .art-direction b .icon{width:10px}
+ #occasions-film{margin-top:48px}
+ .banquet.film-still img{object-position:88% 50%}
+ .banquet.film-still{mask-image:linear-gradient(transparent,#000 12%,#000 77%,transparent)}
+ .banquet.film-still:after{display:none}
+ #event-film-go{margin:auto}
+}
+@media(max-width:365px){
+ .art-direction{gap:7px}
+ .art-direction>span{font-size:19px;gap:6px}
+ .art-direction i:after{margin-left:6px}
+ .art-direction a{font-size:13px;gap:4px}
+ .art-direction a .icon{width:16px}
+ .art-direction b{gap:0}
+ .art-direction b .icon{display:none}
+}

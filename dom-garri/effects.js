@@ -287,9 +287,121 @@
   }
  });
  hall.flash=0;
- all('[data-occasion]').forEach((btn,i)=>btn.addEventListener('click',()=>{
-  if(hall.id===i)return;
-  hall.id=i;hall.flash=silent()?-8:hall.t
+ // The photograph and all light sources share the same 1836 × 856 coordinate space.
+ const wicks=[[669,330,31],[784,196,40],[1011,324,44],[1066,318,47],
+              [1120,291,48],[1172,323,45],[1224,316,48]];
+ const farLights=[[1218,136],[1283,131],[1326,132],[1655,59],[1685,78],[1700,45],
+                  [1761,78],[1801,117],[1606,166],[1705,183],[1756,157],[1780,196],[1656,210],[1693,238]];
+ function taper(c,t,x,y,h,i){
+  const phase=2.7*i+t*3.1, draft=sin(phase)+sin(t*8.6+i)*.42+sin(t*13+i*5)*.24;
+  const power=.66+.16*sin(phase)+.12*sin(2.2*phase)+.045*cos(phase*4.3);
+  glow(c,x,y-h*.47,h*3.9,'#ff9945',.25*power);
+  glow(c,x,y-h*.49,h*.88,'#ffba61',.74*power);
+  c.save();c.translate(x,y);
+  const dy=-h*(1.015+.092*sin(t*8+i*7)+.043*cos(t*12.7+i)),tip=draft*h*.115;
+  c.beginPath();c.moveTo(0,-2);
+  c.bezierCurveTo(-h*.2,-h*.25,-h*.1+tip*.5,-h*.62,tip,dy);
+  c.bezierCurveTo(tip*.6+h*.08,dy*.63,h*.18,dy*.26,0,-2);
+  c.fillStyle='#ffae49';c.globalAlpha=.48*power;c.fill();
+  c.restore()
+ }
+ // Two feathered lids meet along a curve. The eye and head stay anchored.
+ function eyelid(c,x,y,angle,u){
+  if(u<=0)return;
+  c.save();c.translate(x,y);c.rotate(angle);c.scale(.79,.70);
+  c.globalCompositeOperation='source-over';
+  c.beginPath();c.ellipse(0,0,15.9,14.4,0,0,turn);c.clip();
+  const stop=-17+20*u;
+  c.beginPath();c.moveTo(-17,-18);c.lineTo(17,-18);
+  c.lineTo(17,stop-5);c.quadraticCurveTo(0,stop+6,-17,stop-5);c.closePath();
+  c.moveTo(-17,18);c.lineTo(17,18);c.lineTo(17,17-19*u);
+  c.quadraticCurveTo(0,17-10*u,-17,17-19*u);c.closePath();
+  const sheen=c.createLinearGradient(-14,-7,11,9);
+  sheen.addColorStop(0,'#9b795a');sheen.addColorStop(.52,'#e1c8b3');sheen.addColorStop(1,'#a29185');
+  c.fillStyle=sheen;c.fill();c.clip();
+  c.lineWidth=.85;
+  for(let n=-16;n<=16;n+=1.3){
+   c.beginPath();c.moveTo(n,-16);c.quadraticCurveTo(n*.73,-1,n+1,14);
+   c.strokeStyle=n%3<1.6?'#fff5dc5a':'#5b413036';c.stroke()
+  }
+  c.beginPath();c.moveTo(-17,stop-5);c.quadraticCurveTo(0,stop+6,17,stop-5);
+  c.lineWidth=1.8;c.strokeStyle='#1f130f';c.stroke();c.restore()
+ }
+ // A single ribbon travels from the wand past the cake, then catches each wick.
+ function wishPoint(u){
+  if(u<.5){
+   const k=u*2,inv=1-k;
+   return [1002*inv**3+3*606*inv*inv*k+3*749*inv*k*k+1010*k**3,
+           799*inv**3+3*631*inv*inv*k+3*264*inv*k*k+296*k**3]
+  }
+  const v=(u-.5)*8,j=min(3,Math.floor(v)),f=v-j;
+  const a=wicks[2+j],b=wicks[3+j];
+  return [a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f-27-39*sin(PI*f)]
+ }
+ function wish(c,u,tint){
+  if(u<0||u>3.9)return;
+  const head=u/2.63;
+  c.save();
+  for(let j=0;j<68;j++){
+   const k=j/68,v=head-k*.178;
+   if(v<0)break;if(v>1)continue;
+   const [x,y]=wishPoint(v),life=(1-k)**1.6*clip(v*22)*clip((1.09-head)*10);
+   glow(c,x,y,9-k*5,tint,life*.57);
+   if(j===0)glint(c,x,y,16,tint,life);
+   const [a,b,z]=motes[j];
+   glow(c,x+(a-.5)*k*65,y+(b-.5)*k*90+39*k*k,1.8+z*4,tint,life*.87)
+  }
+  for(let i=0;i<5;i++){
+   const [x,y]=wicks[i+2],dt=u-(.5+i*.125)*2.63;
+   if(dt<0||dt>1.17)continue;
+   glow(c,x,y-25,126,tint,.50*exp(-dt*5));
+   for(let j=0;j<13;j++){
+    const [a,b,z]=motes[i*13+j],dx=(a-.5)*128*dt,dy=-dt*(32+b*119)+dt*dt*71;
+    glow(c,x+dx,y-28+dy,1.8+z*4,tint,.88*clip(1-dt/1.1))
+   }
+  }
+  c.restore()
+ }
+ const dinner=scene(q('.film-still'),(c,t,w,h,s)=>{
+  const img=s.el.querySelector('img');
+  if(!img.naturalWidth||silent())return;
+  cover(c,w,h,1836,856,s.pos[0],s.pos[1]);
+  c.globalCompositeOperation='lighter';
+  wicks.forEach(([x,y,d],i)=>taper(c,t,x,y,d,i));
+  farLights.forEach(([x,y],j)=>glow(c,x,y,38,'#ffb460',.21+.12*sin(3*t+j*7)+.07*sin(8*t-j)));
+  const fire=.55+.19*cos(2*t)+.07*sin(8.7*t);
+  glow(c,1108,417,301,'#ec7926',.085*fire);
+  glow(c,1350,209,185,'#ffb55e',.12*fire);
+  // Flecks of dust lit only where they pass through the window light.
+  for(const [a,b,z,f] of motes.slice(0,50)){
+   const k=frac(b+t*(.016+z*.017)),x=766+a*869+41*sin(t*.4+6*f),y=528-k*526;
+   const light=exp(-(((x+(.41*y)-1224)/302)**2))*sin(PI*k)**2;
+   glow(c,x,y,1.1+z*3.3,z>.34?gold:icy,light*(.34+.23*sin(t*1.6+f*19)))
+  }
+  // Silver plate, goblet rim, wax, and one pinpoint reflected in each eye.
+  for(const [x,y,delay] of [[884,601,.7],[742,489,3],[1605,620,6.6],[1247,616,8]]){
+   const u=frac((t-delay)/10.7);
+   if(u<.145)glint(c,x+8*u,y,10,gold,.78*sin(PI*u/.145)**3)
+  }
+  for(const [x,y] of [[1421,171],[1479,144]])glow(c,x,y,2.4,gold,.48*fire);
+  const phase=t%13.6;
+  for(const start of [3.15,8.52,9.03]){
+   const p=(phase-start)/.28;
+   if(p<0||p>1)continue;
+   const close=ease(p/.35)*ease((1-p)/.54);
+   eyelid(c,1416.7,175,-.18,close);eyelid(c,1476.7,148,-.58,close)
+  }
+  const elapsed=t-s.flash;
+  wish(c,elapsed%11.8-.22,[gold,'#ffb98a',icy,'#95ffd4'][s.id])
+ });
+ dinner.flash=0;
+ q('#occasions .art-direction a').addEventListener('click',()=>{dinner.flash=dinner.t+.32});
+ all('[data-occasion]').forEach(btn=>btn.addEventListener('click',()=>{
+  const id=Number(btn.dataset.occasion);
+  for(const current of [hall,dinner]){
+   if(current.id===id)continue;
+   current.id=id;current.flash=current.t
+  }
  }));
  const lamp=q('.town-light');
  const atlas=scene(q('.town'),(c,t,w,h,s)=>{
