@@ -43,6 +43,476 @@
   });
   (function (document) {
     // house.js
+/* house.js */
+(()=>{
+'use strict';
+const q=s=>document.querySelector(s), modal=q('#dialog'), content=q('#body'), close=q('.close');
+const arrow='<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>';
+const mark='<img class="sheet-mark" src="https://andrrreyiv.github.io/portfolio-andrey/dom-garri-live/tower.svg" alt="">';
+const home='https://xn--80afcsrlra.xn--p1ai/', booking=home+'#bron', tour='https://qtickets.ru/event/215202?base_color=1481a8';
+const programs=[
+ ['Экскурсия по дому','1 час · от 1 390 ₽ за гостя','Первые полчаса гид проведёт вас по залам четырёх факультетов. Следующие полчаса оставьте на фотографии в мантии и чай с печеньем.','По будням 1 390 ₽, по выходным 1 490 ₽. Дети от 4 до 14 лет приходят со взрослым.','Выбрать сеанс',tour,'Продажа билетов на Qtickets'],
+ ['Квесты','от 5 900 ₽ за команду','Соберите команду и ищите подсказки среди волшебных вещей. В одном из квестов юным волшебникам предстоит разгадать тайну четырёх факультетов.','У каждого сюжета свои площадка, возраст и размер команды. Сравните их перед записью.','Выбрать квест',home+'kvest'],
+ ['Мастер-классы','45 минут · от 1 890 ₽ за гостя','Что вам ближе? Создать свою первую волшебную палочку, сварить зелье или разобраться в древних рунах?','По будням 1 890 ₽, по выходным 2 090 ₽. Можно объединить занятие с экскурсией.','Записаться',booking,'Предварительная запись на сайте Дома Гарри'],
+ ['Праздники','от 19 900 ₽ за праздник','Соберите друзей за праздничным столом. Выберите площадку, добавьте волшебный урок или квест для всей компании.','Стоимость зависит от площадки, программы и числа гостей. На сайте можно сравнить варианты и согласовать дату.','Подобрать праздник',home+'event']
+];
+const option=(text,note,to)=>'<a target="_blank" rel="noopener noreferrer" href="'+to+'"><span>'+text+'<small>'+note+'</small></span>'+arrow+'</a>';
+const page=(title,body,cta='',url='',sub='')=>{
+ let link=url.startsWith('#')?'<a class="cardlink" href="'+url+'">'+cta+arrow+'</a>':url?'<a class="cardlink" target="_blank" rel="noopener noreferrer" href="'+url+'">'+cta+arrow+'</a>':'';
+ return '<h2 id="dialog-name">'+title+'</h2>'+body+link+(sub?'<small class="out">'+sub+'</small>':'')
+};
+function view(kind){
+if(kind==='letter')return mark+page('Вам письмо!','<p>Дорогой гость,</p><p>За красной дверью на Верхней Масловке вас ждут четыре гостиные. Мы уже приготовили для вас мантию. С чего начнём?</p><div class="options wishes"><button data-open="1">Найти тайник'+arrow+'</button><button data-open="2">Сварить зелье'+arrow+'</button><button data-open="3">Собрать друзей'+arrow+'</button></div><p class="signed">Ваш Дом Гарри</p>');
+ if(kind==='menu')return page('Дом Гарри','<div class="options"><a href="#programs">Программы'+arrow+'</a><a href="#halls">Залы факультетов'+arrow+'</a><a href="#visit">Билеты и цены'+arrow+'</a><a href="#occasions">Праздники и свидания'+arrow+'</a><a href="#places">Все площадки'+arrow+'</a><a href="#answers">Вопросы и ответы'+arrow+'</a><a href="#guests">Отзывы и фото'+arrow+'</a><a href="#where">Как добраться'+arrow+'</a><button data-open="tickets">Запись онлайн'+arrow+'</button></div>');
+ if(kind==='about')return mark+page('Дом Гарри','<p>Недалеко от метро «Динамо» спрятался дом с четырьмя залами по мотивам факультетов Хогвартса.</p><p>Примерьте мантию, выберите волшебную палочку и отправляйтесь на экскурсию. А если хотите исследовать комнаты в своём темпе, запишитесь на самостоятельное посещение.</p>','Посмотреть программы','#programs');
+ if(kind==='where')return mark+page('Как добраться','<p>Москва, ул. Верхняя Масловка, 21</p><p>От метро «Петровский парк» около 5 минут пешком, выход № 4. От «Динамо» около 8 минут, выход № 1.</p><p>Войдите во двор и найдите красную дверь с метлой между вторым и третьим подъездами.</p>','Открыть на карте','https://yandex.ru/maps/org/dom_garri/217734579381/');
+ if(kind==='tickets')return mark+page('Билеты и запись','<div class="options">'+option('Экскурсия с гидом','Купить на Qtickets · от 1 390 ₽',tour)+option('Самостоятельный визит','Заявка на сайте · от 890 ₽',booking)+option('Мастер-класс','Заявка на сайте · от 1 890 ₽',booking)+'<a href="#visit">Рассчитать стоимость'+arrow+'</a><a href="#occasions">Праздники и группы'+arrow+'</a></div>','','','Предварительную запись подтверждает администратор.');
+ const [name,price,first,last,label,link,sub]=programs[Number(kind)];
+ return '<div class="art door-'+kind+'" aria-hidden="true"><div class="picture"><img src="'+['https://andrrreyiv.github.io/portfolio-andrey/dom-garri-live/assets/redroom.webp','https://andrrreyiv.github.io/portfolio-andrey/dom-garri-live/assets/game.webp','https://andrrreyiv.github.io/portfolio-andrey/dom-garri-live/assets/por.webp','https://andrrreyiv.github.io/portfolio-andrey/dom-garri-live/assets/cake.webp'][Number(kind)]+'" alt=""></div></div>'+page(name,'<strong>'+price+'</strong><p>'+first+'</p><p>'+last+'</p>',label,link,sub||'На официальном сайте Дома Гарри');
+}
+function motion(){return !document.documentElement.classList.contains('still')}
+function show(kind){
+ const before=q('#letter').getBoundingClientRect();
+ const wasOpen=modal.open;modal.dataset.page=kind;content.innerHTML=view(kind);
+ if(!wasOpen)modal.showModal();close.focus({preventScroll:true});q('.sheet').scrollTop=0;
+ modal.getAnimations({subtree:true}).forEach(a=>a.cancel());
+ if(!motion()||kind==='souvenir')return;
+ const sheet=q('.sheet'),ease='cubic-bezier(.18,.8,.25,1)';
+ if(kind==='letter'){
+  const dest=sheet.getBoundingClientRect(),dx=before.x+before.width/2-dest.x-dest.width/2,dy=before.y+before.height/2-dest.y-dest.height/2;
+  sheet.animate([{transform:'perspective(1200px) translate('+dx+'px,'+dy+'px) rotateZ(-11deg) rotateX(47deg) scale(.27)',clipPath:'inset(34% 0)',opacity:.3},{transform:'perspective(1200px) translate(0,0) rotateZ(2deg) rotateX(9deg) scale(.94)',clipPath:'inset(24% 0)',opacity:1,offset:.46},{transform:'perspective(1200px) rotateX(0deg)',clipPath:'inset(0% 0)',opacity:1}],{duration:860,easing:'cubic-bezier(.3,.02,.1,1)'});
+  [...content.children].forEach((el,i)=>el.animate([{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:400,delay:345+i*70,easing:ease,fill:'backwards'}));
+  bells([554.37,830.61,1108.73]);
+ }else{sheet.animate([{opacity:.18,transform:'translateY(30px)'},{opacity:1,transform:'none'}],{duration:400,easing:ease});bells([554.37,830.61])}
+}
+function hide(){modal.close()}
+close.addEventListener('click',hide);
+modal.addEventListener('click',ev=>{if(ev.target===modal)hide()});
+document.addEventListener('click',ev=>{
+ const trigger=ev.target.closest('[data-open]');
+ if(trigger){show(trigger.dataset.open);return}
+ const link=ev.target.closest('a[href^="#"]');
+ if(!link)return;
+ const target=q(link.hash);if(!target)return;
+ if(ev.ctrlKey||ev.metaKey||ev.shiftKey||ev.altKey)return;
+ if(modal.open)hide();
+ ev.preventDefault();
+ if(location.hash!==link.hash){try{history.pushState(history.state,'',link.hash)}catch{}}
+ target.focus({preventScroll:true});target.scrollIntoView({behavior:motion()?'smooth':'instant'});
+ if(target.id==='programs')bells([440,659.26,880])
+});
+const sound=q('#sound'), track=q('#score'), word=q('.word'),status=q('#status');
+let on=false,ac,fadeId,seq=0;
+function bells(notes){
+ if(!ac||!on||ac.state!=='running')return;
+ notes.forEach((f,i)=>{
+  const osc=ac.createOscillator(),gain=ac.createGain(),now=ac.currentTime+i*.12;
+  osc.frequency.value=f;gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(.011/(1+i*.35),now+.023);gain.gain.exponentialRampToValueAtTime(.0001,now+1.6);
+  osc.connect(gain);gain.connect(ac.destination);osc.start(now);osc.stop(now+1.65)
+ })
+}
+function state(v){
+ on=v;sound.setAttribute('aria-pressed',String(v));sound.setAttribute('aria-label',v?'Выключить музыку':'Включить музыку');word.textContent=v?'Выключить музыку':'Включить музыку'
+}
+sound.addEventListener('click',async()=>{
+ const id=++seq;cancelAnimationFrame(fadeId);
+ if(on){state(false);track.pause();return}
+ state(true);track.volume=.01;
+ try{
+  if(window.AudioContext){ac=ac||new AudioContext();ac.resume().catch(()=>{})}
+  await track.play();if(seq!==id)return;
+  const now=performance.now();
+  function fade(stamp){if(id!==seq)return;const u=Math.max(0,Math.min(1,(stamp-now)/50));track.volume=.01+u*.61;if(u<1)fadeId=requestAnimationFrame(fade)}
+  fadeId=requestAnimationFrame(fade)
+ }catch(e){if(id===seq){state(false);status.textContent='Не удалось загрузить музыку. Попробуйте ещё раз.';setTimeout(()=>status.textContent='',4000)}}
+});
+document.querySelectorAll('[data-call]').forEach(b=>b.onclick=()=>show(b.dataset.call));
+document.addEventListener('magic-chime',()=>bells([440,659.26,880]));
+document.addEventListener('visibilitychange',()=>{
+ if(document.hidden&&on)track.pause();
+ else if(on)track.play().catch(()=>state(false))
+});
+})();
+
+
+/* album.js */
+(() => {
+ 'use strict';
+ const book=document.querySelector('#dg-viewer'),photos=Array.from(document.querySelectorAll('.dg-print'));
+ if(!book||!photos.length)return;
+ let index=0,from=0;
+ const stage=book.querySelector('.dg-focus'), caption=book.querySelector('#dg-caption');
+ function flip(n) {
+  index=(n+photos.length)%photos.length;
+  const src=photos[index], image=src.querySelector('img').cloneNode();
+  image.loading='eager';
+  stage.replaceChildren(image);
+  caption.textContent=src.querySelector('span').textContent+' · '+(index+1)+' / '+photos.length
+ }
+ photos.forEach((p,i)=>p.addEventListener('click',()=>{flip(i);book.showModal()}));
+ book.querySelector('.dg-close').onclick=()=>book.close();
+ book.querySelector('.dg-ribbon button').onclick=()=>flip(index-1);
+ book.querySelector('.dg-ribbon button:last-child').onclick=()=>flip(index+1);
+ book.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();flip(index+(e.key==='ArrowRight'?1:-1))}
+ });
+ book.addEventListener('click',e=>{if(e.target===book)book.close()});
+ stage.addEventListener('touchstart',e=>{from=e.touches[0].clientX},{passive:true});
+ stage.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-from;if(Math.abs(dx)>50)flip(index+(dx<0?1:-1))},{passive:true});
+})();
+
+
+/* chapters.js */
+(() => {
+'use strict';
+const q=s=>document.querySelector(s), all=s=>Array.from(document.querySelectorAll(s));
+const moving=()=>!document.documentElement.classList.contains('still') && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+const chime=()=>document.dispatchEvent(new Event('magic-chime'));
+const animations=new Set();
+function play(element,frames,duration=700,delay=0){
+ if(!moving()||!element.animate)return;
+ const a=element.animate(frames,{duration,delay,fill:'backwards',easing:'cubic-bezier(.18,.7,.21,1)'});
+ animations.add(a);a.onfinish=a.oncancel=()=>animations.delete(a);
+ return a
+}
+new MutationObserver(()=>{if(!moving())animations.forEach(a=>a.cancel())}).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
+const tabs=all('[data-hall]'),stage=q('.theatre'),rooms=all('.room'),copy=q('.scene-text');
+const descriptions=[copy.querySelector('p').textContent,
+ 'Зелёные стены, старинные портреты и серебряная змея. Найдите её на гербе факультета.',
+ 'На синем диване вас ждут подушки с письмами. А на столике у кресла притаился глобус.',
+ 'За длинным столом при свечах хватит места для друзей. Здесь особенно уютно отмечать день рождения.'
+];
+let current=0,swipe=null,changes=[];
+function openHall(index){
+ const next=(index+rooms.length)%rooms.length;
+ if(next===current)return;
+ changes.forEach(a=>a?.cancel());
+ const before=rooms[current],after=rooms[next];
+ stage.dataset.room=String(next);
+ tabs.forEach((tab,i)=>{tab.setAttribute('aria-pressed',String(i===next));rooms[i].classList.toggle('active',i===next)});
+ copy.querySelector('h3').textContent=tabs[next].textContent;
+ copy.querySelector('p').textContent=descriptions[next];
+ q('#counter').textContent='0'+(next+1)+' / 04';
+ changes=[
+  play(before,[{opacity:1},{opacity:1,offset:.46},{opacity:0}],1040),
+  play(after,[{clipPath:'circle(0% at 50% 46%)',zIndex:2},{clipPath:'circle(88% at 50% 46%)',zIndex:2}],1050),
+  play(q('.lit'),[{opacity:0},{opacity:1,offset:.34},{opacity:.4}],1060),
+  play(copy,[{opacity:0,transform:'translateY(17px)'},{opacity:1,transform:'none'}],620,105)
+ ];
+ current=next;chime()
+}
+tabs.forEach((tab,i)=>{
+ tab.addEventListener('click',()=>openHall(i));
+ tab.addEventListener('keydown',e=>{
+  if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;
+  e.preventDefault();openHall(e.key==='Home'?0:e.key==='End'?3:i+(e.key==='ArrowRight'?1:-1));tabs[current].focus({preventScroll:true})
+ })
+});
+q('#next').onclick=()=>openHall(current+1);
+q('#prev').onclick=()=>openHall(current-1);
+stage.addEventListener('pointerdown',e=>{if(e.isPrimary&&!e.target.closest('button'))swipe=[e.clientX,e.clientY]});
+stage.addEventListener('pointercancel',()=>swipe=null);
+stage.addEventListener('pointerup',e=>{
+ if(!swipe||!e.isPrimary)return;
+ const dx=e.clientX-swipe[0],dy=e.clientY-swipe[1];swipe=null;
+ if(Math.abs(dx)>Math.max(46,Math.abs(dy)*1.5))openHall(current+(dx<0?1:-1))
+});
+const rates=[['Экскурсия','1 час',1390,1490],['Без гида','30 минут',890,990],['Мастер-класс','45 минут',1890,2090]];
+const minus=q('#minus'),plus=q('#plus'),less=q('#less'),more=q('#more'),cta=q('#visit-cta'),tickets=cta.href,quick=q('#quick-order');
+const money=n=>new Intl.NumberFormat('ru-RU').format(n)+' ₽';
+let count=1,adults=0,flip;
+function calc(){
+ const type=Number(q('[name="format"]:checked').value),day=Number(q('[name="day"]:checked').value),rate=rates[type];
+ const hadFocus=document.activeElement,unit=rate[2+day];
+ if(type===1)adults=0;
+ const total=count*unit+adults*500,group=type===0&&count>=10;
+ q('#count').value=count;
+ q('#adults').hidden=type===1;q('#chaperones').value=adults;
+ minus.disabled=count<=1;less.disabled=adults===0;plus.disabled=more.disabled=count+adults>=15;
+ if(hadFocus?.disabled){
+  const next=hadFocus===minus?plus:hadFocus===plus?minus:hadFocus===more?less:more;
+  if(!next.disabled)next.focus({preventScroll:true});else (minus.disabled?less:minus).focus({preventScroll:true})
+ }
+ q('#visit-name').textContent=rate[0];
+ q('#duration').textContent=rate[1]+' · '+(day?'Выходные':'Будни');
+ q('#sum').textContent=money(total);
+ q('#math').textContent=count+' × '+money(unit)+(adults?' + '+adults+' × 500 ₽':'');
+ q('#rules').textContent=type===1?'Цена за 30 минут. До 3 лет со взрослым бесплатно. С 4 до 14 лет нужен взрослый.':type===2?'Взрослому участнику нужен полный билет. До 3 лет со взрослым бесплатно.':group?'Здесь показана цена без скидки. От 10 участников есть групповой тариф от 1 190 ₽ на человека.':'До 3 лет со взрослым бесплатно. До 15 мест, от 10 человек есть групповой тариф.';
+ const book=type!==0||group;
+ cta.href=book?'https://xn--80afcsrlra.xn--p1ai/#bron':tickets;
+ cta.firstChild.nodeValue=group?'Уточнить тариф ':book?'Перейти к записи ':'Купить на Qtickets ';
+ q('#visit-info').textContent=book?'Укажите формат и дату на сайте Дома Гарри. Дождитесь подтверждения администратора.':'Расчёт предварительный. Дату и билеты выберите на Qtickets.';
+ quick.href=cta.href;
+ quick.textContent=(group?'Запросить тариф':(book?'Запись':'Билеты')+' · '+money(total));
+ quick.setAttribute('aria-label',quick.textContent+'. '+rate[0]+'. '+cta.textContent.trim()+'. Откроется в новой вкладке');
+ flip?.cancel();flip=play(q('#sum'),[{transform:'translateY(3px)',opacity:.8},{transform:'none',opacity:1}],190)
+}
+minus.onclick=()=>{count=Math.max(1,count-1);calc()};
+plus.onclick=()=>{count=Math.min(15-adults,count+1);calc()};
+less.onclick=()=>{adults=Math.max(0,adults-1);calc()};
+more.onclick=()=>{adults=Math.min(15-count,adults+1);calc()};
+q('.preferences').addEventListener('change',()=>{calc();chime()});calc();
+addEventListener('pageshow',calc);
+// The three pocket watches reuse the real fare table and preserve the chosen day.
+all('.time-route a[data-minutes]').forEach(link=>link.addEventListener('click',ev=>{
+ if(ev.button||ev.altKey||ev.metaKey||ev.ctrlKey||ev.shiftKey)return;
+ const option=q('input[name="format"][value="'+link.dataset.minutes+'"]');
+ if(!option)return;
+ option.checked=true;
+ option.dispatchEvent(new Event('change',{bubbles:true}))
+}));
+const regular=q('[data-call="tickets"]');
+function showTotal(){
+ const bounds=q('.ticket-sheet').getBoundingClientRect();
+ const inView=bounds.top<=innerHeight*.63&&bounds.bottom>104;
+ if(quick.hidden===!inView)return;
+ quick.hidden=!inView;regular.hidden=inView
+}
+addEventListener('scroll',showTotal,{passive:true});
+addEventListener('resize',showTotal);showTotal();
+all('details').forEach(el=>el.addEventListener('toggle',()=>{if(el.open)play(el.querySelector('p'),[{opacity:0,transform:'translateY(-8px)'},{opacity:1,transform:'none'}],450)}));
+for(const area of all('.embers')){
+ const n=area.closest('.theatre')?45:24;
+ for(let j=0;j<n;j++){
+  const light=document.createElement('i');
+  light.style.cssText='--x:'+Math.random()*100+'%;--size:'+(1+Math.random()*2.2)+'px;--time:'+(4+Math.random()*8)+'s;--delay:-'+Math.random()*12+'s;--drift:'+(Math.random()-.5)*140+'px';
+  area.appendChild(light)
+ }
+}
+if('IntersectionObserver' in window){
+ const once=new IntersectionObserver(entries=>{
+  for(const entry of entries){
+   if(!entry.isIntersecting)continue;
+   const node=entry.target;
+   once.unobserve(node);
+   if(node.matches('.theatre,.door-scene')){
+    play(node,[{opacity:.24,clipPath:'inset(5% 13% round 28%)'},{opacity:1,clipPath:'inset(0 0 round 0%)'}],1450)
+   }else if(node.matches('.stub')){
+    play(node,[{transform:'perspective(850px) rotateY(-70deg)',transformOrigin:'left center',opacity:.1},{transform:'none',transformOrigin:'left center',opacity:1}],1040,80)
+   }else{
+    play(node,[{opacity:0,transform:'translateY(34px)'},{opacity:1,transform:'none'}],850)
+   }
+  }
+ },{threshold:.12});
+ all('.chapter h2,.theatre,.preferences,.stub,.volume,.questions details,.door-scene,.directions p').forEach(node=>once.observe(node));
+ const nearby=new IntersectionObserver(entries=>entries.forEach(e=>{e.target.querySelectorAll('.embers i').forEach(i=>i.style.animationPlayState=e.isIntersecting?'':'paused')}),{rootMargin:'140px'});
+ all('.theatre,.door-scene,.volume').forEach(node=>nearby.observe(node))
+}
+})();
+
+
+/* wonder.js */
+(() => {
+ 'use strict';
+ const q=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
+ const root=document.documentElement;
+ const reduced=()=>root.classList.contains('still')||matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const home='https://xn--80afcsrlra.xn--p1ai/';
+ const occasions=[
+  [q('.event-copy p').textContent,'от 19 900 ₽ за праздник','Подобрать праздник','event'],
+  ['Квест для двоих, полчаса с фотографом и подарок для пары. Вся встреча занимает один час.','14 900 ₽ за двоих','Записаться вдвоём','#bron'],
+  ['Соберите друзей в отдельной гостиной или устройте фотосессию. Зал для торжества лучше выбрать за три или четыре недели.','Стоимость зависит от зала','Посмотреть залы','halls'],
+  ['Соберите от 10 участников на групповую экскурсию. На одном сеансе до 15 мест. Время и состав группы согласуйте с администратором.','от 1 190 ₽ с участника','Оставить заявку','#bron']
+ ];
+ const places=[
+  ['ул. Верхняя Масловка, 21',q('.place-info p').textContent,'Найти вход','#where','49%','40%'],
+  ['проспект Мира, 119, стр. 519','Загляните в кабинеты профессоров и большой зал. После прогулки можно попробовать сливочное пиво.','Зайти в музей',home+'museum','31%','28%'],
+  ['ул. Каланчёвская, 32','Спуститесь в подземелье и разыщите кабинет зельеварения.','Исследовать подземелье',home+'slytherin','22%','55%'],
+  ['ул. Автозаводская, 23Б, корпус 2','Попробуйте волшебные десерты и сливочное пиво. Для фотографий в кофейне есть реквизит.','Заглянуть в кофейню',home+'cafe','79%','48%']
+ ];
+ const running=new Map();
+ function reveal(el){
+  running.get(el)?.cancel();
+  if(reduced()||!el.animate)return;
+  running.set(el,el.animate([{opacity:.34,transform:'translateY(9px)'},{opacity:1,transform:'translateY(0)'}],{duration:380,easing:'ease-out'}))
+ }
+ new MutationObserver(()=>{if(reduced())running.forEach(a=>a.cancel())}).observe(root,{attributes:true,attributeFilter:['class']});
+ function switcher(selector,arr,update){
+  const buttons=all(selector);
+  buttons.forEach((b,i)=>{
+   b.onclick=()=>{
+    if(b.getAttribute('aria-pressed')==='true')return;
+    buttons.forEach((btn,j)=>btn.setAttribute('aria-pressed',String(i===j)));
+    update(arr[i],i);document.dispatchEvent(new Event('magic-chime'))
+   };
+   b.onkeydown=e=>{
+    const d={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];
+    if(!d)return;e.preventDefault();
+    const next=buttons[(i+d+buttons.length)%buttons.length];next.focus({preventScroll:true});next.click()
+   }
+  })
+ }
+ // The two versions always compare the same occasion. Only the active one announces it.
+ const feasts=all('.feast');
+ feasts.forEach(panel=>{
+  switcher('#'+panel.id+' [data-occasion]',occasions,([desc,cost,label,slug],index)=>{
+   feasts.forEach(section=>{
+    const copy=section.querySelector('.event-copy'),link=section.querySelector('a.gold');
+    copy.setAttribute('aria-live',section===panel?'polite':'off');
+    section.querySelectorAll('[data-occasion]').forEach((button,j)=>{
+     button.setAttribute('aria-pressed',String(j===index))
+    });
+    copy.querySelector('p').textContent=desc;copy.querySelector('strong').textContent=cost;
+    link.querySelector('span').textContent=label;link.href=home+slug;
+    if(section===panel)reveal(copy)
+   })
+  })
+ });
+ switcher('[data-place]',places,([addr,desc,label,href,x,y])=>{
+  q('.place-info strong').textContent=addr;q('.place-info p').textContent=desc;
+  const link=q('#place-go');link.querySelector('span').textContent=label;
+  link.setAttribute('href',href);
+  if(href.startsWith('#')){link.removeAttribute('target');link.removeAttribute('rel')}
+  else{link.target='_blank';link.rel='noopener noreferrer'}
+  const lantern=q('.town-light');lantern.style.left=x;lantern.style.top=y;
+  reveal(q('.place-info'))
+ });
+ /* Small alternating footprints follow the curved DomGarriLiveInk line on the miniature. */
+ const line=q('.magic-ink path'),total=line.getTotalLength(),track=q('.track');
+ for(let i=0;i<34;i++){
+  const t=(i+1)*total/35,pt=line.getPointAtLength(t),next=line.getPointAtLength(t+3);
+  const a=Math.atan2(next.y-pt.y,next.x-pt.x)*180/Math.PI;
+  const foot=document.createElementNS('http://www.w3.org/2000/svg','path');
+  foot.setAttribute('d','M-5-3Q-7 0-5 3L-9 3Q-11 0-9-3ZM-3-3C2-3 3-6 8-4Q13 1 8 4Q4 6-3 3Z');
+  foot.setAttribute('transform','translate('+pt.x+' '+pt.y+') rotate('+a+') translate(0 '+(i%2?7:-7)+')');
+  foot.style.animationDelay=(i*.185)+'s';track.appendChild(foot)
+ }
+ if('IntersectionObserver' in window){
+  const io=new IntersectionObserver(entries=>{
+   for(const e of entries)e.target.classList.toggle('dormant',!e.isIntersecting)
+  },{rootMargin:'60px'});
+  all('.banquet,.town').forEach(el=>io.observe(el))
+ }
+})();
+
+
+(()=>{const q=s=>document.querySelector(s);
+// Follow the price link to the exact weekday offer. Ordinary navigation preserves choices.
+ q('a.from').addEventListener('click',e=>{
+  if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button)return;
+  q('[name="day"][value="0"]').checked=true;
+  const unguided=q('[name="format"][value="1"]');unguided.checked=true;
+  unguided.dispatchEvent(new Event('change',{bubbles:true}))
+ });
+ 
+})();
+/* live.js */
+/* Real photographs stay legible without motion. Never gate ticket links behind effects. */
+(() => {
+ 'use strict';
+ const q=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
+ const root=document.documentElement;
+ // Keep the first view independent of the album and the four halls.
+ function paint(img){
+   if(!img?.dataset.src)return;
+   img.loading='eager';
+   img.src=img.dataset.src;
+   img.removeAttribute('data-src');
+ }
+ const lazy=new IntersectionObserver(entries=>{
+   for(const e of entries)if(e.isIntersecting){
+     paint(e.target);lazy.unobserve(e.target);
+   }
+ },{rootMargin:'0px 0px 96px 0px'});
+ all('img[data-src]').forEach(img=>lazy.observe(img));
+ // Start the destination's photos on the same input frame as an anchor jump.
+ document.addEventListener('click',e=>{
+   const a=e.target.closest('a[href^="#"]');
+   if(a && a.hash && /^#[a-z-]+$/.test(a.hash)){
+     const section=q(a.hash);
+     section?.querySelectorAll('img[data-src]').forEach(paint);
+   }
+   const photo=e.target.closest('.dg-print,.program')?.querySelector('img');
+   if(photo)paint(photo);
+ },true);
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ const quiet=()=>reduced.matches || root.classList.contains('still');
+ const running=new Set();
+ const shine=(el,frames,ms,delay=0)=>{
+   if(quiet()||!el.animate)return;
+   const anim=el.animate(frames,{duration:ms,delay,easing:'cubic-bezier(.16,.76,.24,1)',fill:'backwards'});
+   running.add(anim);
+   anim.onfinish=anim.oncancel=()=>running.delete(anim);
+ };
+ const stop=()=>{if(quiet())running.forEach(a=>a.cancel())};
+ new MutationObserver(stop).observe(root,{attributes:true,attributeFilter:['class']});
+ reduced.addEventListener('change',stop);
+ const hall=q('.theatre'), company=q('#company');
+ function occupancy(yes){
+   hall.classList.toggle('populated',yes);
+   company.setAttribute('aria-pressed',String(yes));
+   company.querySelector('span').textContent=yes?'Показать интерьер':'Показать с гостями';
+ }
+ new MutationObserver(()=>{
+   company.hidden=!['0','2'].includes(hall.dataset.room);
+   occupancy(false);
+ }).observe(hall,{attributes:true,attributeFilter:['data-room']});
+ company.addEventListener('click',()=>{
+   occupancy(!hall.classList.contains('populated'));
+   document.dispatchEvent(new Event('magic-chime'));
+ });
+ const occasion=q('#occasions'), wish=q('#wish'), photo=q('.banquet img');
+ const stills=['https://andrrreyiv.github.io/portfolio-andrey/dom-garri-live/assets/birthday.webp','https://andrrreyiv.github.io/portfolio-andrey/dom-garri-live/assets/red.webp','https://andrrreyiv.github.io/portfolio-andrey/dom-garri-live/assets/table.webp','https://andrrreyiv.github.io/portfolio-andrey/dom-garri-live/assets/blue.webp'];
+ const titles=['День рождения','Вечер вдвоём','Зал для друзей','Всем классом'];
+ let serial=0;
+ all('[data-occasion]').forEach((btn,i)=>btn.addEventListener('click',async ()=>{
+   let current=++serial;
+   wish.hidden=i!==0;
+   occasion.dataset.event=i;
+   q('#oc-title').textContent=titles[i];
+   photo.removeAttribute("data-src");photo.src=stills[i];
+   try{await photo.decode()}catch{}
+   if(current===serial)shine(photo,[{opacity:.42,transform:'scale(1.055)'},{opacity:1,transform:'scale(1)'}],790)
+ }));
+ let reset;
+ wish.addEventListener('click',()=>{
+   const words=wish.querySelector('span');
+   words.textContent='Пусть сбудется!';
+   clearTimeout(reset);reset=setTimeout(()=>words.textContent='Загадать желание',3400);
+   document.dispatchEvent(new Event('magic-chime'));
+   if(quiet())return;
+   const box=wish.getBoundingClientRect(), zone=occasion.getBoundingClientRect();
+   const ox=box.left+box.width/2-zone.left, oy=box.top+box.height/2-zone.top;
+   const radius=Math.min(zone.width*.5,zone.height*.63);
+   const count=zone.width<700?26:48;
+   for(let j=0;j<count;j++){
+     const spark=document.createElement('i');
+     spark.className='wish-star';
+     spark.setAttribute('aria-hidden','true');
+     const angle=(j+.21*Math.random())*Math.PI*2/count;
+     const r=radius*(.37+.63*Math.random());
+     const x=Math.cos(angle)*r,y=Math.sin(angle)*r;
+     spark.style.cssText='left:'+ox+'px;top:'+oy+'px;--z:'+(5+16*Math.random())+'px';
+     occasion.append(spark);
+     const anim=spark.animate([{transform:'scale(0)',opacity:0},{offset:.2,opacity:1},{offset:.7,transform:'translate('+x+'px,'+(y-80)+'px) rotate(155deg)',opacity:.94},{transform:'translate('+x*1.12+'px,'+(y+8)+'px) rotate(240deg) scale(.1)',opacity:0}],{duration:1250+Math.random()*800,easing:'cubic-bezier(.19,.62,.44,1)'});
+     running.add(anim);anim.oncancel=anim.onfinish=()=>{running.delete(anim);spark.remove()};
+   }
+ });
+ const entrance=new IntersectionObserver(events=>events.forEach(e=>{
+   if(!e.isIntersecting)return;
+   const el=e.target;
+   entrance.unobserve(el);
+   if(el.classList.contains('dg-album')){
+     all('.dg-print img').forEach((frame,i)=>shine(frame,[{opacity:.35,transform:'translateY(25px) rotate(-5deg)'},{opacity:1,transform:'none'}],730,i*74));
+   }else if(el.matches('.banquet,.theatre')){
+     shine(el,[{clipPath:'inset(5% 10% round 44% 44% 0 0)'},{clipPath:'inset(0 round 0 0 0 0)'}],1120)
+   }else shine(el,[{opacity:.42,transform:'translateY(18px)'},{opacity:1,transform:'none'}],740);
+ }),{threshold:.12});
+ all('.dg-album,.chapter h2,.banquet,.theatre,.ticket-sheet,.directions').forEach(el=>entrance.observe(el));
+ const lightbox=q('#dg-viewer');
+ new MutationObserver(()=>{
+   const image=lightbox.querySelector('.dg-focus img');
+   if(image)shine(image,[{opacity:.5,transform:'translateX(12px) scale(.985)'},{opacity:1,transform:'none'}],360)
+ }).observe(lightbox.querySelector('.dg-focus'),{childList:true});
+})();
+
+/* Leave the first paint to the photograph and controls. */
+(() => {
+ let started = false;
+ function lightTheScene(){
+   if(started)return;
+   started=true;
+   document.removeEventListener('click',onInput,true);
 /* mail.js */
 /* The wind carries sealed letters behind the courier. All motion uses scene time. */
 (()=>{
@@ -117,6 +587,7 @@ hero.mail=({ctx:g,t,w,h,small,pointer})=>{
  }
 };
 })();
+
 
 /* scene.js */
 /* One canvas for atmospheric light. All coordinates refer to the uncut landscape. */
@@ -257,96 +728,6 @@ const cards=new IntersectionObserver(entries=>{
 document.querySelectorAll('.program').forEach(el=>cards.observe(el));
 })();
 
-/* house.js */
-(()=>{
-'use strict';
-const q=s=>document.querySelector(s), modal=q('#dialog'), content=q('#body'), close=q('.close');
-const arrow='<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>';
-const mark='<img class="sheet-mark" src="https://andrrreyiv.github.io/portfolio-andrey/dom-garri-live/tower.svg" alt="">';
-const home='https://xn--80afcsrlra.xn--p1ai/', booking=home+'#bron', tour='https://qtickets.ru/event/215202?base_color=1481a8';
-const programs=[
- ['Экскурсия по дому','1 час · от 1 390 ₽ за гостя','Первые полчаса гид проведёт вас по залам четырёх факультетов. Следующие полчаса оставьте на фотографии в мантии и чай с печеньем.','По будням 1 390 ₽, по выходным 1 490 ₽. Дети от 4 до 14 лет приходят со взрослым.','Выбрать сеанс',tour,'Продажа билетов на Qtickets'],
- ['Квесты','от 5 900 ₽ за команду','Соберите команду и ищите подсказки среди волшебных вещей. В одном из квестов юным волшебникам предстоит разгадать тайну четырёх факультетов.','У каждого сюжета свои площадка, возраст и размер команды. Сравните их перед записью.','Выбрать квест',home+'kvest'],
- ['Мастер-классы','45 минут · от 1 890 ₽ за гостя','Что вам ближе? Создать свою первую волшебную палочку, сварить зелье или разобраться в древних рунах?','По будням 1 890 ₽, по выходным 2 090 ₽. Можно объединить занятие с экскурсией.','Записаться',booking,'Предварительная запись на сайте Дома Гарри'],
- ['Праздники','от 19 900 ₽ за праздник','Соберите друзей за праздничным столом. Выберите площадку, добавьте волшебный урок или квест для всей компании.','Стоимость зависит от площадки, программы и числа гостей. На сайте можно сравнить варианты и согласовать дату.','Подобрать праздник',home+'event']
-];
-const option=(text,note,to)=>'<a target="_blank" rel="noopener noreferrer" href="'+to+'"><span>'+text+'<small>'+note+'</small></span>'+arrow+'</a>';
-const page=(title,body,cta='',url='',sub='')=>{
- let link=url.startsWith('#')?'<a class="cardlink" href="'+url+'">'+cta+arrow+'</a>':url?'<a class="cardlink" target="_blank" rel="noopener noreferrer" href="'+url+'">'+cta+arrow+'</a>':'';
- return '<h2 id="dialog-name">'+title+'</h2>'+body+link+(sub?'<small class="out">'+sub+'</small>':'')
-};
-function view(kind){
-if(kind==='letter')return mark+page('Вам письмо!','<p>Дорогой гость,</p><p>За красной дверью на Верхней Масловке вас ждут четыре гостиные. Мы уже приготовили для вас мантию. С чего начнём?</p><div class="options wishes"><button data-open="1">Найти тайник'+arrow+'</button><button data-open="2">Сварить зелье'+arrow+'</button><button data-open="3">Собрать друзей'+arrow+'</button></div><p class="signed">Ваш Дом Гарри</p>');
- if(kind==='menu')return page('Дом Гарри','<div class="options"><a href="#programs">Программы'+arrow+'</a><a href="#halls">Залы факультетов'+arrow+'</a><a href="#visit">Билеты и цены'+arrow+'</a><a href="#occasions">Праздники и свидания'+arrow+'</a><a href="#places">Все площадки'+arrow+'</a><a href="#answers">Вопросы и ответы'+arrow+'</a><a href="#guests">Отзывы и фото'+arrow+'</a><a href="#where">Как добраться'+arrow+'</a><button data-open="tickets">Запись онлайн'+arrow+'</button></div>');
- if(kind==='about')return mark+page('Дом Гарри','<p>Недалеко от метро «Динамо» спрятался дом с четырьмя залами по мотивам факультетов Хогвартса.</p><p>Примерьте мантию, выберите волшебную палочку и отправляйтесь на экскурсию. А если хотите исследовать комнаты в своём темпе, запишитесь на самостоятельное посещение.</p>','Посмотреть программы','#programs');
- if(kind==='where')return mark+page('Как добраться','<p>Москва, ул. Верхняя Масловка, 21</p><p>От метро «Петровский парк» около 5 минут пешком, выход № 4. От «Динамо» около 8 минут, выход № 1.</p><p>Войдите во двор и найдите красную дверь с метлой между вторым и третьим подъездами.</p>','Открыть на карте','https://yandex.ru/maps/org/dom_garri/217734579381/');
- if(kind==='tickets')return mark+page('Билеты и запись','<div class="options">'+option('Экскурсия с гидом','Купить на Qtickets · от 1 390 ₽',tour)+option('Самостоятельный визит','Заявка на сайте · от 890 ₽',booking)+option('Мастер-класс','Заявка на сайте · от 1 890 ₽',booking)+'<a href="#visit">Рассчитать стоимость'+arrow+'</a><a href="#occasions">Праздники и группы'+arrow+'</a></div>','','','Предварительную запись подтверждает администратор.');
- const [name,price,first,last,label,link,sub]=programs[Number(kind)];
- return '<div class="art door-'+kind+'" aria-hidden="true"><div class="picture"><img src="'+['https://andrrreyiv.github.io/portfolio-andrey/dom-garri-live/assets/redroom.webp','https://andrrreyiv.github.io/portfolio-andrey/dom-garri-live/assets/game.webp','https://andrrreyiv.github.io/portfolio-andrey/dom-garri-live/assets/por.webp','https://andrrreyiv.github.io/portfolio-andrey/dom-garri-live/assets/cake.webp'][Number(kind)]+'" alt=""></div></div>'+page(name,'<strong>'+price+'</strong><p>'+first+'</p><p>'+last+'</p>',label,link,sub||'На официальном сайте Дома Гарри');
-}
-function motion(){return !document.documentElement.classList.contains('still')}
-function show(kind){
- const before=q('#letter').getBoundingClientRect();
- const wasOpen=modal.open;modal.dataset.page=kind;content.innerHTML=view(kind);
- if(!wasOpen)modal.showModal();close.focus({preventScroll:true});q('.sheet').scrollTop=0;
- modal.getAnimations({subtree:true}).forEach(a=>a.cancel());
- if(!motion()||kind==='souvenir')return;
- const sheet=q('.sheet'),ease='cubic-bezier(.18,.8,.25,1)';
- if(kind==='letter'){
-  const dest=sheet.getBoundingClientRect(),dx=before.x+before.width/2-dest.x-dest.width/2,dy=before.y+before.height/2-dest.y-dest.height/2;
-  sheet.animate([{transform:'perspective(1200px) translate('+dx+'px,'+dy+'px) rotateZ(-11deg) rotateX(47deg) scale(.27)',clipPath:'inset(34% 0)',opacity:.3},{transform:'perspective(1200px) translate(0,0) rotateZ(2deg) rotateX(9deg) scale(.94)',clipPath:'inset(24% 0)',opacity:1,offset:.46},{transform:'perspective(1200px) rotateX(0deg)',clipPath:'inset(0% 0)',opacity:1}],{duration:860,easing:'cubic-bezier(.3,.02,.1,1)'});
-  [...content.children].forEach((el,i)=>el.animate([{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:400,delay:345+i*70,easing:ease,fill:'backwards'}));
-  bells([554.37,830.61,1108.73]);
- }else{sheet.animate([{opacity:.18,transform:'translateY(30px)'},{opacity:1,transform:'none'}],{duration:400,easing:ease});bells([554.37,830.61])}
-}
-function hide(){modal.close()}
-close.addEventListener('click',hide);
-modal.addEventListener('click',ev=>{if(ev.target===modal)hide()});
-document.addEventListener('click',ev=>{
- const trigger=ev.target.closest('[data-open]');
- if(trigger){show(trigger.dataset.open);return}
- const link=ev.target.closest('a[href^="#"]');
- if(!link)return;
- const target=q(link.hash);if(!target)return;
- if(ev.ctrlKey||ev.metaKey||ev.shiftKey||ev.altKey)return;
- if(modal.open)hide();
- ev.preventDefault();
- if(location.hash!==link.hash){try{history.pushState(history.state,'',link.hash)}catch{}}
- target.focus({preventScroll:true});target.scrollIntoView({behavior:motion()?'smooth':'instant'});
- if(target.id==='programs')bells([440,659.26,880])
-});
-const sound=q('#sound'), track=q('#score'), word=q('.word'),status=q('#status');
-let on=false,ac,fadeId,seq=0;
-function bells(notes){
- if(!ac||!on||ac.state!=='running')return;
- notes.forEach((f,i)=>{
-  const osc=ac.createOscillator(),gain=ac.createGain(),now=ac.currentTime+i*.12;
-  osc.frequency.value=f;gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(.011/(1+i*.35),now+.023);gain.gain.exponentialRampToValueAtTime(.0001,now+1.6);
-  osc.connect(gain);gain.connect(ac.destination);osc.start(now);osc.stop(now+1.65)
- })
-}
-function state(v){
- on=v;sound.setAttribute('aria-pressed',String(v));sound.setAttribute('aria-label',v?'Выключить музыку':'Включить музыку');word.textContent=v?'Выключить музыку':'Включить музыку'
-}
-sound.addEventListener('click',async()=>{
- const id=++seq;cancelAnimationFrame(fadeId);
- if(on){state(false);track.pause();return}
- state(true);track.volume=.01;
- try{
-  if(window.AudioContext){ac=ac||new AudioContext();ac.resume().catch(()=>{})}
-  await track.play();if(seq!==id)return;
-  const now=performance.now();
-  function fade(stamp){if(id!==seq)return;const u=Math.max(0,Math.min(1,(stamp-now)/50));track.volume=.01+u*.61;if(u<1)fadeId=requestAnimationFrame(fade)}
-  fadeId=requestAnimationFrame(fade)
- }catch(e){if(id===seq){state(false);status.textContent='Не удалось загрузить музыку. Попробуйте ещё раз.';setTimeout(()=>status.textContent='',4000)}}
-});
-document.querySelectorAll('[data-call]').forEach(b=>b.onclick=()=>show(b.dataset.call));
-document.addEventListener('magic-chime',()=>bells([440,659.26,880]));
-document.addEventListener('visibilitychange',()=>{
- if(document.hidden&&on)track.pause();
- else if(on)track.play().catch(()=>state(false))
-});
-})();
 
 /* courier.js */
 (()=>{
@@ -516,169 +897,6 @@ function ready(){
 if(owl.complete)ready();else owl.addEventListener('load',ready,{once:true})
 })();
 
-/* album.js */
-(() => {
- 'use strict';
- const book=document.querySelector('#dg-viewer'),photos=Array.from(document.querySelectorAll('.dg-print'));
- if(!book||!photos.length)return;
- let index=0,from=0;
- const stage=book.querySelector('.dg-focus'), caption=book.querySelector('#dg-caption');
- function flip(n) {
-  index=(n+photos.length)%photos.length;
-  const src=photos[index], image=src.querySelector('img').cloneNode();
-  image.loading='eager';
-  stage.replaceChildren(image);
-  caption.textContent=src.querySelector('span').textContent+' · '+(index+1)+' / '+photos.length
- }
- photos.forEach((p,i)=>p.addEventListener('click',()=>{flip(i);book.showModal()}));
- book.querySelector('.dg-close').onclick=()=>book.close();
- book.querySelector('.dg-ribbon button').onclick=()=>flip(index-1);
- book.querySelector('.dg-ribbon button:last-child').onclick=()=>flip(index+1);
- book.addEventListener('keydown',e=>{
-  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();flip(index+(e.key==='ArrowRight'?1:-1))}
- });
- book.addEventListener('click',e=>{if(e.target===book)book.close()});
- stage.addEventListener('touchstart',e=>{from=e.touches[0].clientX},{passive:true});
- stage.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-from;if(Math.abs(dx)>50)flip(index+(dx<0?1:-1))},{passive:true});
-})();
-
-/* chapters.js */
-(() => {
-'use strict';
-const q=s=>document.querySelector(s), all=s=>Array.from(document.querySelectorAll(s));
-const moving=()=>!document.documentElement.classList.contains('still') && !matchMedia('(prefers-reduced-motion: reduce)').matches;
-const chime=()=>document.dispatchEvent(new Event('magic-chime'));
-const animations=new Set();
-function play(element,frames,duration=700,delay=0){
- if(!moving()||!element.animate)return;
- const a=element.animate(frames,{duration,delay,fill:'backwards',easing:'cubic-bezier(.18,.7,.21,1)'});
- animations.add(a);a.onfinish=a.oncancel=()=>animations.delete(a);
- return a
-}
-new MutationObserver(()=>{if(!moving())animations.forEach(a=>a.cancel())}).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
-const tabs=all('[data-hall]'),stage=q('.theatre'),rooms=all('.room'),copy=q('.scene-text');
-const descriptions=[copy.querySelector('p').textContent,
- 'Зелёные стены, старинные портреты и серебряная змея. Найдите её на гербе факультета.',
- 'На синем диване вас ждут подушки с письмами. А на столике у кресла притаился глобус.',
- 'За длинным столом при свечах хватит места для друзей. Здесь особенно уютно отмечать день рождения.'
-];
-let current=0,swipe=null,changes=[];
-function openHall(index){
- const next=(index+rooms.length)%rooms.length;
- if(next===current)return;
- changes.forEach(a=>a?.cancel());
- const before=rooms[current],after=rooms[next];
- stage.dataset.room=String(next);
- tabs.forEach((tab,i)=>{tab.setAttribute('aria-pressed',String(i===next));rooms[i].classList.toggle('active',i===next)});
- copy.querySelector('h3').textContent=tabs[next].textContent;
- copy.querySelector('p').textContent=descriptions[next];
- q('#counter').textContent='0'+(next+1)+' / 04';
- changes=[
-  play(before,[{opacity:1},{opacity:1,offset:.46},{opacity:0}],1040),
-  play(after,[{clipPath:'circle(0% at 50% 46%)',zIndex:2},{clipPath:'circle(88% at 50% 46%)',zIndex:2}],1050),
-  play(q('.lit'),[{opacity:0},{opacity:1,offset:.34},{opacity:.4}],1060),
-  play(copy,[{opacity:0,transform:'translateY(17px)'},{opacity:1,transform:'none'}],620,105)
- ];
- current=next;chime()
-}
-tabs.forEach((tab,i)=>{
- tab.addEventListener('click',()=>openHall(i));
- tab.addEventListener('keydown',e=>{
-  if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;
-  e.preventDefault();openHall(e.key==='Home'?0:e.key==='End'?3:i+(e.key==='ArrowRight'?1:-1));tabs[current].focus({preventScroll:true})
- })
-});
-q('#next').onclick=()=>openHall(current+1);
-q('#prev').onclick=()=>openHall(current-1);
-stage.addEventListener('pointerdown',e=>{if(e.isPrimary&&!e.target.closest('button'))swipe=[e.clientX,e.clientY]});
-stage.addEventListener('pointercancel',()=>swipe=null);
-stage.addEventListener('pointerup',e=>{
- if(!swipe||!e.isPrimary)return;
- const dx=e.clientX-swipe[0],dy=e.clientY-swipe[1];swipe=null;
- if(Math.abs(dx)>Math.max(46,Math.abs(dy)*1.5))openHall(current+(dx<0?1:-1))
-});
-const rates=[['Экскурсия','1 час',1390,1490],['Без гида','30 минут',890,990],['Мастер-класс','45 минут',1890,2090]];
-const minus=q('#minus'),plus=q('#plus'),less=q('#less'),more=q('#more'),cta=q('#visit-cta'),tickets=cta.href,quick=q('#quick-order');
-const money=n=>new Intl.NumberFormat('ru-RU').format(n)+' ₽';
-let count=1,adults=0,flip;
-function calc(){
- const type=Number(q('[name="format"]:checked').value),day=Number(q('[name="day"]:checked').value),rate=rates[type];
- const hadFocus=document.activeElement,unit=rate[2+day];
- if(type===1)adults=0;
- const total=count*unit+adults*500,group=type===0&&count>=10;
- q('#count').value=count;
- q('#adults').hidden=type===1;q('#chaperones').value=adults;
- minus.disabled=count<=1;less.disabled=adults===0;plus.disabled=more.disabled=count+adults>=15;
- if(hadFocus?.disabled){
-  const next=hadFocus===minus?plus:hadFocus===plus?minus:hadFocus===more?less:more;
-  if(!next.disabled)next.focus({preventScroll:true});else (minus.disabled?less:minus).focus({preventScroll:true})
- }
- q('#visit-name').textContent=rate[0];
- q('#duration').textContent=rate[1]+' · '+(day?'Выходные':'Будни');
- q('#sum').textContent=money(total);
- q('#math').textContent=count+' × '+money(unit)+(adults?' + '+adults+' × 500 ₽':'');
- q('#rules').textContent=type===1?'Цена за 30 минут. До 3 лет со взрослым бесплатно. С 4 до 14 лет нужен взрослый.':type===2?'Взрослому участнику нужен полный билет. До 3 лет со взрослым бесплатно.':group?'Здесь показана цена без скидки. От 10 участников есть групповой тариф от 1 190 ₽ на человека.':'До 3 лет со взрослым бесплатно. До 15 мест, от 10 человек есть групповой тариф.';
- const book=type!==0||group;
- cta.href=book?'https://xn--80afcsrlra.xn--p1ai/#bron':tickets;
- cta.firstChild.nodeValue=group?'Уточнить тариф ':book?'Перейти к записи ':'Купить на Qtickets ';
- q('#visit-info').textContent=book?'Укажите формат и дату на сайте Дома Гарри. Дождитесь подтверждения администратора.':'Расчёт предварительный. Дату и билеты выберите на Qtickets.';
- quick.href=cta.href;
- quick.textContent=(group?'Запросить тариф':(book?'Запись':'Билеты')+' · '+money(total));
- quick.setAttribute('aria-label',quick.textContent+'. '+rate[0]+'. '+cta.textContent.trim()+'. Откроется в новой вкладке');
- flip?.cancel();flip=play(q('#sum'),[{transform:'translateY(3px)',opacity:.8},{transform:'none',opacity:1}],190)
-}
-minus.onclick=()=>{count=Math.max(1,count-1);calc()};
-plus.onclick=()=>{count=Math.min(15-adults,count+1);calc()};
-less.onclick=()=>{adults=Math.max(0,adults-1);calc()};
-more.onclick=()=>{adults=Math.min(15-count,adults+1);calc()};
-q('.preferences').addEventListener('change',()=>{calc();chime()});calc();
-addEventListener('pageshow',calc);
-// The three pocket watches reuse the real fare table and preserve the chosen day.
-all('.time-route a[data-minutes]').forEach(link=>link.addEventListener('click',ev=>{
- if(ev.button||ev.altKey||ev.metaKey||ev.ctrlKey||ev.shiftKey)return;
- const option=q('input[name="format"][value="'+link.dataset.minutes+'"]');
- if(!option)return;
- option.checked=true;
- option.dispatchEvent(new Event('change',{bubbles:true}))
-}));
-const regular=q('[data-call="tickets"]');
-function showTotal(){
- const bounds=q('.ticket-sheet').getBoundingClientRect();
- const inView=bounds.top<=innerHeight*.63&&bounds.bottom>104;
- if(quick.hidden===!inView)return;
- quick.hidden=!inView;regular.hidden=inView
-}
-addEventListener('scroll',showTotal,{passive:true});
-addEventListener('resize',showTotal);showTotal();
-all('details').forEach(el=>el.addEventListener('toggle',()=>{if(el.open)play(el.querySelector('p'),[{opacity:0,transform:'translateY(-8px)'},{opacity:1,transform:'none'}],450)}));
-for(const area of all('.embers')){
- const n=area.closest('.theatre')?45:24;
- for(let j=0;j<n;j++){
-  const light=document.createElement('i');
-  light.style.cssText='--x:'+Math.random()*100+'%;--size:'+(1+Math.random()*2.2)+'px;--time:'+(4+Math.random()*8)+'s;--delay:-'+Math.random()*12+'s;--drift:'+(Math.random()-.5)*140+'px';
-  area.appendChild(light)
- }
-}
-if('IntersectionObserver' in window){
- const once=new IntersectionObserver(entries=>{
-  for(const entry of entries){
-   if(!entry.isIntersecting)continue;
-   const node=entry.target;
-   once.unobserve(node);
-   if(node.matches('.theatre,.door-scene')){
-    play(node,[{opacity:.24,clipPath:'inset(5% 13% round 28%)'},{opacity:1,clipPath:'inset(0 0 round 0%)'}],1450)
-   }else if(node.matches('.stub')){
-    play(node,[{transform:'perspective(850px) rotateY(-70deg)',transformOrigin:'left center',opacity:.1},{transform:'none',transformOrigin:'left center',opacity:1}],1040,80)
-   }else{
-    play(node,[{opacity:0,transform:'translateY(34px)'},{opacity:1,transform:'none'}],850)
-   }
-  }
- },{threshold:.12});
- all('.chapter h2,.theatre,.preferences,.stub,.volume,.questions details,.door-scene,.directions p').forEach(node=>once.observe(node));
- const nearby=new IntersectionObserver(entries=>entries.forEach(e=>{e.target.querySelectorAll('.embers i').forEach(i=>i.style.animationPlayState=e.isIntersecting?'':'paused')}),{rootMargin:'140px'});
- all('.theatre,.door-scene,.volume').forEach(node=>nearby.observe(node))
-}
-})();
 
 /* journey.js */
 /* The route is measured in CSS pixels. Its path, key and highlight share one curve. */
@@ -736,89 +954,6 @@ addEventListener('popstate',()=>{
 new MutationObserver(move).observe(root,{attributes:true,attributeFilter:['class']});
 })();
 
-/* wonder.js */
-(() => {
- 'use strict';
- const q=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
- const root=document.documentElement;
- const reduced=()=>root.classList.contains('still')||matchMedia('(prefers-reduced-motion: reduce)').matches;
- const home='https://xn--80afcsrlra.xn--p1ai/';
- const occasions=[
-  [q('.event-copy p').textContent,'от 19 900 ₽ за праздник','Подобрать праздник','event'],
-  ['Квест для двоих, полчаса с фотографом и подарок для пары. Вся встреча занимает один час.','14 900 ₽ за двоих','Записаться вдвоём','#bron'],
-  ['Соберите друзей в отдельной гостиной или устройте фотосессию. Зал для торжества лучше выбрать за три или четыре недели.','Стоимость зависит от зала','Посмотреть залы','halls'],
-  ['Соберите от 10 участников на групповую экскурсию. На одном сеансе до 15 мест. Время и состав группы согласуйте с администратором.','от 1 190 ₽ с участника','Оставить заявку','#bron']
- ];
- const places=[
-  ['ул. Верхняя Масловка, 21',q('.place-info p').textContent,'Найти вход','#where','49%','40%'],
-  ['проспект Мира, 119, стр. 519','Загляните в кабинеты профессоров и большой зал. После прогулки можно попробовать сливочное пиво.','Зайти в музей',home+'museum','31%','28%'],
-  ['ул. Каланчёвская, 32','Спуститесь в подземелье и разыщите кабинет зельеварения.','Исследовать подземелье',home+'slytherin','22%','55%'],
-  ['ул. Автозаводская, 23Б, корпус 2','Попробуйте волшебные десерты и сливочное пиво. Для фотографий в кофейне есть реквизит.','Заглянуть в кофейню',home+'cafe','79%','48%']
- ];
- const running=new Map();
- function reveal(el){
-  running.get(el)?.cancel();
-  if(reduced()||!el.animate)return;
-  running.set(el,el.animate([{opacity:.34,transform:'translateY(9px)'},{opacity:1,transform:'translateY(0)'}],{duration:380,easing:'ease-out'}))
- }
- new MutationObserver(()=>{if(reduced())running.forEach(a=>a.cancel())}).observe(root,{attributes:true,attributeFilter:['class']});
- function switcher(selector,arr,update){
-  const buttons=all(selector);
-  buttons.forEach((b,i)=>{
-   b.onclick=()=>{
-    if(b.getAttribute('aria-pressed')==='true')return;
-    buttons.forEach((btn,j)=>btn.setAttribute('aria-pressed',String(i===j)));
-    update(arr[i],i);document.dispatchEvent(new Event('magic-chime'))
-   };
-   b.onkeydown=e=>{
-    const d={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];
-    if(!d)return;e.preventDefault();
-    const next=buttons[(i+d+buttons.length)%buttons.length];next.focus({preventScroll:true});next.click()
-   }
-  })
- }
- // The two versions always compare the same occasion. Only the active one announces it.
- const feasts=all('.feast');
- feasts.forEach(panel=>{
-  switcher('#'+panel.id+' [data-occasion]',occasions,([desc,cost,label,slug],index)=>{
-   feasts.forEach(section=>{
-    const copy=section.querySelector('.event-copy'),link=section.querySelector('a.gold');
-    copy.setAttribute('aria-live',section===panel?'polite':'off');
-    section.querySelectorAll('[data-occasion]').forEach((button,j)=>{
-     button.setAttribute('aria-pressed',String(j===index))
-    });
-    copy.querySelector('p').textContent=desc;copy.querySelector('strong').textContent=cost;
-    link.querySelector('span').textContent=label;link.href=home+slug;
-    if(section===panel)reveal(copy)
-   })
-  })
- });
- switcher('[data-place]',places,([addr,desc,label,href,x,y])=>{
-  q('.place-info strong').textContent=addr;q('.place-info p').textContent=desc;
-  const link=q('#place-go');link.querySelector('span').textContent=label;
-  link.setAttribute('href',href);
-  if(href.startsWith('#')){link.removeAttribute('target');link.removeAttribute('rel')}
-  else{link.target='_blank';link.rel='noopener noreferrer'}
-  const lantern=q('.town-light');lantern.style.left=x;lantern.style.top=y;
-  reveal(q('.place-info'))
- });
- /* Small alternating footprints follow the curved DomGarriLiveInk line on the miniature. */
- const line=q('.magic-ink path'),total=line.getTotalLength(),track=q('.track');
- for(let i=0;i<34;i++){
-  const t=(i+1)*total/35,pt=line.getPointAtLength(t),next=line.getPointAtLength(t+3);
-  const a=Math.atan2(next.y-pt.y,next.x-pt.x)*180/Math.PI;
-  const foot=document.createElementNS('http://www.w3.org/2000/svg','path');
-  foot.setAttribute('d','M-5-3Q-7 0-5 3L-9 3Q-11 0-9-3ZM-3-3C2-3 3-6 8-4Q13 1 8 4Q4 6-3 3Z');
-  foot.setAttribute('transform','translate('+pt.x+' '+pt.y+') rotate('+a+') translate(0 '+(i%2?7:-7)+')');
-  foot.style.animationDelay=(i*.185)+'s';track.appendChild(foot)
- }
- if('IntersectionObserver' in window){
-  const io=new IntersectionObserver(entries=>{
-   for(const e of entries)e.target.classList.toggle('dormant',!e.isIntersecting)
-  },{rootMargin:'60px'});
-  all('.banquet,.town').forEach(el=>io.observe(el))
- }
-})();
 
 /* spell.js */
 (()=>{
@@ -1000,6 +1135,7 @@ if('IntersectionObserver' in window){
  io.observe(stage)
 }else{visible=true;check()}
 })();
+
 
 /* race.js */
 (() => {
@@ -1399,6 +1535,7 @@ if('IntersectionObserver' in window){
   document.addEventListener('visibilitychange',sync);
 })();
 
+
 /* effects.js */
 (() => {
  'use strict';
@@ -1607,13 +1744,6 @@ if('IntersectionObserver' in window){
   }
  });
  volume.flash=0;all('.questions details').forEach(el=>el.addEventListener('toggle',()=>{if(el.open&&!silent()&&volume.show)volume.flash=volume.t}));
- // Follow the price link to the exact weekday offer. Ordinary navigation preserves choices.
- q('a.from').addEventListener('click',e=>{
-  if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button)return;
-  q('[name="day"][value="0"]').checked=true;
-  const unguided=q('[name="format"][value="1"]');unguided.checked=true;
-  unguided.dispatchEvent(new Event('change',{bubbles:true}))
- });
  // CSS details share a single visibility observer. A paused page paints no sweeps.
  const accents=new IntersectionObserver(events=>events.forEach(e=>{
   e.target.classList.toggle('in-light',e.isIntersecting)
@@ -1633,114 +1763,13 @@ if('IntersectionObserver' in window){
  }).observe(q('#sum'),{childList:true});
 })();
 
-/* live.js */
-/* Real photographs stay legible without motion. Never gate ticket links behind effects. */
-(() => {
- 'use strict';
- const q=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
- const root=document.documentElement;
- // Keep the first view independent of the album and the four halls.
- function paint(img){
-   if(!img?.dataset.src)return;
-   img.loading='eager';
-   img.src=img.dataset.src;
-   img.removeAttribute('data-src');
+
  }
- const lazy=new IntersectionObserver(entries=>{
-   for(const e of entries)if(e.isIntersecting){
-     paint(e.target);lazy.unobserve(e.target);
-   }
- },{rootMargin:'0px 0px 96px 0px'});
- all('img[data-src]').forEach(img=>lazy.observe(img));
- // Start the destination's photos on the same input frame as an anchor jump.
- document.addEventListener('click',e=>{
-   const a=e.target.closest('a[href^="#"]');
-   if(a && a.hash && /^#[a-z-]+$/.test(a.hash)){
-     const section=q(a.hash);
-     section?.querySelectorAll('img[data-src]').forEach(paint);
-   }
-   const photo=e.target.closest('.dg-print,.program')?.querySelector('img');
-   if(photo)paint(photo);
- },true);
- const reduced=matchMedia('(prefers-reduced-motion: reduce)');
- const quiet=()=>reduced.matches || root.classList.contains('still');
- const running=new Set();
- const shine=(el,frames,ms,delay=0)=>{
-   if(quiet()||!el.animate)return;
-   const anim=el.animate(frames,{duration:ms,delay,easing:'cubic-bezier(.16,.76,.24,1)',fill:'backwards'});
-   running.add(anim);
-   anim.onfinish=anim.oncancel=()=>running.delete(anim);
- };
- const stop=()=>{if(quiet())running.forEach(a=>a.cancel())};
- new MutationObserver(stop).observe(root,{attributes:true,attributeFilter:['class']});
- reduced.addEventListener('change',stop);
- const hall=q('.theatre'), company=q('#company');
- function occupancy(yes){
-   hall.classList.toggle('populated',yes);
-   company.setAttribute('aria-pressed',String(yes));
-   company.querySelector('span').textContent=yes?'Показать интерьер':'Показать с гостями';
+ function onInput(e){
+   if(e.target.closest('#motion,#replay'))lightTheScene();
  }
- new MutationObserver(()=>{
-   company.hidden=!['0','2'].includes(hall.dataset.room);
-   occupancy(false);
- }).observe(hall,{attributes:true,attributeFilter:['data-room']});
- company.addEventListener('click',()=>{
-   occupancy(!hall.classList.contains('populated'));
-   document.dispatchEvent(new Event('magic-chime'));
- });
- const occasion=q('#occasions'), wish=q('#wish'), photo=q('.banquet img');
- const stills=['https://andrrreyiv.github.io/portfolio-andrey/dom-garri-live/assets/birthday.webp','https://andrrreyiv.github.io/portfolio-andrey/dom-garri-live/assets/red.webp','https://andrrreyiv.github.io/portfolio-andrey/dom-garri-live/assets/table.webp','https://andrrreyiv.github.io/portfolio-andrey/dom-garri-live/assets/blue.webp'];
- const titles=['День рождения','Вечер вдвоём','Зал для друзей','Всем классом'];
- let serial=0;
- all('[data-occasion]').forEach((btn,i)=>btn.addEventListener('click',async ()=>{
-   let current=++serial;
-   wish.hidden=i!==0;
-   occasion.dataset.event=i;
-   q('#oc-title').textContent=titles[i];
-   photo.removeAttribute("data-src");photo.src=stills[i];
-   try{await photo.decode()}catch{}
-   if(current===serial)shine(photo,[{opacity:.42,transform:'scale(1.055)'},{opacity:1,transform:'scale(1)'}],790)
- }));
- let reset;
- wish.addEventListener('click',()=>{
-   const words=wish.querySelector('span');
-   words.textContent='Пусть сбудется!';
-   clearTimeout(reset);reset=setTimeout(()=>words.textContent='Загадать желание',3400);
-   document.dispatchEvent(new Event('magic-chime'));
-   if(quiet())return;
-   const box=wish.getBoundingClientRect(), zone=occasion.getBoundingClientRect();
-   const ox=box.left+box.width/2-zone.left, oy=box.top+box.height/2-zone.top;
-   const radius=Math.min(zone.width*.5,zone.height*.63);
-   const count=zone.width<700?26:48;
-   for(let j=0;j<count;j++){
-     const spark=document.createElement('i');
-     spark.className='wish-star';
-     spark.setAttribute('aria-hidden','true');
-     const angle=(j+.21*Math.random())*Math.PI*2/count;
-     const r=radius*(.37+.63*Math.random());
-     const x=Math.cos(angle)*r,y=Math.sin(angle)*r;
-     spark.style.cssText='left:'+ox+'px;top:'+oy+'px;--z:'+(5+16*Math.random())+'px';
-     occasion.append(spark);
-     const anim=spark.animate([{transform:'scale(0)',opacity:0},{offset:.2,opacity:1},{offset:.7,transform:'translate('+x+'px,'+(y-80)+'px) rotate(155deg)',opacity:.94},{transform:'translate('+x*1.12+'px,'+(y+8)+'px) rotate(240deg) scale(.1)',opacity:0}],{duration:1250+Math.random()*800,easing:'cubic-bezier(.19,.62,.44,1)'});
-     running.add(anim);anim.oncancel=anim.onfinish=()=>{running.delete(anim);spark.remove()};
-   }
- });
- const entrance=new IntersectionObserver(events=>events.forEach(e=>{
-   if(!e.isIntersecting)return;
-   const el=e.target;
-   entrance.unobserve(el);
-   if(el.classList.contains('dg-album')){
-     all('.dg-print img').forEach((frame,i)=>shine(frame,[{opacity:.35,transform:'translateY(25px) rotate(-5deg)'},{opacity:1,transform:'none'}],730,i*74));
-   }else if(el.matches('.banquet,.theatre')){
-     shine(el,[{clipPath:'inset(5% 10% round 44% 44% 0 0)'},{clipPath:'inset(0 round 0 0 0 0)'}],1120)
-   }else shine(el,[{opacity:.42,transform:'translateY(18px)'},{opacity:1,transform:'none'}],740);
- }),{threshold:.12});
- all('.dg-album,.chapter h2,.banquet,.theatre,.ticket-sheet,.directions').forEach(el=>entrance.observe(el));
- const lightbox=q('#dg-viewer');
- new MutationObserver(()=>{
-   const image=lightbox.querySelector('.dg-focus img');
-   if(image)shine(image,[{opacity:.5,transform:'translateX(12px) scale(.985)'},{opacity:1,transform:'none'}],360)
- }).observe(lightbox.querySelector('.dg-focus'),{childList:true});
+ document.addEventListener('click',onInput,true);
+ requestAnimationFrame(()=>requestAnimationFrame(lightTheScene));
 })();
 
   })(scopedDocument);
