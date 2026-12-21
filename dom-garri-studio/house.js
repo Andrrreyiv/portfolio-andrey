@@ -20,7 +20,7 @@ function view(kind){
 if(kind==='letter')return mark+page('Вам письмо!','<p>Дорогой гость,</p><p>За красной дверью на Верхней Масловке вас ждут четыре гостиные. Мы уже приготовили для вас мантию. С чего начнём?</p><div class="options wishes"><button data-open="1">Найти тайник'+arrow+'</button><button data-open="2">Сварить зелье'+arrow+'</button><button data-open="3">Собрать друзей'+arrow+'</button></div><p class="signed">Ваш Дом Гарри</p>');
  if(kind==='menu')return page('Дом Гарри','<div class="options"><a href="#programs">Программы'+arrow+'</a><a href="#halls">Залы факультетов'+arrow+'</a><a href="#visit">Билеты и цены'+arrow+'</a><a href="#occasions">Праздники и свидания'+arrow+'</a><a href="#places">Все площадки'+arrow+'</a><a href="#answers">Вопросы и ответы'+arrow+'</a><a href="#guests">Фото гостей'+arrow+'</a><a href="#reviews">Отзывы'+arrow+'</a><a href="#where">Как добраться'+arrow+'</a></div>');
  if(kind==='about')return mark+page('Дом Гарри','<p>Недалеко от метро «Динамо» спрятался дом с четырьмя залами по мотивам факультетов Хогвартса.</p><p>Примерьте мантию, выберите волшебную палочку и отправляйтесь на экскурсию. А если хотите исследовать комнаты в своём темпе, запишитесь на самостоятельное посещение.</p>','Посмотреть программы','#programs');
- if(kind==='where')return mark+page('Как добраться','<p>Москва, ул. Верхняя Масловка, 21</p><p>От метро «Петровский парк» около 5 минут пешком, выход № 4. От «Динамо» около 8 минут, выход № 1.</p><p>Войдите во двор и найдите красную дверь с метлой между вторым и третьим подъездами.</p>','Открыть на карте','https://yandex.ru/maps/org/dom_garri/217734579381/');
+ if(kind==='where')return mark+page('Как добраться','<p>Москва, ул. Верхняя Масловка, 21</p><p>От метро «Петровский парк» около 5 минут пешком, выход № 4. От «Динамо» около 8 минут, выход № 1.</p><p>Ищите красную дверь и флаги.</p>','Открыть на карте','https://yandex.ru/maps/org/dom_garri/217734579381/');
  if(kind==='tickets')return mark+page('Билеты и запись','<div class="options">'+option('Экскурсия с гидом','Купить на Qtickets · от 1 390 ₽',tour)+option('Самостоятельный визит','Заявка на сайте · от 890 ₽',booking)+option('Мастер-класс','Заявка на сайте · от 1 890 ₽',booking)+'<a href="#visit">Рассчитать стоимость'+arrow+'</a><a href="#occasions">Праздники и группы'+arrow+'</a></div>','','','Предварительную запись подтверждает администратор.');
  const [name,price,first,last,label,link,sub]=programs[Number(kind)];
  return '<div class="art door-'+kind+'" aria-hidden="true"><div class="picture"><img src="'+['assets/redroom.webp','assets/game.webp','assets/por.webp','assets/cake.webp'][Number(kind)]+'" alt=""></div></div>'+page(name,'<strong>'+price+'</strong><p>'+first+'</p><p>'+last+'</p>',label,link,sub||'На официальном сайте Дома Гарри');
@@ -35,7 +35,7 @@ function show(kind){
  const sheet=q('.sheet'),ease='cubic-bezier(.18,.8,.25,1)';
  if(kind==='letter'){
   const dest=sheet.getBoundingClientRect(),dx=before.x+before.width/2-dest.x-dest.width/2,dy=before.y+before.height/2-dest.y-dest.height/2;
-  sheet.animate([{transform:'perspective(1200px) translate('+dx+'px,'+dy+'px) rotateZ(-11deg) rotateX(47deg) scale(.27)',clipPath:'inset(34% 0)',opacity:.3},{transform:'perspective(1200px) translate(0,0) rotateZ(2deg) rotateX(9deg) scale(.94)',clipPath:'inset(24% 0)',opacity:1,offset:.46},{transform:'perspective(1200px) rotateX(0deg)',clipPath:'inset(0% 0)',opacity:1}],{duration:860,easing:'cubic-bezier(.3,.02,.1,1)'});
+  sheet.animate([{transform:'perspective(1200px) translate('+dx+'px,'+dy+'px) rotateZ(-11deg) rotateX(47deg) scale(.27)',clipPath:'inset(34% 0)',opacity:.3},{transform:'perspective(1200px) translate(0,0) rotateZ(2deg) rotateX(9deg) scale(.94)',clipPath:'inset(24% 0)',opacity:1,offset:.46},{transform:'perspective(1200px) rotateX(0deg)',clipPath:'inset(0% 0)',opacity:1}],{duration:450,easing:'cubic-bezier(.3,.02,.1,1)'});
   [...content.children].forEach((el,i)=>el.animate([{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:400,delay:345+i*70,easing:ease,fill:'backwards'}));
   bells([554.37,830.61,1108.73]);
  }else{sheet.animate([{opacity:.18,transform:'translateY(30px)'},{opacity:1,transform:'none'}],{duration:400,easing:ease});bells([554.37,830.61])}
@@ -115,7 +115,7 @@ document.addEventListener('visibilitychange',()=>{
   const src=photos[index], image=src.querySelector('img').cloneNode();
   image.loading='eager';image.removeAttribute('data-src');if(image.dataset.full)image.src=image.dataset.full;
   stage.replaceChildren(image);
-  caption.textContent=src.querySelector('span').textContent+' · '+(index+1)+' / '+photos.length
+  caption.textContent=(src.dataset.photo==='0'?'Встреча с совой по предварительному заказу':src.querySelector('span').textContent)+' · '+(index+1)+' / '+photos.length
  }
  photos.forEach((p,i)=>p.addEventListener('click',()=>{flip(i);book.showModal()}));
  book.querySelector('.dg-close').onclick=()=>book.close();
@@ -158,9 +158,9 @@ function openHall(index){
  tabs.forEach((tab,i)=>{tab.setAttribute('aria-pressed',String(i===next));rooms[i].classList.toggle('active',i===next)});
  copy.querySelector('h3').textContent=tabs[next].textContent;
  copy.querySelector('p').textContent=descriptions[next];
- q('#counter').textContent='0'+(next+1)+' / 04';
+ q('#counter').textContent='Зал '+(next+1)+' из '+tabs.length;
  changes=[
-  play(before,[{opacity:1},{opacity:1,offset:.46},{opacity:0}],1040),
+  play(before,[{opacity:1},{opacity:1,offset:.46},{opacity:0}],520),
   play(after,[{clipPath:'circle(0% at 50% 46%)',zIndex:2},{clipPath:'circle(88% at 50% 46%)',zIndex:2}],1050),
   play(q('.lit'),[{opacity:0},{opacity:1,offset:.34},{opacity:.4}],1060),
   play(copy,[{opacity:0,transform:'translateY(17px)'},{opacity:1,transform:'none'}],620,105)
@@ -208,7 +208,7 @@ function calc(){
  cta.href=book?'https://xn--80afcsrlra.xn--p1ai/#bron':tickets;
  cta.firstChild.nodeValue=over?'Обсудить сеансы ':group?'Уточнить тариф ':book?'Оставить заявку ':'Купить на Qtickets ';
  q('#visit-info').textContent=book?'В форме Дома Гарри укажите программу, дату и число гостей. Запись подтвердит администратор.':'На Qtickets выберите дату и билеты заново. Цена и места зависят от сеанса.';
- flip?.cancel();flip=play(q('#sum'),[{transform:'translateY(3px)',opacity:.8},{transform:'none',opacity:1}],190)
+ flip?.cancel();flip=play(q('#sum'),[{transform:'translateY(1px)',opacity:1},{transform:'none',opacity:1}],105)
 }
 minus.onclick=()=>{count=Math.max(1,count-1);calc()};
 plus.onclick=()=>{count++;calc()};
@@ -231,12 +231,12 @@ if('IntersectionObserver' in window){
    if(!entry.isIntersecting)continue;
    const node=entry.target;
    once.unobserve(node);
-   if(node.matches('.theatre,.door-scene')){
-    play(node,[{opacity:.24,clipPath:'inset(5% 13% round 28%)'},{opacity:1,clipPath:'inset(0 0 round 0%)'}],1450)
+   if(node.matches('.preferences')){continue}else if(node.matches('.theatre,.door-scene')){
+    play(node,[{opacity:.24,clipPath:'inset(5% 13% round 28%)'},{opacity:1,clipPath:'inset(0 0 round 0%)'}],670)
    }else if(node.matches('.stub')){
-    play(node,[{transform:'perspective(850px) rotateY(-70deg)',transformOrigin:'left center',opacity:.1},{transform:'none',transformOrigin:'left center',opacity:1}],1040,80)
+    play(node,[{transform:'perspective(850px) rotateY(-12deg)',transformOrigin:'left center',opacity:.9},{transform:'none',transformOrigin:'left center',opacity:1}],220,0)
    }else{
-    play(node,[{opacity:0,transform:'translateY(34px)'},{opacity:1,transform:'none'}],850)
+    play(node,[{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}],360)
    }
   }
  },{threshold:.12});
@@ -251,16 +251,16 @@ if('IntersectionObserver' in window){
  const reduced=()=>root.classList.contains('still')||matchMedia('(prefers-reduced-motion: reduce)').matches;
  const home='https://xn--80afcsrlra.xn--p1ai/';
  const occasions=[
-  [q('.event-copy p').textContent,q('.event-copy strong').textContent,'Программы и даты','event#rec2236147281'],
+  [q('.event-copy p').textContent,q('.event-copy .event-cost').textContent,'Программы и даты','event#rec2236147281'],
   ['Квест для двоих, полчаса с фотографом и подарок для пары. Вся встреча занимает один час.','14 900 ₽ за двоих','Записаться вдвоём','#bron'],
-  ['Соберите друзей в отдельной гостиной или устройте фотосессию. Зал для торжества лучше выбрать за три или четыре недели.','Стоимость зависит от зала','Посмотреть залы','halls'],
+  ['Дом Гарри сдаётся целиком. Все четыре гостиные будут только для вашей компании.','','Обсудить аренду','tel:+79309374704'],
   ['Соберите от 10 участников на групповую экскурсию. На одном сеансе до 15 мест. Время и состав группы согласуйте с администратором.','от 1 190 ₽ с участника','Оставить заявку','#bron']
  ];
  const running=new Map();
  function reveal(el){
   running.get(el)?.cancel();
   if(reduced()||!el.animate)return;
-  running.set(el,el.animate([{opacity:.34,transform:'translateY(9px)'},{opacity:1,transform:'translateY(0)'}],{duration:380,easing:'ease-out'}))
+  running.set(el,el.animate([{opacity:.34,transform:'translateY(9px)'},{opacity:1,transform:'translateY(0)'}],{duration:220,easing:'ease-out'}))
  }
  new MutationObserver(()=>{if(reduced())running.forEach(a=>a.cancel())}).observe(root,{attributes:true,attributeFilter:['class']});
  function switcher(selector,arr,update){
@@ -288,8 +288,12 @@ if('IntersectionObserver' in window){
     section.querySelectorAll('[data-occasion]').forEach((button,j)=>{
      button.setAttribute('aria-pressed',String(j===index))
     });
-    copy.querySelector('p').textContent=desc;copy.querySelector('strong').textContent=cost;
-    link.querySelector('span').textContent=label;link.href=home+slug;
+    copy.querySelector('p').textContent=desc;copy.querySelector('.event-cost').textContent=cost;
+    link.querySelector('span').textContent=label;link.href=slug.startsWith('tel:')?slug:home+slug;
+    if(index===2)link.removeAttribute('target');else link.target='_blank';
+    section.querySelector('.event-contact').hidden=index===2;
+    copy.querySelector('.event-cost').hidden=index===2;
+    copy.querySelector('.hire-prices').hidden=index!==2;
     if(section===panel)reveal(copy)
    })
   })
@@ -370,7 +374,7 @@ if('IntersectionObserver' in window){
  });
  const occasion=q('#occasions'), photo=q('.banquet img');
  const stills=['assets/birthday.webp','assets/red-medium.webp','assets/table.webp','assets/blue.webp'];
- const titles=['День рождения в Доме Гарри','Вечер вдвоём','Зал для друзей','Всем классом'];
+ const titles=['День рождения в Доме Гарри','Вечер вдвоём','Аренда площадки','Всем классом'];
  let serial=0;
  all('[data-occasion]').forEach((btn,i)=>btn.addEventListener('click',async ()=>{
    let current=++serial;
@@ -379,16 +383,16 @@ if('IntersectionObserver' in window){
    q('#oc-title').textContent=titles[i];
    photo.removeAttribute("data-src");photo.src=stills[i];
    try{await photo.decode()}catch{}
-   if(current===serial)shine(photo,[{opacity:.42,transform:'scale(1.055)'},{opacity:1,transform:'scale(1)'}],790)
+   if(current===serial)shine(photo,[{opacity:.42,transform:'scale(1.055)'},{opacity:1,transform:'scale(1)'}],410)
  }));
  const entrance=new IntersectionObserver(events=>events.forEach(e=>{
    if(!e.isIntersecting)return;
    const el=e.target;
    entrance.unobserve(el);
    if(el.classList.contains('dg-album')){
-     all('.dg-print img').forEach((frame,i)=>shine(frame,[{opacity:.35,transform:'translateY(25px) rotate(-5deg)'},{opacity:1,transform:'none'}],730,i*74));
+     all('.dg-print img').forEach((frame,i)=>shine(frame,[{opacity:.35,transform:'translateY(25px) rotate(-5deg)'},{opacity:1,transform:'none'}],425,i*38));
    }else if(el.matches('.banquet')){
-     shine(el,[{clipPath:'inset(5% 10% round 44% 44% 0 0)'},{clipPath:'inset(0 round 0 0 0 0)'}],1120)
+     shine(el,[{clipPath:'inset(5% 10% round 44% 44% 0 0)'},{clipPath:'inset(0 round 0 0 0 0)'}],625)
    }else shine(el,[{opacity:.42,transform:'translateY(18px)'},{opacity:1,transform:'none'}],740);
  }),{threshold:.12});
  all('.dg-album,.banquet').forEach(el=>entrance.observe(el));
@@ -440,13 +444,13 @@ const {PI,sin,cos,min,max}=Math;
 // Period, phase, scale and four control points, ordered from distant to near.
 const wide=[
 [16,.43,.42,1.07,.59,.97,.62,.94,.46,1.07,.36],
-[18,.64,.58,.23,1.03,.41,.86,.54,.92,.49,.69],
+[18,.64,.58,.41,1.08,.49,.82,.59,.88,.53,.69],
 [14,.54,.63,.127,.91,.068,.84,.01,.68,-.05,.44],
-[14,.7,.39,.45,.28,.36,.19,.25,.13,.16,.17]
+[14,.7,.39,.69,.31,.59,.18,.55,.21,.46,.21]
 ];
 const narrow=[
-[14,.44,.47,1.08,.54,.98,.46,.94,.37,1.06,.28],
-[12,.69,.57,-.06,.25,-.01,.41,.05,.52,.24,.50]
+[14,.44,.47,1.08,.16,.92,.19,.91,.26,1.06,.28],
+[12,.69,.57,-.06,.22,-.01,.32,.05,.41,.24,.38]
 ];
 const fade=x=>{x=max(0,min(1,x));return x*x*(3-2*x)};
 // Each corner and fold is projected independently. Raised wax catches the moonlight.
@@ -498,7 +502,9 @@ hero.mail=({ctx:g,t,w,h,small,pointer})=>{
   const pitch=.69*cos(wind*2.2)+.32*sin(flutter*1.39);
   const opacity=fade(u*7)*fade(v*7)*(.32+.65*z)*(.79+.21*cos(yaw-pitch));
   if(opacity<.012)continue;
-  g.save();g.globalCompositeOperation='source-over';g.globalAlpha=opacity;
+ const guard=small?1:fade((x-w*.44)/(w*.075))+fade((w*.07-x)/(w*.055));
+ if(!guard)continue;
+  g.save();g.globalCompositeOperation='source-over';g.globalAlpha=opacity*guard;
   g.translate(x,y);
   envelope(g,size,roll,yaw,pitch);
   g.restore()
@@ -543,34 +549,11 @@ function measure(){
  ctx.setTransform(dpr,0,0,dpr,0,0);
  const scale=max(ar.width/1672,ar.height/941),hold=parseFloat(getComputedStyle(img).objectPosition)/100;
  iw=1672*scale;ih=941*scale;iy=ar.top-rect.top;ix=ar.left-rect.left+(ar.width-iw)*hold;
- ex=b.left+b.width*.50-rect.left;ey=b.top+b.height*.50-rect.top;small=w<=680||w/h<=.8;
+ ex=b.left+b.width*.50-rect.left;ey=b.top+b.height*.50-rect.top;small=matchMedia('(max-width:680px),(max-aspect-ratio:4/5)').matches&&!(w/h>1.3&&h<=520);
  if(still&&visible&&!sceneCovered)render()
 }
-// Use the decoded lettering as the alpha mask. CSS mask URLs would download it a second time on cold visits.
-const title=q('.cover h1 img'),surface=q('.cover .glint'),brush=surface.getContext('2d');
-let lit=false,shone=-1,firstShine=-1;
-function sheen(){
- if(!title.complete||!title.naturalWidth)return;
- if(firstShine<0)firstShine=t;
- const u=((t-firstShine)%12.8-1.05)/2.34;
- if(still||u<0||u>=1){
-  if(lit){brush.clearRect(0,0,surface.width,surface.height);lit=false}
-  return
- }
- if(t-shone<.024)return;
- shone=t;
- const width=min(960,title.naturalWidth),height=Math.round(width*title.naturalHeight/title.naturalWidth);
- if(surface.width!==width){surface.width=width;surface.height=height}
- const x=width*(-.41+1.82*(.5-.5*cos(PI*u)));
- brush.clearRect(0,0,width,height);
- brush.globalCompositeOperation='source-over';brush.drawImage(title,0,0,width,height);
- const g=brush.createLinearGradient(x-.15*width,0,x+.15*width,.09*width);
- for(const [k,v] of [[0,'#ffecac00'],[.28,'#ffda8544'],[.43,'#fffde5df'],[.5,'#fff2b577'],[.62,'#fff2b500'],[.75,'#fff2b54d'],[1,'#ffebb000']])g.addColorStop(k,v);
- brush.globalCompositeOperation='source-in';brush.fillStyle=g;brush.fillRect(0,0,width,height);
- lit=true;
-}
 function render(){
- sheen();
+ 
 ctx.clearRect(0,0,w,h);ctx.globalCompositeOperation='lighter';
 if(!still)for(const [a,b,z,f,v] of dust){
  const u=(b+t*(.015+.009*z))%1,x=w*a+sin(t*.72+v*12)*10+p.x*19*z,y=h*(1-u)+p.y*10*z;
@@ -598,7 +581,7 @@ if(!still)for(const [a,b,z,f,v] of dust){
 function tick(now){
  frameId=0;
  if(still||!visible||sceneCovered)return;
- const delta=last?min(.06,(now-last)/1000):0;
+ const delta=last?min(.095,(now-last)/1000):0;
  last=now;t+=delta;p.x+=(p.dx-p.x)*delta*4;p.y+=(p.dy-p.y)*delta*4;
  trail=trail.filter(pt=>pt.b>t-.8);burst=burst.filter(pt=>pt.b>t-1.21);
  render();frameId=requestAnimationFrame(tick)
@@ -651,8 +634,8 @@ hero.addEventListener('postflight',()=>{departure=t;measure();if(!still)sync()})
 measure();setStill(still);
 if(!still){
  const ease='cubic-bezier(.18,.8,.24,1)';
- if(q('.cover h1 img').complete&&performance.now()<900)q('.cover h1').animate([{opacity:.84,transform:'translateY(5px)'},{opacity:1,transform:'none'}],{duration:420,easing:ease});
- post.animate([{opacity:.55},{opacity:1}],{duration:860,easing:ease})
+ if(performance.now()<900)q('.cover h1').animate([{opacity:.84,transform:'translateY(5px)'},{opacity:1,transform:'none'}],{duration:420,easing:ease});
+ post.animate([{opacity:.55},{opacity:1}],{duration:450,easing:ease})
 }
 const cards=new IntersectionObserver(entries=>{
  entries.forEach(e=>{
@@ -673,7 +656,7 @@ const clamp=t=>max(0,min(1,t)),ease=t=>clamp(t)**2*(3-2*clamp(t)),mix=(a,b,t)=>a
 // forearm and primary groups with perspective, delayed tips and wrist recovery.
 const rand=Math.random;let sparkles=[],prior=0,wasFlying=false;
 const ramp=(t,a,b)=>ease((t-a)/(b-a)),bell=(t,c,r)=>exp(-(((t-c)/r)**2));
-let sitting,torso,mask,parts;
+let sitting,torso,parts;
 function cut(path,x,y,w,h){
  const c=document.createElement('canvas');c.width=w;c.height=h;
  const b=c.getContext('2d');b.translate(-x,-y);
@@ -684,7 +667,7 @@ function cut(path,x,y,w,h){
 function rig(){
  sitting=cut(null,374,452,482,795);
  torso=cut('M518 144 Q536 143 553 91 L695 86 Q711 123 736 147 Q710 214 732 259 L784 309 728 361 563 365 458 313 522 253 Q546 191 518 144Z',450,78,340,300);
- mask=cut('M432 645 L434 458 752 452 770 656 Q632 791 467 703Z',420,452,356,317);
+
  // Separate shoulder coverts from primary feathers. Local origins are the
  // centre line of the shoulder joint. Spans are signed along the skeleton.
  parts=[-1,1].map(side=>{
@@ -728,45 +711,40 @@ function wing(g,tex,side,phase,beat,bank,yaw,brake,fold,small){
  }
  g.restore()
 }
-function bird(g,u,bank,yaw,brake,fold,reach,impact,live,pointer,phase,beat,small){
- const perch=ramp(u,3.98,4.52), t=u-4.45;
- const breathe=live*.006*sin(t*2.72);
- const look=live*(.16*bell(u,5.51,.44)+.055*sin(t*1.41)-.108*pointer.x+.23*bell((u-5)%13,7.44,.86));
- const tilt=live*.022*sin(t*1.2);
- g.save();g.translate(0,impact);
- if(fold<1){
+function bird(g,u,bank,yaw,brake,fold,impact,live,pointer,phase,beat,small){
+ g.save();
+ if(u<4.44){
+  // The airborne pose owns the entire silhouette, including both moving wings.
   g.save();g.scale(1/382,1/382);g.translate(0,-195);
-  g.globalAlpha*=1-ramp(fold,.66,.99);
   wing(g,parts[0],-1,phase,beat,bank,yaw,brake,fold,small);
   wing(g,parts[1],1,phase,beat,bank,yaw,brake,fold,small);
-  g.restore()
- }
- if(perch<1){
-  g.save();g.globalAlpha*=1-ramp(perch,.48,1);
-  g.translate(.06*yaw,.03*brake);g.rotate(-bank*.72-.02*yaw);g.scale(1/382,1/382);
-  g.drawImage(torso,-177,-117);g.restore()
- }
- if(perch>0){
-  g.save();g.globalAlpha*=ramp(perch,0,.62);
-  // The head stays at a consistent height as the feet reach down.
-  g.translate(0,.388-impact);g.scale((1.14-.14*perch)/798,(1+breathe+.7*impact)/798);g.rotate(tilt*.3);
+  g.restore();
+  g.translate(.06*yaw,.015*brake-.006*fold);
+  g.rotate(-bank*.72-.02*yaw);
+  g.scale((1-.1*fold)/382,(1+.26*fold)/382);
+  g.drawImage(torso,-177,-117);
+ }else{
+  const time=(u-4.44)/1.52;
+  const breathe=live*.006*sin(time*2.7);
+  const tilt=live*(.009*sin(time*1.25)-.018*pointer.x);
+  // Pivot at the feet. No second head or extra pair of wings at touchdown.
+  g.translate(0,.388);g.rotate(tilt);
+  const stand=ramp(time,0,.24);
+  g.scale((1+impact*.18)/798,(.795+.205*stand+breathe-.3*impact)/798);
   g.drawImage(sitting,-244,-748);
-  if(live){
-   g.save();g.translate(-27,-622);g.rotate(look);g.drawImage(mask,-171,-126);g.restore()
-  }
-  g.restore()
  }
  g.restore()
 }
+
 function flight({ctx:g,t,still,w,h,small,ex,ey,lunar,pointer,point,star}){
- const u=still?8:t,land=4.44;
+ const u=still?8:t*1.52,land=4.44;
  if(u<.015)return;
  const width=post.offsetWidth;
  const rest=min(width*.92,h*(small?.125:.185));
  const xEnd=ex-.015*width,yEnd=ey-.243*width;
  const glide=ramp(u,1.26,1.81)*(1-ramp(u,2.88,3.54));
- const brake=ramp(u,3.31,4.27),reach=ramp(u,3.73,4.29);
- const contact=ramp(u,4.14,land),fold=ramp(u,4.38,5.19);
+ const brake=ramp(u,3.31,4.27);
+ const contact=ramp(u,4.14,land),fold=ramp(u,3.98,4.44);
  const live=still?0:ramp(u,4.84,5.27);
  const since=max(u-land,0);
  const impact=.114*sin(since*12.7)*exp(-since*6.38);
@@ -776,11 +754,11 @@ function flight({ctx:g,t,still,w,h,small,ex,ey,lunar,pointer,point,star}){
  const yaw=(.069-.28*bell(u,2.26,1.08))*(1-brake)+(small?.28*brake*(1-fold):0);
  const peak=sin(PI*s);
 const startX=w*.976;
-const x=mix(startX,xEnd,s)+w*peak*(small?-.027+.023*sin(1.7*u):-.036+.042*sin(1.75*u));
+const x=mix(startX,xEnd,s)+w*peak*(small?-.109+.028*sin(1.7*u):-.056+.042*sin(1.75*u));
 const maxSize=small?min(w*.17,h*.092):min(w*.092,h*.175);
  const size=mix(rest*.14,rest,ramp(u,0,3.3))+(maxSize-rest)*ramp(u,.8,2.56)*(1-ramp(u,3,4.4));
- const phase=(u<3.12?u*12.53+.47*sin(u*3.86)+.05:38.91+(u-3.12)*9.44-2.65*max(0,u-3.63)**2);
- const beat=(.95-.9*glide)*(1-ramp(u,4.4,4.85));
+ const phase=(u<3.12?u*8.15+.34*sin(u*3.86)+.05:25.28+(u-3.12)*7-1.4*max(0,u-3.63)**2);
+ const beat=(.95-.9*glide)*(1-ramp(u,3.72,4.11));
  const height=mix(lunar[1],yEnd-size*.382,s)+peak*h*(small?-.016:.028)*sin(2.48*u)
    -rest*(.31*bell(u,4.06,.33)+.093)*(1-contact);
  const center=height+.049*size*beat*(-sin(phase-.83))*(1-contact);
@@ -814,7 +792,7 @@ const maxSize=small?min(w*.17,h*.092):min(w*.092,h*.175);
  }
  g.save();g.globalCompositeOperation='lighter';point(x,center-size*.11,size*.76,.12*ease(u*2)*(1-.43*contact));g.restore();
  g.save();g.globalAlpha=ease(u*2.3);g.translate(x,center);g.scale(size,size);g.rotate(bank);
- bird(g,u,bank,yaw,brake,fold,reach,impact,live,pointer,phase,beat,small);
+ bird(g,u,bank,yaw,brake,fold,impact,live,pointer,phase,beat,small);
  g.restore()
 }
 function restart(){
@@ -969,12 +947,12 @@ function cast(change){
   for(const a of room.getAnimations?.()||[]){
    const effect=a.effect;
    if(!effect?.getKeyframes().some(f=>f.clipPath)){
-    if(effect?.getKeyframes().some(f=>f.opacity==='0'))effect.updateTiming({delay:320,duration:960,easing:'linear'});
+    if(effect?.getKeyframes().some(f=>f.opacity==='0'))effect.updateTiming({delay:135,duration:575,easing:'linear'});
     continue
    }
    const center=(cx/w*100)+'% '+(cy/h*100)+'%';
    effect.setKeyframes([0,105].map(r=>({clipPath:'circle('+r+'% at '+center+')',zIndex:2})));
-   effect.updateTiming({delay:320,duration:960,easing:'cubic-bezier(.49,.03,.19,1)'})
+   effect.updateTiming({delay:135,duration:575,easing:'cubic-bezier(.49,.03,.19,1)'})
   }
  }
  const dpr=Math.min(devicePixelRatio,1.75,1500/w);
@@ -1247,7 +1225,7 @@ if('IntersectionObserver' in window){
  new MutationObserver(()=>{
   if(silent()||!stub.classList.contains('in-light')||!seal.animate)return;
   cancelStamp();
-  if(seal.clientWidth)flash=seal.animate([{transform:'scale(1.18) rotate(-8deg)',opacity:.5},{transform:'scale(.94) rotate(2deg)',offset:.52},{transform:'none',opacity:1}],{duration:320,easing:'cubic-bezier(.23,1,.32,1)'});
+  if(seal.clientWidth)flash=seal.animate([{transform:'scale(1.18) rotate(-8deg)',opacity:.5},{transform:'scale(.94) rotate(2deg)',offset:.52},{transform:'none',opacity:1}],{duration:155,easing:'cubic-bezier(.23,1,.32,1)'});
   stub.classList.add('stamped')
  }).observe(q('#sum'),{childList:true});
 })();
@@ -1275,7 +1253,7 @@ if('IntersectionObserver' in window){
    active.set(node,a);
    a.oncancel=a.onfinish=()=>{if(active.get(node)===a)active.delete(node)}
  }
- const arrive=(node,i=0)=>play(node,[{transform:'translateY(17px)',opacity:.18},{transform:'translateY(0)',opacity:1}],690,65*i);
+ const arrive=(node,i=0)=>play(node,[{transform:'translateY(17px)',opacity:.18},{transform:'translateY(0)',opacity:1}],375,35*i);
  const list=all('[data-place]'),pins=all('[data-pin]'),spots=all('.spot'),locations=q('.locations');
  function paint(img){
    if(!img?.dataset.src)return;
@@ -1389,11 +1367,11 @@ if('IntersectionObserver' in window){
    const b=target.getBoundingClientRect();
    if(b.top<66||b.bottom+Math.min(420,innerHeight*.63)>innerHeight)target.scrollIntoView({block:'start',behavior:'instant'})
   }
-  motion(body.querySelector('.offer-copy'),[{opacity:.48,transform:'translateY(7px)'},{opacity:1,transform:'translateY(0)'}],380);
+  motion(body.querySelector('.offer-copy'),[{opacity:.48,transform:'translateY(7px)'},{opacity:1,transform:'translateY(0)'}],220);
   const reveal=()=>{
    if(version!==serial)return;
-   motion(img,[{opacity:.52,transform:'scale(1.055)'},{opacity:1,transform:'scale(1)'}],810);
-   motion(body.querySelector('i'),[{transform:'translateX(-105%)',opacity:0},{opacity:.6,offset:.34},{transform:'translateX(110%)',opacity:0}],1040)
+   motion(img,[{opacity:.52,transform:'scale(1.055)'},{opacity:1,transform:'scale(1)'}],420);
+   motion(body.querySelector('i'),[{transform:'translateX(-105%)',opacity:0},{opacity:.6,offset:.34},{transform:'translateX(110%)',opacity:0}],520)
   };
   if(img.decode)img.decode().then(reveal,()=>{});else reveal();
  }
@@ -1413,13 +1391,16 @@ if('IntersectionObserver' in window){
  for(const a of all('[data-goto-feast]'))a.addEventListener('click',e=>{
    if(plain(e)&&!q('[data-occasion="0"][aria-pressed="true"]'))q('[data-occasion="0"]').click()
  });
- const bill=q('.playbill');
+ for(const a of all('[data-rental]'))a.addEventListener('click',e=>{
+    if(plain(e))q('[data-occasion="2"]').click()
+  });
+  const bill=q('.playbill');
  const appear=new IntersectionObserver(items=>{
   if(!items.some(e=>e.isIntersecting))return;
   appear.disconnect();
   
-  motion(q('.arch-photo img'),[{transform:'scale(1.06)'},{transform:'scale(1)'}],1450);
-  buttons.forEach((b,i)=>motion(b.querySelector('span'),[{opacity:.55,transform:'translateX(-10px)'},{opacity:1,transform:'translateX(0)'}],570,i*55));
+  motion(q('.arch-photo img'),[{transform:'scale(1.06)'},{transform:'scale(1)'}],670);
+  buttons.forEach((b,i)=>motion(b.querySelector('span'),[{opacity:.55,transform:'translateX(-10px)'},{opacity:1,transform:'translateX(0)'}],320,i*32));
  },{threshold:.12});
  appear.observe(bill);
 })();
@@ -1434,8 +1415,8 @@ if('IntersectionObserver' in window){
  function ignite(){
    clear();
    if(root.classList.contains('still')||quiet.matches||narrow.matches||document.hidden||document.querySelector('dialog[open]')||!gem.animate)return;
-   for(const p of paths)effects.push(p.animate([{strokeDashoffset:'.2',opacity:0},{opacity:1,offset:.29},{opacity:.95,offset:.77},{strokeDashoffset:'-1',opacity:0}],{duration:1200,easing:'cubic-bezier(.27,.65,.32,.99)'}));
-   effects.push(gem.animate([{scale:'1',filter:'brightness(1)'},{scale:'1.22',filter:'brightness(1.7)',offset:.3},{scale:'1',filter:'brightness(1)'}],{duration:580,delay:648,easing:'ease-out'}))
+   for(const p of paths)effects.push(p.animate([{strokeDashoffset:'.2',opacity:0},{opacity:1,offset:.29},{opacity:.95,offset:.77},{strokeDashoffset:'-1',opacity:0}],{duration:740,easing:'cubic-bezier(.27,.65,.32,.99)'}));
+   effects.push(gem.animate([{scale:'1',filter:'brightness(1)'},{scale:'1.22',filter:'brightness(1.7)',offset:.3},{scale:'1',filter:'brightness(1)'}],{duration:360,delay:340,easing:'ease-out'}))
  }
  const first=new IntersectionObserver(events=>{if(events.some(e=>e.isIntersecting)){ignite();first.disconnect()}},{threshold:.28});
  first.observe(bill);

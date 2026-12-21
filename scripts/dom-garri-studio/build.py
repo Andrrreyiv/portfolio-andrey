@@ -168,7 +168,8 @@ def build(base: str = PREVIEW, *, offline=False):
     for family in sorted(families, key=lambda x: (-len(x), x)):
         pattern = re.compile(r"(?<![\w/.-])" + re.escape(family) + r"(?![\w.-])", re.I)
         css = pattern.sub("DomGarriLive" + family, css)
-        js = pattern.sub("DomGarriLive" + family, js)
+        # No font literals in house.js. Rewriting arbitrary identifiers here
+        # can corrupt canvas variables such as "ink" in the book animation.
         markup = re.sub(r"""style=(["'])(.*?)\1""",
                         lambda m: pattern.sub("DomGarriLive" + family, m[0]), markup)
     fonts = FACE.findall(css)
