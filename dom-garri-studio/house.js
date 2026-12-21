@@ -626,7 +626,7 @@ if(!still)for(const [a,b,z,f,v] of dust){
  if(hero.mail)hero.mail({ctx,t,still,w,h,small,ex,ey,pointer:p});
  if(hero.courier){
   ctx.save();ctx.globalCompositeOperation='source-over';ctx.globalAlpha=1;
-  hero.courier({ctx,t:t-departure,still,w,h,small,ex,ey,lunar:[w*.96,h*(small?.19:.36)],pointer:p,point,star});
+  hero.courier({ctx,t:t-departure,still,w,h,small,ex,ey,letterWidth,pointer:p,point,star});
   ctx.restore()
  }
  for(const pt of trail){
@@ -713,11 +713,11 @@ document.querySelectorAll('.program').forEach(el=>cards.observe(el));
 const q=s=>document.querySelector(s), hero=q('.hero'),owl=q('#courier'),post=q('#letter'),replay=q('#replay');
 const {sin,cos,PI,max,min,exp,abs,pow}=Math;
 const clamp=t=>max(0,min(1,t)),ease=t=>clamp(t)**2*(3-2*clamp(t)),mix=(a,b,t)=>a+(b-a)*t;
-// Two photographic exposures of one bird. The flight rig uses hinged humerus,
-// forearm and primary groups with perspective, delayed tips and wrist recovery.
+// The same head stays in view throughout the turn. The shoulders, wrists and
+// primaries follow a projected skeleton, independent of the head and talons.
 const rand=Math.random;let sparkles=[],prior=0;
 const ramp=(t,a,b)=>ease((t-a)/(b-a)),bell=(t,c,r)=>exp(-(((t-c)/r)**2));
-let sitting,torso,parts;
+let head,breast,feet,tail,parts;
 function cut(path,x,y,w,h){
  const c=document.createElement('canvas');c.width=w;c.height=h;
  const b=c.getContext('2d');b.translate(-x,-y);
@@ -726,137 +726,135 @@ function cut(path,x,y,w,h){
  return c
 }
 function rig(){
- sitting=cut(null,374,452,482,795);
- torso=cut('M518 144 Q536 143 553 91 L695 86 Q711 123 736 147 Q710 214 732 259 L784 309 728 361 563 365 458 313 522 253 Q546 191 518 144Z',450,78,340,300);
-
- // Separate shoulder coverts from primary feathers. Local origins are the
- // centre line of the shoulder joint. Spans are signed along the skeleton.
+ head=cut('M433 450 H758 V643 Q732 687 695 710 Q590 778 497 714 L461 681 L435 658Z',433,450,325,300);
+ breast=cut('M411 676 L461 671 Q503 629 577 631 Q685 632 740 660 L858 685 V1150 L375 1150Z',375,625,485,525);
+ // Feather mantle underneath the turning head, sampled from the same breast.
+ const b=breast.getContext('2d');
+ b.save();b.beginPath();b.ellipse(222,69,137,64,0,0,PI*2);b.clip();
+ b.drawImage(owl,460,774,280,130,83,4,280,130);b.restore();
+ feet=cut(null,375,1072,485,174);
+ tail=cut('M455 310 Q599 205 783 306 L790 370 455 370Z',450,264,344,108);
  parts=[-1,1].map(side=>{
   const c=document.createElement('canvas');c.width=545;c.height=323;
   const b=c.getContext('2d');b.scale(side,1);b.translate(-(side<0?541:713),0);
   b.drawImage(owl,0,0,1254,1254);
   b.setTransform(1,0,0,1,0,0);b.globalCompositeOperation='destination-in';
-  b.fill(new Path2D('M0 151 L85 112 372 0 545 0 545 300 135 300 83 293 71 282 37 268 0 240Z'));
+  b.fill(new Path2D('M0 151 L85 112 372 0 545 0 545 298 136 298 80 291 27 263 0 240Z'));
   return c
- });
+ })
 }
-function wing(g,tex,side,phase,beat,bank,yaw,brake,fold,small){
+// Sweep about the shoulder, flex at the wrist, then let the long feathers
+// follow the bones. In recovery the primaries trail back and present less area.
+function wing(g,tex,side,phase,drive,roll,yaw,flare,tuck,small){
  g.save();g.scale(side,1);
- const omega=phase+side*.086, rise=(1-cos(omega-.42))*.5;
- const near=side*yaw,back=rise*rise*beat;
- // A partial sweep hides primaries behind the shoulders at touchdown.
- let X=77-39*brake,Y=190+23*brake,Z=0;
- const stroke=(lag)=>beat*sin(omega-lag)*(1+.17*side*bank);
- const N=small?20:30;
- for(let i=0;i<N;i++){
-  const t=(i+.5)/N;
-  const ulna=ramp(t,.19,.44),hand=ramp(t,.52,.73);
-  const ang=mix(stroke(.12+.46*ulna+.79*hand)*(.49+.17*ulna+.26*hand)-brake*(.28+.18*hand),.93,fold);
-  const sweep=mix(.16+back*(.29+hand*.48)-ulna*.29+hand*.25+near,1.49,fold);
-  const twist=1-.28*back-.22*fold+.13*brake;
-  const step=543/N;
-  const k=1/(1+Z/1510), rise0=190-t*81;
-  const dx=step*cos(ang)*cos(sweep),dy=step*(sin(ang)+.075*sin(sweep)),dz=step*cos(ang)*sin(sweep);
-  const k2=1/(1+(Z+dz)/1510);
-  const nx=(X+dx)*k2,ny=(Y+dy-190)*k2+190;
-  const vx=X*k,vy=(Y-190)*k+190;
-  const s=i*step;
-  const roll=(ang*.47)*(1-.8*fold);
-  const tx=-sin(roll)*twist*k,ty=cos(roll)*twist*k;
-  const xx=(nx-vx)/step+.15*tx,xy=(ny-vy)/step+.15*(ty-1);
-  // Overlap seams in the covert row while preserving individual tips.
+ const omega=phase+side*.052,near=side*yaw;
+ const step=540/(small?18:24);
+ let x=65-25*tuck,y=0,z=0;
+ for(let i=0;i<540/step;i++){
+  const t=(i+.5)*step/540,elbow=ramp(t,.12,.43),hand=ramp(t,.47,.77);
+  const a=omega-.27*elbow-.70*hand;
+  const recovery=(.5-.5*cos(a))*drive;
+  const down=sin(a)*drive*(1+roll*side*.17);
+  const lift=down*(.60+.185*elbow+.26*hand)-.032-.087*elbow+.057*hand;
+  const flex=sin(PI*tuck);
+  const angle=mix(lift*(1-.5*flare)-flare*(.64+.26*elbow-.12*hand),.59+.60*hand,tuck)+flex*(-.34+.32*elbow+.77*hand);
+  const sweep=mix(.16+near-.18*elbow+.20*hand+recovery*(.23+.56*hand)+flare*(.16+.47*hand),1.52,tuck*tuck);
+  const span=step*(1-.79*ramp(tuck,.54,1));
+  const spread=span*cos(angle);
+  const dx=spread*cos(sweep),dy=span*sin(angle),dz=spread*sin(sweep);
+  const k=1/(1+z/1330),k1=1/(1+(z+dz)/1330);
+  const vx=x*k,vy=y*k,nx=(x+dx)*k1,ny=(y+dy)*k1;
+  const cant=angle*.44*(1-.6*tuck),depth=(1-.36*recovery+.10*flare)*k*(1-.56*tuck);
+  const tx=-sin(cant)*depth,ty=cos(cant)*depth;
+  const ridge=202-t*94;
+  // Match the centre of each slice to its local bone in perspective.
   g.save();
-  g.transform(xx,xy,tx,ty,vx-tx*rise0,vy-ty*rise0-(190-rise0));
-  g.drawImage(tex,s,0,step+3.1,323,0,0,step+3.1,323);
-  g.restore();X+=dx;Y+=dy;Z+=dz
+  g.transform((nx-vx)/step+.174*tx,(ny-vy)/step+.174*ty,tx,ty,vx-tx*ridge,vy-ty*ridge);
+  g.drawImage(tex,i*step,0,step+2.2,323,0,0,step+2.2,323);
+  g.restore();x+=dx;y+=dy;z+=dz
  }
  g.restore()
 }
-
-// A single, eye-registered silhouette during the last wing stroke. The small
-// transparent plate keeps the sum of both exposure weights at exactly one.
-const landingPlate=document.createElement('canvas');
-landingPlate.width=288;landingPlate.height=352;
-const layer=landingPlate.getContext('2d');
-function bird(g,u,bank,yaw,brake,fold,live,pointer,phase,beat,small){
- const pose=ramp(u,3.98,4.52),align=ramp(u,3.65,4.26);
- const settle=ramp(u,4.52,5.15);
- const length=.914+.086*settle+live*.006*sin((u-5.15)*2.7);
- const tilt=live*(.009*sin((u-5.15)*1.25)-.018*pointer.x);
- const eyeX=mix(.06*yaw,-29/798,align);
- const eyeY=mix(-22/382+.015*brake,.388-632*length/798,ramp(u,3.71,4.52));
- g.save();
- g.translate(0,.388);g.rotate(tilt);g.translate(eyeX,eyeY-.388);
+// Draw in units of standing height, with the shoulder socket as origin.
+// The feet meet the paper before the wings close. Knees absorb the descent.
+function bird(g,time,roll,yaw,phase,drive,flare,fold,pitch,legs,reach,tilt,small){
+ g.save();g.rotate(roll);
  if(fold<1){
-  g.save();
-  g.globalAlpha*=1-ramp(u,4.35,4.62);
-  g.scale(1/382,1/382);g.translate(-eyeX*382,-173+fold*19);
-  wing(g,parts[0],-1,phase,beat,bank,yaw,brake,fold,small);
-  wing(g,parts[1],1,phase,beat,bank,yaw,brake,fold,small);
+  g.save();g.scale(1/395,1/395);
+  wing(g,parts[0],-1,phase,drive,roll,yaw,flare,fold,small);
+  wing(g,parts[1],1,phase,drive,roll,yaw,flare,fold,small);
   g.restore()
  }
- const blending=pose>0&&pose<1;
- const c=blending?layer:g;
- if(blending){c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,288,352);c.setTransform(256,0,0,256,144,90)}
- if(pose<1){
-  c.save();c.globalAlpha*=1-pose;
-  // Align the line between the pupils of both poses before folding.
-  c.transform(mix(1/382,92/(64*798),align),-40*length*align/(64*798),
-              .00053*align,mix(1/382,1/558,align),0,0);
-  c.rotate((-bank*.72-.02*yaw)*(1-align));
-  c.drawImage(torso,-176,-95);
-  c.restore()
+ if(pitch<1){
+  g.save();g.globalAlpha*=1-ramp(pitch,.50,.96);g.translate(-.08*yaw,.182+.072*pitch);g.rotate(-yaw*.30);
+  const spread=.52*(1-pitch)+.275;
+  g.drawImage(tail,-spread/2,-.101,spread,.25);g.restore()
  }
- if(pose>0){
-  c.save();
-  if(blending){c.globalCompositeOperation='lighter';c.globalAlpha=pose}
-  c.scale(1/798,length/798);
-  // The tucked legs extend below the breast as the bird reaches the letter.
-  const legs=ramp(u,4.18,4.52);
-  if(legs<1){
-   // Snap the shared edge to a plate pixel so the two bands never add twice.
-   const split=42*798/(256*length);
-   c.drawImage(sitting,0,0,482,260,-215,-116,482,split+116);
-   c.drawImage(sitting,0,260,482,535,-215,split,482,mix(327,679,legs)-split)
-  }else c.drawImage(sitting,-215,-116);
-  c.restore()
+ // Foreshortening of the belly is separate from talon extension.
+ const depth=mix(.221,reach-.117,legs);
+ const close=ramp(fold,.23,.96);
+ if(close<1){
+  // The tucked secondaries only appear at the flanks as the wrists close.
+  const radius=.213+.101*close;
+  g.save();g.beginPath();g.ellipse(0,depth*.37,radius,depth*.80+.051+.16*close,0,0,2*PI);g.clip()
  }
- if(blending)g.drawImage(landingPlate,-144/256,-90/256,288/256,352/256);
- g.restore()
-}
 
-function flight({ctx:g,t,still,w,h,small,ex,ey,lunar,pointer,point,star}){
- const u=still?8:t*1.52-.5*Math.max(0,t-2.27),land=4.62;
- if(u<.015)return;
- const width=post.offsetWidth;
+ g.drawImage(breast,-.303,-.136,.606,depth+.143);
+ if(legs>0){
+  // Reveal the talons over the lower edge of the breast.
+  g.drawImage(feet,0,46,485,128,-.303,depth-.028,.606,.028+.117*legs)
+ }
+ if(close<1)g.restore();
+ g.restore();
+ // Stabilise the gaze during banking, then look quizzically from the perch.
+ const neckX=-.024+.115*yaw, neckY=-.095-.016*pitch;
+ g.save();g.translate(neckX,neckY);
+ g.rotate(.414*(1-tilt)+roll*.09+.06*yaw);
+ g.drawImage(head,-.207,-.256,.406,.375);g.restore()
+}
+function flight({ctx:g,t,still,w,h,small,ex,ey,letterWidth,pointer,point,star}){
+ const u=still?5:t,land=3.10;
+ if(u<=0)return;
+ const width=letterWidth;
  const rest=min(width*.92,h*(small?.125:.185));
- const xEnd=ex-.015*width,yEnd=ey-.243*width;
- const glide=ramp(u,1.26,1.81)*(1-ramp(u,2.88,3.54));
- const brake=ramp(u,3.31,4.27);
- const contact=ramp(u,3.85,land),fold=ramp(u,3.88,land);
- const live=still?0:ramp(u,5.15,5.67);
- const s=ramp(u,.05,land);
- const turn=bell(u,1.49,.89)-.42*bell(u,3.46,.65);
- const bank=(-.27*turn+.038*sin(4*u))*(1-contact);
- const yaw=(.069-.28*bell(u,2.26,1.08))*(1-brake)+(small?.28*brake*(1-fold):0);
- const peak=sin(PI*s);
-const startX=w*.976;
-const x=mix(startX,xEnd,s)+w*peak*(small?-.109+.028*sin(1.7*u):-.056+.042*sin(1.75*u));
-const maxSize=small?min(w*.17,h*.092):min(w*.092,h*.175);
- const size=mix(rest*.14,rest,ramp(u,0,3.3))+(maxSize-rest)*ramp(u,.8,2.56)*(1-ramp(u,3,4.4));
- const phase=(u<3.12?u*8.15+.34*sin(u*3.86)+.05:25.28+(u-3.12)*7-1.4*max(0,u-3.63)**2);
- const beat=(.95-.9*glide)*(1-ramp(u,3.72,4.11));
- const approach=mix(lunar[1],yEnd-size*.382,s)+peak*h*(small?-.016:.028)*sin(2.48*u)
-   -rest*(.345*bell(u,4.04,.47)+.093);
- const height=mix(approach,yEnd-size*.388,contact);
- const center=height+.049*size*beat*(-sin(phase-.83))*(1-contact);
+ const xEnd=ex-.015*width,yEnd=ey-.185*width;
+ const glide=ramp(u,.76,1.14)*(1-ramp(u,1.72,2.1));
+ const flare=ramp(u,2.48,2.99)*(1-.088*bell(u,3.105,.084));
+ const pitch=ramp(u,2.27,3.04);
+ const legs=ramp(u,2.58,3.04);
+ const fold=ramp(u,2.98,3.68);
+ const live=still?0:ramp(u,3.67,4.12);
+ const contact=ramp(u,2.82,land);
+ const turn=bell(u,.93,.58)-.38*bell(u,2.16,.52);
+ const roll=(.195*turn-.038*bell(u,2.78,.22))*(1-contact);
+ const yaw=(.11+.085*turn)*(1-flare);
+ // Phase stays continuous while gliding. Beat rate eases off on final flare.
+ const phase=2*PI*(2.14*u-.40*ramp(u,1.05,1.93)-.075)+.19*sin(u*4.4);
+ const drive=(.96-.925*glide)*(1-ramp(u,2.42,2.9));
+ const s=clamp(u/land);
+ const advance=1-(1-s)**1.37;
+ const xStart=w*(small?.116:.47);
+ const x=mix(xStart,xEnd,advance)-rest*(small?.40:.145)*sin(PI*s)*s;
+ const size=rest*(.188+.812*ramp(u,.18,3.10)**1.44);
+ const settle=.058*bell(u,3.21,.117)-.012*bell(u,3.43,.134);
+ const reach=.612-settle+live*.005*sin((u-3.7)*3.1);
+ const tilt=ramp(u,3.28,3.93)+live*(.03*sin((u-3.9)*1.66)-.105*pointer.x);
+ // A shallow dive, lift as the wings cup the air, then a short drop.
+ const startY=h*(small?.172:.213);
+ const perch=yEnd-rest*.612;
+ const arc=mix(startY,perch,1-(1-s)**1.52)
+  +min(rest*.38,h*.077)*sin(PI*s)*sin(3.75*s+.52)
+  -rest*(.29*bell(u,2.75,.34)+.079);
+ const heave=.046*size*drive*(-sin(phase-.83));
+ const center=mix(arc+heave,yEnd-rest*reach,contact);
+
  const dt=min(.055,max(0,t-prior));prior=t;
  if(still)sparkles=[];
  if(!still&&u<land){
-   const n=Math.floor(dt*47*(1-ramp(u,3.48,4.28))+rand());
+   const n=Math.floor(dt*36*(1-ramp(u,2.1,2.85))+rand());
    for(let j=0;j<n;j++){
     const side=rand()<.5?1:-1,l=rand(),v=rand();
-    sparkles.push({x:x+size*side*l,y:center+size*(.018+v*.17+side*l*bank),vx:(rand()-.5)*size*.6,vy:(rand()-.56)*size*.39,b:t,d:.42+.98*rand(),z:1.4+rand()*size*.029})
+    sparkles.push({x:x+size*side*l,y:center+size*(.018+v*.17+side*l*roll),vx:(rand()-.5)*size*.6,vy:(rand()-.56)*size*.39,b:t,d:.42+.98*rand(),z:1.4+rand()*size*.029})
    }
  }
  if(sparkles.length){
@@ -871,9 +869,10 @@ const maxSize=small?min(w*.17,h*.092):min(w*.092,h*.175);
   }
   g.restore()
  }
- g.save();g.globalCompositeOperation='lighter';point(x,center-size*.11,size*.76,.12*ease(u*2)*(1-.43*contact));g.restore();
- g.save();g.globalAlpha=ease(u*2.3);g.translate(x,center);g.scale(size,size);g.rotate(bank);
- bird(g,u,bank,yaw,brake,fold,live,pointer,phase,beat,small);
+
+ g.save();g.globalAlpha=ramp(u,0,.24);
+ g.translate(x,center);g.scale(size,size);
+ bird(g,u,roll,yaw,phase,drive,flare,fold,pitch,legs,reach,tilt,small);
  g.restore()
 }
 function restart(){
@@ -1436,13 +1435,26 @@ if('IntersectionObserver' in window){
   const a=el.animate(keyframes,{duration:ms,delay,fill:'backwards',easing:'cubic-bezier(.2,.82,.22,1)'});
   animations.add(a);a.onfinish=a.oncancel=()=>animations.delete(a)
  }
- let version=0;
+ let version=0,restore=null;
+ let shown=panels.find(panel=>!panel.hidden).querySelector('.arch-photo');
  function choose(i){
   if(!panels[i].hidden)return;
   const serial=++version;
+   restore?.();
   const target=buttons[i],body=panels[i],img=body.querySelector('img');
   img.loading='eager';if(!img.hasAttribute('src'))img.src=img.dataset.shot;
   img.removeAttribute('data-src');
+   // Move the existing frame, including its crop, until the new one has decoded.
+   // The open panel, copy, links and keyboard controls change immediately.
+   const next=img.parentElement,old=shown.querySelector('img'),owner=shown.parentElement;
+   if(shown!==next && old.complete && old.naturalWidth){
+     shown.setAttribute('aria-hidden','true');
+     next.replaceWith(shown);
+     restore=()=>{
+       shown.replaceWith(next);owner.prepend(shown);
+       shown.removeAttribute('aria-hidden');restore=null;
+     }
+   }
   buttons.forEach((b,j)=>{b.setAttribute('aria-expanded',String(j===i));panels[j].hidden=j!==i});
   if(mobile.matches){
    const b=target.getBoundingClientRect();
@@ -1450,11 +1462,16 @@ if('IntersectionObserver' in window){
   }
   motion(body.querySelector('.offer-copy'),[{opacity:.48,transform:'translateY(7px)'},{opacity:1,transform:'translateY(0)'}],220);
   const reveal=()=>{
-   if(version!==serial)return;
-   motion(img,[{opacity:.52,transform:'scale(1.055)'},{opacity:1,transform:'scale(1)'}],420);
-   motion(body.querySelector('i'),[{transform:'translateX(-105%)',opacity:0},{opacity:.6,offset:.34},{transform:'translateX(110%)',opacity:0}],520)
-  };
-  if(img.decode)img.decode().then(reveal,()=>{});else reveal();
+     if(version!==serial)return;
+     restore?.();
+     shown=next;
+   };
+   if(img.decode)img.decode().then(reveal,reveal);
+   else if(img.complete)reveal();
+   else{
+     img.addEventListener('load',reveal,{once:true});
+     img.addEventListener('error',reveal,{once:true});
+   }
  }
  buttons.forEach((btn,i)=>{
    btn.addEventListener('click',()=>choose(i));

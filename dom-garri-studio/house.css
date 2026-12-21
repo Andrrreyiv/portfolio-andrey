@@ -1793,3 +1793,15 @@ main section h2[id],#programs h2#heading,#occasions #oc-title,#where .directions
 #halls .theatre .room3 img{object-position:70% 55%}
 #halls .theatre .room2 img:not(.with-guests){object-position:58% 40%}
 @media(max-width:760px){#where .entrance-note{max-width:29ch;margin-inline:auto}#where .way-card .entrance-photo{aspect-ratio:1.09}}
+
+/* Фирменное начертание для названий разделов. */
+:is(main section h2[id],#programs h2#heading,#occasions #oc-title,#where .directions h2){
+ font:400 clamp(38px,4.2vw,79px)/1.16 HouseDisplay,Manor,serif;
+ text-transform:uppercase;letter-spacing:.025em;word-spacing:.055em
+}
+#home .cover p{font-family:HouseReading,serif;font-weight:400;letter-spacing:.005em}
+@media(max-width:760px),(max-aspect-ratio:4/5){
+ :is(main section h2[id],#programs h2#heading,#occasions #oc-title,#where .directions h2){
+  font-size:clamp(26px,7.65vw,44px);line-height:1.2;letter-spacing:.018em
+ }
+}
