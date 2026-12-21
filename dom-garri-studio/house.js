@@ -18,19 +18,39 @@ const page=(title,body,cta='',url='',sub='')=>{
 };
 function view(kind){
 if(kind==='letter')return mark+page('Вам письмо!','<p>Дорогой гость,</p><p>За красной дверью на Верхней Масловке вас ждут четыре гостиные. Мы уже приготовили для вас мантию. С чего начнём?</p><div class="options wishes"><button data-open="1">Найти тайник'+arrow+'</button><button data-open="2">Сварить зелье'+arrow+'</button><button data-open="3">Собрать друзей'+arrow+'</button></div><p class="signed">Ваш Дом Гарри</p>');
- if(kind==='menu')return page('Дом Гарри','<div class="options"><a href="#programs">Программы'+arrow+'</a><a href="#halls">Залы факультетов'+arrow+'</a><a href="#visit">Билеты и цены'+arrow+'</a><a href="#occasions">Праздники и свидания'+arrow+'</a><a href="#places">Все площадки'+arrow+'</a><a href="#answers">Вопросы и ответы'+arrow+'</a><a href="#guests">Фото гостей'+arrow+'</a><a href="#reviews">Отзывы'+arrow+'</a><a href="#where">Как добраться'+arrow+'</a></div>');
+ if(kind==='menu')return page('Меню','<div class="menu-tools"><button type="button" data-effects="motion"></button><button type="button" data-effects="replay">Повторить полёт совы</button></div><div class="options"><a href="#programs">Программы'+arrow+'</a><a href="#halls">Залы факультетов'+arrow+'</a><a href="#visit">Билеты и цены'+arrow+'</a><a href="#occasions">Праздники и свидания'+arrow+'</a><a href="#places">Все площадки'+arrow+'</a><a href="#answers">Вопросы и ответы'+arrow+'</a><a href="#guests">Фото гостей'+arrow+'</a><a href="#reviews">Отзывы'+arrow+'</a><a href="#where">Как добраться'+arrow+'</a></div>');
  if(kind==='about')return mark+page('Дом Гарри','<p>Недалеко от метро «Динамо» спрятался дом с четырьмя залами по мотивам факультетов Хогвартса.</p><p>Примерьте мантию, выберите волшебную палочку и отправляйтесь на экскурсию. А если хотите исследовать комнаты в своём темпе, запишитесь на самостоятельное посещение.</p>','Посмотреть программы','#programs');
- if(kind==='where')return mark+page('Как добраться','<p>Москва, ул. Верхняя Масловка, 21</p><p>От метро «Петровский парк» около 5 минут пешком, выход № 4. От «Динамо» около 8 минут, выход № 1.</p><p>Ищите красную дверь и флаги.</p>','Открыть на карте','https://yandex.ru/maps/org/dom_garri/217734579381/');
+ if(kind==='where')return mark+page('Как добраться','<p>Москва, ул. Верхняя Масловка, 21</p><p>От метро «Петровский парк» около 5 минут пешком, выход № 4. От «Динамо» около 8 минут, выход № 1.</p><p>Ищите красную дверь и флаги.</p><img class="door-small" src="assets/entrance.jpg" width="960" height="1280" alt="Вход под навесом с четырьмя флагами">','Открыть на карте','https://yandex.ru/maps/org/dom_garri/217734579381/');
  if(kind==='tickets')return mark+page('Билеты и запись','<div class="options">'+option('Экскурсия с гидом','Купить на Qtickets · от 1 390 ₽',tour)+option('Самостоятельный визит','Заявка на сайте · от 890 ₽',booking)+option('Мастер-класс','Заявка на сайте · от 1 890 ₽',booking)+'<a href="#visit">Рассчитать стоимость'+arrow+'</a><a href="#occasions">Праздники и группы'+arrow+'</a></div>','','','Предварительную запись подтверждает администратор.');
  const [name,price,first,last,label,link,sub]=programs[Number(kind)];
  return '<div class="art door-'+kind+'" aria-hidden="true"><div class="picture"><img src="'+['assets/redroom.webp','assets/game.webp','assets/por.webp','assets/cake.webp'][Number(kind)]+'" alt=""></div></div>'+page(name,'<strong>'+price+'</strong><p>'+first+'</p><p>'+last+'</p>',label,link,sub||'На официальном сайте Дома Гарри');
 }
 function motion(){return !document.documentElement.classList.contains('still')&&!matchMedia('(prefers-reduced-motion: reduce)').matches}
-function show(kind){
+let choice='';
+function syncTools(){
+ const m=q('[data-effects="motion"]'), r=q('[data-effects="replay"]'), ctrl=q('#motion');
+ if(!m||!r)return;
+ m.textContent=ctrl.title;
+ m.disabled=ctrl.getAttribute('aria-disabled')==='true';
+ r.hidden=q('#replay').hidden || m.disabled;
+ r.disabled=document.documentElement.classList.contains('still');
+}
+function show(kind,returning=false){
  const before=q('#letter').getBoundingClientRect();
- const wasOpen=modal.open;modal.dataset.page=kind;content.innerHTML=view(kind);
+ const wasOpen=modal.open;
+ const fromLetter=wasOpen && modal.dataset.page==='letter' && /^[1-3]$/.test(kind);
+ if(fromLetter)choice=kind;
+ modal.dataset.page=kind;content.innerHTML=view(kind);
+ if(fromLetter)content.insertAdjacentHTML('afterbegin','<button type="button" class="letter-back" data-back-letter>← К письму</button>');
+ if(kind==='menu')syncTools();
  if(!wasOpen)modal.showModal();close.focus({preventScroll:true});q('.sheet').scrollTop=0;
  modal.getAnimations({subtree:true}).forEach(a=>a.cancel());
+ if(returning){
+  content.querySelector('[data-open="'+choice+'"]')?.focus({preventScroll:true});
+  if(motion())content.animate([{opacity:.55},{opacity:1}],{duration:160});
+  return
+ }
+ if(fromLetter)q('[data-back-letter]').focus({preventScroll:true});
  if(!motion()||kind==='souvenir')return;
  const sheet=q('.sheet'),ease='cubic-bezier(.18,.8,.25,1)';
  if(kind==='letter'){
@@ -41,9 +61,22 @@ function show(kind){
  }else{sheet.animate([{opacity:.18,transform:'translateY(30px)'},{opacity:1,transform:'none'}],{duration:400,easing:ease});bells([554.37,830.61])}
 }
 function hide(){modal.close()}
+q('.faq-more').addEventListener('click',ev=>{
+ const btn=ev.currentTarget, extra=q('#extra-faq');
+ extra.hidden=!extra.hidden;
+ btn.setAttribute('aria-expanded',String(!extra.hidden));
+ btn.textContent=extra.hidden?'Ещё 5 вопросов':'Свернуть вопросы';
+});
 close.addEventListener('click',hide);
 modal.addEventListener('click',ev=>{if(ev.target===modal)hide()});
 document.addEventListener('click',ev=>{
+ if(ev.target.closest('[data-back-letter]')){show('letter',true);return}
+ const tool=ev.target.closest('[data-effects]');
+ if(tool){
+   if(tool.dataset.effects==='motion'){q('#motion').click();syncTools()}
+   else{hide();q('#home').scrollIntoView({behavior:'instant'});requestAnimationFrame(()=>q('#replay').click())}
+   return
+ }
  const trigger=ev.target.closest('[data-open]');
  if(trigger){show(trigger.dataset.open);return}
  const link=ev.target.closest('a[href^="#"]');
@@ -144,9 +177,9 @@ function play(element,frames,duration=700,delay=0){
 new MutationObserver(()=>{if(!moving())animations.forEach(a=>a.cancel())}).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
 const tabs=all('[data-hall]'),stage=q('.theatre'),rooms=all('.room'),copy=q('.scene-text');
 const descriptions=[copy.querySelector('p').textContent,
- 'Зелёные стены, старинные портреты и серебряная змея. Найдите её на гербе факультета.',
- 'На синем диване вас ждут подушки с письмами. А на столике у кресла притаился глобус.',
- 'За длинным столом при свечах хватит места для друзей. Здесь особенно уютно отмечать день рождения.'
+ 'Рассмотрите портреты на зелёных стенах и найдите герб со змеёй.',
+ 'Соберитесь с друзьями в синей гостиной и найдите герб Когтеврана.',
+ 'За длинным столом под парящими свечами собираются на день рождения.'
 ];
 let current=0,swipe=null,changes=[];
 function openHall(index){
@@ -203,11 +236,11 @@ function calc(){
  q('#duration').textContent=rate[1]+' · '+(day?'Выходные':'Будни');
  q('#sum').textContent=over?'По запросу':money(total);
  q('#math').textContent=over?'На сеансе до 15 гостей':(group?'Без скидки · ':'')+count+' × '+money(unit)+(companions?' + '+companions+' × 500 ₽':'');
- q('#rules').textContent=type===1?'Укажите всех, кому нужен билет, включая взрослых.':type===2?'Для участия взрослого в занятии уточните тариф при записи.':over?'Согласуйте несколько сеансов с администратором.':group?'Групповой тариф от 1 190 ₽ с участника. Точную цену уточните при записи.':'До 15 гостей на сеансе. От 10 участников доступен групповой тариф.';
+ q('#rules').textContent=type===1?'Включите в число гостей и детей, и взрослых.':type===2?'Тариф для взрослого участника уточните при записи.':over?'Согласуйте несколько сеансов с администратором.':group?'Групповой тариф от 1 190 ₽ за гостя. Уточните при записи.':'До 15 гостей. От 10 человек действует групповой тариф.';
  const book=type!==0||group||over;
  cta.href=book?'https://xn--80afcsrlra.xn--p1ai/#bron':tickets;
  cta.firstChild.nodeValue=over?'Обсудить сеансы ':group?'Уточнить тариф ':book?'Оставить заявку ':'Купить на Qtickets ';
- q('#visit-info').textContent=book?'В форме Дома Гарри укажите программу, дату и число гостей. Запись подтвердит администратор.':'На Qtickets выберите дату и билеты заново. Цена и места зависят от сеанса.';
+ q('#visit-info').textContent=book?'Укажите дату и число гостей. Дождитесь подтверждения.':'На Qtickets заново выберите дату и билеты. Цена зависит от сеанса.';
  flip?.cancel();flip=play(q('#sum'),[{transform:'translateY(1px)',opacity:1},{transform:'none',opacity:1}],105)
 }
 minus.onclick=()=>{count=Math.max(1,count-1);calc()};
@@ -252,9 +285,9 @@ if('IntersectionObserver' in window){
  const home='https://xn--80afcsrlra.xn--p1ai/';
  const occasions=[
   [q('.event-copy p').textContent,q('.event-copy .event-cost').textContent,'Программы и даты','event#rec2236147281'],
-  ['Квест для двоих, полчаса с фотографом и подарок для пары. Вся встреча занимает один час.','14 900 ₽ за двоих','Записаться вдвоём','#bron'],
-  ['Дом Гарри сдаётся целиком. Все четыре гостиные будут только для вашей компании.','','Обсудить аренду','tel:+79309374704'],
-  ['Соберите от 10 участников на групповую экскурсию. На одном сеансе до 15 мест. Время и состав группы согласуйте с администратором.','от 1 190 ₽ с участника','Оставить заявку','#bron']
+  ['Квест для двоих, полчаса с фотографом и подарок для пары. Встреча длится час.','14 900 ₽ за двоих','Записаться вдвоём','#bron'],
+  ['','','Обсудить аренду','tel:+79309374704'],
+  ['Экскурсия для 10–15 гостей. Время и состав группы согласуйте с администратором.','от 1 190 ₽ с участника','Оставить заявку','#bron']
  ];
  const running=new Map();
  function reveal(el){
@@ -288,7 +321,7 @@ if('IntersectionObserver' in window){
     section.querySelectorAll('[data-occasion]').forEach((button,j)=>{
      button.setAttribute('aria-pressed',String(j===index))
     });
-    copy.querySelector('p').textContent=desc;copy.querySelector('.event-cost').textContent=cost;
+    copy.querySelector('p').hidden=index===2;copy.querySelector('p').textContent=desc;copy.querySelector('.event-cost').textContent=cost;
     link.querySelector('span').textContent=label;link.href=slug.startsWith('tel:')?slug:home+slug;
     if(index===2)link.removeAttribute('target');else link.target='_blank';
     section.querySelector('.event-contact').hidden=index===2;
@@ -362,29 +395,50 @@ if('IntersectionObserver' in window){
    paint(hall.querySelector('.room'+hall.dataset.room+(yes?' .with-guests':' img')));
    hall.classList.toggle('populated',yes);
    company.setAttribute('aria-pressed',String(yes));
-   company.querySelector('span').textContent=yes?'Показать интерьер':'Показать с гостями';
+   company.querySelector('span').textContent=yes?'Показать с гостями':'Показать интерьер';
  }
  new MutationObserver(()=>{
-   company.hidden=!['0','2'].includes(hall.dataset.room);
+   company.hidden=hall.dataset.room==='3';
    occupancy(false);
  }).observe(hall,{attributes:true,attributeFilter:['data-room']});
  company.addEventListener('click',()=>{
    occupancy(!hall.classList.contains('populated'));
    document.dispatchEvent(new Event('magic-chime'));
  });
- const occasion=q('#occasions'), photo=q('.banquet img');
- const stills=['assets/birthday.webp','assets/red-medium.webp','assets/table.webp','assets/blue.webp'];
- const titles=['День рождения в Доме Гарри','Вечер вдвоём','Аренда площадки','Всем классом'];
- let serial=0;
- all('[data-occasion]').forEach((btn,i)=>btn.addEventListener('click',async ()=>{
-   let current=++serial;
-   
+
+ const occasion=q('#occasions'), banquet=occasion.querySelector('.banquet');
+ const stills=['assets/birthday.webp','assets/red-medium.webp','assets/banquet-may.webp','assets/blue.webp'];
+ const titles=['День рождения','Вечер вдвоём','Аренда площадки','Всем классом'];
+ let request=0, shown=0, selected=0;
+ // Keep the displayed frame in place until the requested file has decoded.
+ async function changePhoto(i){
+   if(i===selected)return;
+   selected=i;
+   const token=++request;
    occasion.dataset.event=i;
    q('#oc-title').textContent=titles[i];
-   photo.removeAttribute("data-src");photo.src=stills[i];
-   try{await photo.decode()}catch{}
-   if(current===serial)shine(photo,[{opacity:.42,transform:'scale(1.055)'},{opacity:1,transform:'scale(1)'}],410)
- }));
+   if(i===shown)return;
+   const frame=new Image();
+   frame.alt='';frame.decoding='async';
+   try{
+     if(frame.decode){
+       frame.src=stills[i];await frame.decode()
+     }else{
+       await new Promise((ok,fail)=>{frame.onload=ok;frame.onerror=fail;frame.src=stills[i]})
+     }
+   }catch{
+     if(token===request)selected=-1;
+     return
+   }
+   if(token!==request||!frame.naturalWidth)return;
+   const previous=banquet.querySelector('img');
+   lazy?.unobserve(previous);
+   previous.replaceWith(frame);
+   shown=i
+ }
+ occasion.querySelectorAll('[data-occasion]').forEach(btn=>{
+   btn.addEventListener('click',()=>changePhoto(Number(btn.dataset.occasion)))
+ });
  const entrance=new IntersectionObserver(events=>events.forEach(e=>{
    if(!e.isIntersecting)return;
    const el=e.target;
@@ -547,8 +601,15 @@ function measure(){
  if(sky.width!==width)sky.width=width;
  if(sky.height!==height)sky.height=height;
  ctx.setTransform(dpr,0,0,dpr,0,0);
- const scale=max(ar.width/1672,ar.height/941),hold=parseFloat(getComputedStyle(img).objectPosition)/100;
- iw=1672*scale;ih=941*scale;iy=ar.top-rect.top;ix=ar.left-rect.left+(ar.width-iw)*hold;
+ const hearth=hero.querySelector('.hearth');
+ if(hearth&&img.naturalWidth){
+  const [ox,oy]=getComputedStyle(img).objectPosition.split(' ').map(v=>parseFloat(v)/100);
+  const scale=max(img.offsetWidth/img.naturalWidth,img.offsetHeight/img.naturalHeight);
+  iw=img.naturalWidth*scale;ih=img.naturalHeight*scale;
+  ix=img.offsetLeft+(img.offsetWidth-iw)*ox;iy=img.offsetTop+(img.offsetHeight-ih)*oy;
+  hearth.style.left=(ix+iw*.516)+'px';hearth.style.top=(iy+ih*.678)+'px';
+  hearth.style.width=iw*.125+'px';
+ }
  ex=b.left+b.width*.50-rect.left;ey=b.top+b.height*.50-rect.top;small=matchMedia('(max-width:680px),(max-aspect-ratio:4/5)').matches&&!(w/h>1.3&&h<=520);
  if(still&&visible&&!sceneCovered)render()
 }
@@ -626,7 +687,7 @@ new MutationObserver(()=>{
  const requested=root.classList.contains('still');
  if(requested!==still){manualPause=requested;setStill(manualPause||reduce.matches)}
 }).observe(root,{attributeFilter:['class']});
-new ResizeObserver(measure).observe(hero);img.addEventListener('load',measure);
+const sceneSize=new ResizeObserver(measure);[hero,img,post].forEach(el=>sceneSize.observe(el));img.addEventListener('load',measure);
 window.addEventListener('resize',measure);
 new IntersectionObserver(es=>{visible=es[es.length-1].isIntersecting;sync()}).observe(hero);
 onCoverChange.push(sync);
@@ -654,7 +715,7 @@ const {sin,cos,PI,max,min,exp,abs,pow}=Math;
 const clamp=t=>max(0,min(1,t)),ease=t=>clamp(t)**2*(3-2*clamp(t)),mix=(a,b,t)=>a+(b-a)*t;
 // Two photographic exposures of one bird. The flight rig uses hinged humerus,
 // forearm and primary groups with perspective, delayed tips and wrist recovery.
-const rand=Math.random;let sparkles=[],prior=0,wasFlying=false;
+const rand=Math.random;let sparkles=[],prior=0;
 const ramp=(t,a,b)=>ease((t-a)/(b-a)),bell=(t,c,r)=>exp(-(((t-c)/r)**2));
 let sitting,torso,parts;
 function cut(path,x,y,w,h){
@@ -684,7 +745,7 @@ function wing(g,tex,side,phase,beat,bank,yaw,brake,fold,small){
  const omega=phase+side*.086, rise=(1-cos(omega-.42))*.5;
  const near=side*yaw,back=rise*rise*beat;
  // A partial sweep hides primaries behind the shoulders at touchdown.
- let X=77,Y=190,Z=0;
+ let X=77-39*brake,Y=190+23*brake,Z=0;
  const stroke=(lag)=>beat*sin(omega-lag)*(1+.17*side*bank);
  const N=small?20:30;
  for(let i=0;i<N;i++){
@@ -711,43 +772,69 @@ function wing(g,tex,side,phase,beat,bank,yaw,brake,fold,small){
  }
  g.restore()
 }
-function bird(g,u,bank,yaw,brake,fold,impact,live,pointer,phase,beat,small){
+
+// A single, eye-registered silhouette during the last wing stroke. The small
+// transparent plate keeps the sum of both exposure weights at exactly one.
+const landingPlate=document.createElement('canvas');
+landingPlate.width=288;landingPlate.height=352;
+const layer=landingPlate.getContext('2d');
+function bird(g,u,bank,yaw,brake,fold,live,pointer,phase,beat,small){
+ const pose=ramp(u,3.98,4.52),align=ramp(u,3.65,4.26);
+ const settle=ramp(u,4.52,5.15);
+ const length=.914+.086*settle+live*.006*sin((u-5.15)*2.7);
+ const tilt=live*(.009*sin((u-5.15)*1.25)-.018*pointer.x);
+ const eyeX=mix(.06*yaw,-29/798,align);
+ const eyeY=mix(-22/382+.015*brake,.388-632*length/798,ramp(u,3.71,4.52));
  g.save();
- if(u<4.44){
-  // The airborne pose owns the entire silhouette, including both moving wings.
-  g.save();g.scale(1/382,1/382);g.translate(0,-195);
+ g.translate(0,.388);g.rotate(tilt);g.translate(eyeX,eyeY-.388);
+ if(fold<1){
+  g.save();
+  g.globalAlpha*=1-ramp(u,4.35,4.62);
+  g.scale(1/382,1/382);g.translate(-eyeX*382,-173+fold*19);
   wing(g,parts[0],-1,phase,beat,bank,yaw,brake,fold,small);
   wing(g,parts[1],1,phase,beat,bank,yaw,brake,fold,small);
-  g.restore();
-  g.translate(.06*yaw,.015*brake-.006*fold);
-  g.rotate(-bank*.72-.02*yaw);
-  g.scale((1-.1*fold)/382,(1+.26*fold)/382);
-  g.drawImage(torso,-177,-117);
- }else{
-  const time=(u-4.44)/1.52;
-  const breathe=live*.006*sin(time*2.7);
-  const tilt=live*(.009*sin(time*1.25)-.018*pointer.x);
-  // Pivot at the feet. No second head or extra pair of wings at touchdown.
-  g.translate(0,.388);g.rotate(tilt);
-  const stand=ramp(time,0,.24);
-  g.scale((1+impact*.18)/798,(.795+.205*stand+breathe-.3*impact)/798);
-  g.drawImage(sitting,-244,-748);
+  g.restore()
  }
+ const blending=pose>0&&pose<1;
+ const c=blending?layer:g;
+ if(blending){c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,288,352);c.setTransform(256,0,0,256,144,90)}
+ if(pose<1){
+  c.save();c.globalAlpha*=1-pose;
+  // Align the line between the pupils of both poses before folding.
+  c.transform(mix(1/382,92/(64*798),align),-40*length*align/(64*798),
+              .00053*align,mix(1/382,1/558,align),0,0);
+  c.rotate((-bank*.72-.02*yaw)*(1-align));
+  c.drawImage(torso,-176,-95);
+  c.restore()
+ }
+ if(pose>0){
+  c.save();
+  if(blending){c.globalCompositeOperation='lighter';c.globalAlpha=pose}
+  c.scale(1/798,length/798);
+  // The tucked legs extend below the breast as the bird reaches the letter.
+  const legs=ramp(u,4.18,4.52);
+  if(legs<1){
+   // Snap the shared edge to a plate pixel so the two bands never add twice.
+   const split=42*798/(256*length);
+   c.drawImage(sitting,0,0,482,260,-215,-116,482,split+116);
+   c.drawImage(sitting,0,260,482,535,-215,split,482,mix(327,679,legs)-split)
+  }else c.drawImage(sitting,-215,-116);
+  c.restore()
+ }
+ if(blending)g.drawImage(landingPlate,-144/256,-90/256,288/256,352/256);
  g.restore()
 }
 
 function flight({ctx:g,t,still,w,h,small,ex,ey,lunar,pointer,point,star}){
- const u=still?8:t*1.52,land=4.44;
+ const u=still?8:t*1.52-.5*Math.max(0,t-2.27),land=4.62;
  if(u<.015)return;
  const width=post.offsetWidth;
  const rest=min(width*.92,h*(small?.125:.185));
  const xEnd=ex-.015*width,yEnd=ey-.243*width;
  const glide=ramp(u,1.26,1.81)*(1-ramp(u,2.88,3.54));
  const brake=ramp(u,3.31,4.27);
- const contact=ramp(u,4.14,land),fold=ramp(u,3.98,4.44);
- const live=still?0:ramp(u,4.84,5.27);
- const since=max(u-land,0);
- const impact=.114*sin(since*12.7)*exp(-since*6.38);
+ const contact=ramp(u,3.85,land),fold=ramp(u,3.88,land);
+ const live=still?0:ramp(u,5.15,5.67);
  const s=ramp(u,.05,land);
  const turn=bell(u,1.49,.89)-.42*bell(u,3.46,.65);
  const bank=(-.27*turn+.038*sin(4*u))*(1-contact);
@@ -759,25 +846,19 @@ const maxSize=small?min(w*.17,h*.092):min(w*.092,h*.175);
  const size=mix(rest*.14,rest,ramp(u,0,3.3))+(maxSize-rest)*ramp(u,.8,2.56)*(1-ramp(u,3,4.4));
  const phase=(u<3.12?u*8.15+.34*sin(u*3.86)+.05:25.28+(u-3.12)*7-1.4*max(0,u-3.63)**2);
  const beat=(.95-.9*glide)*(1-ramp(u,3.72,4.11));
- const height=mix(lunar[1],yEnd-size*.382,s)+peak*h*(small?-.016:.028)*sin(2.48*u)
-   -rest*(.31*bell(u,4.06,.33)+.093)*(1-contact);
+ const approach=mix(lunar[1],yEnd-size*.382,s)+peak*h*(small?-.016:.028)*sin(2.48*u)
+   -rest*(.345*bell(u,4.04,.47)+.093);
+ const height=mix(approach,yEnd-size*.388,contact);
  const center=height+.049*size*beat*(-sin(phase-.83))*(1-contact);
  const dt=min(.055,max(0,t-prior));prior=t;
  if(still)sparkles=[];
  if(!still&&u<land){
-   const n=Math.floor(dt*58+rand());
+   const n=Math.floor(dt*47*(1-ramp(u,3.48,4.28))+rand());
    for(let j=0;j<n;j++){
     const side=rand()<.5?1:-1,l=rand(),v=rand();
     sparkles.push({x:x+size*side*l,y:center+size*(.018+v*.17+side*l*bank),vx:(rand()-.5)*size*.6,vy:(rand()-.56)*size*.39,b:t,d:.42+.98*rand(),z:1.4+rand()*size*.029})
    }
  }
- if(!still&&u>=land&&wasFlying){
-  for(let j=0;j<36;j++){
-   const k=2*PI*rand(),v=width*(.32+rand()*.77);
-   sparkles.push({x:x+3*cos(k),y:yEnd,vx:v*cos(k),vy:v*sin(k)*.57,b:t,d:.5+rand()*.91,z:1.8+rand()*4})
-  }
- }
- wasFlying=u<land;
  if(sparkles.length){
   g.save();g.globalCompositeOperation='lighter';
   sparkles=sparkles.filter(m=>t-m.b<m.d&&t>=m.b);
@@ -792,11 +873,11 @@ const maxSize=small?min(w*.17,h*.092):min(w*.092,h*.175);
  }
  g.save();g.globalCompositeOperation='lighter';point(x,center-size*.11,size*.76,.12*ease(u*2)*(1-.43*contact));g.restore();
  g.save();g.globalAlpha=ease(u*2.3);g.translate(x,center);g.scale(size,size);g.rotate(bank);
- bird(g,u,bank,yaw,brake,fold,impact,live,pointer,phase,beat,small);
+ bird(g,u,bank,yaw,brake,fold,live,pointer,phase,beat,small);
  g.restore()
 }
 function restart(){
- prior=0;sparkles=[];wasFlying=false;
+ prior=0;sparkles=[];
  hero.dispatchEvent(new Event('postflight'))
 }
 function ready(){

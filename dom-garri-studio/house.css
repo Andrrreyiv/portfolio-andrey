@@ -1081,13 +1081,16 @@ h2.dg-sign#gallery-title{font-size:clamp(30px,3.8vw,72px);color:var(--warm)}
 /* Signature room */
 .hero #castle{object-position:49% 49%;filter:none}
 .hero .shade{background:linear-gradient(180deg,#040c17f5 0%,#060b12bd 7%,transparent 25%,transparent 73%,#040e19d6 95%,#040e19 100%),linear-gradient(90deg,#090e19c9,transparent 31%,#120c110f 83%,#0a0a0d66)}
-.hearth{position:absolute;left:63%;top:70%;width:18%;aspect-ratio:1.55;transform:translate(-50%,-50%);background:radial-gradient(closest-side,#ffd57873,#ff871b50 35%,#fa551500);opacity:.28;pointer-events:none;mix-blend-mode:screen}
-@keyframes firelight{0%,100%{opacity:.42;transform:translate(-50%,-50%) scale(.91)}17%,56%{opacity:.84}30%,68%{opacity:.6}39%,83%{opacity:.96;transform:translate(-50%,-50%) scale(1.13)}}
+/* Registered hearth */
+.hero .hearth{position:absolute;width:0;aspect-ratio:2.1;transform:translate(-50%,-50%);pointer-events:none;mix-blend-mode:screen;opacity:.34;
+ background:radial-gradient(ellipse 29% 42% at 64% 48%,#ffb43994,#ff682a30 53%,transparent),
+ radial-gradient(ellipse 38% 36% at 36% 54%,#ff7b3280,#fa431125 55%,transparent)}
+@keyframes firelight{0%,100%{opacity:.33}11%,52%{opacity:.42}18%,40%{opacity:.35}26%{opacity:.46}36%,73%{opacity:.31}68%{opacity:.39}82%{opacity:.36}91%{opacity:.43}}
 @media(prefers-reduced-motion:no-preference){html:not(.still) .hero.in-light .hearth{animation:firelight 3.8s ease-in-out infinite}}
 @media(max-width:1180px){.hero .mast nav{gap:10px;font-size:14px}}
 @media(max-width:680px),(max-aspect-ratio:4/5){
 .hero .shade{background:linear-gradient(180deg,#040b15df,#03081280 8%,transparent 18%,transparent 41%,#0a0c1455 50%,transparent 65%,var(--night) 100%)}
-.hearth{top:43%;left:51%;width:31%}
+
 }
 
 /* Moscow. The projected map and pins share the same square viewport. */
@@ -1285,16 +1288,9 @@ h2.dg-sign#gallery-title{font-size:clamp(30px,3.8vw,72px);color:var(--warm)}
 }
 @media(max-width:365px){#duration-route label:last-child{flex:1.18}#duration-route label span{font-size:11.5px}#guests .dg-print span{font-size:17px}}
 @media(prefers-reduced-motion:reduce){.offer i:after,.offer-copy .icon,.event-contact .icon,.passport .icon,#enlarge-room .icon{transition:none}}
-/* Studio. Keep the real fireplace and the original owl, with fine sparks on the logs. */
+/* Studio. Keep the real fireplace and the original owl, with subdued light on the logs. */
 .hero #castle{filter:brightness(1.035) saturate(.95) contrast(1.025)}
-.coal{position:absolute;left:66%;top:68.2%;width:1px;height:1px;pointer-events:none}
-.coal i{position:absolute;background:#fff0c2;border-radius:50%;width:2px;height:3px;box-shadow:0 0 3px 1px #ff8a28,0 0 12px 3px #ec601a;opacity:0}
-.coal i:nth-child(2){left:18px;--s:-1s;--drift:-9px}
-.coal i:nth-child(3){left:-14px;--s:-1.55s;--drift:-18px}
-.coal i:nth-child(4){left:8px;--s:-2.75s;--drift:4px}
-.coal i:nth-child(5){left:-20px;--s:-3.35s;--drift:9px}
-@keyframes woodsmoke{0%,55%{transform:translate(0,0) scale(.5);opacity:0}63%{opacity:.94}84%{opacity:.5;transform:translate(-5px,-41px)}100%{transform:translate(var(--drift,16px),-80px) scale(.35);opacity:0}}
-@media(prefers-reduced-motion:no-preference){html:not(.still) .hero.in-light .coal i{animation:woodsmoke 4.1s var(--s,0s) ease-out infinite}}
+.hero .coal{display:none}
 .filigree{display:block;width:73%;height:clamp(17px,2.7svh,32px);margin-top:clamp(7px,1.9svh,22px)}
 .hero .cover p{line-height:1.31;font-size:clamp(21px,1.97vw,35px);margin:clamp(5px,1.25svh,18px) 0 clamp(16px,3svh,42px)}
 .cover-note{display:flex;align-items:center;gap:12px;margin-top:clamp(12px,2svh,19px);font-size:clamp(13px,1vw,17px);color:#e6d3b9;text-shadow:0 1px 5px #090508}
@@ -1314,7 +1310,7 @@ h2.dg-sign#gallery-title{font-size:clamp(30px,3.8vw,72px);color:var(--warm)}
  .hero #motion small{font-size:10px;line-height:1}
  .hero .bar #sound .word{display:block}
  .hero .live-actions a.gold.from{padding:12px 15px}
- .coal{left:52%;top:43.1%}
+ 
  .hero .discover{font-size:13px}
 }
 @media(max-width:380px){.hero .live-actions{gap:10px}.hero .live-actions a.gold.from{padding:10px 12px;font-size:13px;min-height:44px}.hero .live-actions a.gold.from .icon{display:none}.hero #letter{top:39.5%}.hero .mast .outline{padding:11px 9px}.hero .tools{gap:3px}.hero .mast .outline .icon{display:none}.hero .bar #motion{width:46px}.hero .cover h1{width:min(72vw,32svh)}.hero .address{max-width:148px}}
@@ -1669,3 +1665,131 @@ html:has(dialog[open]) :is(.coal i,.hearth,.embers i,.flutter,.volume img,.envel
 
 
 
+
+/* Reserve space for each format without clipping enlarged text. */
+#visit .guest-options{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(42px,auto);gap:10px;align-items:center}
+#visit #adults{grid-area:1/1}
+#visit #adults[hidden]{display:flex;visibility:hidden}
+#visit #rules{grid-area:2/1}
+#visit #adults[hidden]+#rules{grid-row:1/3}
+#visit #visit-info{min-height:2lh}
+#visit #visit-cta{width:min(100%,252px);justify-content:center;padding-inline:12px}
+#programs .offer-copy p{min-height:2lh}
+#occasions .event-copy{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto}
+#occasions .event-copy p:first-child{grid-area:1/1;align-self:end;margin:0}
+#occasions .event-copy p.event-cost{grid-area:2/1;align-self:start;margin-block:14px}
+#occasions .event-copy .hire-prices{grid-area:1/1/3/2;align-self:center;margin:0 0 6px}
+#occasions .event-copy .hire-prices[hidden]{display:block;visibility:hidden}
+#occasions .event-contact[hidden]{display:flex;visibility:hidden}
+#occasions .hire-prices :is(th,td){padding-block:7px}
+#occasions .hire-prices small{margin-block:10px}
+#occasions #event-go{justify-content:center;min-width:min(100%,266px)}
+@media(min-width:761px){
+ #occasions,#occasions[data-event="2"]{padding-block:clamp(58px,6vw,120px)}
+}
+@media(max-width:760px){
+ #programs .arch-photo,#programs .frame-0.arch-photo{height:clamp(170px,51vw,264px)}
+ #visit #visit-cta{width:100%}
+ #visit .stub .calculation{grid-template-columns:minmax(0,1fr) max-content}
+}
+@media(max-width:420px),(min-width:761px) and (max-width:970px){
+ #programs .offer-copy p{min-height:3lh}
+}
+/* The fireplace and invitation share a single, quiet stage. */
+#home .mast .hamburger{display:grid;place-items:center;min-height:44px;width:44px}
+#home .mast nav .icon{display:none}
+#home .mast nav{gap:clamp(17px,2.1vw,38px)}
+#home .mast .brand{gap:8px}
+#home .mast .call-now{font-weight:600}
+#home .bar #motion,#home .bar #replay{display:none}
+#home .bar .address{font-size:clamp(14px,1.04vw,18px);font-weight:500;min-height:44px;display:inline-flex;align-items:center;gap:8px;line-height:1.35}
+#home .address .icon{display:inline-block;width:17px;height:20px}
+#home .bar #sound{flex-direction:row;align-items:center;gap:9px;min-height:44px}
+#home .bar #sound .word{font:500 clamp(14px,1.04vw,18px)/1.3 Manrope,sans-serif}
+#home .bar #sound .word:after{display:none}
+#home .cover h1{font-size:min(7.7vw,12.4svh,148px);line-height:1.04}
+#home .cover p{margin:8px 0 clamp(20px,3.3svh,38px);font:500 clamp(16px,1.35vw,25px)/1.42 Manrope,sans-serif;letter-spacing:0}
+#home .cover .filigree{margin-top:12px;width:55%}
+#home .live-actions a.gold.from{padding:16px 36px;min-height:54px;font-size:clamp(16px,1.2vw,20px)}
+#home .live-actions{justify-content:center}
+#home.hero{height:clamp(594px,86svh,970px)}
+main section h2[id],#programs h2#heading,#occasions #oc-title,#where .directions h2{
+ font:600 clamp(45px,4.55vw,84px)/1.06 Manor,Georgia,serif;text-transform:none;
+ letter-spacing:-.025em;word-spacing:normal;text-shadow:none;text-wrap:balance
+}
+#programs h2#heading{margin-block:0}
+#home .bar{bottom:clamp(12px,2svh,30px)}
+#dialog .letter-back{position:absolute;top:15px;left:16px;z-index:5;display:flex;align-items:center;justify-content:center;padding:11px 16px;min-height:44px;color:#ffe6b4;background:#091621;border:1px solid #c09863;border-radius:4px;font:650 15px/1.35 Manrope,sans-serif}
+#dialog .letter-back:hover,#dialog .letter-back:focus-visible{background:#56212b;color:#fff4d8}
+#dialog .menu-tools{display:flex;gap:8px;margin:12px 0 16px}
+#dialog .menu-tools button{flex:1;min-height:48px;color:#ffe1a3;font:600 14px/1.45 Manrope,sans-serif;padding:9px 12px;border:1px solid #d5b68166}
+#dialog .menu-tools button:disabled{opacity:.64;cursor:default}
+#dialog .menu-tools button:not(:disabled):hover{background:#1d3445}
+#dialog .door-small{display:block;width:min(78%,270px);height:auto;max-height:32svh;object-fit:cover;object-position:center 63%;margin:16px auto}
+#where .way-card{background:none;box-shadow:none;padding:0;outline:0;border:0}
+#where .way-card .entrance-photo{display:block;position:static;width:100%;height:auto;aspect-ratio:1.45;object-fit:cover;object-position:50% 62%;border:1px solid #d8ac6c}
+#where .way-card h3{margin:18px 0 6px}
+#where .way-card li{padding-block:10px}
+#where .way-card small{display:inline;margin-left:10px}
+#answers .faq-more{font:650 15px/1.5 Manrope,sans-serif;color:var(--gold);min-height:48px;margin-top:8px}
+#answers .faq-more:after{content:" ↓"}
+#answers .faq-more[aria-expanded=true]:after{content:" ↑"}
+#answers #extra-faq[hidden],#dialog [hidden]{display:none}
+#reviews .quotes figure{min-width:0}
+#reviews .quotes blockquote{text-wrap:pretty;font:500 clamp(20px,1.75vw,30px)/1.27 Manor,Georgia,serif;letter-spacing:0}
+#guests .dg-print img{aspect-ratio:3/2;object-fit:cover}
+@media(min-width:1151px) and (max-width:1300px){
+ #home .mast nav{gap:16px;font-size:14px}
+}
+@media(max-width:760px),(max-aspect-ratio:4/5){
+ main section h2[id],#programs h2#heading,#occasions #oc-title,#where .directions h2{font-size:clamp(34px,9vw,54px);line-height:1.05;letter-spacing:-.022em}
+ #reviews .quotes blockquote{font-size:clamp(21px,5.6vw,27px)}
+}
+@media(max-width:680px),(max-aspect-ratio:4/5){
+ #home.hero{height:clamp(558px,88svh,940px)}
+ #home .mast{height:64px;left:5%;right:3%}
+ #home .mast .brand{font-size:clamp(16px,4.55vw,27px)}
+ #home .mast .call-now{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;font-size:0;gap:0}
+ #home .mast .call-now .icon{display:inline-block;width:21px;height:21px}
+ #home .mast .tools{gap:3px}
+ #home .cover{bottom:clamp(63px,9svh,102px);top:auto;transform:none;width:100%;left:0}
+ #home .cover h1{font-size:min(13.45vw,7.15svh + 3px,88px);line-height:1.05}
+ #home .cover .filigree{display:none}
+ #home .cover p{font-size:clamp(14px,3.89vw,22px);margin:clamp(11px,1.9svh,18px) 0 clamp(15px,2.6svh,24px)}
+ #home .live-actions a.gold.from{padding:14px 30px;font-size:clamp(16px,4.2vw,19px);min-height:51px}
+ #home .bar{bottom:10px;left:6%;right:6%}
+ #home #letter{top:39%;left:82%;width:min(19vw,10svh)}
+ #home #letter .script{font-size:clamp(15px,4vw,20px);left:48%;margin-left:min(0px,18vw - 66px)}
+ #home .bar .address,#home .bar #sound .word{font-size:clamp(13px,3.4vw,17px)}
+ #home .bar #sound .word{font-size:0}
+ #home .bar #sound .word:after{display:inline;content:'Музыка';font:500 clamp(13px,3.4vw,17px)/1.25 Manrope,sans-serif}
+ #home .bar #sound[aria-pressed=true] .word:after{content:'Выкл. звук'}
+ #home .bar .address .icon{width:15px}
+ #home .bar #sound .wave{transform:scale(.85)}
+}
+@media(max-width:760px){
+ #where .way-card{width:100%;max-width:480px;margin:auto}
+ #where.arrival{gap:32px}
+ #where .way-card small{display:block;margin-left:0}
+}
+@media(max-height:500px) and (min-width:550px){
+ #home.hero{height:max(370px,100svh)}
+ #home .mast{height:48px}
+ #home .cover{left:1%;width:48%;top:50%;bottom:auto;transform:translateY(-50%)}
+ #home .cover h1{font-size:min(9vw,12svh)}
+ #home .cover p{font-size:clamp(12px,1.75vw,16px);margin:6px auto 13px}
+ #home .cover .filigree{display:none}
+ #home .live-actions a.gold.from{min-height:44px;font-size:14px;padding:10px 24px}
+ #home .bar{bottom:2px}
+ #home #letter{left:83%;top:59%}
+}
+@media(max-width:360px) and (max-height:650px){#home #letter{top:36%}#home .mast{height:52px}}
+
+#where .entrance-note .icon{display:none}
+#where .way-card .entrance-photo{aspect-ratio:1.28;object-position:center 61%}
+#home .bar #sound .word{letter-spacing:normal}
+#visit #adults[hidden]+#rules{border-block:1px solid #783e223a;display:flex;align-items:center;padding:15px 6px;gap:12px;line-height:1.5}
+#visit #adults[hidden]+#rules:before{content:'✧';font:24px/1 Georgia,serif;color:#80471b}
+#halls .theatre .room3 img{object-position:70% 55%}
+#halls .theatre .room2 img:not(.with-guests){object-position:58% 40%}
+@media(max-width:760px){#where .entrance-note{max-width:29ch;margin-inline:auto}#where .way-card .entrance-photo{aspect-ratio:1.09}}
