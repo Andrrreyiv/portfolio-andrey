@@ -6,10 +6,10 @@ const arrow='<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>';
 const mark='<img class="sheet-mark" src="tower.svg" alt="">';
 const home='https://xn--80afcsrlra.xn--p1ai/', booking=home+'#bron', tour='https://qtickets.ru/event/215202?base_color=1481a8';
 const programs=[
- ['Экскурсия по дому','1 час · от 1 390 ₽ за гостя','Первые полчаса гид проведёт вас по залам четырёх факультетов. Следующие полчаса оставьте на фотографии в мантии и чай с печеньем.','По будням 1 390 ₽, по выходным 1 490 ₽. Дети от 4 до 14 лет приходят со взрослым.','Выбрать сеанс',tour,'Продажа билетов на Qtickets'],
- ['Квесты','от 7 900 ₽ за команду в будни в 12:20','Соберите команду и ищите подсказки среди волшебных вещей. В одном из квестов юным волшебникам предстоит разгадать тайну четырёх факультетов.','У каждого сюжета свои площадка, возраст и размер команды. Сравните их перед записью.','Выбрать квест',home+'kvest'],
+ ['Экскурсия со старостой факультета','1 час · от 1 390 ₽ за гостя','Первые полчаса староста факультета проведёт вас по залам четырёх факультетов. Следующие полчаса оставьте на фотографии в мантии и чай с печеньем.','По будням 1 390 ₽, по выходным 1 490 ₽. Дети от 4 до 14 лет приходят со взрослым.','Выбрать сеанс',tour,'Продажа билетов на Qtickets'],
+ ['Квесты','от 7 900 ₽ по акции в 12:20','Соберите команду и ищите подсказки среди волшебных вещей. В одном из квестов юным волшебникам предстоит разгадать тайну четырёх факультетов.','У каждого сюжета свои площадка, возраст и размер команды. Сравните их перед записью.','Выбрать квест',home+'kvest'],
  ['Мастер-классы','45 минут · от 1 890 ₽ за гостя','Что вам ближе? Создать свою первую волшебную палочку, сварить зелье или разобраться в древних рунах?','По будням 1 890 ₽, по выходным 2 090 ₽. Можно объединить занятие с экскурсией.','Записаться',booking,'Предварительная запись на сайте Дома Гарри'],
- ['Праздники','от 24 900 ₽ за праздник','В Доме Гарри для вас подготовят банкетную зону на два часа. Мантии и палочки входят в стоимость.','Для праздника в выходные цена от 39 900 ₽. Можно выбрать программу и согласовать дату с администратором.','Подобрать праздник',home+'event#rec2236147281']
+ ['Праздники','от 24 900 ₽ в будни','«Алохомора» с аниматором для компании до 5 детей проходит в будни, кроме праздников, и заканчивается до 18:00.','Для компании побольше есть «Акцио» с квестом и актёром. Два часа стоят от 34 900 ₽ в будни и от 49 900 ₽ в выходные.','Собрать праздник','#party','Выберите день и укажите число гостей.']
 ];
 const option=(text,note,to)=>'<a target="_blank" rel="noopener noreferrer" href="'+to+'"><span>'+text+'<small>'+note+'</small></span>'+arrow+'</a>';
 const page=(title,body,cta='',url='',sub='')=>{
@@ -17,11 +17,11 @@ const page=(title,body,cta='',url='',sub='')=>{
  return '<h2 id="dialog-name">'+title+'</h2>'+body+link+(sub?'<small class="out">'+sub+'</small>':'')
 };
 function view(kind){
-if(kind==='letter')return mark+page('Вам письмо!','<p>Дорогой гость,</p><p>За красной дверью на Верхней Масловке вас ждут четыре гостиные. Мы уже приготовили для вас мантию. С чего начнём?</p><div class="options wishes"><button data-open="1">Найти тайник'+arrow+'</button><button data-open="2">Сварить зелье'+arrow+'</button><button data-open="3">Собрать друзей'+arrow+'</button></div><p class="signed">Ваш Дом Гарри</p>');
- if(kind==='menu')return page('Меню','<div class="menu-tools"><button type="button" data-effects="motion"></button><button type="button" data-effects="replay">Повторить полёт совы</button></div><div class="options"><a href="#programs">Программы'+arrow+'</a><a href="#halls">Залы факультетов'+arrow+'</a><a href="#visit">Билеты и цены'+arrow+'</a><a href="#occasions">Праздники и свидания'+arrow+'</a><a href="#places">Все площадки'+arrow+'</a><a href="#answers">Вопросы и ответы'+arrow+'</a><a href="#guests">Фото гостей'+arrow+'</a><a href="#reviews">Отзывы'+arrow+'</a><a href="#where">Как добраться'+arrow+'</a></div>');
+if(kind==='letter')return mark+page('Вам письмо!','<p>Дорогой гость,</p><p>За красной дверью на Верхней Масловке вас ждут четыре гостиные. Мы уже приготовили для вас мантию. С чего начнём?</p><div class="options wishes"><button data-open="3">Собрать друзей'+arrow+'</button><button data-open="1">Найти тайник'+arrow+'</button><button data-open="2">Сварить зелье'+arrow+'</button></div><p class="signed">Ваш Дом Гарри</p>');
+ if(kind==='menu')return page('Меню','<div class="menu-tools"><button type="button" data-effects="motion"></button><button type="button" data-effects="replay">Повторить полёт совы</button></div><div class="options"><a href="#party">Собрать праздник'+arrow+'</a><a href="#programs">Программы'+arrow+'</a><a href="#halls">Залы факультетов'+arrow+'</a><a href="#visit">Билеты и цены'+arrow+'</a><a href="#occasions">События и аренда'+arrow+'</a><div class="dg-venues"><button type="button" class="dg-venue-toggle" aria-expanded="false" aria-controls="dg-venue-dialog">Наши локации</button><div class="dg-venue-panel" id="dg-venue-dialog" hidden><a href="#spot-0"><i aria-hidden="true">1</i><span>Дом Гарри<small>Динамо</small></span><b aria-hidden="true">↓</b></a><a href="https://xn--80afcsrlra.xn--p1ai/museum" target="_blank" rel="noopener noreferrer"><i aria-hidden="true">2</i><span>Музей Гарри Поттера<small>ВДНХ</small></span><b aria-hidden="true">↗</b></a><a href="https://xn--80afcsrlra.xn--p1ai/slytherin" target="_blank" rel="noopener noreferrer"><i aria-hidden="true">3</i><span>Подземелье Слизерин<small>Проспект Мира</small></span><b aria-hidden="true">↗</b></a><a href="https://xn--80afcsrlra.xn--p1ai/cafe" target="_blank" rel="noopener noreferrer"><i aria-hidden="true">4</i><span>Кофейня «Три метлы»<small>ЗИЛ</small></span><b aria-hidden="true">↗</b></a><a class="dg-venue-map" href="#places">Все локации на карте<b aria-hidden="true">↓</b></a></div></div><a href="#answers">Вопросы и ответы'+arrow+'</a><a href="#guests">Фото гостей'+arrow+'</a><a href="#reviews">Отзывы'+arrow+'</a><a href="#where">Как добраться'+arrow+'</a></div>');
  if(kind==='about')return mark+page('Дом Гарри','<p>Недалеко от метро «Динамо» спрятался дом с четырьмя залами по мотивам факультетов Хогвартса.</p><p>Примерьте мантию, выберите волшебную палочку и отправляйтесь на экскурсию. А если хотите исследовать комнаты в своём темпе, запишитесь на самостоятельное посещение.</p>','Посмотреть программы','#programs');
  if(kind==='where')return mark+page('Как добраться','<p>Москва, ул. Верхняя Масловка, 21</p><p>От метро «Петровский парк» около 5 минут пешком, выход № 4. От «Динамо» около 8 минут, выход № 1.</p><p>Ищите красную дверь и флаги.</p><img class="door-small" src="assets/entrance.jpg" width="960" height="1280" alt="Вход под навесом с четырьмя флагами">','Открыть на карте','https://yandex.ru/maps/org/dom_garri/217734579381/');
- if(kind==='tickets')return mark+page('Билеты и запись','<div class="options">'+option('Экскурсия с гидом','Купить на Qtickets · от 1 390 ₽',tour)+option('Самостоятельный визит','Заявка на сайте · от 890 ₽',booking)+option('Мастер-класс','Заявка на сайте · от 1 890 ₽',booking)+'<a href="#visit">Рассчитать стоимость'+arrow+'</a><a href="#occasions">Праздники и группы'+arrow+'</a></div>','','','Предварительную запись подтверждает администратор.');
+ if(kind==='tickets')return mark+page('Билеты и запись','<div class="options">'+option('Экскурсия со старостой факультета','Купить на Qtickets · от 1 390 ₽',tour)+option('Самостоятельный визит','Заявка на сайте · от 890 ₽',booking)+option('Мастер-класс','Заявка на сайте · от 1 890 ₽',booking)+'<a href="#visit">Сравнить цены'+arrow+'</a><a href="#party">Праздники и группы'+arrow+'</a></div>','','','Предварительную запись подтверждает администратор.');
  const [name,price,first,last,label,link,sub]=programs[Number(kind)];
  return '<div class="art door-'+kind+'" aria-hidden="true"><div class="picture"><img src="'+['assets/redroom.webp','assets/game.webp','assets/por.webp','assets/cake.webp'][Number(kind)]+'" alt=""></div></div>'+page(name,'<strong>'+price+'</strong><p>'+first+'</p><p>'+last+'</p>',label,link,sub||'На официальном сайте Дома Гарри');
 }
@@ -81,7 +81,16 @@ document.addEventListener('click',ev=>{
  if(trigger){show(trigger.dataset.open);return}
  const link=ev.target.closest('a[href^="#"]');
  if(!link)return;
- const target=q(link.hash);if(!target)return;
+ let target=q(link.hash);if(!target)return;
+ if(target.id==='visit' && !ev.ctrlKey && !ev.metaKey && !ev.shiftKey && !ev.altKey && !ev.button){
+  const key=link.dataset.format ?? (link.classList.contains('from')?'1':'');
+  for(const row of target.querySelectorAll('[data-ticket]')){
+    const active=row.dataset.ticket===key;
+    row.classList.toggle('is-chosen',active);
+    if(active)target=row
+  }
+  if(target.dataset.ticket)document.dispatchEvent(new Event('magic-chime'))
+ }
  if(ev.ctrlKey||ev.metaKey||ev.shiftKey||ev.altKey)return;
  if(modal.open)hide();
  ev.preventDefault();
@@ -216,40 +225,6 @@ stage.addEventListener('pointerup',e=>{
  const dx=e.clientX-swipe[0],dy=e.clientY-swipe[1];swipe=null;
  if(Math.abs(dx)>Math.max(46,Math.abs(dy)*1.5))openHall(current+(dx<0?1:-1))
 });
-const rates=[['Экскурсия','1 час',1390,1490],['Без гида','30 минут',890,990],['Мастер-класс','45 минут',1890,2090]];
-const minus=q('#minus'),plus=q('#plus'),less=q('#less'),more=q('#more'),cta=q('#visit-cta'),tickets=cta.dataset.tour;
-const money=n=>new Intl.NumberFormat('ru-RU').format(n)+' ₽';
-let count=1,adults=0,flip;
-function calc(){
- const type=Number(q('[name="format"]:checked').value),day=Number(q('[name="day"]:checked').value),rate=rates[type];
- const hadFocus=document.activeElement,unit=rate[2+day],companions=type===1?0:adults;
- const total=count*unit+companions*500,group=type===0&&count>=10,over=type===0&&count+companions>15;
- q('#party-kind').textContent=type===1?'Гости':'Полные билеты';
- q('#count').value=count;
- q('#adults').hidden=type===1;q('#chaperones').value=companions;
- minus.disabled=count<=1;less.disabled=companions===0;plus.disabled=more.disabled=type===0&&count+companions>=15;
- if(hadFocus?.disabled){
-  const next=hadFocus===minus?plus:hadFocus===plus?minus:hadFocus===more?less:more;
-  if(!next.disabled)next.focus({preventScroll:true});else (minus.disabled?less:minus).focus({preventScroll:true})
- }
- q('#visit-name').textContent=rate[0];
- q('#duration').textContent=rate[1]+' · '+(day?'Выходные':'Будни');
- q('#sum').textContent=over?'По запросу':money(total);
- q('#math').textContent=over?'На сеансе до 15 гостей':(group?'Без скидки · ':'')+count+' × '+money(unit)+(companions?' + '+companions+' × 500 ₽':'');
- q('#rules').textContent=type===1?'Включите в число гостей и детей, и взрослых.':type===2?'Тариф для взрослого участника уточните при записи.':over?'Согласуйте несколько сеансов с администратором.':group?'Групповой тариф от 1 190 ₽ за гостя. Уточните при записи.':'До 15 гостей. От 10 человек действует групповой тариф.';
- const book=type!==0||group||over;
- cta.href=book?'https://xn--80afcsrlra.xn--p1ai/#bron':tickets;
- cta.firstChild.nodeValue=over?'Обсудить сеансы ':group?'Уточнить тариф ':book?'Оставить заявку ':'Купить на Qtickets ';
- q('#visit-info').textContent=book?'Укажите дату и число гостей. Дождитесь подтверждения.':'На Qtickets заново выберите дату и билеты. Цена зависит от сеанса.';
- flip?.cancel();flip=play(q('#sum'),[{transform:'translateY(1px)',opacity:1},{transform:'none',opacity:1}],105)
-}
-minus.onclick=()=>{count=Math.max(1,count-1);calc()};
-plus.onclick=()=>{count++;calc()};
-less.onclick=()=>{adults=Math.max(0,adults-1);calc()};
-more.onclick=()=>{adults++;calc()};
-q('.preferences').addEventListener('change',()=>{calc();chime()});calc();
-addEventListener('pageshow',calc);
-
 for(const area of all('.embers')){
  const n=area.closest('.theatre')?45:24;
  for(let j=0;j<n;j++){
@@ -264,16 +239,16 @@ if('IntersectionObserver' in window){
    if(!entry.isIntersecting)continue;
    const node=entry.target;
    once.unobserve(node);
-   if(node.matches('.preferences')){continue}else if(node.matches('.theatre,.door-scene')){
+   if(node.matches('.theatre,.door-scene')){
     play(node,[{opacity:.24,clipPath:'inset(5% 13% round 28%)'},{opacity:1,clipPath:'inset(0 0 round 0%)'}],670)
-   }else if(node.matches('.stub')){
+   }else if(node.matches('.admit-row')){
     play(node,[{transform:'perspective(850px) rotateY(-12deg)',transformOrigin:'left center',opacity:.9},{transform:'none',transformOrigin:'left center',opacity:1}],220,0)
    }else{
     play(node,[{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}],360)
    }
   }
  },{threshold:.12});
- all('.chapter h2,.theatre,.preferences,.stub,.volume,.questions details,.door-scene,.directions p').forEach(node=>once.observe(node));
+ all('.chapter h2,.theatre,.admit-row,.volume,.questions details,.door-scene,.directions p').forEach(node=>once.observe(node));
 }
 })();
 /* wonder.js */
@@ -284,10 +259,10 @@ if('IntersectionObserver' in window){
  const reduced=()=>root.classList.contains('still')||matchMedia('(prefers-reduced-motion: reduce)').matches;
  const home='https://xn--80afcsrlra.xn--p1ai/';
  const occasions=[
-  [q('.event-copy p').textContent,q('.event-copy .event-cost').textContent,'Программы и даты','event#rec2236147281'],
-  ['Квест для двоих, полчаса с фотографом и подарок для пары. Встреча длится час.','14 900 ₽ за двоих','Записаться вдвоём','#bron'],
+  [q('.event-copy p').textContent,q('.event-copy .event-cost').textContent,'Собрать праздник','#party'],
+  ['Квест для двоих, полчаса с фотографом и подарок для пары. Встреча длится час.','14 900 ₽ за двоих в будни','Записаться вдвоём','#bron'],
   ['','','Обсудить аренду','tel:+79309374704'],
-  ['Экскурсия для 10–15 гостей. Время и состав группы согласуйте с администратором.','от 1 190 ₽ с участника','Оставить заявку','#bron']
+  ['Отдельный сеанс для класса. До 15 человек вместе с сопровождающими.','1 290 ₽ в будни, 1 390 ₽ в выходные за гостя','Оставить заявку','#bron']
  ];
  const running=new Map();
  function reveal(el){
@@ -322,8 +297,8 @@ if('IntersectionObserver' in window){
      button.setAttribute('aria-pressed',String(j===index))
     });
     copy.querySelector('p').hidden=index===2;copy.querySelector('p').textContent=desc;copy.querySelector('.event-cost').textContent=cost;
-    link.querySelector('span').textContent=label;link.href=slug.startsWith('tel:')?slug:home+slug;
-    if(index===2)link.removeAttribute('target');else link.target='_blank';
+    link.querySelector('span').textContent=label;link.href=slug.startsWith('tel:')||slug==='#party'?slug:home+slug;
+    if(index===2||index===0)link.removeAttribute('target');else link.target='_blank';
     section.querySelector('.event-contact').hidden=index===2;
     copy.querySelector('.event-cost').hidden=index===2;
     copy.querySelector('.hire-prices').hidden=index!==2;
@@ -331,16 +306,6 @@ if('IntersectionObserver' in window){
    })
   })
  });
-})();
-(()=>{const q=s=>document.querySelector(s);
-// Follow the price link to the exact weekday offer. Ordinary navigation preserves choices.
- q('a.from').addEventListener('click',e=>{
-  if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button)return;
-  q('[name="day"][value="0"]').checked=true;
-  const unguided=q('[name="format"][value="1"]');unguided.checked=true;
-  unguided.dispatchEvent(new Event('change',{bubbles:true}))
- });
- 
 })();
 /* live.js */
 /* Real photographs stay legible without motion. Never gate ticket links behind effects. */
@@ -711,183 +676,133 @@ document.querySelectorAll('.program').forEach(el=>cards.observe(el));
 (()=>{
 'use strict';
 const q=s=>document.querySelector(s), hero=q('.hero'),owl=q('#courier'),post=q('#letter'),replay=q('#replay');
-const {sin,cos,PI,max,min,exp,abs,pow}=Math;
+const {sin,PI,max,min,exp}=Math;
 const clamp=t=>max(0,min(1,t)),ease=t=>clamp(t)**2*(3-2*clamp(t)),mix=(a,b,t)=>a+(b-a)*t;
-// The same head stays in view throughout the turn. The shoulders, wrists and
-// primaries follow a projected skeleton, independent of the head and talons.
-const rand=Math.random;let sparkles=[],prior=0;
 const ramp=(t,a,b)=>ease((t-a)/(b-a)),bell=(t,c,r)=>exp(-(((t-c)/r)**2));
-let head,breast,feet,tail,parts;
-function cut(path,x,y,w,h){
- const c=document.createElement('canvas');c.width=w;c.height=h;
- const b=c.getContext('2d');b.translate(-x,-y);
- if(path)b.clip(new Path2D(path));
- b.drawImage(owl,0,0,1254,1254);
- return c
+const W=704,H=448,root=document.documentElement;
+const video=document.createElement('video');
+video.muted=video.defaultMuted=video.playsInline=video.disablePictureInPicture=true;
+video.setAttribute('muted','');video.setAttribute('playsinline','');
+video.setAttribute('aria-hidden','true'); video.tabIndex=-1;
+video.style.cssText='position:absolute;width:2px;height:2px;top:50%;left:50%;pointer-events:none;opacity:.001';
+video.preload='none';
+hero.prepend(video);
+const strip=document.createElement('canvas');
+let ctx,frame=-1,decoded=-1,started=false,finished=false,failed=false,visible=false,pending=false,timeout;
+const manualData=navigator.connection?.saveData===true;
+let poster=manualData,serial=0;
+function readFrame(){
+ const k=video.requestVideoFrameCallback?decoded:Math.floor(video.currentTime*30);
+ if(k===frame&&ctx)return;
+ if(!ctx){
+   strip.width=W;strip.height=H*2;
+   ctx=strip.getContext('2d',{alpha:true,willReadFrequently:true})
+ }
+ ctx.drawImage(video,0,0,W,H*2);
+ // Single H.264 stream keeps colour and matte in sync in Safari and Chromium.
+ const f=ctx.getImageData(0,0,W,H*2),pixels=f.data,offset=W*H*4;
+ for(let i=0;i<offset;i+=4){
+   const a=pixels[i+offset+1];
+   if(a<=7)pixels[i+3]=0;
+   else if(a<248){
+     const f=255/a;
+     pixels[i]=(pixels[i]-160)*f+160;
+     pixels[i+1]=(pixels[i+1]-160)*f+160;
+     pixels[i+2]=(pixels[i+2]-160)*f+160;
+     pixels[i+3]=a
+   }else pixels[i+3]=255
+ }
+ ctx.putImageData(f,0,0,0,0,W,H);frame=k
 }
-function rig(){
- head=cut('M433 450 H758 V643 Q732 687 695 710 Q590 778 497 714 L461 681 L435 658Z',433,450,325,300);
- breast=cut('M411 676 L461 671 Q503 629 577 631 Q685 632 740 660 L858 685 V1150 L375 1150Z',375,625,485,525);
- // Feather mantle underneath the turning head, sampled from the same breast.
- const b=breast.getContext('2d');
- b.save();b.beginPath();b.ellipse(222,69,137,64,0,0,PI*2);b.clip();
- b.drawImage(owl,460,774,280,130,83,4,280,130);b.restore();
- feet=cut(null,375,1072,485,174);
- tail=cut('M455 310 Q599 205 783 306 L790 370 455 370Z',450,264,344,108);
- parts=[-1,1].map(side=>{
-  const c=document.createElement('canvas');c.width=545;c.height=323;
-  const b=c.getContext('2d');b.scale(side,1);b.translate(-(side<0?541:713),0);
-  b.drawImage(owl,0,0,1254,1254);
-  b.setTransform(1,0,0,1,0,0);b.globalCompositeOperation='destination-in';
-  b.fill(new Path2D('M0 151 L85 112 372 0 545 0 545 298 136 298 80 291 27 263 0 240Z'));
-  return c
- })
+function onVideoFrame(now,meta){
+ decoded=meta.mediaTime;
+ if(!failed)video.requestVideoFrameCallback(onVideoFrame)
 }
-// Sweep about the shoulder, flex at the wrist, then let the long feathers
-// follow the bones. In recovery the primaries trail back and present less area.
-function wing(g,tex,side,phase,drive,roll,yaw,flare,tuck,small){
- g.save();g.scale(side,1);
- const omega=phase+side*.052,near=side*yaw;
- const step=540/(small?18:24);
- let x=65-25*tuck,y=0,z=0;
- for(let i=0;i<540/step;i++){
-  const t=(i+.5)*step/540,elbow=ramp(t,.12,.43),hand=ramp(t,.47,.77);
-  const a=omega-.27*elbow-.70*hand;
-  const recovery=(.5-.5*cos(a))*drive;
-  const down=sin(a)*drive*(1+roll*side*.17);
-  const lift=down*(.60+.185*elbow+.26*hand)-.032-.087*elbow+.057*hand;
-  const flex=sin(PI*tuck);
-  const angle=mix(lift*(1-.5*flare)-flare*(.64+.26*elbow-.12*hand),.59+.60*hand,tuck)+flex*(-.34+.32*elbow+.77*hand);
-  const sweep=mix(.16+near-.18*elbow+.20*hand+recovery*(.23+.56*hand)+flare*(.16+.47*hand),1.52,tuck*tuck);
-  const span=step*(1-.79*ramp(tuck,.54,1));
-  const spread=span*cos(angle);
-  const dx=spread*cos(sweep),dy=span*sin(angle),dz=spread*sin(sweep);
-  const k=1/(1+z/1330),k1=1/(1+(z+dz)/1330);
-  const vx=x*k,vy=y*k,nx=(x+dx)*k1,ny=(y+dy)*k1;
-  const cant=angle*.44*(1-.6*tuck),depth=(1-.36*recovery+.10*flare)*k*(1-.56*tuck);
-  const tx=-sin(cant)*depth,ty=cos(cant)*depth;
-  const ridge=202-t*94;
-  // Match the centre of each slice to its local bone in perspective.
-  g.save();
-  g.transform((nx-vx)/step+.174*tx,(ny-vy)/step+.174*ty,tx,ty,vx-tx*ridge,vy-ty*ridge);
-  g.drawImage(tex,i*step,0,step+2.2,323,0,0,step+2.2,323);
-  g.restore();x+=dx;y+=dy;z+=dz
- }
- g.restore()
+if(video.requestVideoFrameCallback)video.requestVideoFrameCallback(onVideoFrame);
+function redraw(){hero.dispatchEvent(new Event('postflight'))}
+const still=()=>root.classList.contains('still')||matchMedia('(prefers-reduced-motion: reduce)').matches;
+function fallback(){
+ video.pause();clearTimeout(timeout);poster=true;pending=false;serial++;redraw()
 }
-// Draw in units of standing height, with the shoulder socket as origin.
-// The feet meet the paper before the wings close. Knees absorb the descent.
-function bird(g,time,roll,yaw,phase,drive,flare,fold,pitch,legs,reach,tilt,small){
- g.save();g.rotate(roll);
- if(fold<1){
-  g.save();g.scale(1/395,1/395);
-  wing(g,parts[0],-1,phase,drive,roll,yaw,flare,fold,small);
-  wing(g,parts[1],1,phase,drive,roll,yaw,flare,fold,small);
-  g.restore()
+function run(){
+ const blocked=still()||!visible||document.hidden||!!q('dialog[open]');
+ if(blocked){serial++;pending=false;clearTimeout(timeout);video.pause();return}
+ if(failed||poster||finished||pending||!video.paused)return;
+ if(!video.hasAttribute('src')){
+   video.crossOrigin='anonymous';video.src='assets/flight.mp4'
  }
- if(pitch<1){
-  g.save();g.globalAlpha*=1-ramp(pitch,.50,.96);g.translate(-.08*yaw,.182+.072*pitch);g.rotate(-yaw*.30);
-  const spread=.52*(1-pitch)+.275;
-  g.drawImage(tail,-spread/2,-.101,spread,.25);g.restore()
- }
- // Foreshortening of the belly is separate from talon extension.
- const depth=mix(.221,reach-.117,legs);
- const close=ramp(fold,.23,.96);
- if(close<1){
-  // The tucked secondaries only appear at the flanks as the wrists close.
-  const radius=.213+.101*close;
-  g.save();g.beginPath();g.ellipse(0,depth*.37,radius,depth*.80+.051+.16*close,0,0,2*PI);g.clip()
- }
-
- g.drawImage(breast,-.303,-.136,.606,depth+.143);
- if(legs>0){
-  // Reveal the talons over the lower edge of the breast.
-  g.drawImage(feet,0,46,485,128,-.303,depth-.028,.606,.028+.117*legs)
- }
- if(close<1)g.restore();
- g.restore();
- // Stabilise the gaze during banking, then look quizzically from the perch.
- const neckX=-.024+.115*yaw, neckY=-.095-.016*pitch;
- g.save();g.translate(neckX,neckY);
- g.rotate(.414*(1-tilt)+roll*.09+.06*yaw);
- g.drawImage(head,-.207,-.256,.406,.375);g.restore()
+ pending=true;const id=++serial;
+ // A delayed play() promise can lose the race on a busy mobile main thread.
+ const overdue=()=>{
+   if(id!==serial||started)return;
+   if(video.readyState>=2&&!video.paused&&video.currentTime>0){started=true;pending=false;return}
+   fallback()
+ };
+ timeout=setTimeout(()=>{
+   if(id!==serial||started)return;
+   if(video.readyState>=2&&!video.paused)timeout=setTimeout(overdue,3600);
+   else overdue()
+ },3000);
+ video.play().then(()=>{
+   if(id!==serial)return;
+   pending=false;started=true;clearTimeout(timeout)
+ }).catch(()=>{if(id===serial)fallback()})
 }
-function flight({ctx:g,t,still,w,h,small,ex,ey,letterWidth,pointer,point,star}){
- const u=still?5:t,land=3.10;
- if(u<=0)return;
- const width=letterWidth;
+video.addEventListener('ended',()=>{finished=true});
+video.addEventListener('error',()=>{failed=true;replay.hidden=true;fallback()});
+function restart(){
+ if(still()||failed)return;
+ serial++;video.pause();clearTimeout(timeout);pending=poster=finished=started=false;
+ if(video.readyState)video.currentTime=0;
+ frame=decoded=-1;redraw();run()
+}
+function flight({ctx:g,still,w,h,small,ex,ey,letterWidth:width,point,star}){
  const rest=min(width*.92,h*(small?.125:.185));
- const xEnd=ex-.015*width,yEnd=ey-.185*width;
- const glide=ramp(u,.76,1.14)*(1-ramp(u,1.72,2.1));
- const flare=ramp(u,2.48,2.99)*(1-.088*bell(u,3.105,.084));
- const pitch=ramp(u,2.27,3.04);
- const legs=ramp(u,2.58,3.04);
- const fold=ramp(u,2.98,3.68);
- const live=still?0:ramp(u,3.67,4.12);
- const contact=ramp(u,2.82,land);
- const turn=bell(u,.93,.58)-.38*bell(u,2.16,.52);
- const roll=(.195*turn-.038*bell(u,2.78,.22))*(1-contact);
- const yaw=(.11+.085*turn)*(1-flare);
- // Phase stays continuous while gliding. Beat rate eases off on final flare.
- const phase=2*PI*(2.14*u-.40*ramp(u,1.05,1.93)-.075)+.19*sin(u*4.4);
- const drive=(.96-.925*glide)*(1-ramp(u,2.42,2.9));
- const s=clamp(u/land);
- const advance=1-(1-s)**1.37;
- const xStart=w*(small?.116:.47);
- const x=mix(xStart,xEnd,advance)-rest*(small?.40:.145)*sin(PI*s)*s;
- const size=rest*(.188+.812*ramp(u,.18,3.10)**1.44);
- const settle=.058*bell(u,3.21,.117)-.012*bell(u,3.43,.134);
- const reach=.612-settle+live*.005*sin((u-3.7)*3.1);
- const tilt=ramp(u,3.28,3.93)+live*(.03*sin((u-3.9)*1.66)-.105*pointer.x);
- // A shallow dive, lift as the wings cup the air, then a short drop.
- const startY=h*(small?.172:.213);
- const perch=yEnd-rest*.612;
- const arc=mix(startY,perch,1-(1-s)**1.52)
-  +min(rest*.38,h*.077)*sin(PI*s)*sin(3.75*s+.52)
-  -rest*(.29*bell(u,2.75,.34)+.079);
- const heave=.046*size*drive*(-sin(phase-.83));
- const center=mix(arc+heave,yEnd-rest*reach,contact);
-
- const dt=min(.055,max(0,t-prior));prior=t;
- if(still)sparkles=[];
- if(!still&&u<land){
-   const n=Math.floor(dt*36*(1-ramp(u,2.1,2.85))+rand());
-   for(let j=0;j<n;j++){
-    const side=rand()<.5?1:-1,l=rand(),v=rand();
-    sparkles.push({x:x+size*side*l,y:center+size*(.018+v*.17+side*l*roll),vx:(rand()-.5)*size*.6,vy:(rand()-.56)*size*.39,b:t,d:.42+.98*rand(),z:1.4+rand()*size*.029})
-   }
+ const xEnd=ex-.015*width,yEnd=ey-.185*width,perch=yEnd-rest*.612;
+ function atRest(){
+  if(owl.naturalWidth)g.drawImage(owl,374,452,482,795,xEnd-.303*rest,yEnd-.967*rest,.604*rest,.995*rest)
  }
- if(sparkles.length){
+ if(poster||failed||still){atRest();return}
+ if(!started||video.seeking)return;
+ if(video.readyState<2){if(!ctx)return}
+ else{try{readFrame()}catch{failed=true;replay.hidden=true;fallback();atRest();return}}
+ const u=video.currentTime,land=3.10;
+ const path=t=>{
+  const s=clamp(t/land);
+  const x=mix(w*(small?.116:.47),xEnd,1-(1-s)**1.37)-rest*(small?.40:.145)*sin(PI*s)*s;
+  const size=rest*(.188+.812*ramp(t,.18,land)**1.44);
+  const arc=mix(h*(small?.172:.213),perch,1-(1-s)**1.52)
+    +min(rest*.38,h*.077)*sin(PI*s)*sin(3.75*s+.52)
+    -rest*(.29*bell(t,2.75,.34)+.079);
+  return [x,mix(arc,perch,ramp(t,2.82,land)),size]
+ };
+ const [x,y,size]=path(u);
+ if(u<3.86){
   g.save();g.globalCompositeOperation='lighter';
-  sparkles=sparkles.filter(m=>t-m.b<m.d&&t>=m.b);
-  for(const m of sparkles){
-   const b=(t-m.b)/m.d,l=1-exp(-b*1.4);
-   const X=m.x+m.vx*l,Y=m.y+m.vy*l+b*b*34;
-   const A=(1-b)*(.75+.23*sin(b*14+m.vx));
-   if(m.z>4.1)star(X,Y,m.z*(1.3-b),A);
-   else point(X,Y,m.z*1.5,A)
+  for(let i=0;i<54;i++){
+   const t=i*.051,age=(u-t)/1.12;if(age<=0||age>=1)continue;
+   const [px,py,r]=path(t),v=sin(9.27*i),a=sin(PI*age)*.61*(1-ramp(t,2.14,2.71));
+   (i%7===1?star:point)(px+r*v*.82,py+r*(.03+.09*sin(i))+(26+11*v)*age*age,(i%7===1?3.9:2.4)*(.95+.22*v),a);
   }
   g.restore()
  }
-
  g.save();g.globalAlpha=ramp(u,0,.24);
- g.translate(x,center);g.scale(size,size);
- bird(g,u,roll,yaw,phase,drive,flare,fold,pitch,legs,reach,tilt,small);
+ g.imageSmoothingQuality='high';
+ const k=size/210;
+ g.drawImage(strip,0,0,W,H,x-352*k,y-242*k,W*k,H*k);
  g.restore()
 }
-function restart(){
- prior=0;sparkles=[];
- hero.dispatchEvent(new Event('postflight'))
-}
-function ready(){
- if(!owl.naturalWidth||hero.courier)return;
- rig();
- post.classList.add('postal');hero.courier=flight;
- replay.hidden=false;replay.addEventListener('click',restart);
- restart()
-}
-if(owl.complete)ready();else owl.addEventListener('load',ready,{once:true})
+hero.courier=flight;post.classList.add('postal');
+replay.hidden=false;replay.addEventListener('click',restart);
+if(!owl.complete)owl.addEventListener('load',redraw,{once:true});
+document.addEventListener('visibilitychange',run);
+new MutationObserver(run).observe(root,{attributeFilter:['class']});
+for(const dlg of document.querySelectorAll('dialog'))new MutationObserver(run).observe(dlg,{attributeFilter:['open']});
+new IntersectionObserver(es=>{visible=es[es.length-1].isIntersecting;run()}).observe(hero);
+redraw()
 })();
+
+
 /* journey.js */
 /* The route is measured in CSS pixels. Its path, key and highlight share one curve. */
 (()=>{
@@ -1295,19 +1210,23 @@ if('IntersectionObserver' in window){
  const accents=new IntersectionObserver(events=>events.forEach(e=>{
   e.target.classList.toggle('in-light',e.isIntersecting)
  }));
- all('.hero,.theatre,.stub,.guests,footer .end').forEach(el=>accents.observe(el));
- const stub=q('.stub'),seal=stub.querySelector('img');
- let flash;
- function cancelStamp(){flash?.cancel();stub.classList.remove('stamped')}
- function stopStamp(){if(silent())cancelStamp()}
- reduce.addEventListener('change',stopStamp);
- new MutationObserver(stopStamp).observe(root,{attributes:true,attributeFilter:['class']});
- new MutationObserver(()=>{
-  if(silent()||!stub.classList.contains('in-light')||!seal.animate)return;
-  cancelStamp();
-  if(seal.clientWidth)flash=seal.animate([{transform:'scale(1.18) rotate(-8deg)',opacity:.5},{transform:'scale(.94) rotate(2deg)',offset:.52},{transform:'none',opacity:1}],{duration:155,easing:'cubic-bezier(.23,1,.32,1)'});
-  stub.classList.add('stamped')
- }).observe(q('#sum'),{childList:true});
+ all('.hero,.theatre,.guests,footer .end').forEach(el=>accents.observe(el));
+ // The watch stamps the selected ticket when it enters the viewport.
+ for(const row of all('#visit .admit-row')){
+  const watch=row.querySelector('.pocket');
+  let flash;
+  const cancelStamp=()=>flash?.cancel();
+  const stamp=()=>{
+   cancelStamp();
+   if(silent()||!row.classList.contains('in-light')||!row.classList.contains('is-chosen'))return;
+   flash=watch.animate?.([{transform:'scale(1.18) rotate(-8deg)',opacity:.5},{transform:'scale(.94) rotate(2deg)',offset:.52},{transform:'none',opacity:1}],235)
+  };
+  new MutationObserver(stamp).observe(row,{attributes:true,attributeFilter:['class']});
+  new MutationObserver(cancelStamp).observe(root,{attributes:true,attributeFilter:['class']});
+  reduce.addEventListener('change',cancelStamp);
+  accents.observe(row)
+ }
+
 })();
  }
  function onInput(e){
@@ -1384,6 +1303,55 @@ if('IntersectionObserver' in window){
      choose(n,null);set[n].focus()
    })
  }));
+
+ // The navigation and map share the same active card. The dialog recreates
+ // its markup each time, so resolve its controls when the user opens it.
+ function toggleVenues(wrap,open){
+   wrap.querySelector('.dg-venue-toggle').setAttribute('aria-expanded',String(open));
+   wrap.querySelector('.dg-venue-panel').hidden=!open;
+ }
+ function closeVenues(restore=false){
+   const toggle=q('.dg-venue-toggle[aria-expanded=true]');
+   if(!toggle)return;
+   toggleVenues(toggle.parentElement,false);
+   if(restore)toggle.focus({preventScroll:true});
+ }
+ function outsideVenues(event){
+   const toggle=q('.dg-venue-toggle[aria-expanded=true]');
+   if(toggle&&!event.composedPath().includes(toggle.parentElement))closeVenues();
+ }
+ // Use composedPath so a click on adjacent Tilda blocks also dismisses the disclosure.
+ window.addEventListener('click',outsideVenues,true);
+ // A focus change inside one shadow tree does not bubble past its host.
+ function venueFocus(event){
+   if(event.composedPath()[0]?.matches?.(':focus-visible'))outsideVenues(event)
+ }
+ document.addEventListener('focusin',venueFocus,true);
+ if(locations.getRootNode()!==window.document)window.addEventListener('focusin',venueFocus,true);
+ document.addEventListener('click',event=>{
+   const wrap=event.target.closest('.dg-venues');
+   if(!wrap)return;
+   if(event.target.closest('.dg-venue-toggle')){
+     const panel=wrap.querySelector('.dg-venue-panel'),open=panel.hidden;
+     toggleVenues(wrap,open);
+     if(open&&wrap.closest('dialog'))wrap.scrollIntoView({block:'nearest',behavior:'instant'});
+     return
+   }
+   const link=event.target.closest('a');
+   if(!link||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+   if(link.hash==='#spot-0')choose(0,null);
+   closeVenues(!!link.target);
+   if(link.target)wrap.closest('dialog')?.close()
+ },true);
+ document.addEventListener('keydown',event=>{
+   if(event.key!=='Escape'||!q('.dg-venue-toggle[aria-expanded=true]'))return;
+   event.preventDefault();
+   closeVenues(true)
+ });
+ q('#dialog').addEventListener('close',()=>closeVenues());
+ window.addEventListener('hashchange',()=>{
+   if(location.hash==='#spot-0'&&spots[0].hidden)choose(0,null)
+ });
  const more=q('.more-reviews'),holder=q('#ya-holder');
  more.addEventListener('click',()=>{
    const open=holder.hidden;
@@ -1402,7 +1370,7 @@ if('IntersectionObserver' in window){
  });
  const targets=new Map();
  const onview=(selector,fn)=>{const el=q(selector);if(el)targets.set(el,fn)};
- onview('#duration-route',el=>el.classList.add('visible-time'));
+
  onview('.map-box',()=>{if(!revision)flight(3,0);pins.forEach((pin,i)=>play(pin.querySelector('span'),[{transform:'scale(.55)',opacity:.2},{transform:'scale(1.09)',opacity:1,offset:.55},{transform:'scale(1)'}],580,i*105))});
  onview('.quotes',el=>[...el.children].forEach((node,i)=>arrive(node,i)));
  onview('.friends ul',el=>[...el.children].forEach((node,i)=>arrive(node,i)));
@@ -1418,7 +1386,7 @@ if('IntersectionObserver' in window){
  
 })();
 
-/* One open programme and one ticket calculation, inside the same T123 root. */
+/* One open programme and direct ticket links, inside the same T123 root. */
 (()=>{
  const q=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
  const root=document.documentElement,buttons=all('.offer'),panels=all('.offer-detail');
@@ -1481,10 +1449,8 @@ if('IntersectionObserver' in window){
    })
  });
  const plain=e=>!(e.ctrlKey||e.shiftKey||e.metaKey||e.altKey||e.button);
- for(const a of all('a[data-format]'))a.addEventListener('click',e=>{
-   if(!plain(e))return;
-   const option=q('input[name="format"][value="'+a.dataset.format+'"]');
-   option.checked=true;option.dispatchEvent(new Event('change',{bubbles:true}))
+ for(const a of all('[data-party-kind]'))a.addEventListener('click',e=>{
+  if(plain(e)&&a.hash==='#party')q('#party').dispatchEvent(new CustomEvent('partytype',{detail:a.dataset.partyKind}))
  });
  for(const a of all('[data-goto-feast]'))a.addEventListener('click',e=>{
    if(plain(e)&&!q('[data-occasion="0"][aria-pressed="true"]'))q('[data-occasion="0"]').click()
@@ -1525,3 +1491,149 @@ if('IntersectionObserver' in window){
  new MutationObserver(clear).observe(root,{attributeFilter:['class']});
  for(const dialog of document.querySelectorAll('dialog'))new MutationObserver(clear).observe(dialog,{attributeFilter:['open']});
 })();
+
+;
+(() => {
+  'use strict';
+  const book = document.querySelector('#party');
+  if (!book || book.dataset.ready) return;
+  book.dataset.ready = 'true';
+  const find = sel => book.querySelector(sel);
+  const letter = find('.party-letter'), status = find('.party-status');
+  const copy = find('[data-party-copy]'), note = find('[data-party-rate]');
+  const initial = status.textContent;
+  const kinds = [...book.querySelectorAll('[name="dg-party-kind"]')];
+  const steps = [...book.querySelectorAll('.party-step')];
+  const occasion = {
+    birthday: 'отметить день рождения',
+    graduation: 'провести выпускной',
+    group: 'устроить праздник для нашей группы'
+  };
+
+  const tariffs = {
+    mini: { title:'Алохомора', weekday:24900, weekend:null, base:5, add:0, from:true, description:'До 5 детей с аниматором. Праздник заканчивается до 18:00. Только в будни, кроме праздничных дней.' },
+    accio: { title:'Акцио', weekday:34900, weekend:49900, base:10, add:800, description:'2 часа, квест с актёром. Включено до 10 участников, далее 800 ₽ за ребёнка.' },
+    lumus: { title:'Люмус', weekday:49900, weekend:59900, base:10, add:1800, description:'3 часа, квест и мастер-класс. До 10 участников, далее 1 800 ₽ за ребёнка.' },
+    max: { title:'Люмос Максимум', weekday:99900, weekend:129900, base:12, add:1800, from:true, description:'4 часа с тремя актёрами. До 12 участников, далее 1 800 ₽ за ребёнка.' }
+  };
+
+  function numberWithNoun(n, forms) {
+    const last = n % 10, teens = n % 100 >= 11 && n % 100 <= 14;
+    return n + ' ' + forms[teens ? 2 : last === 1 ? 0 : last >= 2 && last <= 4 ? 1 : 2];
+  }
+  const join = values => values.length > 1
+    ? values.slice(0, -1).join(', ') + ' и ' + values[values.length - 1]
+    : values.join('');
+  function update() {
+    const kind = find('[name="dg-party-kind"]:checked').value;
+    const day = find('[name="dg-party-day"]:checked').value;
+    const guests = [];
+    steps.forEach((step,i) => {
+      const field = step.querySelector('input');
+      const count = field.value;
+      step.firstElementChild.disabled = Number(count) === 0;
+      step.lastElementChild.disabled = count === '999';
+      if (Number(count)) guests.push(numberWithNoun(count, i
+        ? ['взрослый', 'взрослых', 'взрослых']
+        : ['ребёнок', 'ребёнка', 'детей']));
+    });
+    const birthday = kind === 'birthday';
+    find('.dg-plans').hidden = !birthday;
+    find('.party-wishes').closest('fieldset').hidden = birthday;
+    const kids = Number(find('#party-kids').value), adults = Number(find('#party-adults').value);
+    const weekend = day === 'В выходные';
+    const currency = n => n.toLocaleString('ru-RU') + '\u00a0₽';
+    const selected = find('[name="dg-pack"]:checked').value;
+    const p = tariffs[selected];
+    const mini = selected === 'mini';
+    const rate = weekend ? p.weekend : p.weekday;
+    const count = Math.max(0, kids - p.base);
+    const extra = count * p.add;
+    const unavailable = mini && (weekend || kids > 5);
+    const amount = find('[data-party-amount]'), formula = find('[data-party-formula]');
+    const quote = find('.party-estimate');
+    let remark = '';
+    for (const opt of book.querySelectorAll('[name="dg-pack"]')) {
+      const t = tariffs[opt.value];
+      const v = weekend ? t.weekend : t.weekday;
+      opt.nextElementSibling.querySelector('small').textContent = v ? (t.from ? 'от ' : '') + currency(v) : 'Только будни';
+    }
+    amount.classList.toggle('dg-question', birthday && unavailable);
+    const set = (el, text) => {
+      if(el.textContent === text)return;
+      if(el===amount && el.textContent && !document.documentElement.classList.contains('still') && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+        find('.party-stamp').animate?.([{transform:'scale(1)'},{transform:'scale(1.09) rotate(-8deg)'},{transform:'scale(1)'}],{duration:380,easing:'ease-out'});
+      }
+      el.textContent = text;
+    };
+    set(quote.querySelector('b'), birthday ? 'День рождения на Динамо' : kind === 'group' ? 'Праздник для группы' : 'Выпускной на Динамо');
+    if (!birthday) {
+      set(amount, 'По запросу');
+      set(formula, 'Администратор предложит программу и рассчитает стоимость для вашей группы.');
+      set(note, 'Укажите число гостей и выберите, что вам интересно.');
+    } else if (unavailable) {
+      set(amount, 'Нужна другая программа');
+      set(formula, weekend ? 'Мини-праздник проходит только в будни. Для выходного дня можно выбрать «Акцио».' : 'В мини-программе участвуют до 5 детей. Для вашей группы подойдёт «Акцио» или «Люмус».');
+      remark = 'Помогите подобрать подходящую программу.';
+      set(note, 'Выберите другую программу или спросите совета в письме.');
+    } else {
+      const calc = extra ? currency(rate) + ' + ' + count + ' × ' + currency(p.add) : '';
+      const conditional = p.from || adults || extra;
+      set(amount, (conditional ? 'от ' : '') + currency(rate + extra));
+      set(formula, p.description + (calc ? ' ' + calc + '.' : ''));
+      set(note, mini ? 'До 5 родителей бесплатно. Доплату за остальных уточните при записи.' : 'Расчёт по числу детей. Итог с учётом взрослых подтвердит администратор.');
+      remark = 'Интересует программа «' + p.title + '».';
+    }
+    find('.party-note a').hidden = !birthday;
+    const interests = birthday ? [] : [...book.querySelectorAll('[type="checkbox"]:checked')].map(el => el.value);
+    const lines = [
+      'Здравствуйте! Хотим ' + occasion[kind] + ' в Доме Гарри на Динамо.',
+      'Нам удобно ' + day.toLowerCase() + '.',
+      guests.length ? 'В группе ' + join(guests) + '.' : '',
+      remark,
+      interests.length ? 'Хотели бы ' + join(interests) + '.' : '',
+      'Какие даты свободны и сколько будет стоить праздник?'
+    ];
+    const next = lines.filter(Boolean).join(' ');
+    if (letter.textContent !== next) {
+      letter.textContent = next;
+      status.textContent = initial;
+    }
+  }
+
+
+  book.addEventListener('input', event => {
+    const input = event.target;
+    if (input.matches('.party-step input')) {
+      input.value = input.value.replace(/\D/g, '').replace(/^0+(?=\d)/, '');
+    }
+    update();
+  });
+  book.addEventListener('click', event => {
+    const button = event.target.closest('[data-delta]');
+    if (!button) return;
+    const input = button.parentElement.querySelector('input');
+    input.value = String(Number(input.value) + Number(button.dataset.delta));
+    update();
+  });
+  book.addEventListener('partytype', event => {
+    const choice = kinds.find(el => el.value === event.detail);
+    if (!choice) return;
+    choice.checked = true;
+    update();
+  });
+  copy.addEventListener('click', async () => {
+    const text = letter.textContent;
+    try {
+      await navigator.clipboard.writeText(text);
+      if (text === letter.textContent) status.textContent = 'Письмо скопировано. Вставьте его в чат.';
+    } catch {
+      if (text !== letter.textContent) return;
+      const selection = window.getSelection();
+      if (selection) selection.selectAllChildren(letter);
+      status.textContent = 'Скопируйте текст письма вручную и вставьте в чат.';
+    }
+  });
+  update();
+})();
+
