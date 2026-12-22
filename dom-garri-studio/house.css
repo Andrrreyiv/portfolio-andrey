@@ -1965,7 +1965,7 @@ main section h2[id],#programs h2#heading,#occasions #oc-title,#where .directions
 #party .party-actions .icon{width:20px;height:20px}
 #party .party-row input:focus-visible+span,#party :is(button,a,.party-step input):focus-visible{outline:2px solid #2c1309;outline-offset:2px}
 @media(hover:hover){
-  #party .party-row input:not(:checked):hover+span,#party .party-step button:not(:disabled):hover,#party .party-actions button:hover{background:#a0662529;border-color:var(--wax)}
+  #party .party-row input:enabled:not(:checked):hover+span,#party .party-step button:not(:disabled):hover,#party .party-actions button:hover{background:#a0662529;border-color:var(--wax)}
   #party .party-actions a:hover{background:#8c3224}
 }
 @media(max-width:1110px){
@@ -2093,7 +2093,7 @@ main section h2[id],#programs h2#heading,#occasions #oc-title,#where .directions
  #party .party-wishes span{font-size:12px}
 }
 /* Reserve space for changing copy so the buttons stay under the pointer. */
-#party .party-options .dg-plans,#party .party-options fieldset:last-child{min-height:calc(clamp(22px,1.8vw,26px)*1.1 + 178px)}
+#party .party-options :is(.dg-plans,.dg-graduation,fieldset:last-child){min-height:calc(clamp(22px,1.8vw,26px)*1.1 + 178px)}
 #party .party-note{min-height:77px}
 #party .wish-help{display:block;font:550 14px/1.45 Manrope,sans-serif;color:#55331e;padding-top:12px}
 #party .party-estimate p{min-height:2.9em}
@@ -2111,7 +2111,7 @@ main section h2[id],#programs h2#heading,#occasions #oc-title,#where .directions
  #party .party-note{min-height:94px}
 }
 @media(max-width:480px){
- #party .party-options .dg-plans,#party .party-options fieldset:last-child{min-height:198px}
+ #party .party-options :is(.dg-plans,.dg-graduation,fieldset:last-child){min-height:198px}
  #party .party-letter{min-height:200px}
  #party .party-note{min-height:91px}
 }
@@ -2119,4 +2119,11 @@ main section h2[id],#programs h2#heading,#occasions #oc-title,#where .directions
  #party .party-letter{min-height:206px}
  #party .party-estimate{min-height:139px}
 }
-
+#party .dg-shows{grid-template-columns:repeat(2,minmax(0,1fr))}
+#party .dg-shows span{min-height:46px}
+#party .dg-package input:disabled{cursor:not-allowed}
+#party .dg-package input:disabled+span{color:#775639;border:1px dashed #956b49;background:transparent}
+#party .dg-package input:disabled+span small{color:#713825}
+@media(max-width:480px){
+ #party .dg-graduation .wish-help{padding-top:9px;font-size:13px}
+}

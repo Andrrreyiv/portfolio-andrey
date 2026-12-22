@@ -14,9 +14,9 @@
 <link rel="preload" href="assets/fire.avif" type="image/avif" as="image" media="not all and (max-width: 680px)" fetchpriority="high">
 <link rel="preload" href="assets/brand.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="house.css">
+<link rel="stylesheet" href="house.css?v=ba65e92682d6">
 <link rel="preload" href="assets/cormorantgaramond.woff2" as="font" type="font/woff2" crossorigin>
-<script src="house.js" defer></script>
+<script src="house.js?v=1406d459ca0a" defer></script>
 </head>
 <body>
 <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -86,11 +86,11 @@
  <div class="arch-photo frame-4"><img data-shot="assets/birthday.webp" src="assets/birthday.webp" loading="lazy" decoding="async" alt="Именинница задувает свечи на торте"><i></i></div>
  <div class="offer-copy"><small>Мини-праздник в будни</small><p>«Алохомора» для компании до 5 детей заканчивается до 18:00. Для большой компании выберите праздник с квестом.</p>
  <a href="#party" data-party-kind="birthday" class="gold-link">Собрать праздник <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div></div></div><div class="offer-line">
- <h3><button type="button" class="offer" aria-expanded="false" aria-controls="detail-5" id="choice-5"><span>Выпускной для класса</span><small>По запросу</small><i aria-hidden="true"></i></button></h3>
+ <h3><button type="button" class="offer" aria-expanded="false" aria-controls="detail-5" id="choice-5"><span>Выпускной для класса</span><small>от 149&nbsp;000&nbsp;₽</small><i aria-hidden="true"></i></button></h3>
  <div class="offer-detail" id="detail-5" aria-labelledby="choice-5" role="region" hidden>
  <div class="arch-photo frame-5"><img data-shot="assets/blue.webp" src="assets/blue.webp" loading="lazy" decoding="async" alt="Ребята в мантиях в синей гостиной"><i></i></div>
- <div class="offer-copy"><small>Для классов и групп</small><p>Сколько ребят и взрослых придёт? Укажите число гостей и выберите, чем хочется заняться.</p>
- <a href="#party" data-party-kind="graduation" class="gold-link">Собрать выпускной <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div></div></div><div class="offer-line">
+ <div class="offer-copy"><small>Сезонная программа · 3 часа · до 30 человек</small><p>Распределение по факультетам, квест, гадание с профессором Трелони, шоу на выбор и дискотека.</p>
+ <a href="#party" data-party-kind="graduation" class="gold-link">Выбрать шоу <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div></div></div><div class="offer-line">
  <h3><button type="button" class="offer" aria-expanded="false" aria-controls="detail-3" id="choice-3"><span>Квест</span><small>от 7 900&nbsp;₽</small><i aria-hidden="true"></i></button></h3>
  <div class="offer-detail" id="detail-3" aria-labelledby="choice-3" role="region" hidden>
  <div class="arch-photo frame-3"><img data-shot="assets/game.webp" src="assets/game.webp" loading="lazy" decoding="async" alt="Команда ищет подсказки за игровым столом"><i></i></div>
@@ -157,6 +157,16 @@
         </div>
       </div>
       <fieldset class="dg-plans"><legend>Программа</legend><div class="party-row dg-package"><label><input type="radio" name="dg-pack" value="mini"><span><b>Алохомора</b><em>до 5 детей</em><small></small></span></label><label><input type="radio" name="dg-pack" value="accio" checked><span><b>Акцио</b><em>2 часа</em><small></small></span></label><label><input type="radio" name="dg-pack" value="lumus"><span><b>Люмус</b><em>3 часа</em><small></small></span></label><label><input type="radio" name="dg-pack" value="max"><span><b>Люмос Максимум</b><em>4 часа</em><small></small></span></label></div></fieldset>
+      <fieldset class="dg-graduation" data-start="149000" data-limit="30" hidden>
+        <legend>Шоу на выбор</legend>
+        <div class="party-row dg-shows">
+          <label><input type="radio" name="dg-show" value="шоу фокусов"><span>Фокусы</span></label>
+          <label><input type="radio" name="dg-show" value="Тесла-шоу"><span>Тесла-шоу</span></label>
+          <label><input type="radio" name="dg-show" value="крио-шоу"><span>Крио-шоу</span></label>
+          <label><input type="radio" name="dg-show" value="" checked><span>Выберем позже</span></label>
+        </div>
+        <span class="wish-help">В программу входят квест с двумя аниматорами, дискотека и фотограф.</span>
+      </fieldset>
       <fieldset hidden>
         <legend>Что интересно?</legend>
         <div class="party-row party-wishes">

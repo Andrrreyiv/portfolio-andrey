@@ -1507,14 +1507,14 @@ if('IntersectionObserver' in window){
   const occasion = {
     birthday: 'отметить день рождения',
     graduation: 'провести выпускной',
-    group: 'устроить праздник для нашей группы'
+    group: 'устроить групповой праздник'
   };
 
   const tariffs = {
     mini: { title:'Алохомора', weekday:24900, weekend:null, base:5, add:0, from:true, description:'До 5 детей с аниматором. Праздник заканчивается до 18:00. Только в будни, кроме праздничных дней.' },
-    accio: { title:'Акцио', weekday:34900, weekend:49900, base:10, add:800, description:'2 часа, квест с актёром. Включено до 10 участников, далее 800 ₽ за ребёнка.' },
-    lumus: { title:'Люмус', weekday:49900, weekend:59900, base:10, add:1800, description:'3 часа, квест и мастер-класс. До 10 участников, далее 1 800 ₽ за ребёнка.' },
-    max: { title:'Люмос Максимум', weekday:99900, weekend:129900, base:12, add:1800, from:true, description:'4 часа с тремя актёрами. До 12 участников, далее 1 800 ₽ за ребёнка.' }
+    accio: { title:'Акцио', weekday:34900, weekend:49900, base:10, add:800, description:'2 часа, квест с актёром. До 10 детей, далее 800 ₽ за ребёнка.' },
+    lumus: { title:'Люмус', weekday:49900, weekend:59900, base:10, add:1800, description:'3 часа, квест и мастер-класс. До 10 детей, далее 1 800 ₽ за ребёнка.' },
+    max: { title:'Люмос Максимум', weekday:99900, weekend:129900, base:12, add:1800, from:true, description:'4 часа с тремя актёрами. До 12 детей, далее 1 800 ₽ за ребёнка.' }
   };
 
   function numberWithNoun(n, forms) {
@@ -1537,27 +1537,29 @@ if('IntersectionObserver' in window){
         ? ['взрослый', 'взрослых', 'взрослых']
         : ['ребёнок', 'ребёнка', 'детей']));
     });
-    const birthday = kind === 'birthday';
+    const birthday = kind === 'birthday', graduation = kind === 'graduation';
+    const seasonal = find('.dg-graduation');
     find('.dg-plans').hidden = !birthday;
-    find('.party-wishes').closest('fieldset').hidden = birthday;
+    seasonal.hidden = !graduation;
+    find('.party-wishes').closest('fieldset').hidden = kind !== 'group';
     const kids = Number(find('#party-kids').value), adults = Number(find('#party-adults').value);
     const weekend = day === 'В выходные';
     const currency = n => n.toLocaleString('ru-RU') + '\u00a0₽';
-    const selected = find('[name="dg-pack"]:checked').value;
-    const p = tariffs[selected];
-    const mini = selected === 'mini';
-    const rate = weekend ? p.weekend : p.weekday;
-    const count = Math.max(0, kids - p.base);
-    const extra = count * p.add;
-    const unavailable = mini && (weekend || kids > 5);
     const amount = find('[data-party-amount]'), formula = find('[data-party-formula]');
     const quote = find('.party-estimate');
     let remark = '';
     for (const opt of book.querySelectorAll('[name="dg-pack"]')) {
       const t = tariffs[opt.value];
       const v = weekend ? t.weekend : t.weekday;
-      opt.nextElementSibling.querySelector('small').textContent = v ? (t.from ? 'от ' : '') + currency(v) : 'Только будни';
+      opt.disabled = v === null;
+      if (opt.disabled) opt.checked = false;
+      opt.nextElementSibling.querySelector('small').textContent = opt.disabled ? 'Только будни' : (t.from ? 'от ' : '') + currency(v);
     }
+    // Never switch a visitor to a more expensive package automatically.
+    if (!weekend && !find('[name="dg-pack"]:checked')) find('[name="dg-pack"][value="mini"]').checked = true;
+    const selected = find('[name="dg-pack"]:checked')?.value;
+    const p = tariffs[selected];
+    const unavailable = !p || (selected === 'mini' && kids > p.base);
     amount.classList.toggle('dg-question', birthday && unavailable);
     const set = (el, text) => {
       if(el.textContent === text)return;
@@ -1567,32 +1569,46 @@ if('IntersectionObserver' in window){
       el.textContent = text;
     };
     set(quote.querySelector('b'), birthday ? 'День рождения на Динамо' : kind === 'group' ? 'Праздник для группы' : 'Выпускной на Динамо');
-    if (!birthday) {
+    if (graduation) {
+      // The seasonal offer specifies a team size, not a per-child fee.
+      const limit = Number(seasonal.dataset.limit);
+      const review = kids + adults > limit;
+      const show = find('[name="dg-show"]:checked').value;
+      set(amount, review ? 'По запросу' : 'от ' + currency(Number(seasonal.dataset.start)));
+      set(formula, review
+        ? 'Программа рассчитана на команду до ' + limit + ' человек. Уточните условия для вашей группы.'
+        : 'За команду до ' + limit + ' человек. Три часа в Доме Гарри, одно шоу на выбор.');
+      set(note, 'Менеджер подтвердит дату, число сопровождающих и стоимость выпускного.');
+      remark = show ? 'Хотим ' + show + '.' : 'Шоу выберем позже.';
+    } else if (kind === 'group') {
       set(amount, 'По запросу');
       set(formula, 'Администратор предложит программу и рассчитает стоимость для вашей группы.');
       set(note, 'Укажите число гостей и выберите, что вам интересно.');
-    } else if (unavailable) {
-      set(amount, 'Нужна другая программа');
-      set(formula, weekend ? 'Мини-праздник проходит только в будни. Для выходного дня можно выбрать «Акцио».' : 'В мини-программе участвуют до 5 детей. Для вашей группы подойдёт «Акцио» или «Люмус».');
-      remark = 'Помогите подобрать подходящую программу.';
-      set(note, 'Выберите другую программу или спросите совета в письме.');
     } else {
-      const calc = extra ? currency(rate) + ' + ' + count + ' × ' + currency(p.add) : '';
-      const conditional = p.from || adults || extra;
-      set(amount, (conditional ? 'от ' : '') + currency(rate + extra));
-      set(formula, p.description + (calc ? ' ' + calc + '.' : ''));
-      set(note, mini ? 'До 5 родителей бесплатно. Доплату за остальных уточните при записи.' : 'Расчёт по числу детей. Итог с учётом взрослых подтвердит администратор.');
-      remark = 'Интересует программа «' + p.title + '».';
+      set(note, 'Взрослые бесплатно. Сколько их может прийти, менеджер подскажет по числу детей.');
+      if (unavailable) {
+        set(amount, 'Выберите программу');
+        set(formula, !p ? '«Алохомора» проходит только в будни. Выберите один из трёх праздников на выходные.' : '«Алохомора» рассчитана на 5 детей. Для вашей компании подойдёт «Акцио» или «Люмус».');
+        remark = 'Помогите подобрать программу.';
+      } else {
+        const rate = weekend ? p.weekend : p.weekday;
+        const count = Math.max(0, kids - p.base);
+        const extra = count * p.add;
+        const calc = extra ? ' ' + currency(rate) + ' + ' + count + ' × ' + currency(p.add) + '.' : '';
+        set(amount, (p.from || extra ? 'от ' : '') + currency(rate + extra));
+        set(formula, p.description + calc);
+        remark = 'Интересует «' + p.title + '».';
+      }
     }
     find('.party-note a').hidden = !birthday;
-    const interests = birthday ? [] : [...book.querySelectorAll('[type="checkbox"]:checked')].map(el => el.value);
+    const interests = kind === 'group' ? [...book.querySelectorAll('.party-wishes input:checked')].map(el => el.value) : [];
     const lines = [
-      'Здравствуйте! Хотим ' + occasion[kind] + ' в Доме Гарри на Динамо.',
-      'Нам удобно ' + day.toLowerCase() + '.',
+      'Здравствуйте! Хотим ' + occasion[kind] + ' в Доме Гарри на Динамо ' + day.toLowerCase() + '.',
       guests.length ? 'В группе ' + join(guests) + '.' : '',
       remark,
       interests.length ? 'Хотели бы ' + join(interests) + '.' : '',
-      'Какие даты свободны и сколько будет стоить праздник?'
+      guests.length ? 'Подойдёт ли такой состав?' : '',
+      'Какие даты свободны и сколько стоит праздник?'
     ];
     const next = lines.filter(Boolean).join(' ');
     if (letter.textContent !== next) {
