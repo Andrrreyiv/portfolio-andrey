@@ -150,61 +150,68 @@ const allowed=['dynamo','museum','slytherin'],venue=query.get('venue');
 if(page==='event'){
  const prices=JSON.parse($('#mg-fees').textContent);
  const places={dynamo:['Дом Гарри','disk-banquet','Праздничный стол в Доме Гарри'],museum:['Музей на ВДНХ','museum-1','Лаборатория музея на ВДНХ'],slytherin:['Подземелье Слизерин','slytherin-1','Подземелье Слизерин']};
+ const graduationEnd=Date.parse('2027-07-01T00:00:00+03:00');
  let place=allowed.includes(venue)?venue:'dynamo',kind=query.get('occasion')==='graduation'?'graduation':'birthday',day='weekday',selected='',show='Фокусы';
  const home=$('#mg-place').getAttribute('href');
+ function closeGraduations(){
+  if(Date.now()<graduationEnd)return;
+  $('[data-occasion=graduation]').closest('.mg-switch').hidden=true;
+  all('[data-graduation]').forEach(el=>el.hidden=true);
+  if(kind==='graduation'){kind='birthday';selected='';}
+ }
  function update(){
+  closeGraduations();
   const n=+field.value,grad=kind==='graduation';
   const p=prices[place].filter(a=>a.occasion===kind);
   const title=places[place][0],date=grad?'Выпускной':day==='weekday'?'Будни':'Выходные';
-  const amounts=allowed.map(key=>{
-   const valid=prices[key].filter(t=>t.occasion===kind&&t[day]!=null&&t.base&&(!t.capacity||n<=t.capacity));
-   return valid.length?'от '+rub(Math.min(...valid.map(t=>t[day]+Math.max(n-t.base,0)*(t.extra||0)))):'По запросу';
-  });
-  all('[data-spot]').forEach((el,i)=>{
+  const total=a=>a[day]==null||!a.base||(a.capacity&&n>a.capacity)?null:a[day]+Math.max(0,n-a.base)*(a.extra||0);
+  all('[data-spot]').forEach(el=>{
+   const valid=prices[el.dataset.spot].filter(t=>t.occasion===kind).map(total).filter(v=>v!=null);
    let b=$('.w-estimate',el);
    if(!b){b=document.createElement('b');b.className='w-estimate';$('span',el).append(b);}
-   b.textContent=amounts[i];
+   b.textContent=valid.length?'от '+rub(Math.min(...valid)):'По запросу';
   });
   $('.w-context').textContent=(grad?'Выпускной':'День рождения · '+date.toLowerCase())+' · '+(grad?'участников':'детей')+': '+n;
   pressed('spot',place);pressed('occasion',kind);pressed('day',day);
   $('.mg-row .mg-switch').hidden=grad;
   $('.mg-step label').textContent=grad?'Всего с сопровождающими':'Дети';
   const cost=a=>{
-   let v=a[day];
-   if(v==null)return 'Только будни';
-   if(a.capacity&&n>a.capacity)return grad?'По запросу':'До 5 детей';
-   const extra=a.extra?Math.max(0,n-a.base)*a.extra:0;
-   return (a.from||extra?'от ':'')+rub(v+extra);
+   if(a[day]==null)return 'Только будни';
+   const v=total(a);
+   if(v==null)return grad?'По запросу':'До '+a.capacity+' детей';
+   return (a.from||v>a[day]?'от ':'')+rub(v);
   };
   all('[data-pkg]').forEach(el=>{
    const a=p.find(t=>t.id===el.dataset.pkg);
    el.hidden=el.dataset.venue!==place||!a;
    if(el.hidden)return;
    $('b',el).textContent=cost(a);
-   el.disabled=!grad&&(!a[day]||n>a.capacity);
+   el.disabled=!grad&&total(a)==null;
    const detail=a.minutes?(a.minutes/60)+' ч':'Будни до 18:00';
-   const count=grad?'до '+a.base+' чел.':a.base?a.base+' в цене':'лимит уточняется';
+   const count=grad?'до '+a.base+' чел.':'до '+a.base+' детей';
    $('small',el).textContent=detail+' · '+count+(a.extra&&n>a.base?' + '+(n-a.base)+' × '+rub(a.extra):'');
   });
   const a=p.find(t=>t.id===selected);
   all('[data-pkg]').forEach(el=>el.setAttribute('aria-pressed',!el.hidden&&el.dataset.pkg===selected&&!el.disabled));
   const box=$('.mg-recap'),btn=$('[data-request]');
-  if(!a||(!grad&&(!a[day]||n>a.capacity))){
+  if(!a||(!grad&&total(a)==null)){
    box.innerHTML='<b>Выберите программу из списка</b><p>Стоимость и условия зависят от состава компании.</p>';
-   btn.disabled=true;return;
+   message='';btn.disabled=true;return;
   }
   btn.disabled=false;
   const showPick=grad&&place==='dynamo';
-  const text=a.title+' · '+cost(a)+(a.base?'':' за пакет');
-  box.innerHTML='<span class="v-picked">Ваш выбор · '+title+'</span><b>'+text+'</b><p>'+a.includes+'</p><p>'+a.note+'</p>'+(showPick?'<label>Шоу на выбор <select id="mg-show"><option>Фокусы</option><option>Тесла</option><option>Крио</option></select></label>':'');
+  const text=a.title+' · '+cost(a);
+  const terms=grad?'Выпускные до 30 июня 2027 года включительно. ':a.extra?'За каждого ребёнка сверх '+a.base+' доплата '+rub(a.extra)+'. ':'';
+  box.innerHTML='<span class="v-picked">Ваш выбор · '+title+'</span><b>'+text+'</b><p>'+a.includes+'</p><p>'+terms+a.note+'</p>'+(showPick?'<label>Шоу на выбор <select id="mg-show"><option>Фокусы</option><option>Тесла</option><option>Крио</option></select></label>':'');
   if(showPick){
    $('#mg-show').value=show;
    $('#mg-show').onchange=e=>{show=e.target.value;message=summary();};
   }
-  function summary(){return title+'. '+(grad?'Выпускной, участников с сопровождающими: ':'День рождения, детей: ')+n+'. '+(grad?'':date+'. ')+text+'.'+(showPick?' Шоу «'+show+'».':'')+(!a.base?' Уточните, пожалуйста, цену для нашего числа гостей.':'');}
+  function summary(){return title+'. '+(grad?'Выпускной, участников с сопровождающими: ':'День рождения, детей: ')+n+'. '+(grad?'':date+'. ')+text+'.'+(showPick?' Шоу «'+show+'».':'');}
   message=summary();
  }
  function choose(){
+  closeGraduations();
   selected=prices[place].find(a=>a.occasion===kind&&(kind==='graduation'||(a[day]&&(!a.capacity||+field.value<=a.capacity)))).id;
   $('#mg-place').href=place==='dynamo'?home:root.dataset[place];
   if(!matchMedia('(max-width:760px)').matches)change(places[place][1],places[place][2]);
@@ -215,6 +222,7 @@ if(page==='event'){
  on('[data-occasion]',b=>{if(kind!==b.dataset.occasion){kind=b.dataset.occasion;choose();}});
  on('[data-pkg]',b=>{selected=b.dataset.pkg;update();});
  choose();counter(update);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()>=graduationEnd)update()});
  matchMedia('(max-width:760px)').addEventListener('change',e=>{if(!e.matches)change(places[place][1],places[place][2])});
 }
 if(page==='kvest'){
@@ -229,7 +237,7 @@ if(page==='kvest'){
   pressed('where',where);const n=+field.value;
   const matches=list.filter(el=>{
    const d=el.dataset;
-   el.hidden=(where!=='all'&&d.loc!==where)||+d.age>+$('#mg-age').value||+d.limit<n;
+   el.hidden=(where!=='all'&&d.loc!==where)||(+$('#mg-age').value!==99&&+d.age!==+$('#mg-age').value)||+d.limit<n;
    const sums=d.sums.split(',');
    let min=$('.w-min',el);if(!min){min=document.createElement('span');min.className='w-min';$('summary',el).append(min);}
    min.textContent='от '+rub(+sums[0]+Math.max(n-d.base,0)*800);
@@ -239,7 +247,7 @@ if(page==='kvest'){
   const active=matches.find(x=>x.open)||matches[0];
   list.forEach(x=>x.open=x===active);
   const endings=['игр','игра','игры','игры','игры','игр'];
-  $('#mg-results').textContent=active?matches.length+' '+endings[matches.length]+' · Цена за команду · До 60 минут':'Для такой команды здесь нет игры. Выберите другую площадку или программу для группы.';
+  $('#mg-results').textContent=active?matches.length+' '+endings[matches.length]+' · Цена за команду · До 60 минут':'Нет подходящих игр. Измените категорию или площадку.';
   $('.mg-quests').classList.toggle('v-empty',!active);
   $('[data-recover]').hidden=!!active||where==='all';
   if(active)reveal(active);
@@ -268,7 +276,7 @@ on('[data-request]',b=>{
  let value=message;
  if(b.dataset.request){
   const game=b.closest('[data-game]');
-  value=game?'Квест «'+b.dataset.request+'». '+(game.dataset.loc==='dynamo'?'Динамо':'Проспект Мира')+'. Игроков: '+field.value+'.':(page==='museum'?'Музей на ВДНХ':'Подземелье Слизерин')+'. '+b.dataset.request+'.';
+  value=b.dataset.request==='Тайна домика эльфов'?'Квест для класса «Тайна домика эльфов». Динамо. Хочу уточнить дату и условия для группы.':game?'Квест «'+b.dataset.request+'». '+(game.dataset.loc==='dynamo'?'Динамо':'Проспект Мира')+'. Игроков: '+field.value+'.':(page==='museum'?'Музей на ВДНХ':'Подземелье Слизерин')+'. '+b.dataset.request+'.';
  }
  $('.mg-summary').textContent='Здравствуйте! Подскажите, пожалуйста, свободные даты и итоговую стоимость.\n\n'+value;
  $('#mg-request [role=status]').textContent='';
@@ -598,4 +606,26 @@ if(page==='cafe'){
  };
  q('.mg-taste').after(tea);buttons.forEach((b,i)=>b.onclick=()=>brew(i));brew(0);
 }
+})();
+
+(()=>{
+ const page=document.querySelector('#mg5');if(!page)return;
+ const q=s=>page.querySelector(s),all=s=>[...page.querySelectorAll(s)];
+ function calendar(){
+  const stamp=Date.now();
+  if(stamp>=Date.parse('2027-01-11T00:00:00+03:00'))all('[data-holidays]').forEach(e=>e.hidden=true);
+  if(stamp>=Date.parse('2027-07-01T00:00:00+03:00'))all('.v-occasions a[href*="graduation"]').forEach(e=>e.hidden=true);
+ }
+ calendar();document.addEventListener('visibilitychange',calendar);
+ const buttons=all('[data-pastry]');
+ let last=0;
+ buttons.forEach((b,i)=>b.onclick=async()=>{
+  const n=++last,pic=q('.r5-feature .r5-view img');
+  const img=new Image();img.src=b.dataset.pastry;img.alt=b.textContent;
+  try{await img.decode()}catch{return}
+  if(n!==last)return;
+  buttons.forEach(e=>e.setAttribute('aria-pressed',String(e===b)));
+  pic.replaceWith(img);
+  if(!page.classList.contains('mg-still')&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&img.animate)img.animate([{transform:'scale(1.055)'},{transform:'scale(1)'}],{duration:480,easing:'ease-out'});
+ });
 })();
