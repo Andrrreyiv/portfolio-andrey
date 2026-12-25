@@ -1000,7 +1000,7 @@
 #mg5 .p6-controls{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:14px 28px;margin:0 auto 15px}
 #mg5 .p6-controls .mg-row{margin:0;gap:24px}
 #mg5 .p6-controls .mg-switch{min-width:276px}
-#mg5 .p6-controls .mg-switch button{min-height:44px;padding:10px 14px;white-space:nowrap;font-size:15px}
+#mg5 .p6-controls .mg-switch button{flex-basis:auto;min-height:44px;padding:10px 14px;white-space:nowrap;font-size:15px}
 #mg5 .p6-controls .mg-step button{width:44px;height:44px}
 #mg5 .p6-controls input{height:44px}
 #mg5 .p6-compare{display:flex;align-items:center;justify-content:center;gap:clamp(16px,3vw,45px);margin:7px auto 22px}
@@ -1047,7 +1047,7 @@
   #mg5 .p6-controls{margin-bottom:8px}
   #mg5 .p6-controls>.mg-switch,#mg5 .p6-controls .mg-row{width:100%;min-width:0}
   #mg5 .p6-controls .mg-row .mg-switch{min-width:0}
-  #mg5 .p6-controls .mg-row .mg-switch button{font-size:13px;padding:8px 3px}
+  #mg5 .p6-controls .mg-row .mg-switch button{font-size:13px;padding:8px}
   #mg5 .p6-controls .mg-step{gap:0}
   #mg5 .p6-controls .mg-step input{width:32px}
   #mg5 .p6-controls .mg-step label{font-size:13px}
