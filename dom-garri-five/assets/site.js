@@ -37,7 +37,7 @@ if('IntersectionObserver' in window){
  }));
  all('.mg-hero,.mg-section,footer').forEach(t=>io.observe(t));
 }
-for(let j=0;j<20;j++){
+for(let j=0;j<8;j++){
  const i=document.createElement('i');
  i.style.cssText='--x:'+((17+37*j)%97)+'%;--y:'+((31*j)%68)+'%;--r:'+(j%4*2+3)+'px;--s:'+(5+j%6)+'s;--d:-'+(j*.87)+'s';
  $('.mg-sparks').append(i);
@@ -128,7 +128,7 @@ on('[data-dir]',b=>turn(+b.dataset.dir));
 const galleryNav=document.createElement('div');galleryNav.className='w-gallery-nav';
 slides.forEach((s,i)=>{
  const b=document.createElement('button');b.dataset.frame=i;
- b.textContent=$('h3',s).textContent;b.setAttribute('aria-pressed',i===0);
+ b.setAttribute('aria-label',$('h3',s).textContent);const title=document.createElement('span');title.textContent=$('h3',s).textContent;b.append(title);b.setAttribute('aria-pressed',i===0);
  b.onclick=()=>turn(i-index);galleryNav.append(b);
 });
 $('.mg-frame').after(galleryNav);
@@ -195,7 +195,8 @@ if(page==='event'){
   all('[data-pkg]').forEach(el=>el.setAttribute('aria-pressed',!el.hidden&&el.dataset.pkg===selected&&!el.disabled));
   const box=$('.mg-recap'),btn=$('[data-request]');
   if(!a||(!grad&&total(a)==null)){
-   box.innerHTML='<b>Выберите программу из списка</b><p>Стоимость и условия зависят от состава компании.</p>';
+   const reason=a?.id==='mini'?(day==='weekend'?'«Алохомора» проходит только в будни до 18:00, кроме праздников.':'«Алохомора» рассчитана максимум на 5 детей.'):'';
+   box.innerHTML='<b>Выберите '+(reason?'другую программу':'программу из списка')+'</b><p>'+(reason||'Стоимость и условия зависят от состава компании.')+'</p>';
    message='';btn.disabled=true;return;
   }
   btn.disabled=false;
@@ -214,7 +215,7 @@ if(page==='event'){
   closeGraduations();
   selected=prices[place].find(a=>a.occasion===kind&&(kind==='graduation'||(a[day]&&(!a.capacity||+field.value<=a.capacity)))).id;
   $('#mg-place').href=place==='dynamo'?home:root.dataset[place];
-  if(!matchMedia('(max-width:760px)').matches)change(places[place][1],places[place][2]);
+  partyPhoto();
   city(place);update();
  }
  on('[data-spot]',b=>{if(place!==b.dataset.spot){place=b.dataset.spot;choose();}});
@@ -223,7 +224,12 @@ if(page==='event'){
  on('[data-pkg]',b=>{selected=b.dataset.pkg;update();});
  choose();counter(update);
  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()>=graduationEnd)update()});
- matchMedia('(max-width:760px)').addEventListener('change',e=>{if(!e.matches)change(places[place][1],places[place][2])});
+ function partyPhoto(){
+  const file=places[place][1];
+  const small=place==='dynamo'?'disk-banquet-sm':file+'-tile';
+  change(matchMedia('(max-width:760px)').matches?small:file,places[place][2]);
+ }
+ matchMedia('(max-width:760px)').addEventListener('change',partyPhoto);
 }
 if(page==='kvest'){
  let where=venue==='dynamo'||venue==='slytherin'?venue:'all';
@@ -276,7 +282,7 @@ on('[data-request]',b=>{
  let value=message;
  if(b.dataset.request){
   const game=b.closest('[data-game]');
-  value=b.dataset.request==='Тайна домика эльфов'?'Квест для класса «Тайна домика эльфов». Динамо. Хочу уточнить дату и условия для группы.':game?'Квест «'+b.dataset.request+'». '+(game.dataset.loc==='dynamo'?'Динамо':'Проспект Мира')+'. Игроков: '+field.value+'.':(page==='museum'?'Музей на ВДНХ':'Подземелье Слизерин')+'. '+b.dataset.request+'.';
+  value=b.dataset.request==='Тайна домика эльфов'?'Квест для класса «Тайна домика эльфов». Динамо. От 6 лет. Участников: '+$('#r-kids').value+'. Предварительная сумма: '+$('.r-class-price output').textContent+'. Хочу уточнить дату и условия для группы.':game?'Квест «'+b.dataset.request+'». '+(game.dataset.loc==='dynamo'?'Динамо':'Проспект Мира')+'. Игроков: '+field.value+'.':(page==='museum'?'Музей на ВДНХ':'Подземелье Слизерин')+'. '+b.dataset.request+'.';
  }
  $('.mg-summary').textContent='Здравствуйте! Подскажите, пожалуйста, свободные даты и итоговую стоимость.\n\n'+value;
  $('#mg-request [role=status]').textContent='';
@@ -305,7 +311,7 @@ on('[data-copy]',async()=>{
  if(root.dataset.page==='event'){
   const mq=matchMedia('(max-width:760px)');
   const where=q('#mg-place');
-  const move=()=>{if(mq.matches)q('.mg-venues').append(where);else q('.mg-plan .mg-preview').append(where);};
+  const move=()=>{q('.mg-plan .mg-preview').append(where);};
   mq.addEventListener('change',move);move();
  }
 })();
@@ -628,4 +634,248 @@ if(page==='cafe'){
   pic.replaceWith(img);
   if(!page.classList.contains('mg-still')&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&img.animate)img.animate([{transform:'scale(1.055)'},{transform:'scale(1)'}],{duration:480,easing:'ease-out'});
  });
+})();
+
+;(()=>{
+ 'use strict';
+ const r=document.getElementById('mg5');
+ if(!r||r.dataset.atlas)return;
+ r.dataset.atlas='6';
+ const q=(s,p=r)=>p.querySelector(s),qa=(s,p=r)=>Array.from(p.querySelectorAll(s));
+ const assets=new URL('.',document.currentScript.src),k=r.dataset.page;
+ const quiet=()=>r.classList.contains('mg-still')||matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const scroll=el=>el.scrollIntoView({block:'start',behavior:quiet()?'instant':'smooth'});
+ function focus(el){el.focus({preventScroll:true});scroll(el)}
+ const animate=(e,f,ms=380)=>{if(!quiet()&&e?.animate)e.animate(f,{duration:ms,easing:'cubic-bezier(.15,.83,.26,1)'})};
+ const hero=q('.mg-hero');
+ if('IntersectionObserver' in window){
+  const observer=new IntersectionObserver(rows=>rows.forEach(x=>{
+   x.target.classList.toggle('r-still',!x.isIntersecting);
+   if(x.isIntersecting&&!x.target.dataset.entered){
+    x.target.dataset.entered='1';
+    if(x.target!==hero)animate(q('h2',x.target),[{transform:'translateY(12px)',opacity:.68},{transform:'translateY(0)',opacity:1}],650);
+   }
+  }),{rootMargin:'35px'});
+  qa('section').forEach(x=>observer.observe(x));
+ }
+ qa('[data-hero-spot]').forEach(a=>a.addEventListener('click',event=>{
+  const el=q('[data-spot="'+a.dataset.heroSpot+'"]');if(!el)return;
+  event.preventDefault();
+  q('[data-occasion=birthday]')?.click();q('[data-day=weekday]')?.click();
+  q('[data-p6=""]')?.click();el.click();
+  const mini=q('[data-pkg=mini]:not([hidden])');
+  if(mini&&!mini.disabled)mini.click();
+  el.focus({preventScroll:true});scroll(q('#mg-pick'));
+ }));
+ if(k==='museum'){
+  const scenes=[['r5-museum-stairs','Лестница портретов'],['r5-museum-portal','За рамой портрета'],['r5-museum-cauldron','Котёл с зельем'],['disk-18-048','Платформа 9¾']];
+  let index=0,token=0;
+  qa('[data-room]').forEach(a=>a.onclick=async()=>{
+   index=(index+Number(a.dataset.room)+scenes.length)%scenes.length;
+   const [file,name]=scenes[index],id=++token;
+   const img=new Image();img.src=new URL(file+'.webp',assets).href;img.alt=name;
+   const box=q('.mg-scene'),label=q('.r-exhibit span');
+   try{await img.decode()}catch{if(id===token)label.textContent='Выберите другой зал';return}
+   if(id!==token)return;
+   qa('.r-under',box).forEach(n=>n.remove());const prev=q('img',box);img.className='r-revealed';prev.replaceWith(img);
+   label.textContent=name;
+   if(!quiet()&&img.animate){
+    const under=prev.cloneNode(false);under.alt='';under.style.cssText='position:absolute;inset:0;animation:none';box.prepend(under);
+    img.animate([{clipPath:'circle(0% at 50% 40%)',transform:'scale(1.05)'},{clipPath:'circle(102% at 50% 40%)',transform:'scale(1)'}],{duration:760,easing:'cubic-bezier(.17,.8,.2,1)'}).finished.then(()=>under.remove(),()=>under.remove());
+    under.classList.add('r-under');
+   }
+  });
+ }
+ if(k==='kvest'){
+  const input=q('#r-kids'),label=q('.r-class-price output'),down=q('[data-pupils="-1"]'),up=q('[data-pupils="1"]');
+  function price(final){
+   let n=input.valueAsNumber;
+   if(!final&&!input.validity.valid)return;
+   if(!final&&!input.value)return;
+   n=Math.max(20,Math.min(30,Math.round(n||20)));
+   input.value=n;
+   down.disabled=n===20;up.disabled=n===30;
+   label.textContent=(17900+(n-20)*800).toLocaleString('ru-RU')+' ₽';
+   animate(label,[{transform:'translateY(3px)',opacity:.7},{transform:'translateY(0)',opacity:1}],190);
+  }
+  input.addEventListener('input',()=>price(false));
+  input.addEventListener('blur',()=>price(true));
+  input.addEventListener('keydown',e=>{if(e.key==='Enter')price(true)});
+  qa('[data-pupils]').forEach(b=>b.onclick=()=>{input.value=Number(input.value)+Number(b.dataset.pupils);price(true)});
+  price(true);
+  q('#r-class [data-request]').addEventListener('click',()=>price(true),true);
+  const el=q('#mg-results');
+  new MutationObserver(()=>{animate(el,[{opacity:.55},{opacity:1}],180)}).observe(el,{childList:true});
+ }
+ if(k==='cafe'){
+  const entries=[[0,0],[3,2],[2,1],[1,3]],groups=qa('.tm-group details'),output=q('.r-result'),flavors=qa('[data-flavor]');
+  let current;
+  function show(i){
+   const [group,num]=entries[i];
+   current=qa('li',groups[group])[num];
+   const name=q('strong',current).textContent,amount=(q('b',current)||q('.tm-vol',groups[group])).textContent;
+   output.replaceChildren();
+   [group===0?'Классическое сливочное пиво':name,q('span',current)?.textContent||'',amount].forEach((text,j)=>{
+    const part=document.createElement(['strong','p','span'][j]);part.textContent=text;output.append(part);
+   });
+   flavors.forEach((f,j)=>f.setAttribute('aria-pressed',j===i));
+   animate(output,[{transform:'translateY(7px)',opacity:.5},{transform:'translateY(0)',opacity:1}]);
+  }
+  flavors.forEach((f,i)=>f.onclick=()=>show(i));
+  q('.r-see').onclick=()=>{
+   const details=current.closest('details');details.open=true;
+   qa('.r-choice').forEach(x=>x.classList.remove('r-choice'));
+   current.classList.add('r-choice');current.tabIndex=-1;
+   requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    current.focus({preventScroll:true});current.scrollIntoView({block:'center',behavior:quiet()?'instant':'smooth'});
+    animate(current,[{transform:'translateX(6px)'},{transform:'translateX(0)'}],500);
+   }));
+  };
+  show(0);
+  q('.r-mini').onclick=e=>{e.preventDefault();focus(q('#r-taste [aria-pressed=true]'));scroll(q('#r-taste'))};
+ }
+})();
+
+;;(() => {
+  const root = document.getElementById('mg5');
+  if (!root || root.dataset.page !== 'event') return;
+  const q = sel => root.querySelector(sel);
+  const compare = q('.p6-compare');
+  if (!compare || compare.dataset.ready) return;
+  compare.dataset.ready = '1';
+  const fees = JSON.parse(q('#mg-fees').textContent);
+  const spots = [...root.querySelectorAll('[data-spot]')];
+  const choices = [...compare.querySelectorAll('button')];
+  const field = q('#mg-count');
+  const amounts = spots.map(spot => {
+    const b = document.createElement('b');
+    b.className = 'p6-price';
+    b.hidden = true;
+    spot.querySelector('span').append(b);
+    return b;
+  });
+  const rates = new Intl.NumberFormat('ru-RU');
+  const selected = key => q('[data-' + key + '][aria-pressed=true]').dataset[key];
+  let mode = '';
+  function draw() {
+    const grad = selected('occasion') === 'graduation';
+    const day = selected('day');
+    const count = +field.value;
+    const current = selected('spot');
+    if (grad) mode = '';
+    compare.hidden = grad;
+    choices.forEach(b => b.setAttribute('aria-pressed', b.dataset.p6 === mode));
+    const venues = q('.mg-venues');
+    venues.style.setProperty('--p6-index', spots.findIndex(b => b.dataset.spot === current));
+    q('.p6-heading').textContent = 'Программы · ' + spots.find(b => b.dataset.spot === current).querySelector('small').textContent;
+    spots.forEach((spot,i) => {
+      const base = spot.querySelector('.w-estimate');
+      if (!base) return;
+      base.hidden = !!mode;
+      amounts[i].hidden = !mode;
+      if (!mode) return;
+      const item = fees[spot.dataset.spot].find(f => f.id === mode);
+      const extra = Math.max(0, count - item.base) * item.extra;
+      amounts[i].textContent = (extra || item.from ? 'от ' : '') + rates.format(item[day] + extra) + '\u00a0₽';
+    });
+  }
+  // Let the original calculator handle selection, prices, capacity and request text.
+  function activate() {
+    if (!mode || selected('occasion') !== 'birthday') return;
+    const target = q('[data-pkg="' + mode + '"]:not([hidden])');
+    if (target && !target.disabled && target.getAttribute('aria-pressed') !== 'true') target.click();
+  }
+  compare.addEventListener('click', e => {
+    const option = e.target.closest('button');
+    if (!option) return;
+    mode = option.dataset.p6;
+    activate();
+    draw();
+  });
+  root.addEventListener('click', e => {
+    if (e.target.closest('[data-spot]')) activate();
+    const pkg = e.target.closest('[data-pkg]');
+    if (pkg && mode && pkg.dataset.pkg !== mode) {
+      mode = '';
+      draw();
+    }
+  });
+  new MutationObserver(draw).observe(q('.mg-recap'), {childList:true});
+  draw();
+})();
+
+;;(() => {
+  const root = document.getElementById('mg5');
+  const scene = root?.querySelector('[data-vn]');
+  if (!scene || scene.dataset.ready) return;
+  scene.dataset.ready = '1';
+  const tabs = [...scene.querySelectorAll('[data-vn-pick]')];
+  const items = [...scene.querySelector('[aria-live]').children];
+  const lens = scene.querySelector('.vn-zoom');
+  const request = scene.querySelector('[data-request]');
+  function zoom(active) {
+    scene.classList.toggle('vn-near',active);
+    lens.setAttribute('aria-pressed',String(active));
+    lens.querySelector('span').textContent = active ? 'Показать целиком' : 'Рассмотреть ближе';
+  }
+  lens?.addEventListener('click',() => zoom(!scene.classList.contains('vn-near')));
+  tabs.forEach((tab,i) => tab.addEventListener('click',() => {
+    tabs.forEach((button,j) => {
+      button.setAttribute('aria-pressed',String(i===j));
+      items[j].hidden = i!==j;
+    });
+    if (lens) zoom(false);
+    if (request) request.dataset.request = 'Мастер-класс «'+items[i].querySelector('h3').textContent+'»';
+  }));
+  root.querySelectorAll('[data-vn-preview]').forEach(button => {
+    const ticket = root.querySelector('#'+button.getAttribute('aria-controls'));
+    const [option,day] = ticket.querySelectorAll('select');
+    const render = () => {
+      ticket.querySelector('output').textContent = option.selectedOptions[0].dataset[day.value];
+    };
+    ticket.addEventListener('change',render);
+    button.addEventListener('click',() => {
+      ticket.hidden = !ticket.hidden;
+      button.setAttribute('aria-expanded',String(!ticket.hidden));
+      button.textContent = ticket.hidden ? 'Купить билет на сайте' : 'Скрыть образец';
+      if (!ticket.hidden) {
+        render();
+        ticket.scrollIntoView({block:'nearest'});
+      }
+    });
+  });
+})();
+
+;(()=>{
+ const root=document.getElementById('mg5');
+ if(!root||root.dataset.folio)return;
+ root.dataset.folio='1';
+ const hero=root.querySelector('.mg-hero'),fine=matchMedia('(hover:hover) and (pointer:fine)');
+ const calm=()=>root.classList.contains('mg-still')||matchMedia('(prefers-reduced-motion:reduce)').matches;
+ const set=(x,y)=>{
+  hero.style.setProperty('--pan-x',x+'px');hero.style.setProperty('--pan-y',y+'px');
+ };
+ let pending=0;
+ hero.addEventListener('pointermove',ev=>{
+  if(pending||!fine.matches||calm())return;
+  pending=requestAnimationFrame(()=>{
+   const {x,y,width,height}=hero.getBoundingClientRect();
+   set((((ev.clientX-x)/width)-.5)*-10,(((ev.clientY-y)/height)-.5)*-7);
+   pending=0;
+  });
+ },{passive:true});
+ hero.addEventListener('pointerleave',()=>set(0,0));
+ root.querySelectorAll('[data-motion]').forEach(b=>b.addEventListener('click',()=>set(0,0)));
+ const summary=root.querySelector('.mg-recap');
+ if(summary){
+  summary.setAttribute('aria-live','polite');
+  root.querySelectorAll('[data-pkg], [data-p6], [data-day], [data-occasion], [data-spot]').forEach(btn=>btn.addEventListener('click',()=>{
+   if(!calm())summary.animate([{clipPath:'inset(0 0 42% 0)'},{clipPath:'inset(0)'}],{duration:420,easing:'cubic-bezier(.15,.83,.26,1)'});
+  }));
+ }
+ root.querySelectorAll('[data-game]').forEach(game=>game.addEventListener('toggle',()=>{
+  if(game.open&&!calm()){
+   root.querySelector('.r-north')?.animate([{rotate:'-65deg'},{rotate:'14deg'},{rotate:'0deg'}],{duration:750,easing:'ease-out'});
+  }
+ }));
 })();
