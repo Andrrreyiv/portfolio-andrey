@@ -15,10 +15,18 @@ function motion(value){
  still=value;
  root.classList.toggle('mg-still',value);
  root.classList.toggle('mg-override',!value&&reduced.matches);
- all('[data-motion]').forEach(x=>x.textContent=value?'Включить анимацию':'Остановить анимацию');
+ all('[data-motion]').forEach(x=>{
+  const label=value?'Включить анимацию':'Остановить анимацию';
+  x.textContent=label;x.title=label;
+ });
+ const replay=$('.w-rerun');if(replay)replay.hidden=value;
 }
+try{still=still||sessionStorage.getItem('mg5:pause')==='1'}catch{}
 motion(still);
-on('[data-motion]',()=>motion(!still));
+on('[data-motion]',()=>{
+ motion(!still);
+ try{sessionStorage.setItem('mg5:pause',still?'1':'0')}catch{}
+});
 reduced.addEventListener?.('change',()=>motion(reduced.matches));
 const head=$('.mg-head'),sticky=()=>head.classList.toggle('mg-fixed',scrollY>45);
 addEventListener('scroll',sticky,{passive:true});sticky();
@@ -105,10 +113,11 @@ let index=0,spin=0;
 async function turn(dir){
  const next=(index+dir+slides.length)%slides.length, token=++spin;
  mount($('template',slides[next]));const img=$('img',slides[next]);img.loading='eager';
- try{await img.decode()}catch{return}
+ try{await img.decode()}catch{if(token===spin)frame.dispatchEvent(new CustomEvent('albumerror',{detail:next}));return}
  if(token!==spin)return;
  index=next;slides.forEach((s,i)=>s.setAttribute('aria-hidden',i!==index));pressed('frame',String(index));
  $('.mg-turn span').textContent='0'+(index+1)+' / 0'+slides.length;
+ frame.dispatchEvent(new CustomEvent('albumchange',{detail:index}));
 }
 on('[data-dir]',b=>turn(+b.dataset.dir));
 const galleryNav=document.createElement('div');galleryNav.className='w-gallery-nav';
@@ -182,7 +191,7 @@ if(page==='event'){
   btn.disabled=false;
   const showPick=grad&&place==='dynamo';
   const text=a.title+' · '+cost(a)+(a.base?'':' за пакет');
-  box.innerHTML='<b>'+text+'</b><p>'+a.includes+'</p><p>'+a.note+'</p>'+(showPick?'<label>Шоу на выбор <select id="mg-show"><option>Фокусы</option><option>Тесла</option><option>Крио</option></select></label>':'');
+  box.innerHTML='<span class="v-picked">Ваш выбор · '+title+'</span><b>'+text+'</b><p>'+a.includes+'</p><p>'+a.note+'</p>'+(showPick?'<label>Шоу на выбор <select id="mg-show"><option>Фокусы</option><option>Тесла</option><option>Крио</option></select></label>':'');
   if(showPick){
    $('#mg-show').value=show;
    $('#mg-show').onchange=e=>{show=e.target.value;message=summary();};
@@ -226,6 +235,8 @@ if(page==='kvest'){
   list.forEach(x=>x.open=x===active);
   const endings=['игр','игра','игры','игры','игры','игр'];
   $('#mg-results').textContent=active?matches.length+' '+endings[matches.length]+' · Цена за команду · До 60 минут':'Для такой команды здесь нет игры. Выберите другую площадку или программу для группы.';
+  $('.mg-quests').classList.toggle('v-empty',!active);
+  $('[data-recover]').hidden=!!active||where==='all';
   if(active)reveal(active);
   else {
    all('.mg-quests>.mg-sheet>.mg-more,.mg-faq>.mg-more').forEach(a=>a.href=where==='all'?root.dataset.event+'#mg-pick':partyRoute(where));
@@ -233,6 +244,7 @@ if(page==='kvest'){
   }
  }
  on('[data-where]',b=>{where=b.dataset.where;filter()});
+ on('[data-recover]',()=>{where='all';filter();$('[data-where=all]').focus({preventScroll:true})});
  $('#mg-age').onchange=filter;counter(filter);filter();
  list.forEach(el=>el.addEventListener('toggle',()=>{
   if(el.open&&!el.hidden){list.forEach(x=>{if(x!==el)x.open=false;});reveal(el);}
@@ -269,9 +281,10 @@ on('[data-copy]',async()=>{
  const hero=q('.mg-hero'),replay=document.createElement('button');
  replay.className='w-rerun';
  replay.textContent='Повторить заставку';
+ replay.hidden=root.classList.contains('mg-still');
  q('footer [data-motion]').after(replay);
  replay.onclick=()=>{
-  if(root.classList.contains('mg-still'))q('footer [data-motion]').click();
+  if(root.classList.contains('mg-still'))return;
   hero.scrollIntoView({block:'start',behavior:'instant'});
   hero.getAnimations({subtree:true}).forEach(a=>{if(a instanceof CSSAnimation){a.currentTime=0;a.play();}});
   q('.mg-intro .mg-cta').focus({preventScroll:true});
@@ -279,7 +292,126 @@ on('[data-copy]',async()=>{
  if(root.dataset.page==='event'){
   const mq=matchMedia('(max-width:760px)');
   const where=q('#mg-place');
-  const move=()=>{if(mq.matches)q('.mg-recap').after(where);else q('.mg-plan .mg-preview').append(where);};
+  const move=()=>{if(mq.matches)q('.mg-venues').append(where);else q('.mg-plan .mg-preview').append(where);};
   mq.addEventListener('change',move);move();
+ }
+})();
+
+(()=>{
+ const root=document.querySelector('#mg5');
+ if(!root||root.dataset.album)return;
+ root.dataset.album='ready';
+ const q=(sel,host=root)=>host.querySelector(sel), many=(sel,host=root)=>Array.from(host.querySelectorAll(sel));
+ const frame=q('.mg-frame'),strip=q('.w-gallery-nav'),slides=many('.mg-slide'),tiles=many('[data-frame]');
+ const icon=d=>'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+d+'"/></svg>';
+ const button=(cl,label,svg)=>{const b=document.createElement('button');b.type='button';b.className=cl;b.setAttribute('aria-label',label);b.innerHTML=svg;return b};
+ const expand=button('v-expand','Развернуть фотографию',icon('M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6'));
+ expand.setAttribute('aria-haspopup','dialog');frame.append(expand);
+ frame.tabIndex=0;frame.setAttribute('role','group');frame.setAttribute('aria-label','Фотографии. Листайте стрелками');
+ strip.setAttribute('role','group');strip.setAttribute('aria-label','Выберите фотографию');
+ const media=slides.map(s=>q('img',s)||q('img',q('template',s).content));
+ const title=i=>q('h3',slides[i]).textContent;
+ const mountTiles=()=>tiles.forEach((b,i)=>{
+  b.setAttribute('aria-label',title(i));
+  const img=media[i].cloneNode();img.alt='';img.loading='lazy';img.decoding='async';img.draggable=false;
+  const span=document.createElement('span');span.textContent=title(i);
+  b.replaceChildren(img,span);
+ });
+ if('IntersectionObserver' in window){
+  const watcher=new IntersectionObserver(rows=>{
+   if(rows.some(r=>r.isIntersecting)){watcher.disconnect();mountTiles()}
+  },{rootMargin:'320px'});
+  watcher.observe(frame);
+ }else mountTiles();
+ const notice=document.createElement('div');notice.className='v-status';notice.setAttribute('role','status');
+ const info=document.createElement('span');const retry=button('mg-more','Повторить загрузку','Загрузить ещё раз');
+ notice.append(info,retry);notice.hidden=true;strip.after(notice);
+ const modal=document.createElement('dialog');modal.className='v-view';modal.setAttribute('aria-label','Просмотр фотографий');
+ const close=button('mg-close','Закрыть фото',icon('M5 5l14 14M19 5 5 19'));
+ const prev=button('v-prev','Назад',icon('M20 12H4m7-7-7 7 7 7')),next=button('v-next','Вперёд',icon('M4 12h16m-7-7 7 7-7 7'));
+ const full=new Image();full.decoding='async';
+ const caption=document.createElement('div');caption.className='v-caption';caption.setAttribute('aria-live','polite');
+ const bar=document.createElement('div');bar.className='v-bar';bar.append(prev,caption,next);
+ modal.append(close,bar);root.append(modal);
+ let current=0;
+ const display=()=>{
+  const text=(current+1)+' из '+slides.length+' · '+title(current);
+  q('.mg-turn span').setAttribute('aria-label',text);
+  expand.setAttribute('aria-label','Развернуть фото «'+title(current)+'»');
+  if(modal.open){
+   full.src=media[current].src;full.alt=title(current);caption.textContent=text;
+   if(!full.isConnected)bar.before(full);
+  }
+ };
+ display();
+ const move=dir=>q('[data-dir="'+dir+'"]').click();
+ const show=()=>{if(!modal.open){modal.showModal();display();close.focus({preventScroll:true})}};
+ expand.onclick=show;
+ frame.addEventListener('click',e=>{if(!e.target.closest('button,.mg-turn'))show()});
+ close.onclick=()=>modal.close();
+ modal.onclick=e=>{if(e.target===modal)modal.close()};
+ modal.onclose=()=>{strip.after(notice);expand.focus({preventScroll:true});full.remove();full.removeAttribute('src')};
+ prev.onclick=()=>move(-1);next.onclick=()=>move(1);
+ modal.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();move(e.key==='ArrowLeft'?-1:1)}};
+ let origin;
+ full.addEventListener('touchstart',e=>origin=e.touches.length===1?e.touches[0]:null,{passive:true});
+ full.addEventListener('touchend',e=>{if(!origin)return;const t=e.changedTouches[0],x=t.clientX-origin.clientX;
+  if(Math.abs(x)>60&&Math.abs(t.clientY-origin.clientY)<Math.abs(x)*.65)move(x<0?1:-1);origin=null;
+ },{passive:true});
+ frame.addEventListener('albumerror',e=>{
+  if(modal.open)modal.append(notice);
+  info.textContent='Не удалось открыть фото.';notice.hidden=false;
+  retry.onclick=()=>{const img=media[e.detail];img.src=img.src;tiles[e.detail].click()};
+ });
+ frame.addEventListener('albumchange',e=>{
+  const last=current;current=e.detail;notice.hidden=true;display();
+  frame.dataset.reverse=String((last-1+slides.length)%slides.length===current);
+  if(current!==last&&!modal.open){
+   frame.classList.add('v-turn');
+   slides[last].classList.remove('v-discover');slides[current].classList.add('v-discover');
+  }
+ });
+ // A hand-drawn gilded line traces the frame once as it enters the viewport.
+ const ns='http://www.w3.org/2000/svg';
+ const trim=document.createElementNS(ns,'svg');trim.setAttribute('class','v-filigree');
+ trim.setAttribute('aria-hidden','true');trim.setAttribute('viewBox','0 0 960 540');trim.setAttribute('preserveAspectRatio','none');
+ trim.innerHTML='<path pathLength="1" d="M480 9H55Q9 9 9 55V485Q9 531 55 531H480M480 9H905Q951 9 951 55V485Q951 531 905 531H480"/>';
+ frame.append(trim);
+ // An engraved star travels along the ribbon as each section is reached.
+ many('.mg-section .mg-deco').forEach(el=>{
+  const curl=document.createElementNS(ns,'svg');curl.setAttribute('class','v-ink');curl.setAttribute('aria-hidden','true');
+  curl.setAttribute('viewBox','0 0 360 44');
+  const left='<path pathLength="1" d="M153 22H72C42 22 63 1 77 17C89 32 46 37 31 24C24 18 18 21 9 22M132 22q-9-10-19-6t-18 6"/><path class="v-diamond" d="M88 22l6-4 6 4-6 4zM7 22l4-3 4 3-4 3z"/>';
+  curl.innerHTML=left+'<g transform="translate(360 0) scale(-1 1)">'+left+'</g>';
+  el.append(curl);
+ });
+ const city=q('.mg-city');
+ const compass=document.createElementNS(ns,'svg');
+ compass.setAttribute('class','v-locate');compass.setAttribute('viewBox','0 0 100 100');compass.setAttribute('aria-hidden','true');
+ compass.innerHTML='<circle cx="50" cy="50" r="44" stroke-dasharray="1 9" pathLength="120"/><path d="M50 0v11m0 78v11M0 50h11m78 0h11M16 16l7 7m54 54 7 7M16 84l7-7m54-54 7-7"/>';
+ city.append(compass);
+ const position=()=>{
+  const pin=q('[data-pin][aria-pressed=true]');
+  if(!pin)return;
+  compass.style.left=pin.style.left;compass.style.top=pin.style.top;
+ };
+ position();
+ new MutationObserver(position).observe(city,{subtree:true,attributes:true,attributeFilter:['aria-pressed']});
+ // The plate on each photograph catches light when the user changes a choice.
+ const hit=q('.mg-arch');
+ const seal= document.createElement('span');seal.className='v-seal';seal.setAttribute('aria-hidden','true');
+ seal.innerHTML='<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46"/><circle cx="50" cy="50" r="39" stroke-dasharray="1 5"/><path d="M50 3Q53 47 97 50Q53 53 50 97Q47 53 3 50Q47 47 50 3ZM22 22L78 78M22 78L78 22"/></svg>';
+ hit.append(seal);
+ let cycle=0;
+ const flash=()=>{
+  seal.classList.remove('v-lit');cancelAnimationFrame(cycle);
+  cycle=requestAnimationFrame(()=>{cycle=requestAnimationFrame(()=>seal.classList.add('v-lit'))});
+ };
+ root.addEventListener('click',e=>{
+  if(e.target.closest('[data-spot],[data-pkg],[data-occasion],.mg-rates summary,.mg-taste summary,[data-game] summary'))flash();
+ });
+ if(root.dataset.page==='event'){
+  const amount=q('.mg-recap');
+  new MutationObserver(()=>{q('b',amount)?.classList.add('v-price')}).observe(amount,{childList:true});
  }
 })();
