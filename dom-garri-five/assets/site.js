@@ -63,21 +63,30 @@ function pressed(key,value){all('[data-'+key+']').forEach(el=>el.setAttribute('a
 function city(k){
  pressed('pin',k);pressed('station',k);
  all('[data-address]').forEach(el=>el.hidden=el.dataset.address!==k);
+ if($('.mg-map').dataset.near)mount($('[data-address]:not([hidden]) template'));
 }
 on('[data-pin],[data-station]',el=>city(el.dataset.pin||el.dataset.station));
 let generation=0;
 async function change(filename,alt){
- const id=++generation,box=$('.mg-arch div'),old=$('img',box);
+ const id=++generation,box=$('.mg-arch div'),old=all('img',box).at(-1);
  const src=new URL(filename+'.webp',assets).href;
- if(src===old.src){$('.mg-arch figcaption').textContent=alt;return;}
+ $('.w-retry',box)?.remove();
+ if(src===old.src){old.hidden=false;old.alt=alt;$('.mg-arch figcaption').textContent=alt;return;}
  const img=new Image();
  img.alt=alt;img.src=src;img.style.opacity='0';
- try{await img.decode()}catch{return}
+ try{await img.decode()}catch{
+  if(generation!==id)return;
+  all('img',box).forEach(i=>i.hidden=true);
+  $('.mg-arch figcaption').textContent=alt;
+  const retry=document.createElement('button');retry.className='w-retry';
+  retry.textContent='Загрузить фотографию ещё раз';retry.onclick=()=>change(filename,alt);
+  box.append(retry);return;
+ }
  if(generation!==id)return;
- box.prepend(img);
+ old.after(img);
  $('.mg-arch figcaption').textContent=alt;
  img.getBoundingClientRect();img.style.opacity='1';
- setTimeout(()=>{if(img===box.firstElementChild)[...box.children].slice(1).forEach(x=>x.remove());},still?0:600);
+ setTimeout(()=>{if(img===all('img',box).at(-1))all('img',box).slice(0,-1).forEach(x=>x.remove());},still?0:600);
 }
 function mount(t){
  if(t)t.replaceWith(t.content.cloneNode(true));
@@ -91,17 +100,24 @@ function near(el,load){
 }
 const slides=all('.mg-slide');
 near($('.mg-gallery'),()=>slides.forEach(s=>mount($('template',s))));
-near($('.mg-map'),()=>all('.mg-map template').forEach(mount));
+near($('.mg-map'),()=>{$('.mg-map').dataset.near='1';mount($('.mg-city template'));mount($('[data-address]:not([hidden]) template'));});
 let index=0,spin=0;
 async function turn(dir){
  const next=(index+dir+slides.length)%slides.length, token=++spin;
  mount($('template',slides[next]));const img=$('img',slides[next]);img.loading='eager';
  try{await img.decode()}catch{return}
  if(token!==spin)return;
- index=next;slides.forEach((s,i)=>s.setAttribute('aria-hidden',i!==index));
+ index=next;slides.forEach((s,i)=>s.setAttribute('aria-hidden',i!==index));pressed('frame',String(index));
  $('.mg-turn span').textContent='0'+(index+1)+' / 0'+slides.length;
 }
 on('[data-dir]',b=>turn(+b.dataset.dir));
+const galleryNav=document.createElement('div');galleryNav.className='w-gallery-nav';
+slides.forEach((s,i)=>{
+ const b=document.createElement('button');b.dataset.frame=i;
+ b.textContent=$('h3',s).textContent;b.setAttribute('aria-pressed',i===0);
+ b.onclick=()=>turn(i-index);galleryNav.append(b);
+});
+$('.mg-frame').after(galleryNav);
 const frame=$('.mg-frame');let x,y;
 frame.addEventListener('touchstart',e=>{x=e.touches[0].clientX;y=e.touches[0].clientY;},{passive:true});
 frame.addEventListener('touchend',e=>{let dx=x-e.changedTouches[0].clientX,dy=y-e.changedTouches[0].clientY;if(Math.abs(dx)>55&&Math.abs(dy)<Math.abs(dx)*.65)turn(Math.sign(dx));},{passive:true});
@@ -126,6 +142,16 @@ if(page==='event'){
   const n=+field.value,grad=kind==='graduation';
   const p=prices[place].filter(a=>a.occasion===kind);
   const title=places[place][0],date=grad?'Выпускной':day==='weekday'?'Будни':'Выходные';
+  const amounts=allowed.map(key=>{
+   const valid=prices[key].filter(t=>t.occasion===kind&&t[day]!=null&&t.base&&(!t.capacity||n<=t.capacity));
+   return valid.length?'от '+rub(Math.min(...valid.map(t=>t[day]+Math.max(n-t.base,0)*(t.extra||0)))):'По запросу';
+  });
+  all('[data-spot]').forEach((el,i)=>{
+   let b=$('.w-estimate',el);
+   if(!b){b=document.createElement('b');b.className='w-estimate';$('span',el).append(b);}
+   b.textContent=amounts[i];
+  });
+  $('.w-context').textContent=(grad?'Выпускной':'День рождения · '+date.toLowerCase())+' · '+(grad?'участников':'детей')+': '+n;
   pressed('spot',place);pressed('occasion',kind);pressed('day',day);
   $('.mg-row .mg-switch').hidden=grad;
   $('.mg-step label').textContent=grad?'Всего с сопровождающими':'Дети';
@@ -167,13 +193,15 @@ if(page==='event'){
  function choose(){
   selected=prices[place].find(a=>a.occasion===kind&&(kind==='graduation'||(a[day]&&(!a.capacity||+field.value<=a.capacity)))).id;
   $('#mg-place').href=place==='dynamo'?home:root.dataset[place];
-  change(places[place][1],places[place][2]);city(place);update();
+  if(!matchMedia('(max-width:760px)').matches)change(places[place][1],places[place][2]);
+  city(place);update();
  }
  on('[data-spot]',b=>{if(place!==b.dataset.spot){place=b.dataset.spot;choose();}});
  on('[data-day]',b=>{day=b.dataset.day;update();});
  on('[data-occasion]',b=>{if(kind!==b.dataset.occasion){kind=b.dataset.occasion;choose();}});
  on('[data-pkg]',b=>{selected=b.dataset.pkg;update();});
  choose();counter(update);
+ matchMedia('(max-width:760px)').addEventListener('change',e=>{if(!e.matches)change(places[place][1],places[place][2])});
 }
 if(page==='kvest'){
  let where=venue==='dynamo'||venue==='slytherin'?venue:'all';
@@ -181,7 +209,7 @@ if(page==='kvest'){
  function reveal(el){
   const k=el.dataset.loc;
   change(el.dataset.photo,'Игра · '+(k==='dynamo'?'Динамо':'Проспект Мира'));
-  city(k);$('.mg-quests>.mg-sheet>.mg-more').href=partyRoute(k);
+  city(k);all('.mg-quests>.mg-sheet>.mg-more,.mg-faq>.mg-more').forEach(a=>a.href=partyRoute(k));
  }
  function filter(){
   pressed('where',where);const n=+field.value;
@@ -189,16 +217,18 @@ if(page==='kvest'){
    const d=el.dataset;
    el.hidden=(where!=='all'&&d.loc!==where)||+d.age>+$('#mg-age').value||+d.limit<n;
    const sums=d.sums.split(',');
+   let min=$('.w-min',el);if(!min){min=document.createElement('span');min.className='w-min';$('summary',el).append(min);}
+   min.textContent='от '+rub(+sums[0]+Math.max(n-d.base,0)*800);
    all('.mg-cost b',el).forEach((b,i)=>b.textContent=rub(+sums[i]+Math.max(n-d.base,0)*800));
    return !el.hidden;
   });
   const active=matches.find(x=>x.open)||matches[0];
   list.forEach(x=>x.open=x===active);
   const endings=['игр','игра','игры','игры','игры','игр'];
-  $('#mg-results').textContent=active?matches.length+' '+endings[matches.length]+' · Стоимость за всю команду':'Для такой команды здесь нет игры. Выберите другую площадку или программу для группы.';
+  $('#mg-results').textContent=active?matches.length+' '+endings[matches.length]+' · Цена за команду · До 60 минут':'Для такой команды здесь нет игры. Выберите другую площадку или программу для группы.';
   if(active)reveal(active);
   else {
-   $('.mg-quests>.mg-sheet>.mg-more').href=where==='all'?root.dataset.event+'#mg-pick':partyRoute(where);
+   all('.mg-quests>.mg-sheet>.mg-more,.mg-faq>.mg-more').forEach(a=>a.href=where==='all'?root.dataset.event+'#mg-pick':partyRoute(where));
    if(where!=='all')city(where);
   }
  }
@@ -211,7 +241,11 @@ if(page==='kvest'){
 all('.mg-rates details,.mg-taste details').forEach(el=>el.addEventListener('toggle',()=>{
  if(!el.open)return;
  all('details',el.parentElement).forEach(x=>{if(x!==el)x.open=false;});
- if(el.dataset.taste)change(el.dataset.taste,el.dataset.taste==='disk-14-005'?'Пирог к чаю':'В кофейне «Три метлы»');
+ if(el.closest('.mg-rates')){
+  const options=page==='museum'?[['disk-18-030','Стена живых портретов'],['museum-4','Распределение'],['disk-11-085','Мастерская музея']]:[['slytherin-2','Кабинет зельеварения'],['slytherin-3','Зелёная гостиная'],['disk-19-090','На столе мастера']];
+  change(...options[all('details',el.parentElement).indexOf(el)]);
+ }
+ if(el.dataset.taste)change(el.dataset.taste,{'cafe-05-109':'Под шапкой сливок','cafe-05-144':'Со льдом и мятой','cafe-05-008':'Золотые крылья'}[el.dataset.taste]);
 }));
 on('[data-request]',b=>{
  let value=message;
@@ -228,4 +262,24 @@ on('[data-copy]',async()=>{
  try{await navigator.clipboard.writeText(node.textContent);status.textContent='Текст скопирован.';}
  catch{const select=getSelection();select.selectAllChildren(node);status.textContent='Текст выделен. Выберите «Копировать».';}
 });
+})();
+
+(()=>{
+ const root=document.getElementById('mg5'),q=s=>root.querySelector(s);
+ const hero=q('.mg-hero'),replay=document.createElement('button');
+ replay.className='w-rerun';
+ replay.textContent='Повторить заставку';
+ q('footer [data-motion]').after(replay);
+ replay.onclick=()=>{
+  if(root.classList.contains('mg-still'))q('footer [data-motion]').click();
+  hero.scrollIntoView({block:'start',behavior:'instant'});
+  hero.getAnimations({subtree:true}).forEach(a=>{if(a instanceof CSSAnimation){a.currentTime=0;a.play();}});
+  q('.mg-intro .mg-cta').focus({preventScroll:true});
+ };
+ if(root.dataset.page==='event'){
+  const mq=matchMedia('(max-width:760px)');
+  const where=q('#mg-place');
+  const move=()=>{if(mq.matches)q('.mg-recap').after(where);else q('.mg-plan .mg-preview').append(where);};
+  mq.addEventListener('change',move);move();
+ }
 })();

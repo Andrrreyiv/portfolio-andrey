@@ -299,3 +299,291 @@
 @media(max-width:360px){#mg5 .mg-venues .mg-switch{flex-direction:column}
 #mg5 .mg-venues button{display:flex;align-items:center;justify-content:space-between;font-size:15px;min-height:44px;padding:8px 14px}
 #mg5 .mg-venues small{margin:0;font-size:13px}}
+
+/* Five engraved moving vignettes */
+#mg5 .mg-hero{overflow:hidden;background:linear-gradient(180deg,var(--night) 2%,color-mix(in srgb,var(--wash) 85%,var(--night)) 55%,var(--night) 98%)}
+#mg5 .mg-intro{position:relative;z-index:2;animation:none}
+#mg5 .mg-hero-inner{min-height:clamp(685px,88svh,940px);padding-top:96px}
+#mg5 .mg-intro h1{animation:w-letters .97s cubic-bezier(.15,.83,.3,1) both;text-shadow:0 3px 14px #0008}
+#mg5 .mg-intro p,#mg5 .mg-intro .mg-cta{animation:mg-arrive .78s .12s ease backwards}
+#mg5 .mg-intro p{margin:20px auto 28px}
+#mg5 .w-stage{position:absolute;inset:0 0 0 40%;pointer-events:none;overflow:hidden;z-index:0}
+#mg5 .w-crest{display:block;width:clamp(186px,18vw,318px);height:auto;margin:0 auto 15px;fill:none;stroke:currentColor;stroke-width:1.55;color:var(--gold);stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+#mg5 .w-engrave path{stroke-dasharray:147;animation:w-write 1.65s cubic-bezier(.13,.74,.36,.95) both}
+#mg5 .w-candle{animation:w-candle 1.2s ease-in-out var(--d) infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
+#mg5 .w-burst{position:absolute;stroke-linecap:round;overflow:visible;color:#ffe2a1;fill:currentColor;stroke:currentColor;transform:translate(-50%,-50%);pointer-events:none}
+#mg5 .w-burst path{stroke-dasharray:1.1;stroke-dashoffset:1.1;animation:w-fire 2.45s var(--wait) cubic-bezier(.12,.58,.32,1) both}
+#mg5 .w-burst circle{animation:w-tip 2.45s var(--wait) ease both;opacity:0}
+#mg5 .w-b0{width:19%;left:51%;top:23%;--wait:.5s}
+#mg5 .w-b1{width:14%;left:82%;top:20%;--wait:1.46s}
+#mg5 .w-b2{width:13%;left:19%;top:57%;--wait:2.08s}
+#mg5 .mg-scene img{animation:w-lens 3.8s cubic-bezier(.17,.8,.2,1) both}
+#mg5[data-page=event] .mg-scene img{filter:brightness(1.055) contrast(1.026)}
+#mg5[data-page=museum]{--wash:#2e1f37}
+#mg5[data-page=museum] .mg-scene img{object-position:58% 50%}
+#mg5[data-page=museum] .mg-scene:after{background:linear-gradient(180deg,#07101be0,transparent 28%,transparent 66%,#070f1cbb),linear-gradient(90deg,#090e1e9e,transparent 54%)}
+#mg5 .w-sky{position:absolute;width:clamp(430px,48vw,840px);height:auto;left:46%;top:50%;transform:translate(-50%,-50%);stroke:currentColor;color:#f8cf85;stroke-width:1;fill:none;opacity:.78}
+#mg5 .w-sidereal,#mg5 .w-axis,#mg5 .w-ellipse,#mg5 .w-needle{transform-box:view-box;transform-origin:50% 50%}
+#mg5 .w-sidereal{animation:w-heavens 4.2s cubic-bezier(.11,.67,.2,.99) both}
+#mg5 .w-axis{animation:w-axis 4.1s cubic-bezier(.2,.8,.2,1) both}
+#mg5 .w-ellipse{animation:mg-compass 11s linear infinite}
+#mg5[data-page=slytherin]{--wash:#0e3630}
+#mg5[data-page=slytherin] .mg-scene img{filter:saturate(.91) brightness(1.035)}
+#mg5[data-page=slytherin] .mg-scene:after{background:linear-gradient(#041613b3,transparent 44%,#03161139 70%,#070f1ccc),linear-gradient(90deg,#0b201fbe,transparent 64%)}
+#mg5[data-page=slytherin] .w-stage{inset:0 0 0 32%;mask-image:linear-gradient(90deg,transparent,#000 29%),linear-gradient(0deg,transparent,#000 21%);mask-composite:intersect}
+#mg5 .w-gate{position:absolute;inset:0;display:flex;visibility:hidden;color:#f6d395;animation:w-visible 2.85s linear both}
+#mg5 .w-gate>div{width:50%;height:100%;background:linear-gradient(90deg,#0d2923,#071c1f);animation:w-open 2.2s .49s cubic-bezier(.47,.03,.19,1) both}
+#mg5 .w-gate>div+div{animation-name:w-open-right}
+#mg5 .w-gate>div+div svg{transform:scaleX(-1)}
+#mg5 .w-gate>div svg{width:100%;height:100%;fill:none;stroke:#ad945e;stroke-width:.7;opacity:.78}
+#mg5 .w-medal{position:absolute;left:50%;top:51%;width:14%;fill:#0a2320;stroke:currentColor;stroke-width:1.2;transform:translate(-50%,-50%);animation:w-unlock 1.15s ease both}
+#mg5 .w-snake{stroke-dasharray:1;animation:w-snake 2.5s cubic-bezier(.15,.6,.16,1) backwards}
+#mg5[data-page=cafe]{--wash:#48251d}
+#mg5[data-page=cafe] .mg-scene img{filter:brightness(1.06) saturate(1.12)}
+#mg5 .w-steam{stroke-dasharray:22 27;animation:w-steam 2.2s var(--d) infinite ease-in-out}
+#mg5 .w-aroma{position:absolute;width:48%;top:3%;left:34%;height:45%;overflow:visible}
+#mg5 .w-vapor{fill:none;stroke:#fff4db;stroke-width:7;stroke-linecap:round;stroke-dasharray:.23 .84;animation:w-steam-up 4s ease-in-out infinite;animation-delay:calc(-.69s * var(--i));filter:blur(4px);opacity:0}
+#mg5 .w-vapor:nth-child(even){stroke-width:2.5;filter:blur(2px)}
+#mg5 .w-footprints{position:absolute;bottom:7%;right:2%;width:75%;color:#ffd988;fill:currentColor;transform:rotate(5deg)}
+#mg5 .w-track{opacity:0;animation:w-foot 2s calc(.28s + .22s * var(--i)) ease both}
+#mg5 .w-footprints>path{opacity:0;animation:w-foot 1.8s 3.1s ease}
+#mg5 .w-needle{transform-origin:50% 52.08%;animation:w-seek 3.9s .05s cubic-bezier(.47,0,.32,1) both}
+#mg5 .mg-rim{z-index:4}
+#mg5 .mg-sparks{opacity:.63}
+
+@keyframes w-letters{from{transform:translateY(12px);opacity:.28;filter:blur(3px)}to{opacity:1;transform:none;filter:none}}
+@keyframes w-lens{from{transform:scale(1.088)}to{transform:none}}
+@keyframes w-write{from{stroke-dashoffset:147}to{stroke-dashoffset:0}}
+@keyframes w-snake{from{fill-opacity:0;stroke-dashoffset:1}to{fill-opacity:1;stroke-dashoffset:0}}
+@keyframes w-candle{0%,55%{transform:skewX(-7deg) scaleY(.9)}28%{transform:skewX(4deg) scaleY(1.1)}100%{transform:skewX(6deg) scaleY(.78)}}
+@keyframes w-fire{0%{stroke-dashoffset:1.09;opacity:0}7%{opacity:1}42%{stroke-dashoffset:-.58;opacity:1}95%,100%{stroke-dashoffset:-1.1;opacity:0}}
+@keyframes w-tip{0%,20%{opacity:0}34%,54%{opacity:1}100%{opacity:0}}
+@keyframes w-heavens{0%{opacity:0;transform:rotate(-60deg) scale(.8)}55%{opacity:.76}100%{opacity:.62;transform:none}}
+@keyframes w-axis{0%{opacity:0;transform:rotate(60deg)}43%,78%{opacity:1}100%{transform:none;opacity:.44}}
+@keyframes w-visible{0%,99%{visibility:visible}100%{visibility:hidden}}
+@keyframes w-open{from{transform:translateX(0)}to{transform:translateX(-102%)}}
+@keyframes w-open-right{from{transform:translateX(0)}to{transform:translateX(102%)}}
+@keyframes w-unlock{0%,20%{transform:translate(-50%,-50%) rotate(-85deg)}65%{transform:translate(-50%,-50%) rotate(0)}78%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) scale(1.25)}}
+@keyframes w-steam{from{stroke-dashoffset:40;opacity:.3}55%{opacity:1}to{stroke-dashoffset:-9;opacity:.3}}
+@keyframes w-steam-up{0%{stroke-dashoffset:.22;opacity:0}25%{opacity:.47}80%{opacity:.16}100%{stroke-dashoffset:-.82;opacity:0}}
+@keyframes w-seek{0%{transform:rotate(-24deg)}36%{transform:rotate(248deg)}68%{transform:rotate(120deg)}84%{transform:rotate(148deg)}100%{transform:rotate(137deg)}}
+@keyframes w-foot{0%,100%{opacity:0}12%,60%{opacity:.94}}
+/* Content, one task per section */
+#mg5 .mg-venues{max-width:100%;margin-bottom:54px}
+#mg5 .mg-venues .mg-switch{gap:20px}
+#mg5 .mg-venues button{position:relative;display:flex;align-items:center;text-align:left;overflow:hidden;padding:0 12px 0 0;gap:12px;border:0;border-bottom:1px solid var(--line);font-size:clamp(21px,1.9vw,30px);background:transparent}
+#mg5 .mg-venues button img{width:45%;height:124px;mask-image:linear-gradient(to right,#000 64%,transparent);transition:transform .55s}
+#mg5 .mg-venues button:hover img{transform:scale(1.05)}
+#mg5 .mg-venues button[aria-pressed=true]{color:var(--gold);background:linear-gradient(90deg,transparent,#e6a95920);border-bottom-color:var(--gold)}
+#mg5 .mg-venues button[aria-pressed=true]:after{content:"";position:absolute;bottom:0;left:45%;width:14px;height:7px;clip-path:polygon(0 100%,50% 0,100% 100%);background:var(--gold)}
+#mg5 .mg-venues button[aria-pressed=true]:focus-visible{outline-color:var(--gold)}
+#mg5 .mg-venues button small{color:var(--dim)}
+#mg5 .mg-preview{isolation:isolate}
+#mg5 .mg-plan .mg-arch div{border-radius:0;aspect-ratio:1.04}
+#mg5 .mg-plan .mg-arch{transform:rotate(-2deg);width:94%;margin-bottom:22px}
+#mg5 .mg-plan .mg-arch:before{content:"";position:absolute;inset:-8px -8px 42px;transform:rotate(5deg);background:#201c21;border:1px solid var(--line);z-index:-1}
+#mg5 .mg-plan .mg-arch>span{display:none}
+#mg5 .mg-plan .mg-arch:after{content:"";position:absolute;top:-7px;left:-7px;width:62px;height:62px;clip-path:polygon(0 0,100% 0,0 100%);background:linear-gradient(135deg,#6e4227 5%,#f0ca82 25%,#603615 42%,#eac88c 47%,#6b472b 50%)}
+#mg5 .mg-plan .mg-recap{min-height:180px;padding:22px 0}
+#mg5 .mg-plan .mg-recap b{font:700 clamp(23px,2vw,30px)/1.2 var(--serif)}
+#mg5 .mg-plan .mg-recap p{max-width:58ch}
+#mg5 .w-groups{text-align:center;margin:-29px 0 36px}
+#mg5[data-page=slytherin] .mg-pair:has(.mg-rates) .mg-arch div{border-radius:52% 52% 0 0/76% 76% 0 0}
+#mg5[data-page=slytherin] .mg-pair:has(.mg-rates) .mg-preview{order:2}
+#mg5[data-page=slytherin] .mg-pair:has(.mg-rates){grid-template-columns:55fr 45fr}
+#mg5 .mg-taste{background:#15221f;position:relative;gap:6%;padding:42px 6%;border-top:1px solid #c9ab72;border-bottom:1px solid #c9ab72}
+#mg5 .mg-taste:before{content:"";position:absolute;inset:7px;pointer-events:none;border:1px solid var(--line)}
+#mg5 .mg-taste .mg-arch{margin:0 auto}
+#mg5 .mg-taste .mg-arch div{aspect-ratio:4/5;border-radius:49% 49% 46% 46%;border:1px solid var(--gold)}
+#mg5 .mg-taste .mg-arch>span{display:none}
+#mg5 .mg-taste .mg-arch img{object-position:center 65%}
+#mg5 .mg-taste summary{font-family:var(--serif);font-size:clamp(26px,2.1vw,38px)}
+#mg5 .mg-taste .mg-ink{display:block;color:#ffdfa5}
+#mg5 .mg-quests .mg-arch div{border-radius:0;clip-path:polygon(0 0,93% 0,100% 7%,100% 100%,7% 100%,0 93%)}
+#mg5 .mg-quests .mg-arch>span{display:none}
+#mg5 .mg-quests details[open] .mg-cost{border-block:1px dashed var(--line);padding:16px 0}
+#mg5 .mg-quests summary{gap:10px}
+#mg5 .mg-quests summary>span{display:flex;flex-direction:column;gap:4px}
+#mg5 .mg-quests .w-min{font:700 14px/1.3 MGManrope,sans-serif;white-space:nowrap;color:var(--gold)}
+#mg5 .mg-quests details[open] .w-min{display:none}
+#mg5 .mg-slide img{transition:transform 1.15s ease}
+#mg5 .mg-slide[aria-hidden=true] img{transform:scale(1.045)}
+#mg5 .w-gallery-nav{display:flex;justify-content:center;gap:15px;margin-top:24px}
+#mg5 .w-gallery-nav button{flex:1;max-width:225px;padding:12px 4px;line-height:1.3;font:650 clamp(20px,1.7vw,27px)/1.14 var(--serif);border-top:1px solid var(--line);color:var(--dim)}
+#mg5 .w-gallery-nav button[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
+#mg5 .w-retry{position:absolute;inset:0;width:100%;height:100%;background:#102236;color:var(--gold);padding:16px}
+#mg5 .w-rerun{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;color:var(--gold);font-size:14px;padding-inline:14px}
+#mg5 .mg-slide figcaption{max-width:530px}
+#mg5 .mg-hero .mg-scene img{max-width:none}
+#mg5 .mg-hero .mg-scene:after{pointer-events:none}
+#mg5 .mg-hero .mg-scene{pointer-events:none}
+#mg5 .w-stage{pointer-events:none}
+#mg5 .mg-hero .mg-sparks{mask-image:linear-gradient(90deg,#000,transparent 11%,transparent 42%,#000 55%);opacity:.42}
+#mg5 .mg-hero .mg-rim:has(a:only-child){justify-content:flex-start}
+#mg5 .mg-gal-button{font-size:1em}
+@media(min-width:761px){
+#mg5[data-page=kvest] .mg-quests{grid-template-columns:38fr 62fr}
+#mg5 .mg-quests .mg-arch div{aspect-ratio:.86}
+#mg5 .mg-quests .mg-preview{order:2}
+#mg5[data-page=kvest] .mg-quests{grid-template-columns:57fr 43fr}
+#mg5 .mg-plan .mg-preview{top:128px}
+#mg5 .mg-plan .mg-arch figcaption{padding:9px 0;background:var(--night)}
+
+#mg5[data-page=slytherin] .mg-gallery{background:linear-gradient(180deg,var(--night),#102a25,var(--night))}
+#mg5 .mg-hero .mg-intro{padding-bottom:14px}
+}
+@media (min-width:761px) and (max-width:1000px){
+#mg5 .mg-hero-inner{min-height:605px;padding-top:100px}
+#mg5 .mg-venues button{gap:5px}
+#mg5 .mg-venues button img{width:36%;height:102px}
+#mg5 .mg-quests .mg-row label{font-size:13px}
+#mg5 .mg-venues .mg-switch{gap:12px}
+#mg5 .mg-taste{padding:32px 4%}
+}
+@media(max-width:760px){
+#mg5 .w-stage,#mg5[data-page=slytherin] .w-stage{inset:0 0 auto;height:clamp(325px,105vw,540px);mask-image:linear-gradient(0deg,transparent,#000 32%)}
+#mg5 .mg-hero-inner{padding:clamp(208px,65vw,350px) 0 12px;min-height:0}
+#mg5 .w-crest{width:clamp(142px,43vw,205px);margin-bottom:8px;filter:drop-shadow(0 1px 3px #030510)}
+#mg5 .mg-hero .mg-sparks{mask-image:linear-gradient(0deg,transparent 55%,black 80%)}
+#mg5 .mg-scene:after,#mg5[data-page=slytherin] .mg-scene:after,#mg5[data-page=museum] .mg-scene:after{background:linear-gradient(#050c18dc,transparent 30%,transparent 50%,#070f1cc7 81%,#070f1c)}
+#mg5 .w-b0{width:21%;top:23%;left:53%}
+#mg5 .w-b1{left:82%;top:21%;width:14%}
+#mg5 .w-b2{width:17%;left:14%;top:46%}
+#mg5 .w-sky{width:83%;left:50%;top:47%}
+#mg5 .w-aroma{width:56%;left:29%;top:3%;height:44%}
+#mg5 .w-medal{width:17%;top:46%}
+#mg5 .w-footprints{width:68%;bottom:23%;right:3%}
+#mg5[data-page=slytherin] .mg-scene img{object-position:72% center}
+#mg5[data-page=cafe] .mg-scene img{object-position:72% center}
+#mg5 .mg-intro p{margin:14px auto 23px}
+#mg5 .mg-venues .mg-switch{flex-direction:row;gap:5px}
+#mg5 .mg-venues{margin-bottom:19px}
+#mg5 .mg-venues button{display:flex;flex-direction:column;justify-content:stretch;align-items:stretch;padding:0;text-align:center;gap:0;font:750 clamp(12px,3.38vw,16px)/1.35 MGManrope,sans-serif}
+#mg5 .mg-venues button img{width:100%;height:auto;aspect-ratio:1.36;mask-image:linear-gradient(0deg,transparent,#000 45%)}
+#mg5 .mg-venues button span{padding:0 2px 14px}
+#mg5 .mg-venues button small{font-size:clamp(11px,3.1vw,13px);margin:4px auto 0}
+#mg5 .mg-plan .mg-preview{display:none}
+#mg5 .mg-plan .mg-sheet:after{content:""}
+#mg5 .mg-plan .mg-choice small{font-size:12px}
+#mg5 .mg-quests .mg-preview{order:initial}
+#mg5 .mg-quests .mg-arch div{clip-path:none}
+#mg5 .mg-quests .w-min{font-size:12px}
+#mg5 .mg-quests summary{font-size:21px}
+#mg5 .mg-taste{display:flex;gap:12px;padding:25px 22px 32px}
+#mg5 .mg-taste .mg-arch div{aspect-ratio:1.22;border-radius:44% 44% 0 0/49% 49% 0 0}
+#mg5 .mg-taste .mg-arch img{object-position:center 54%}
+#mg5 .mg-taste .mg-ink{display:none}
+#mg5 .mg-taste .mg-arch figcaption{margin-top:16px}
+#mg5 .mg-taste summary{font-size:24px;padding:16px 0}
+#mg5 .mg-taste .mg-fine{margin-top:16px}
+#mg5 .w-gallery-nav{display:none}
+#mg5 .mg-frame{aspect-ratio:4/5}
+#mg5 .mg-hero .mg-rim{margin-top:19px}
+#mg5 .w-groups{margin-top:-17px;margin-bottom:23px}
+#mg5 .mg-plan .mg-recap{min-height:165px}
+#mg5[data-page=slytherin] .mg-pair:has(.mg-rates) .mg-preview{order:initial}
+#mg5 .mg-map .mg-switch{gap:0}
+#mg5 .mg-section{scroll-margin-top:65px}
+#mg5 .mg-hero .mg-intro h1{font-size:clamp(46px,13.3vw,74px)}
+}
+@media(max-width:360px){#mg5 .mg-venues .mg-switch{gap:3px}
+#mg5 .mg-venues button{font-size:11.5px}
+#mg5 .mg-venues button small{font-size:11px}}
+#mg5.mg-still .w-stage{display:none}
+@media(prefers-reduced-motion:reduce){#mg5:not(.mg-override) .w-stage{display:none}}
+
+/* Per-venue composition and small screen tap areas */
+#mg5 .mg-plan #mg-place{position:static;background:none;display:flex;width:fit-content;margin:6px auto 16px;justify-content:center;min-height:44px;color:var(--gold)}
+#mg5 .mg-plan .mg-recap{min-height:0;padding:19px 0 4px}
+#mg5 .mg-plan .mg-sheet>.mg-cta{margin-top:16px}
+#mg5 .mg-plan .mg-cta[disabled]{display:none}
+#mg5 .mg-step button{width:44px;height:44px}
+#mg5 .mg-quests .mg-step{align-self:center}
+#mg5 .mg-quests summary>span:first-child{min-width:0}
+#mg5 .mg-quests summary>span.w-min{flex:0 0 auto;min-width:0}
+#mg5 .mg-quests details[open] .w-min{display:none}
+#mg5 .mg-rim>a{isolation:isolate}
+#mg5 .mg-hero .mg-rim .mg-film{padding:6px}
+#mg5 .mg-venues button{min-height:44px}
+#mg5 .mg-hero .mg-rim .mg-film:before{content:"";position:absolute}
+#mg5 .mg-plan .mg-arch figcaption{position:relative}
+#mg5 .mg-plan .mg-choice[aria-pressed=true]:before{background-color:#ffe8b6}
+#mg5 .mg-plan .mg-choices{border-top:1px solid var(--line)}
+#mg5 .mg-intro .mg-cta{min-width:210px}
+#mg5 .mg-city img{animation:mg-arrive .72s both}
+#mg5 .mg-hero .mg-rim .mg-film span{margin-right:5px}
+#mg5 .mg-plan .mg-preview{min-height:0}
+#mg5 .mg-venues .mg-switch{border:none}
+#mg5 .mg-venues .mg-switch button{border:0}
+#mg5 .mg-venues .mg-switch button[aria-pressed=true]{box-shadow:inset 0 -2px 0 var(--gold)}
+#mg5 .mg-venues .mg-switch button:not([aria-pressed=true]){box-shadow:inset 0 -1px 0 var(--line)}
+#mg5 .mg-venues .mg-switch .mg-i{width:18px}
+#mg5 .mg-hero .mg-intro{isolation:isolate}
+@media(min-width:761px){
+ #mg5[data-page=cafe] .mg-scene{inset:0 28% 0 0;mask-image:linear-gradient(-90deg,transparent,#000 36%),linear-gradient(0deg,transparent,#000 24%);mask-composite:intersect}
+ #mg5[data-page=cafe] .mg-scene:after{background:linear-gradient(#050c18aa,transparent 30%,transparent 74%,#070f1cc9),linear-gradient(-90deg,#2c170a7c,transparent 45%)}
+ #mg5[data-page=cafe] .w-stage{inset:0 28% 0 0}
+ #mg5[data-page=cafe] .w-aroma{height:40%;width:32%;left:46%;top:3%;opacity:.94}
+ #mg5[data-page=cafe] .mg-hero-inner{justify-content:flex-end}
+ #mg5[data-page=cafe] .mg-intro{width:43%}
+ #mg5[data-page=kvest] .mg-intro{text-align:left;width:43%;padding-left:2vw}
+ #mg5[data-page=kvest] .mg-intro h1{text-align:left}
+ #mg5[data-page=kvest] .mg-intro .w-crest{margin-inline:0;width:clamp(150px,15vw,260px)}
+ #mg5[data-page=kvest] .mg-scene{left:16%;mask-image:linear-gradient(90deg,transparent,#000 45%),linear-gradient(0deg,transparent,#000 18%);mask-composite:intersect}
+ #mg5[data-page=kvest] .mg-scene img{object-position:center 37%}
+ #mg5[data-page=kvest] .mg-scene:after{background:linear-gradient(#050c18c7,transparent 35%,transparent 60%,#070f1cd1),linear-gradient(90deg,#070f1cc9,transparent 58%)}
+ #mg5[data-page=kvest] .w-footprints{width:60%;left:21%;bottom:3%}
+ #mg5[data-page=slytherin] .mg-scene,#mg5[data-page=slytherin] .w-stage{inset:13% 5.2% 13% 50%;mask-image:none;border-radius:49% 49% 0 0/61% 61% 0 0}
+ #mg5[data-page=slytherin] .mg-scene{outline:1px solid #e3c18083;outline-offset:7px;border:1px solid var(--gold)}
+ #mg5[data-page=slytherin] .mg-scene:after{background:linear-gradient(0deg,#020e0e75,transparent 55%)}
+ #mg5[data-page=slytherin] .mg-scene img{object-position:58% center}
+ #mg5[data-page=slytherin] .mg-hero{background:linear-gradient(144deg,#050e18 10%,#102d25 52%,#070f1c 82%)}
+ #mg5 .mg-hero .mg-sparks{opacity:.42}
+}
+@media(max-width:760px){
+ #mg5 .mg-hero .mg-rim .mg-film{padding-inline:0}
+ #mg5 .mg-hero .mg-intro .w-crest{margin-bottom:10px}
+ #mg5 .mg-hero .mg-hero-inner{padding-top:clamp(220px,70vw,378px)}
+ #mg5[data-page=cafe] .w-aroma{left:52%;width:35%;height:34%;top:11%}
+ #mg5 .mg-plan .mg-sheet>.mg-cta{margin-top:0}
+ #mg5 .mg-quests summary{gap:7px}
+ #mg5 .mg-quests summary>span.w-min{font-size:12px}
+ #mg5 .mg-plan .mg-row{column-gap:7px}
+ #mg5 .mg-hero .mg-scene img{object-position:center center}
+ #mg5[data-page=cafe] .mg-hero .mg-scene img{object-position:61% center}
+ #mg5[data-page=slytherin] .mg-hero .mg-scene img{object-position:57% center}
+ #mg5 .mg-section{scroll-margin:0}
+ #mg5 .mg-map .mg-address img{height:92px}
+ #mg5 .w-b0{width:23%;top:22%;left:60%}
+ #mg5 .w-b1{top:26%;left:88%}
+ #mg5 .w-b2{width:14%;left:14%;top:46%}
+}
+@media(max-width:415px){
+ #mg5 .mg-quests .mg-step button{width:40px;height:40px}
+ #mg5 .mg-plan .mg-step button{width:40px;height:40px}
+ #mg5 .mg-plan .mg-row .mg-step{min-width:0}
+ #mg5 .mg-plan .mg-row .mg-switch{min-width:0}
+}
+@media(max-width:365px){
+ #mg5 .mg-hero .mg-rim a{font-size:11.5px}
+ #mg5 .mg-hero .mg-rim .mg-film{gap:3px}
+ #mg5 .mg-plan .mg-row .mg-switch{min-width:100%}
+ #mg5 .mg-rim>a>.mg-i{width:16px}
+}
+#mg5 .w-context{margin:-16px auto 22px;text-align:center;color:#fff4d9;font:600 16px/1.45 MGManrope,sans-serif}
+#mg5 .mg-venues .w-estimate{display:block;color:var(--gold);font:700 clamp(14px,1.3vw,19px)/1.4 MGManrope,sans-serif;margin:7px 0 0;white-space:nowrap}
+#mg5 .mg-venues button[aria-pressed=false] .w-estimate{color:#f9f2e4}
+#mg5 .mg-venues button span{min-width:0}
+#mg5 .mg-step label{flex-shrink:1}
+@media(max-width:980px){
+ #mg5 .mg-venues button{gap:6px;padding-right:2px}
+ #mg5 .mg-venues .mg-switch{gap:5px}
+ #mg5 .mg-venues button img{max-width:38%}
+}
+@media(max-width:760px){
+ #mg5 .mg-venues .mg-switch{flex-direction:row;gap:3px}
+ #mg5 .mg-venues button{gap:0;padding:0}
+ #mg5 .mg-venues button img{max-width:none}
+ #mg5 .mg-venues .w-estimate{font-size:clamp(11px,3.3vw,15px)}
+ #mg5 .w-context{font-size:13px;margin:-10px auto 15px}
+}
