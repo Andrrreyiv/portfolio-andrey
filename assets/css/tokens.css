@@ -14,13 +14,13 @@
   font-weight:400 600;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 
 /* ── Ночь — тема по умолчанию. Ночное небо, тёплая бумага и оранжевая краска.
-   Контраст на --bg: --fg-3 5.2:1, --accent 6.2:1. */
+   Контраст проверяется в обеих темах и на бумажных секциях. */
 :root{
   color-scheme:dark;
   --bg-rgb:10,15,28;--fg-rgb:239,232,221;
-  --bg:#0A0F1C;--bg-2:#11192B;--bg-3:#192334;--surface:#151C2B;
-  --fg:#EFE8DD;--fg-2:#C9C6C4;--fg-3:#A69F9A;
-  --accent:#FF693B;--accent-2:#FF8A5C;--on-accent:#160B06;
+  --bg:var(--night);--bg-2:var(--night-raised);--bg-3:var(--night-deep);--surface:#151C2B;
+  --fg:var(--bone);--fg-2:var(--bone-muted);--fg-3:#A69F9A;
+  --accent:var(--ember);--accent-2:var(--ember-soft);--on-accent:#160B06;
   --cool:#9DB4C8;--ok:#6FBF95;--warn:#E5B653;--bad:#E8664F;--violet:#B294E0;
   --line:rgba(var(--fg-rgb),.10);--line-2:rgba(var(--fg-rgb),.18);
   --shadow:0 1px 2px rgba(0,0,0,.4),0 28px 70px -28px rgba(0,0,0,.85);
@@ -31,7 +31,16 @@
   --f-mono:'JetBrains Mono',ui-monospace,Consolas,monospace;
 
   --wrap:1320px;--gut:clamp(16px,4vw,48px);
-  --r:18px;--r-lg:28px;
+  /* Геометрия элементов от уголка сообщения до рамки телефона. */
+  --r-tip:4px;--r-small:8px;--r-control:12px;--r:18px;
+  --r-device:26px;--r-handset:36px;--r-pill:100px;
+  --r-lg:var(--r-device);
+  --night:#0A0F1C;--night-raised:#11192B;--night-deep:#192334;
+  --bone:#EFE8DD;--bone-muted:#C9C6C4;--ember:#FF693B;--ember-soft:#FF8A5C;
+  --paper-ember:#BF401C;--paper-deep-ember:#A8361A;
+  --white:#fff;
+  --device-rim:#050709;
+  --report-stage:#163748;--lesson-stage:#322E50;--lesson-phone:#272046;
 
   /* движение (emil-design-eng): интерфейс ≤ 300 мс, раскрытия 600–1200 мс */
   --e-out:cubic-bezier(.23,1,.32,1);
@@ -45,8 +54,8 @@
   --bg-rgb:246,242,235;--fg-rgb:21,17,13;
   --bg:#F6F2EB;--bg-2:#EFE9DF;--bg-3:#E7DECF;--surface:#FFFEFB;
   --fg:#15110D;--fg-2:#4A433C;--fg-3:#6E655B;
-  --accent:#BF401C;--accent-2:#A73616;--on-accent:#FFFFFF;
-  --cool:#2B5E8A;--ok:#1E6B52;--warn:#7F5C12;--bad:#C0392B;--violet:#6A4C93;
+  --accent:var(--paper-ember);--accent-2:#A73616;--on-accent:var(--white);
+  --cool:#2B5E8A;--ok:#195E47;--warn:#7F5C12;--bad:#AC3024;--violet:#6A4C93;
   --shadow:0 1px 2px rgba(21,17,13,.05),0 28px 70px -30px rgba(21,17,13,.30);
   --grain-op:.35;--grain-blend:multiply;
 }
@@ -62,12 +71,25 @@
   --bg-rgb:243,236,224;--fg-rgb:24,19,14;
   --bg:#F3ECE0;--bg-2:#EAE1D2;--bg-3:#E1D6C3;--surface:#FBF7F0;
   --fg:#18130E;--fg-2:#4A4038;--fg-3:#6B6054;
-  --accent:#BF401C;--accent-2:#A73616;--on-accent:#FFFFFF;
-  --cool:#2B5E8A;--ok:#195E47;--warn:#7F5C12;--bad:#C0392B;--violet:#6A4C93;   /* ok: на --bg-3 бумаги #1E6B52 давал 4.45:1 (24.10), этот — 5.3 */
+  --accent:var(--paper-ember);--accent-2:#A73616;--on-accent:var(--white);
+  --cool:#2B5E8A;--ok:#195E47;--warn:#7F5C12;--bad:#AC3024;--violet:#6A4C93;
   --shadow:0 1px 2px rgba(24,19,14,.06),0 28px 70px -30px rgba(24,19,14,.32);
 }
 /* днём страница и так бумажная: «бумажные» главы уходят в песок поглубже */
 :root[data-theme="light"] .tone-paper{
   --bg-rgb:234,224,206;--bg:#EAE0CE;--bg-2:#E1D5BF;--bg-3:#D7C9B0;--surface:#F7F1E6;
-  --fg-3:#62574B;--accent:#A8361A;  /* на песке #BF401C давал 4.05:1, этот — 5:1 */
+  --fg-3:#62574B;--accent:var(--paper-deep-ember);  /* на песке #BF401C давал 4.05:1, этот — 5:1 */
+}
+
+/* Один мессенджер в интерактивном примере и на экране кейса. */
+.tg {
+  --chat-base:#0E1621;
+  --chat-chrome:#17212B;
+  --chat-received:#232E3C;
+  --chat-sent:#2B5278;
+  --chat-ink:#E9EEF3;
+  --chat-secondary:#9FB2C4;
+  --chat-link:#6AB3F3;
+  --chat-action:#3D6FA5;
+  --chat-muted:#2A3643;
 }

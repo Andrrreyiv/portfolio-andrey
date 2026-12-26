@@ -161,23 +161,32 @@ if (themeBtn) {
   paintMeta();
 }
 
-/* ── перелёт кадра работы между страницами (cross-document View Transitions). Имя «shot» получает только
-   источник нажатой ссылки: кадр сцены ленты, крупный кадр «Индекса работ» или обложка «Следующего кейса»;
-   на странице кейса его ловит живой фрагмент (.c-frag, case.css). Два одинаковых имени отменили бы переход,
-   поэтому прежний фрагмент уходящей страницы имя теряет. ── */
-let vtSrc = null;
-document.addEventListener('click', (e) => {
-  const a = e.target.closest?.('a[href]');
-  vtSrc = !a ? null : a.closest('.scene')?.querySelector('.shot-main')
-    || (a.closest('.ix-row') ? document.querySelector('.ix-frame') : null)
-    || a.querySelector('.c-next-shot') || null;
-}, true);
-addEventListener('pageswap', (e) => {
-  if (!e.viewTransition) return;
-  if (vtSrc) {
-    document.querySelectorAll('.c-frag').forEach((f) => { f.style.viewTransitionName = 'none'; });
-    vtSrc.style.viewTransitionName = 'shot';
+/* Связываем выбранную обложку с первым экраном кейса. После возврата
+   из кэша браузера временное имя не должно остаться у предыдущей карточки. */
+let pendingCover;
+document.addEventListener('click', event => {
+  const link = event.target.closest?.('a[href]');
+  pendingCover = null;
+  if (!link || reduce || event.button || event.ctrlKey || event.shiftKey || event.metaKey || event.altKey) return;
+  if (link.matches('.latest-link,.catalog-link:not(.ix-a),.c-next-in')) {
+    pendingCover = {href:link.href, node:link.querySelector('.latest-shot,.catalog-cover,.c-next-shot')};
   }
+}, true);
+addEventListener('pageswap', event => {
+  const cover = pendingCover;
+  pendingCover = null;
+  if (reduce || !event.viewTransition || !cover?.node || !cover.node.isConnected) return;
+  if (event.activation?.entry?.url && event.activation.entry.url !== cover.href) return;
+  const previous = document.querySelector('.c-frag');
+  if (previous) previous.style.viewTransitionName = 'none';
+  cover.node.style.viewTransitionName = 'shot';
+  const reset = () => {
+    cover.node.style.removeProperty('view-transition-name');
+    previous?.style.removeProperty('view-transition-name');
+    removeEventListener('pageshow', reset);
+  };
+  addEventListener('pageshow',reset,{once:true});
+  event.viewTransition.finished.then(reset,reset);
 });
 
 /* ── магнит на главных кнопках: пишет только --tx/--ty, нажатие остаётся за CSS ── */

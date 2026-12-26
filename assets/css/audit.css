@@ -111,7 +111,7 @@
   justify-content: center;
   min-height: 50px;
   padding: 10px clamp(14px, 3.4cqw, 26px);
-  border-radius: 12px;
+  border-radius: var(--r-control);
   background: var(--rust);
   color: var(--paper);
 }

@@ -19,10 +19,10 @@
 .latest-window{min-width:0}
 .latest-link{display:block}
 .latest-story[hidden]{display:none}
-.latest-shot{overflow:hidden;aspect-ratio:1.81;background:#100e0c;border-radius:12px}
+.latest-shot{overflow:hidden;aspect-ratio:1.81;background:var(--night);border-radius:var(--r)}
 .latest-shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
 #story-sales-assistant img,#story-field-report img,#story-englishgamematters img{object-fit:contain;object-position:center}
-#story-field-report .latest-shot{background:#163748}
+#story-field-report .latest-shot{background:var(--report-stage)}
 .latest-heading{margin-top:16px;flex-wrap:wrap;gap:2px 12px}
 .latest-heading h3{font:600 clamp(24px,2.1vw,36px)/1.15 var(--f-text);letter-spacing:-.04em;text-wrap:balance}
 .latest-story p{font-size:clamp(16px,1.25vw,19px);line-height:1.48;color:var(--fg-2);max-width:65ch;margin-top:8px}
@@ -78,7 +78,6 @@
 .home .sec-head>h2:only-child{margin-top:0}
 .home .scene-text .mono{font-size:14px;text-transform:none}
 .home .manifest .hero-stats dd{font-size:14px}
-.home .latest-shot{border-radius:14px}
 .home .room-edge svg{display:block;width:24px;height:24px}
 
 @media(max-width:760px){
@@ -93,14 +92,14 @@
 .home .hero.classic .hero-title em{color:var(--accent)}
 .home .hero .hero-lead{max-width:45ch}
 .home .scene-title{margin-top:0}
-.home .wc-bar{height:4px;border-radius:4px}
+.home .wc-bar{height:4px;border-radius:var(--r-tip)}
 .home .wc-bar i{border-radius:inherit}
 .home .ticker{border:0;background:var(--bg-2)}
 .home .kit-inputs:not([hidden]),.home .shot,.home .study,.home .study-board,.home .kit-images,.home .room-frame,
 .home .ix-frame,.home .mock-glass,.home .dash,.home .tg,.home .report,.home .chart{border:0;box-shadow:none}
-.home .kit-inputs:not([hidden]){background:#161c2b}
-.home .chip,.home .tags li,.home .btn-line{border:0;background:var(--bg-3)}
-.home .hero:not(.classic) .btn-line{background:#222f4d}
+.home .kit-inputs:not([hidden]){background:var(--night-raised)}
+.home .tags li{border:0;background:var(--bg-3)}
+.home .hero:not(.classic) .btn-line{background:var(--night-deep);color:var(--fg)}
 .home .hero:not(.classic) .btn-line:hover{background:var(--fg);color:var(--bg)}
 .home .chip:hover,.home .btn-line:hover{background:var(--fg);color:var(--bg)}
 .home .contact .btn-line{background:color-mix(in srgb,var(--ink) 10%,transparent)}
@@ -118,7 +117,7 @@
 .home .tags li{padding:0;background:none;color:var(--fg-2)}
 .home .why>h3{font-size:clamp(32px,3.8vw,60px);margin-bottom:28px}
 .home .faq summary{padding-block:22px}
-.home .faq details[open]{background:var(--bg-2);border-radius:16px;padding-inline:20px}
+.home .faq details[open]{background:var(--bg-2);border-radius:var(--r);padding-inline:20px}
 .home .tbl th,.home .sev .k,.home .badge{letter-spacing:0;text-transform:none}
 .home .tbl th{font-weight:550;background:var(--bg-2);color:var(--fg-2)}
 .home .tbl :is(th,td){padding-inline:clamp(8px,1.2vw,18px)}
@@ -126,7 +125,7 @@
 .home .tbl :is(th,td){border:0}
 .home .badge,.home .net,.home .bub.a{border:0}
 .home .badge{background:transparent;padding-inline:0}
-.home .badge.h,.home .badge.c{color:#982f16}
+.home .badge.h,.home .badge.c{color:var(--paper-deep-ember)}
 .home .proc-n{border:0;background:var(--bg-3)}
 .home .proc-line{height:3px}
 .home .scene-metrics,.home .ix-th{border:0}
@@ -173,11 +172,11 @@
 }
 
 /* Один урок с двух сторон. Оригинальные экраны учителя и ученика. */
-.lesson-stage{height:100%;position:relative;overflow:hidden;--room-stage:#322e50;background:var(--room-stage)}
+.lesson-stage{height:100%;position:relative;overflow:hidden;background:var(--lesson-stage)}
 .lesson-browser,.lesson-device{position:absolute;overflow:hidden}
 .lesson-browser{width:69%;top:12%;left:4.4%;aspect-ratio:1.51;border-radius:2% / 3%}
 #story-englishgamematters .lesson-browser img{max-width:none;width:101.6%;height:auto}
-.lesson-device{width:22.7%;bottom:5%;right:4.4%;border:clamp(2px,.3vw,6px) solid #120e21;border-radius:12% / 6%;background:#272046;outline:1px solid #ffffff50}
+.lesson-device{width:22.7%;bottom:5%;right:4.4%;border:clamp(2px,.3vw,6px) solid #120e21;border-radius:12% / 6%;background:var(--lesson-phone);outline:1px solid #ffffff50}
 #story-englishgamematters .lesson-device img{height:auto}
 .home .latest-heading h3{max-width:100%;text-wrap:pretty}
 .home .latest-heading span{color:var(--accent)}

@@ -1,6 +1,5 @@
 .catalog{padding-block:clamp(106px,10.5vw,154px) clamp(72px,9vw,132px)}
 .catalog h1,.catalog h2{font-family:var(--f-text);font-stretch:normal;font-weight:550}
-.catalog h1{font-size:clamp(46px,8vw,112px);letter-spacing:-.065em;line-height:1.04}
 
 .catalog-filters:not([hidden]){display:flex;flex-wrap:wrap;column-gap:clamp(14px,2.4vw,36px);
   margin-top:clamp(18px,2.5vw,36px);border-bottom:1px solid var(--line-2)}
@@ -16,7 +15,7 @@
 .catalog-list{display:grid;grid-template-columns:minmax(0,1fr);margin-top:clamp(24px,3vw,44px);
   gap:clamp(44px,5vw,76px) clamp(20px,2.4vw,36px)}
 .catalog-link{display:block;scroll-margin-top:94px}
-.catalog-cover{aspect-ratio:1.56;overflow:hidden;background:var(--bg-2);border-radius:calc(var(--r)*.65)}
+.catalog-cover{aspect-ratio:1.56;overflow:hidden;background:var(--bg-2);border-radius:var(--r)}
 .catalog-cover img{width:100%;height:100%;object-fit:cover;object-position:center top}
 .catalog-cover.is-wide img{object-position:18% center}
 .catalog-cover.is-center img{object-position:center}

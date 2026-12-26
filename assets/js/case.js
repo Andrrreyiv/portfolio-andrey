@@ -65,15 +65,16 @@ function animateCase() {
 /* ── кадры работы в кейсе раскрываются тем же языком, что сцены ленты на главной: шторка снизу и лёгкий наезд,
    текст продукта — следом лесенкой. Один раз, по времени, когда кадр доехал до экрана. ── */
 function shots() {
+  const corner = getComputedStyle(document.documentElement).getPropertyValue('--r').trim();
   $$('.c-prod, .c-screens > .shot, .c-gallery > .shot, .c-split-shot, .c-video').forEach((f) => {
     f.removeAttribute('data-reveal');
     const frame = f.matches('.shot') ? f : $('.shot', f);
     if (!frame) return;
     const tl = gsap.timeline({ paused: true })
-      .from(frame, { clipPath: 'inset(100% 0% 0% 0% round 18px)', duration: 1.2, ease: 'expo.out' }, 0)
+      .from(frame, { clipPath: `inset(100% 0% 0% 0% round ${corner})`, duration: 1.2, ease: 'expo.out' }, 0)
       .from($$('img, video', frame), { scale: 1.18, duration: 1.6, ease: 'expo.out' }, 0);
     const text = $$('.c-prod-body > *, figcaption', f);
-    if (text.length) tl.from(text, { x: 40, autoAlpha: 0, duration: 1, ease: 'expo.out', stagger: 0.06 }, 0.1);
+    if (text.length) tl.from(text, { x: () => Math.min(innerWidth * .03, 36), autoAlpha: 0, duration: 1, ease: 'expo.out', stagger: 0.06 }, 0.1);
     ScrollTrigger.create({ trigger: f, start: 'top 82%', once: true, onEnter: () => tl.play() });
   });
 }

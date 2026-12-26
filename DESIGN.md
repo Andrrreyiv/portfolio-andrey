@@ -1,15 +1,15 @@
 ---
-name: Андрей Брыкун — портфолио
-description: Тёплый уголь и бежевые главы, Playfair с курсивным акцентным словом, одна оранжевая нота; работа показывает себя сама.
+name: Портфолио Андрея Брыкуна
+description: Тёмно-синяя и светлая темы, тёплая бумага, оранжевые акценты. Onest для интерфейса и Playfair для редакционных заголовков.
 colors:
-  coal: "#100E0C"
-  coal-raised: "#171411"
-  coal-deep-surface: "#221E1A"
-  coal-surface: "#1A1714"
+  night: "#0A0F1C"
+  night-raised: "#11192B"
+  night-deep: "#192334"
+  night-surface: "#151C2B"
   bone: "#EFE8DD"
-  bone-muted: "#BDB3A6"
-  bone-faint: "#8E8478"
-  ember: "#FF5B2E"
+  bone-muted: "#C9C6C4"
+  bone-faint: "#A69F9A"
+  ember: "#FF693B"
   ember-soft: "#FF8A5C"
   on-ember: "#160B06"
   paper: "#F3ECE0"
@@ -20,24 +20,78 @@ colors:
   paper-ink-muted: "#4A4038"
   paper-ink-faint: "#6B6054"
   ember-on-paper: "#BF401C"
-  ember-on-paper-soft: "#E0522E"
+  ember-on-paper-soft: "#A73616"
   ember-on-sand: "#A8361A"
   day-bg: "#F6F2EB"
+  day-raised: "#EFE9DF"
+  day-deep: "#E7DECF"
   day-surface: "#FFFEFB"
   day-ink: "#15110D"
+  day-ink-muted: "#4A433C"
+  day-ink-faint: "#6E655B"
   sand: "#EAE0CE"
+  sand-raised: "#E1D5BF"
+  sand-deep: "#D7C9B0"
+  sand-surface: "#F7F1E6"
+  sand-ink-faint: "#62574B"
+  white: "#FFFFFF"
   state-cool: "#9DB4C8"
   state-ok: "#6FBF95"
   state-warn: "#E5B653"
   state-bad: "#E8664F"
+  state-violet: "#B294E0"
+  ink-cool: "#2B5E8A"
+  ink-ok: "#195E47"
+  ink-warn: "#7F5C12"
+  ink-bad: "#AC3024"
+  ink-violet: "#6A4C93"
+  # Project illustrations and embedded interface examples. Keep these out of the site controls.
+  jetron-stage: "#101011"
+  jetron-day: "#FFECC7"
+  jetron-ink: "#10192E"
+  report-stage: "#163748"
+  lesson-stage: "#322E50"
+  lesson-phone: "#272046"
+  lesson-ink: "#F3F0FF"
+  lesson-lime: "#C9F55C"
+  lesson-online: "#7EE08F"
+  lesson-pink: "#FF8BC1"
+  lesson-dark: "#15122C"
+  lesson-lilac: "#B9A6FF"
+  lesson-sky: "#8FD8FF"
+  study-felt: "#142E26"
+  study-paper: "#F4ECD8"
+  study-gold: "#E8D0A6"
+  study-label: "#C5D5C9"
+  study-ink: "#292016"
+  study-note: "#665638"
+  study-button: "#163B2F"
+  chat-base: "#0E1621"
+  chat-chrome: "#17212B"
+  chat-received: "#232E3C"
+  chat-sent: "#2B5278"
+  chat-ink: "#E9EEF3"
+  chat-secondary: "#9FB2C4"
+  chat-link: "#6AB3F3"
+  chat-action: "#3D6FA5"
+  chat-muted: "#2A3643"
+  crm-ink: "#1B1F24"
+  crm-muted: "#5B6068"
+  crm-surface: "#F1F2F4"
+  crm-success: "#165A41"
+  crm-success-bg: "#E3EFE8"
+  device-rim: "#050709"
+  vector-ink: "#000000"
+  vector-light: "#ECECEC"
+  study-rule: "#D9CFB8"
+  crm-divider: "#D6D5D2"
 typography:
   display:
-    fontFamily: "Playfair, Georgia, 'Times New Roman', serif"
-    fontSize: "clamp(44px, min(6.8vw, 11vh), 132px)"
-    fontWeight: 500
-    lineHeight: 0.95
-    letterSpacing: "-0.03em"
-    fontVariation: "'wdth' 87.5"
+    fontFamily: "Onest, system-ui, sans-serif"
+    fontSize: "clamp(68px, min(7.9vw, 14.4svh), 146px)"
+    fontWeight: 650
+    lineHeight: 1.04
+    letterSpacing: "-0.072em"
   headline:
     fontFamily: "Playfair, Georgia, 'Times New Roman', serif"
     fontSize: "clamp(44px, 6.2vw, 96px)"
@@ -46,12 +100,11 @@ typography:
     letterSpacing: "-0.02em"
     fontVariation: "'wdth' 87.5"
   case-title:
-    fontFamily: "Playfair, Georgia, 'Times New Roman', serif"
-    fontSize: "clamp(42px, min(5.2vw, 8.6vh), 84px)"
-    fontWeight: 500
-    lineHeight: 0.96
-    letterSpacing: "-0.03em"
-    fontVariation: "'wdth' 87.5"
+    fontFamily: "Onest, system-ui, sans-serif"
+    fontSize: "clamp(40px, min(4.55vw, 8vh), 76px)"
+    fontWeight: 600
+    lineHeight: 1.07
+    letterSpacing: "-0.057em"
   title:
     fontFamily: "Playfair, Georgia, 'Times New Roman', serif"
     fontSize: "clamp(34px, 3.8vw, 60px)"
@@ -88,11 +141,31 @@ typography:
     fontSize: "12px"
     fontWeight: 400
     letterSpacing: "0.08em"
+  diagram-label:
+    fontFamily: "JetBrains Mono, monospace"
+    fontSize: "13px"
+  diagram-note:
+    fontFamily: "Onest, system-ui, sans-serif"
+    fontSize: "15px"
+  diagram-mobile-label:
+    fontFamily: "JetBrains Mono, monospace"
+    fontSize: "16px"
+  diagram-node:
+    fontFamily: "Onest, system-ui, sans-serif"
+    fontSize: "18px"
+  diagram-title:
+    fontFamily: "Playfair, Georgia, serif"
+    fontSize: "28px"
+  diagram-mobile-title:
+    fontFamily: "Playfair, Georgia, serif"
+    fontSize: "32px"
 rounded:
-  focus: "6px"
-  window: "14px"
+  tip: "4px"
+  small: "8px"
+  control: "12px"
   frame: "18px"
   device: "26px"
+  handset: "36px"
   pill: "100px"
   circle: "50%"
 spacing:
@@ -111,14 +184,14 @@ components:
   button-accent-hover:
     backgroundColor: "{colors.ember-soft}"
   button-line:
-    backgroundColor: "transparent"
+    backgroundColor: "{colors.night-deep}"
     textColor: "{colors.bone}"
     rounded: "{rounded.pill}"
     padding: "14px 26px"
     height: "50px"
   button-line-hover:
     backgroundColor: "{colors.bone}"
-    textColor: "{colors.coal}"
+    textColor: "{colors.night}"
   button-xl:
     rounded: "{rounded.pill}"
     padding: "18px 34px"
@@ -130,11 +203,11 @@ components:
     padding: "10px 16px"
     height: "44px"
   shot:
-    backgroundColor: "{colors.coal-deep-surface}"
+    backgroundColor: "{colors.night-deep}"
     rounded: "{rounded.frame}"
   frag-window:
-    backgroundColor: "{colors.coal-raised}"
-    rounded: "{rounded.window}"
+    backgroundColor: "{colors.night-raised}"
+    rounded: "{rounded.frame}"
   icon-button:
     rounded: "{rounded.circle}"
     size: "44px"
@@ -143,51 +216,32 @@ components:
     textColor: "{colors.on-ember}"
 ---
 
-# Design System: Андрей Брыкун — портфолио
+# Design System for Андрей Брыкун
 
 ## Overview
 
-**Creative North Star: "Ночная мастерская с листами на столе"**
+The portfolio opens with a working jersey customizer and a switchable set of six projects. The directory, interactive demonstrations and services have separate URLs. Each case opens with a product fragment and an account of the work. Use the same navigation, active section treatment, buttons and footer on all routes.
 
-The site is a warm, nearly black workshop (never pure black) where the work itself is the exhibit. Chapters alternate: coal for the main story, beige paper bands for the quieter chapters (about, the works index, solution examples, FAQ; on a case page only the "Цифры" band). A section re-declares the colour tokens and everything inside it re-colours itself, so one component set serves both materials. A WebGL particle cloud lives under the page and morphs between figures as the visitor scrolls (the "АБ" monogram, a chat, a window, a magnifier, a network, a question mark). Over paper the particles print in the paper's own ink and accent.
-
-Type does the talking: a condensed Playfair display (width 87.5 %, optical size fixed at 144) with one italic accent word per headline, set against Onest for reading. There is one hot colour, an ember orange. It is rationed to actions, the first screen, the work strip, case figures and the closing scene, which is flooded with it. Case pages open with a live fragment of the product playing its main action once (a bot conversation, a game room filling up, personal data being masked, metal grains growing). The work is not shown as a captioned screenshot.
-
-Motion is slow and expensive-feeling at the scale of the page (expo-out reveals of 0.9–1.2 s, Lenis-smoothed scroll) and quick at the scale of controls (≤ 220 ms). With reduced motion, no JS or no WebGL, every composition shows complete in its final state.
-
-**Key Characteristics:**
-- Warm coal (#100E0C) and beige paper (#F3ECE0) chapters, interleaved, with tokens re-declared per tone
-- One ember accent, rationed; on paper it darkens to keep AA contrast
-- Condensed Playfair display, one italic accent word per headline; Onest body
-- Figures read as a counter board: tabular digits that roll in place, with every number tied to a source
-- Product fragments wear the product's own shape (window, phone, sheet) and own colours
-- Soft, long, low ambient shadows under work frames only; the page itself is flat
-- Film grain over everything on desktop; none on phones
+The interface alternates between dark navy and warm paper. Light mode pairs ivory and sand. Use orange for actions and emphasis. Onest carries the main headings, Playfair adds emphasis to case titles and figures. The WebGL signature, live interface fragments and recordings give each project its own character.
 
 ## Colors
 
-A warm two-material palette: tinted coal and toasted paper, both carrying the same single ember accent.
+The night theme uses deep navy, warm ivory type and a single orange action colour. Day mode uses warm white with dark ink and a deeper orange. The paper section gets its own surface scale in both modes. Keep focus rings and button text legible when the navigation enters a paper section.
 
 ### Primary
-- **Ember** (`ember`): the only hot colour. Primary buttons, the italic accent word in first-screen and case headlines, case figures, the scroll progress hairline, focus rings, text selection, step-line progress, and the full-bleed closing scene. Contrast on coal is 6.2:1.
-- **Ember Soft** (`ember-soft`): the hover state of ember buttons only.
-- **Ember on Paper** (`ember-on-paper`): ember darkened for paper and the light theme (4.6:1 on paper). **Ember on Sand** (`ember-on-sand`) is the deeper step used for paper chapters inside the light theme (5:1).
-- **On Ember** (`on-ember`): near-black ink on ember fills, including all type in the closing scene.
+Use ember for the primary action, the current section, active controls and key figures. Use ember-soft for hover on dark grounds. Use ember-on-paper for light sections and ember-on-sand on the darker paper variant.
 
 ### Neutral
-- **Coal** (`coal`): default page ground in the night theme. Warm-tinted; pure #000 never appears.
-- **Coal Raised / Coal Surface / Coal Deep Surface** (`coal-raised`, `coal-surface`, `coal-deep-surface`): fragment windows, cards, and the empty fill behind loading frames.
-- **Bone** (`bone`): primary text on coal. **Bone Muted** (`bone-muted`): leads, list text, nav links. **Bone Faint** (`bone-faint`): captions, labels, figure keys (5.2:1).
-- **Paper / Paper Raised / Paper Deep / Paper Surface** (`paper`…): beige chapter ground and its layers.
-- **Paper Ink / Muted / Faint** (`paper-ink`…): text on paper.
-- **Day** (`day-bg`, `day-surface`, `day-ink`): the light theme (`data-theme="light"`, stored in localStorage). Its paper chapters sink to **Sand** (`sand`) so they still read as a separate material.
-- **Lines** are not fixed colours. They are the current ink at 10 % (`--line`) and 18 % (`--line-2`) alpha (12 % / 22 % on paper), so they follow every tone.
+The night, day, paper and sand ramps specify the canvas, raised surfaces, control backgrounds and image frames. Bone and ink variants supply primary, secondary and caption text. Use the same values for navigation, footer and case links throughout the site.
 
 ### State
-- **Cool, Ok, Warn, Bad** (`state-*`): diagram and fragment semantics only (statuses, checks, schema nodes). Each tone re-declares its own darker set for contrast; they never decorate.
+State colours are reserved for success, warnings, errors and chart data. The ink variants provide stronger contrast on light backgrounds.
+
+### Project colours
+The embedded demos keep their subject colours. Purple and lime mark the classroom, green felt and cream paper the scoresheet, blue the messenger, neutral grey the sales workspace. A black contour and near-white fill belong to vector artwork. Device rims stay dark in both themes. The official screenshots, videos and the selectable jersey hues keep their original colours.
 
 ### Named Rules
-**The One Ember Rule.** Ember is for action, the first screen, the work strip, case figures and the finale. Section headlines outside the works chapter keep their italic word in the text colour. If ember is everywhere it stops pointing at anything.
+**The One Ember Rule.** Ember is for action, the first screen, the case directory, case figures and the finale. Section headlines outside the works chapter keep their italic word in the text colour. If ember is everywhere it stops pointing at anything.
 
 **The Re-declare Rule.** A tone (`.tone-paper`, the light theme) overrides the tokens, including `--line` and `--line-2`, on the element where it applies, and components inherit. Components never hard-code coal or paper values.
 
@@ -203,9 +257,9 @@ A warm two-material palette: tinted coal and toasted paper, both carrying the sa
 **Character:** A condensed high-contrast serif reads like a magazine cover that someone actually lives in. The single italic word is the voice of each headline. Onest keeps the reading plain and modern, so the serif never has to carry paragraphs.
 
 ### Hierarchy
-- **Display** (500, width 87.5 %, `display`): first-screen headline only, about two to three lines, max 17ch. It is the loudest type on the site.
+- **Display** uses Onest 650 on the homepage. Section titles use Onest 600.
 - **Headline** (500, `headline`): section headlines, which stay deliberately quieter than the first screen. The closing scene steps up to about 112px.
-- **Case Title** (500, `case-title`): case first screen, two lines, max 16ch, sized against viewport height as well as width.
+- **Case Title** uses Onest 600 with Playfair 500 italic for the second phrase. Keep line breaks natural at phone widths.
 - **Title** (500, `title`): case block headings. They stick at 104px from the top while their content scrolls.
 - **Title Small** (500, `title-sm`): step names, service rows (28–52px), FAQ questions.
 - **Figure** (`figure`): the case counter board, set in ember with tabular lining figures. Units and separators drop to Onest Light at 0.6em in the faint colour.
@@ -214,7 +268,7 @@ A warm two-material palette: tinted coal and toasted paper, both carrying the sa
 - **Label** (400, 12px, 0.08em tracking, uppercase, `label`): table keys, list numbers, window address bars, codes.
 
 ### Named Rules
-**The One Italic Word Rule.** Every display or headline carries exactly one italic accent phrase (em, weight 400). It is the brand signature and an owner decision, not a detector finding to fix.
+**Emphasis.** A case title pairs a bold Onest phrase with a short orange Playfair italic. Navigation and directory headings stay in Onest.
 
 **The Unbroken Dash Rule.** A dash never opens a line: a non-breaking space precedes it in source and in the build, and split-word animation must preserve it.
 
@@ -222,17 +276,13 @@ A warm two-material palette: tinted coal and toasted paper, both carrying the sa
 
 ## Layout
 
-A single 1320px wrap with a fluid gutter (`spacing.gutter`), and sections breathing at `spacing.section` vertically. The default composition is **heading left, substance right**. Case blocks use a 4:8 grid with a sticky heading, the FAQ uses 5:7, and work-strip scenes use 5:6 (4.5:6.5 when pinned). The case first screen splits 44:56. Text, the number board and the action sit on the left. On the right a live fragment fills the viewport height minus the header (min 520px, max 860px) and sizes itself with container query units.
+Use a centered 1320px wrapper and fluid side gutters. The homepage pairs a list of projects with one active preview above 760px. Smaller screens use a native project picker and previous or next controls. The directory adapts from grouped galleries to two columns and then one. Case pages stack media and the introduction below 1101px.
 
-Rhythm is generous between chapters and tight inside them: section heads hold 48–96px below, lists run on 20px row padding with hairline separators, and stacks inside the case text column use 12–20px gaps.
-
-Breakpoints are 1100, 1024 (the pinned horizontal work strip appears at ≥1024 with a fine pointer and no reduced motion), 900 (nav collapses to a full-width menu set in display type), 767 (grain off), 640, 560 and 480. On phones every split stacks text-first, and the tall diagram variants replace the wide ones.
-
-**The Whole Scene Rule.** The work strip moves as "travel, then hold": a scene arrives centred and rests, and scroll is never hijacked or auto-snapped.
+Page transitions connect the selected cover to the next case. Reduce motion removes the cover transition, the animated counters and automatic playback. Preserve browser history and keyboard focus when switching pages.
 
 ## Elevation & Depth
 
-The page is flat. Depth comes from material (coal vs paper chapters), the particle field behind the main content, and a fixed film-grain layer (8 % overlay on coal, 35 % multiply in the light theme, hidden under 767px). Shadows appear only under objects that represent a work: screenshots, fragment windows, devices and the "next case" cover. These shadows are long, soft, and offset downward with a negative spread, like a sheet lifted slightly off a desk.
+The page is flat. Depth comes from material (navy and paper chapters), the particle field behind the main content, and a fixed film-grain layer (8 % overlay on coal, 35 % multiply in the light theme, hidden under 767px). Shadows appear only under objects that represent a work: screenshots, fragment windows, devices and the "next case" cover. These shadows are long, soft, and offset downward with a negative spread, like a sheet lifted slightly off a desk.
 
 ### Shadow Vocabulary
 - **Frame** (`--shadow`; night `0 1px 2px rgba(0,0,0,.4), 0 28px 70px -28px rgba(0,0,0,.85)`, paper and day use the ink colour at 5–6 % and 30–32 %): every work frame and fragment window.
@@ -244,7 +294,7 @@ The page is flat. Depth comes from material (coal vs paper chapters), the partic
 
 ## Shapes
 
-Two families. Controls are fully round: pill buttons and chips (`rounded.pill`) and circular icon buttons, the logo mark and step dots (`rounded.circle`). Works are softly cornered rectangles: screenshot frames at 18px (`rounded.frame`), fragment browser windows at 14px with a 30px chrome bar and three dots, and devices at 22–36px with a thick dark bezel. Paper chapters enter as a card: they scale in from narrower and with rounded corners, then flatten to full bleed. The closing scene likewise opens out of a card. Hairlines (1px at line alpha) separate list rows, FAQ items and blocks. The site uses no boxed cards with fills for text content.
+Use the smallest corner (4px) for the tip of a chat bubble or a paper slip. Small controls and thumbnails use 8px. Pickers and compact buttons use 12px. Portfolio covers, windows and expanded groups share an 18px corner. Device silhouettes use 26px or 36px with a smaller inner screen. Round buttons use the pill or circle radius. Responsive screenshots may scale their bezel with the device.
 
 ## Components
 
@@ -252,7 +302,7 @@ Two families. Controls are fully round: pill buttons and chips (`rounded.pill`) 
 Tactile and soft, with a magnetic pull toward the cursor and a quick press.
 - **Shape:** full pill (`rounded.pill`), min height 50px (44px in the nav, 64–84px for the closing Telegram button).
 - **Accent:** ember fill, near-black ink, Onest 600 at 15px.
-- **Line:** 1px `--line-2` border in the text colour. On hover it fills with the text colour and the label inverts.
+- **Secondary button** uses the third surface tone and primary type. Hover inverts the surface and type.
 - **States:** colour transitions run 220ms on the out-curve. The magnet writes `translate` over 380ms, and `:active` scales to 0.96 in 140ms. Movement and press are separate properties so they never cancel. A trailing arrow nudges 4px on hover. The closing button's label rolls to a duplicate on hover.
 - **Inside the finale:** roles invert. The accent button becomes an ink fill with ember text, and the line button uses a 38 % ink border.
 
@@ -262,7 +312,7 @@ Tactile and soft, with a magnetic pull toward the cursor and a quick press.
 
 ### Cards / Containers
 - **Work frame:** 18px corners, deep-surface fill, 1px line border, frame shadow. While the image loads, a light sweep runs across it (1.5s) instead of an empty box.
-- **Fragment window:** raised fill, 14px corners, mono address bar. Tall product video goes up to 22px corners and never wider than its native 412px.
+- **Fragment window:** raised fill, 18px corners, mono address bar. Tall product video goes up to 22px corners and never wider than its native 412px.
 - **Text blocks** are never boxed. They sit on hairlines.
 
 ### Navigation
@@ -281,8 +331,8 @@ A full-bleed ember stage. An italic display ticker (72–220px) alternates fille
 
 ### Do:
 - **Do** declare a chapter's tone by overriding tokens (including `--line`/`--line-2`) on the section, and let components inherit.
-- **Do** keep ember for actions, the first screen, the work strip, case figures and the finale. Elsewhere, italic accent words stay in the text colour.
-- **Do** give every headline one italic accent phrase in Playfair at width 87.5 %.
+- **Do** keep ember for actions, the first screen, the case directory, case figures and the finale. Elsewhere, italic accent words stay in the text colour.
+- **Do** reserve italic emphasis for case titles and editorial accents.
 - **Do** show work inside its own form (window, phone, sheet) with the frame shadow, and play its action once.
 - **Do** render the final composition without JS, without WebGL and under `prefers-reduced-motion`.
 - **Do** keep control feedback ≤ 220ms on `cubic-bezier(.23,1,.32,1)`, and keep reveals at 0.9–1.2s expo-out.
@@ -290,9 +340,9 @@ A full-bleed ember stage. An italic display ticker (72–220px) alternates fille
 - **Do** use inline SVG for any new icon or arrow.
 
 ### Don't:
-- **Don't** use pure black or pure white grounds. Coal and paper are tinted warm.
+- **Don't** use pure black or pure white grounds. Navy and paper are tinted warm.
 - **Don't** introduce a second accent hue for UI. Product colours stay inside their fragment.
 - **Don't** put captions or labels inside a work frame, or present a case as "cover screenshot, then text".
-- **Don't** auto-snap or hijack scroll. Scenes travel and hold.
+- **Don't** auto-snap or hijack scroll. All navigation remains user controlled.
 - **Don't** put fills, boxes or shadows behind text blocks. Use hairlines.
 - **Don't** let two videos play at once.

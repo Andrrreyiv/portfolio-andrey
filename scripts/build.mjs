@@ -245,7 +245,7 @@ export function renderCase(c, all, parts) {
     description: esc(c.description),
     ogImage: `${SITE}assets/og/${c.slug}.png`,
     jsonld: JSON.stringify(jsonld).replace(/</g, '\\u003c'),
-    nav: fill(parts.nav, { root }),
+    nav: fill(parts.nav, { root }).replace('href="' + root + 'cases/"', 'href="' + root + 'cases/" aria-current="location"'),
     footer: fill(parts.footer, { root }),
     main: renderMain(c, all, root),
   });
