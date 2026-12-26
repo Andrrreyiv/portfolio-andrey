@@ -17,7 +17,7 @@ const r1 = (v) => Math.round(v * 10) / 10;
 /* ── видео работы в окне браузера (старые кейсы: их видео и есть живой фрагмент) ── */
 export function videoFrag(f, c, root, { esc, video }) {
   const host = (c.links.find((l) => l.primary) || {}).href;
-  const label = host ? new URL(host).hostname : '';
+  const label = /^https?:\/\//i.test(host) ? new URL(host).hostname : '';
   // второй предмет той же работы (ревью 25.10): мобильная версия в телефоне или второе окно — колонка не пустует
   const s = f.sub;
   const sub = s ? `<div class="frag-sub frag-sub--${s.pos}"><img src="${root}assets/img/${s.img}-${s.w}.webp" width="${s.w}" height="${s.h}" alt="${esc(s.alt)}" loading="lazy" decoding="async"></div>` : '';

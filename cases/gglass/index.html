@@ -24,8 +24,8 @@
 <link rel="stylesheet" href="../../assets/css/tokens.css">
 <link rel="stylesheet" href="../../assets/css/base.css?v=2">
 <link rel="stylesheet" href="../../assets/css/case.css?v=3">
-<link rel="stylesheet" href="../../assets/css/viewer.css">
-
+<link rel="stylesheet" href="../../assets/css/viewer.css?v=3">
+<link rel="stylesheet" href="../../assets/css/story.css?v=2">
 <script>
 (function(){var d=document.documentElement;d.classList.add('js');
 try{if(localStorage.getItem('theme')==='light')d.dataset.theme='light';}catch(e){}
@@ -68,10 +68,14 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
     <div class="c-acts" data-reveal>
       <a class="btn btn-accent" data-magnet href="https://andrrreyiv.github.io/gglass-academy/" target="_blank" rel="noopener">Посмотреть лендинг <span class="arr ne" aria-hidden="true">↗</span></a>
     </div>
+    <div class="watch"><a href="../../assets/video/gglass.mp4" data-film="Программа курса и вопросы" data-explain="Запись демонстрационного лендинга. Открываю программу пяти дней обучения и ответы на вопросы об опыте и практике." aria-label="Смотреть видео. Программа курса и вопросы, 15 с">
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 2.8c0-1 .9-1.6 1.8-1.1L14 7c.8.5.8 1.5 0 2l-9.2 5.3c-.9.5-1.8-.1-1.8-1.1Z"/></svg>
+        Программа курса и вопросы <span>15 с</span>
+      </a></div>
   </div>
-  <div class="c-frag vt-gglass"><figure class="folio-shot land-shot">
-    <a href="https://andrrreyiv.github.io/gglass-academy/" target="_blank" rel="noopener"><img src="../../assets/img/gglass-800.webp" srcset="../../assets/img/gglass-800.webp 800w, ../../assets/img/gglass-1600.webp 1600w" sizes="(min-width:1100px) 55vw,92vw" width="1600" height="813" alt="Страница курса по ремонту автостёкол. Демонстрация без серверной обработки заявок." fetchpriority="high" decoding="async"></a>
-    <figcaption class="frag-cap">Страница курса по ремонту автостёкол. Демонстрация без серверной обработки заявок.</figcaption>
+  <div class="c-frag vt-gglass"><figure class="frag frag--video frag--story" data-frag="video" style="--ar:1.7778">
+    <div class="frag-stage"><div class="frag-win shot"><div class="frag-bar" aria-hidden="true"><i></i><i></i><i></i><span>andrrreyiv.github.io</span></div><video class="loop" muted loop playsinline preload="none" poster="../../assets/video/gglass.webp" width="1280" height="720" aria-label="Запись демонстрационного лендинга. Открываю программу пяти дней обучения и ответы на вопросы об опыте и практике." controls><source src="../../assets/video/gglass.webm" type="video/webm"><source src="../../assets/video/gglass.mp4" type="video/mp4"></video></div></div>
+    <figcaption class="frag-cap mono">Запись демонстрационного лендинга. Открываю программу пяти дней обучения и ответы на вопросы об опыте и практике.</figcaption>
   </figure></div>
 </header>
 <section class="c-intro wrap" aria-label="Коротко о проекте">
@@ -114,11 +118,11 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
   <a class="btn btn-accent" data-magnet href="https://t.me/Guru_Blockchain" target="_blank" rel="noopener">Написать в Telegram <span class="arr ne" aria-hidden="true">↗</span></a>
 </section>
 <nav class="c-next" aria-label="Следующий кейс">
-  <a class="wrap c-next-in" href="../ux-audit/">
-    <span class="mono">Следующий кейс · Аудит доступности</span>
-    <h2 class="c-next-title">UX-аудит сайта медцентра и план исправлений</h2>
+  <a class="wrap c-next-in" href="../inventory/">
+    <span class="mono">Следующий кейс · Инструмент проверки импорта</span>
+    <h2 class="c-next-title">WooCommerce. Проверка нового прайса до импорта</h2>
     <span class="c-next-arr" aria-hidden="true">→</span>
-    <span class="shot c-next-shot is-center"><img src="../../assets/img/ux-review-800.webp" srcset="../../assets/img/ux-review-800.webp 800w, ../../assets/img/ux-review-1440.webp 1440w" sizes="(min-width:1320px) 1224px, 92vw" width="1440" height="1080" alt="" loading="lazy" decoding="async"></span>
+    <span class="shot c-next-shot is-center"><img src="../../assets/img/inventory-800.webp" srcset="../../assets/img/inventory-800.webp 800w, ../../assets/img/inventory-1600.webp 1600w" sizes="(min-width:1320px) 1224px, 92vw" width="1600" height="900" alt="" loading="lazy" decoding="async"></span>
   </a>
 </nav>
 </main>
@@ -141,7 +145,7 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
 <script defer src="../../assets/vendor/SplitText.min.js"></script>
 <script defer src="../../assets/vendor/lenis.min.js"></script>
 <script type="module" src="../../assets/js/case.js"></script>
-<script type="module" src="../../assets/js/viewer.js"></script>
+<script type="module" src="../../assets/js/viewer.js?v=3"></script>
 
 </body>
 </html>

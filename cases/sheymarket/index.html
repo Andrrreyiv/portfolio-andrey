@@ -24,8 +24,8 @@
 <link rel="stylesheet" href="../../assets/css/tokens.css">
 <link rel="stylesheet" href="../../assets/css/base.css?v=2">
 <link rel="stylesheet" href="../../assets/css/case.css?v=3">
-<link rel="stylesheet" href="../../assets/css/viewer.css">
-
+<link rel="stylesheet" href="../../assets/css/viewer.css?v=3">
+<link rel="stylesheet" href="../../assets/css/story.css?v=2">
 <script>
 (function(){var d=document.documentElement;d.classList.add('js');
 try{if(localStorage.getItem('theme')==='light')d.dataset.theme='light';}catch(e){}
@@ -68,10 +68,14 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
     <div class="c-acts" data-reveal>
       <a class="btn btn-accent" data-magnet href="https://andrrreyiv.github.io/sheymarket-landing/" target="_blank" rel="noopener">Посмотреть лендинг <span class="arr ne" aria-hidden="true">↗</span></a>
     </div>
+    <div class="watch"><a href="../../assets/video/sheymarket.mp4" data-film="Подбор фурнитуры" data-explain="Запись демосайта. Перехожу в фотокаталог одежды, смотрю этапы пошива и ассортимент фурнитуры." aria-label="Смотреть видео. Подбор фурнитуры, 16 с">
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 2.8c0-1 .9-1.6 1.8-1.1L14 7c.8.5.8 1.5 0 2l-9.2 5.3c-.9.5-1.8-.1-1.8-1.1Z"/></svg>
+        Подбор фурнитуры <span>16 с</span>
+      </a></div>
   </div>
-  <div class="c-frag vt-sheymarket"><figure class="folio-shot land-shot">
-    <a href="https://andrrreyiv.github.io/sheymarket-landing/" target="_blank" rel="noopener"><img src="../../assets/img/sheymarket-800.webp" srcset="../../assets/img/sheymarket-800.webp 800w, ../../assets/img/sheymarket-1280.webp 1280w" sizes="(min-width:1100px) 55vw,92vw" width="1280" height="917" alt="На первом экране можно выбрать пошив одежды или перейти к каталогу фурнитуры." fetchpriority="high" decoding="async"></a>
-    <figcaption class="frag-cap">Короткая форма для запроса расчёта на первом экране лендинга.</figcaption>
+  <div class="c-frag vt-sheymarket"><figure class="frag frag--video frag--story" data-frag="video" style="--ar:1.7778">
+    <div class="frag-stage"><div class="frag-win shot"><div class="frag-bar" aria-hidden="true"><i></i><i></i><i></i><span>andrrreyiv.github.io</span></div><video class="loop" muted loop playsinline preload="none" poster="../../assets/video/sheymarket.webp" width="1280" height="720" aria-label="Запись демосайта. Перехожу в фотокаталог одежды, смотрю этапы пошива и ассортимент фурнитуры." controls><source src="../../assets/video/sheymarket.webm" type="video/webm"><source src="../../assets/video/sheymarket.mp4" type="video/mp4"></video></div></div>
+    <figcaption class="frag-cap mono">Запись демосайта. Перехожу в фотокаталог одежды, смотрю этапы пошива и ассортимент фурнитуры.</figcaption>
   </figure></div>
 </header>
 <section class="c-intro wrap" aria-label="Коротко о проекте">
@@ -141,7 +145,7 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
 <script defer src="../../assets/vendor/SplitText.min.js"></script>
 <script defer src="../../assets/vendor/lenis.min.js"></script>
 <script type="module" src="../../assets/js/case.js"></script>
-<script type="module" src="../../assets/js/viewer.js"></script>
+<script type="module" src="../../assets/js/viewer.js?v=3"></script>
 
 </body>
 </html>

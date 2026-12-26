@@ -20,13 +20,13 @@ export function catalog(cases, index, esc) {
   ).join('\n      ');
 
   const entries = [
-    ...cases.map(({ slug, cover, row }) => ({ href: `./${slug}/`, cover, row })),
+    ...cases.map(({ slug, cover, row, clips }) => ({ href: `./${slug}/`, cover, row, film: clips?.[0] })),
     ...index.items.map(row => ({ href: `../${row.href}`, cover: row.shot, row, photo: true })),
   ];
   if (new Set(entries.map(entry => entry.href)).size !== entries.length) {
     throw new Error('В каталоге повторяются ссылки на работы');
   }
-  const works = entries.map(({ href, cover, row, photo }, i) => {
+  const works = entries.map(({ href, cover, row, photo, film }, i) => {
     if (!groups.has(row.group)) throw new Error(`Неизвестная группа работы «${row.t}»`);
     const [category] = groups.get(row.group);
     const { img, w, h, widths = [800, w] } = cover;
@@ -47,7 +47,13 @@ export function catalog(cases, index, esc) {
           </div>
           <h2>${esc(row.t)}<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="${icon}"/></svg></h2>
           <p>${esc(did)}</p>
-        </a>
+        </a>${film ? `
+        <a class="catalog-film" href="../assets/video/${esc(film.name)}.mp4" data-film="${esc(film.title)}"
+           data-project="${esc(row.t)}" data-explain="${esc(film.description)}"
+           aria-label="Смотреть видео. ${esc(row.t)}, ${film.seconds} с">
+          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 3q0-2 2-1l9 5q1.6 1 0 2l-9 5q-2 1-2-1Z"/></svg>
+          <span>${film.seconds} с</span>
+        </a>` : ''}
       </li>`;
   }).join('\n      ');
   return `<section class="catalog wrap" data-catalog aria-labelledby="catalog-title">

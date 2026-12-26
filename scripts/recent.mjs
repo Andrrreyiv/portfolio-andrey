@@ -46,13 +46,13 @@ export function recentWork(cases, index, image, esc) {
             </button>
           </div>${stories}
         </div>
-      </div>
+      </div>${index.items.length ? `
       <div class="more-examples">
         ${index.items.map(item => `<a class="ix-a" href="${esc(item.href)}">
           <img class="ix-th" data-full="${esc(item.href)}" data-description="${esc(item.t+'. '+item.did)}" src="assets/img/${esc(item.shot.img)}-800.webp" width="80" height="56" alt="" loading="lazy">
           <span>${esc(item.t)}<small>${esc(item.stack)}</small></span><b aria-hidden="true">↗</b>
         </a>`).join('')}
-      </div>
+      </div>` : ''}
     </div>`;
 }
 

@@ -181,30 +181,61 @@ if (document.querySelector('[data-film]') && window.HTMLDialogElement?.prototype
       </button>
     </div>
     <video playsinline controls muted preload="none" aria-labelledby="film-name" aria-describedby="film-description"></video>
+    <div class="film-browse" hidden>
+      <a class="film-project"></a>
+      <div class="film-paging">
+        <button type="button" aria-label="Предыдущий ролик" data-skip="-1">←</button>
+        <span aria-live="polite"></span>
+        <button type="button" aria-label="Следующий ролик" data-skip="1">→</button>
+      </div>
+    </div>
     <p id="film-description"></p>
-    <a hidden>Открыть файл MP4</a>`;
+    <a class="film-file" hidden>Открыть файл MP4</a>`;
   document.body.append(film);
   const player = film.querySelector('video');
-  const fallback = film.querySelector('a');
-  let opener, resumeScroll, paused;
+  const fallback = film.querySelector('.film-file');
+  const browse = film.querySelector('.film-browse');
+  const caseLink = browse.querySelector('a');
+  let opener, resumeScroll, paused, playlist, position;
+  function showClip(link) {
+    film.querySelector('strong').textContent = link.dataset.film;
+    film.querySelector('p').textContent = link.dataset.explain;
+    fallback.href = link.href;
+    fallback.hidden = true;
+    browse.hidden = !link.dataset.project;
+    if (!browse.hidden) {
+      caseLink.href = link.parentElement.querySelector('.catalog-link').href;
+      caseLink.textContent = link.dataset.project + ' ↗';
+      caseLink.setAttribute('aria-label', 'Открыть кейс «' + link.dataset.project + '»');
+      browse.querySelector('.film-paging').hidden = playlist.length < 2;
+      browse.querySelector('span').textContent = (position + 1) + ' / ' + playlist.length;
+    }
+    player.poster = link.href.replace(/\.mp4$/, '.webp');
+    player.src = link.href;
+    player.play().catch(() => { /* Остаются штатные кнопки видео. */ });
+  }
+  for (const button of browse.querySelectorAll('button')) {
+    button.addEventListener('click', () => {
+      position = (position + Number(button.dataset.skip) + playlist.length) % playlist.length;
+      showClip(playlist[position]);
+    });
+  }
   for (const link of document.querySelectorAll('a[data-film]')) {
     link.addEventListener('click', event => {
       if (event.defaultPrevented || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
       opener = link;
-      film.querySelector('strong').textContent = link.dataset.film;
-      film.querySelector('p').textContent = link.dataset.explain;
-      fallback.href = link.href;
-      fallback.hidden = true;
+      playlist = link.dataset.project
+        ? Array.from(document.querySelectorAll('.catalog-list > li:not([hidden]) .catalog-film'))
+        : [link];
+      position = playlist.indexOf(link);
       paused = [...document.querySelectorAll('video.loop')].filter(v => !v.paused);
       paused.forEach(v => v.pause());
       resumeScroll = !lenis?.isStopped;
       if (resumeScroll) lenis?.stop();
       document.documentElement.classList.add('viewer-active');
       film.showModal();
-      player.poster = link.href.replace(/\.mp4$/, '.webp');
-      player.src = link.href;
-      player.play().catch(() => { /* Остаются штатные кнопки видео. */ });
+      showClip(link);
     });
   }
   player.addEventListener('error', () => { if (film.open) fallback.hidden = false; });

@@ -10,7 +10,7 @@ const index = read('index.json');
 const html = catalog(cases, index, String);
 
 test('до запуска скриптов каждая работа доступна ровно по одной ссылке', () => {
-  const links = [...html.matchAll(/<a [^>]*href="([^"]+)"/g)].map(m => m[1]);
+  const links = [...html.matchAll(/<a class="catalog-link[^"]*" href="([^"]+)"/g)].map(m => m[1]);
   const expected = [...cases.map(c => './' + c.slug + '/'), ...index.items.map(r => '../' + r.href)];
   assert.deepEqual(links, expected);
   assert.equal(new Set(links).size, links.length);

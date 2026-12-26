@@ -24,8 +24,8 @@
 <link rel="stylesheet" href="../../assets/css/tokens.css">
 <link rel="stylesheet" href="../../assets/css/base.css?v=2">
 <link rel="stylesheet" href="../../assets/css/case.css?v=3">
-<link rel="stylesheet" href="../../assets/css/viewer.css">
-
+<link rel="stylesheet" href="../../assets/css/viewer.css?v=3">
+<link rel="stylesheet" href="../../assets/css/story.css?v=2">
 <script>
 (function(){var d=document.documentElement;d.classList.add('js');
 try{if(localStorage.getItem('theme')==='light')d.dataset.theme='light';}catch(e){}
@@ -69,10 +69,14 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
     <div class="c-acts" data-reveal>
       <a class="btn btn-accent" data-magnet href="https://t.me/Guru_Blockchain" target="_blank" rel="noopener">Обсудить похожую задачу <span class="arr ne" aria-hidden="true">↗</span></a>
     </div>
+    <div class="watch"><a href="../../assets/video/field-report.mp4" data-film="Отчёт перед отправкой" data-explain="Реконструкция на учебных данных. Прораб вводит часы двух сотрудников и сверяет недоработку и переработку перед отправкой отчёта." aria-label="Смотреть видео. Отчёт перед отправкой, 16 с">
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 2.8c0-1 .9-1.6 1.8-1.1L14 7c.8.5.8 1.5 0 2l-9.2 5.3c-.9.5-1.8-.1-1.8-1.1Z"/></svg>
+        Отчёт перед отправкой <span>16 с</span>
+      </a></div>
   </div>
-  <div class="c-frag vt-field-report"><figure class="folio-shot">
-    <img class="device" src="../../assets/img/report-empty.png" width="390" height="844" alt="Разделы отчёта на Android. Люди, техника, выполненные работы">
-    <figcaption class="mono">Тестовая сборка. Начало смены без заполненных данных</figcaption>
+  <div class="c-frag vt-field-report"><figure class="frag frag--video frag--story" data-frag="video" style="--ar:1.7778">
+    <div class="frag-stage"><div class="frag-win shot"><div class="frag-bar" aria-hidden="true"><i></i><i></i><i></i><span></span></div><video class="loop" muted loop playsinline preload="none" poster="../../assets/video/field-report.webp" width="1280" height="720" aria-label="Реконструкция на учебных данных. Прораб вводит часы двух сотрудников и сверяет недоработку и переработку перед отправкой отчёта." controls><source src="../../assets/video/field-report.webm" type="video/webm"><source src="../../assets/video/field-report.mp4" type="video/mp4"></video></div></div>
+    <figcaption class="frag-cap mono">Реконструкция на учебных данных. Прораб вводит часы двух сотрудников и сверяет недоработку и переработку перед отправкой отчёта.</figcaption>
   </figure></div>
 </header>
 <section class="c-intro wrap" aria-label="Коротко о проекте">
@@ -144,11 +148,11 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
   <a class="btn btn-accent" data-magnet href="https://t.me/Guru_Blockchain" target="_blank" rel="noopener">Написать в Telegram <span class="arr ne" aria-hidden="true">↗</span></a>
 </section>
 <nav class="c-next" aria-label="Следующий кейс">
-  <a class="wrap c-next-in" href="../inventory/">
-    <span class="mono">Следующий кейс · Инструмент проверки импорта</span>
-    <h2 class="c-next-title">WooCommerce. Проверка нового прайса до импорта</h2>
+  <a class="wrap c-next-in" href="../aervik/">
+    <span class="mono">Следующий кейс · Демосайт на Webflow</span>
+    <h2 class="c-next-title">Aervik Logistics. Карта офисов и запрос на перевозку</h2>
     <span class="c-next-arr" aria-hidden="true">→</span>
-    <span class="shot c-next-shot is-center"><img src="../../assets/img/inventory-800.webp" srcset="../../assets/img/inventory-800.webp 800w, ../../assets/img/inventory-1600.webp 1600w" sizes="(min-width:1320px) 1224px, 92vw" width="1600" height="900" alt="" loading="lazy" decoding="async"></span>
+    <span class="shot c-next-shot is-center"><img src="../../assets/img/aervik-800.webp" srcset="../../assets/img/aervik-800.webp 800w, ../../assets/img/aervik-1600.webp 1600w" sizes="(min-width:1320px) 1224px, 92vw" width="1600" height="900" alt="" loading="lazy" decoding="async"></span>
   </a>
 </nav>
 </main>
@@ -171,7 +175,7 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
 <script defer src="../../assets/vendor/SplitText.min.js"></script>
 <script defer src="../../assets/vendor/lenis.min.js"></script>
 <script type="module" src="../../assets/js/case.js"></script>
-<script type="module" src="../../assets/js/viewer.js"></script>
+<script type="module" src="../../assets/js/viewer.js?v=3"></script>
 
 </body>
 </html>
