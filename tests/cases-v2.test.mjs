@@ -79,11 +79,13 @@ test('бот: переписка подписана как реконструк�
 });
 
 test('публичный репозиторий: закрытые имена не встречаются ни в файлах, ни в их именах', () => {
-  // корни в base64, чтобы сам тест их не публиковал: название и домен магазина, заказчик ML,
-  // люди и проект заказчицы бота, номер договора ML
-  const roots = ['Zm9yaGlt', '0L7QvNC40LrQvtC9', 'b21pY29u', '0LfQvtGA0LjQvQ==', '0LLQtdGA0L7QvdC40Lo=', '0LrQstC10YLQug==',
-    'a3ZldGth', '0LTQtdC70L7QstGL0LUg0L/QvtC00LDRgNC60Lg=', 'MDgvMjYtMDY=']
-    .map((b) => Buffer.from(b, 'base64').toString('utf8'));
+  // Список закрытых названий остаётся за пределами публичного репозитория.
+  const source = process.env.PORTFOLIO_PRIVATE_TERMS;
+  const roots = source ? JSON.parse(readFileSync(source, 'utf8')) : [];
+  const content = readFileSync(join(ROOT, 'content/cases.json'), 'utf8');
+  assert.doesNotMatch(content, /\b[A-Za-z]:[\\/]|\.md\b|\.env\b/iu);
+  assert.ok(cases.every(c => !c.nda));
+  assert.ok(!source || (Array.isArray(roots) && roots.length));
   const files = execSync('git ls-files && git ls-files --others --exclude-standard', { cwd: ROOT, encoding: 'utf8' })
     .split('\n').filter(Boolean);
   for (const f of files) {
@@ -113,4 +115,17 @@ test('сборка выдерживает худший контент: длин�
   delete w[0].hero;
   const res = build({ write: false, cases: w });
   assert.match(res[`cases/${w[0].slug}/index.html`], /Обсудить похожую задачу/);
+});
+
+test('публичные описания проверок не содержат путей к внутренним файлам', () => {
+  const data = JSON.parse(readFileSync(join(ROOT, 'content/cases.json'), 'utf8'));
+  assert.deepEqual(Object.keys(data), ['cases']);
+  JSON.stringify(data, (key, value) => {
+    if (key === 'source') {
+      assert.equal(typeof value, 'string');
+      assert.doesNotMatch(value.replaceAll('Мбит/с', 'Мбит в секунду'), /[/\\]|\.md\b|\b[A-Z]:|\.xlsx?\b|\.docx?\b/i);
+    }
+    assert.ok(!key.startsWith('_'), 'служебное поле в открытых данных');
+    return value;
+  });
 });
