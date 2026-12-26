@@ -27,20 +27,19 @@ test('validate ловит неизвестный блок, две бежевые
   const b = clone(); const i = b[0].blocks.findIndex((x) => x.type === 'metrics');
   b[0].blocks.splice(i, 0, { type: 'steps', band: true, title: 'x', items: [] });
   assert.throws(() => validate(b), /две бежевые полосы/);
-  const c = clone(); const nda = c.find((x) => x.nda);
-  nda.blocks.push({ type: 'metrics', title: 'Цифры', items: [{ v: '0,93', k: 'x', source: 'xxxxxxxxx' }] });
+  const c = clone();
+  const nda = c[0] = { ...c[0], nda:true };
   assert.throws(() => validate(c), /NDA/);
-  const d = clone(); d.find((x) => x.nda).lead += ' Ошибка 12 %.';
-  assert.throws(() => validate(d), /цифра в NDA/);
+  nda.lead += ' Ошибка 12 %.';
+  assert.throws(() => validate(c), /цифра в NDA/);
 });
 
-test('NDA-кейс: ни metrics, ни цифр в тексте, заказчик не назван', () => {
-  const nda = cases.filter((c) => c.nda);
-  assert.ok(nda.length >= 1, 'NDA-кейс пропал');
-  for (const c of nda) {
-    assert.ok(!c.blocks.some((b) => b.type === 'metrics'));
-    assert.match(c.description + c.lead + c.task, /нефтян/, 'формулировка заказчика — «крупная нефтяная компания»');
-  }
+test('закрытые проекты исключены из публичной сборки даже без цифр', () => {
+  assert.ok(cases.every(c => !c.nda));
+  const synthetic = {slug:'test',next:'test',nda:true,year:'2026',updated:'2026-12-01',
+    title:'Тест',titleHtml:'Тест',description:'Тест',dir:'Тест',lead:'Тест',cover:{alt:'Тест'},
+    fragment:{type:'folio'},row:{t:'Тест'},blocks:[]};
+  assert.throws(() => validate([synthetic]), /NDA: закрытые работы/);
 });
 
 test('«Индекс работ»: каждый кейс и внешние работы, без вложенных глав и нумерации', () => {

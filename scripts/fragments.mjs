@@ -153,75 +153,17 @@ export function maskFrag(f, c, root, { esc }) {
   </figure>`;
 }
 
-/* ── ML: шлиф металла кодом — диаграмма Вороного с релаксацией Ллойда (равноосные зёрна) ── */
-function clip(poly, nx, ny, d) {   // оставить часть многоугольника, где nx*x + ny*y <= d
-  const out = [];
-  for (let i = 0; i < poly.length; i++) {
-    const [ax, ay] = poly[i], [bx, by] = poly[(i + 1) % poly.length];
-    const da = nx * ax + ny * ay - d, db = nx * bx + ny * by - d;
-    if (da <= 0) out.push([ax, ay]);
-    if ((da < 0) !== (db < 0) && da !== db) { const t = da / (da - db); out.push([ax + (bx - ax) * t, ay + (by - ay) * t]); }
-  }
-  return out;
-}
-function voronoi(seeds, W, H) {
-  return seeds.map(([sx, sy], i) => {
-    let poly = [[0, 0], [W, 0], [W, H], [0, H]];
-    seeds.forEach(([tx, ty], j) => {
-      if (j === i || !poly.length) return;
-      const nx = tx - sx, ny = ty - sy;
-      poly = clip(poly, nx, ny, (nx * (sx + tx) + ny * (sy + ty)) / 2);
-    });
-    return poly;
-  });
-}
-const centroid = (p) => {
-  let a = 0, cx = 0, cy = 0;
-  for (let i = 0; i < p.length; i++) {
-    const [x0, y0] = p[i], [x1, y1] = p[(i + 1) % p.length], k = x0 * y1 - x1 * y0;
-    a += k; cx += (x0 + x1) * k; cy += (y0 + y1) * k;
-  }
-  return a ? [cx / (3 * a), cy / (3 * a)] : p[0];
-};
-
-export function grainsFrag(f, c, root, { esc }) {
-  const S = 600, rnd = rng(7032);
-  let seeds = Array.from({ length: 150 }, () => [rnd() * S, rnd() * S]);
-  for (let k = 0; k < 2; k++) seeds = voronoi(seeds, S, S).map(centroid);
-  const cells = voronoi(seeds, S, S).map((p, i) => {
-    const d = 'M' + p.map(([x, y]) => `${r1(x)} ${r1(y)}`).join('L') + 'Z';
-    return `<path class="gr-c t${Math.floor(rnd() * 5)}" d="${d}" data-o="${r1(seeds[i][0])} ${r1(seeds[i][1])}"/>`;
-  }).join('');
-  const inc = Array.from({ length: 14 }, () => `<circle cx="${r1(rnd() * S)}" cy="${r1(rnd() * S)}" r="${r1(1.2 + rnd() * 2.4)}"/>`).join('');
-  return `<figure class="frag frag--grains" data-frag="grains">
-    <div class="gr">
-      <svg class="gr-svg" viewBox="0 0 600 760" role="img" aria-label="Иллюстрация: зёрна металлического шлифа под микроскопом; химсостав, металлография и микротвёрдость сходятся в модель прогноза свойств">
-        <defs><clipPath id="gr-field"><circle cx="300" cy="300" r="282"/></clipPath>
-          <radialGradient id="gr-vig"><stop offset=".72" stop-color="#1A1512" stop-opacity="0"/><stop offset="1" stop-color="#1A1512" stop-opacity=".34"/></radialGradient></defs>
-        <g clip-path="url(#gr-field)"><rect class="gr-bg" width="600" height="600"/><g class="gr-cells">${cells}</g><g class="gr-inc">${inc}</g>
-          <circle cx="300" cy="300" r="282" fill="url(#gr-vig)"/></g>
-        <circle class="gr-ring" cx="300" cy="300" r="282"/>
-        <path class="gr-ret" d="M300 30V70M300 530V570M30 300H70M530 300H570"/>
-        <path class="gr-bar" d="M412 528H500"/>
-        <g class="gr-flow">
-          <path class="gr-ln" pathLength="1" d="M300 582C300 612 110 604 110 636"/><path class="gr-ln" pathLength="1" d="M300 582V636"/><path class="gr-ln" pathLength="1" d="M300 582C300 612 490 604 490 636"/>
-          <g class="gr-in"><rect x="38" y="636" width="144" height="40" rx="20"/><text x="110" y="662">Химсостав</text></g>
-          <g class="gr-in"><rect x="218" y="636" width="164" height="40" rx="20"/><text x="300" y="662">Металлография</text></g>
-          <g class="gr-in"><rect x="408" y="636" width="164" height="40" rx="20"/><text x="490" y="662">Микротвёрдость</text></g>
-          <path class="gr-ln" pathLength="1" d="M110 676C110 704 300 696 300 718"/><path class="gr-ln" pathLength="1" d="M300 676V718"/><path class="gr-ln" pathLength="1" d="M490 676C490 704 300 696 300 718"/>
-          <g class="gr-model"><rect x="190" y="718" width="220" height="40" rx="20"/><text x="300" y="744">Модель → свойства</text></g>
-        </g>
-      </svg>
-    </div>
-    <figcaption class="frag-cap mono">${esc(f.caption)}</figcaption>
-  </figure>`;
-}
-
 import { auditFragment } from './audit-fragment.mjs';
 import { study } from './studio.mjs';
 
 export const fragments = {
-  video: videoFrag, room: roomFrag, chat: chatFrag, mask: maskFrag, grains: grainsFrag,
+  video: videoFrag, room: roomFrag, chat: chatFrag, mask: maskFrag,
+  folio: (f,c,root,{ esc }) => `<figure class="folio-shot">
+    ${c.slug === 'field-report'
+      ? `<img class="device" src="${root}assets/img/report-empty.png" width="390" height="844" alt="Разделы отчёта на Android. Люди, техника, выполненные работы">`
+      : `<a href="../../dom-garri-five/cafe/" target="_blank" rel="noopener"><img src="${root}assets/img/visit-1360.webp" width="1360" height="750" alt="${esc(c.cover.alt)}. Открыть страницу кофейни"></a>`}
+    <figcaption class="mono">${esc(f.caption)}</figcaption>
+  </figure>`,
   audit: (_f, c, root) => auditFragment(c, root),
   study: () => `<div class="study-wrap">${study()}<p>Реконструкция на партии Пола Морфи, Париж, 1858 год.</p></div>`,
 };

@@ -5,7 +5,7 @@
 
 Запуск (нужен локальный сервер 127.0.0.1:8744):
   SCRATCH=<папка> python scripts/covers.py
-  SCRATCH=<папка> python scripts/images.py assistant-cover bot-cover ml-cover assistant-thumb bot-thumb ml-thumb
+  SCRATCH=<папка> python scripts/images.py assistant-cover bot-cover assistant-thumb bot-thumb
 """
 import os, tempfile, time
 from playwright.sync_api import sync_playwright
@@ -14,7 +14,7 @@ from PIL import Image, ImageChops
 # куда класть снимки: SCRATCH (тот же путь потом читает images.py), иначе — временная папка
 SCR = os.environ.get('SCRATCH') or tempfile.gettempdir()
 BG = (16, 14, 12)
-JOBS = {'bot': ('neurochessai', '.ch'), 'assistant': ('sales-assistant', '.as'), 'ml': ('metal-ml', '.gr')}
+JOBS = {'bot': ('neurochessai', '.ch'), 'assistant': ('sales-assistant', '.as')}
 
 
 def poster(frag, W, H, fill):

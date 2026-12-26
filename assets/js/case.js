@@ -200,22 +200,7 @@ const players = {
   },
 
   // ML: зёрна прорастают из центров кристаллизации, потом три входа сходятся в модель
-  grains(fig) {
-    const cells = $$('.gr-c', fig), lines = $$('.gr-ln', fig);
-    const tl = gsap.timeline({ paused: true });
-    gsap.set(lines, { strokeDasharray: 1, strokeDashoffset: 1 });
-    tl.from('.gr-ring, .gr-ret, .gr-bar', { autoAlpha: 0, duration: 0.8, ease: 'power2.out' })
-      .from(cells, {
-        scale: 0, svgOrigin: (i, el) => el.dataset.o, duration: 1.3, ease: 'expo.out',
-        stagger: { each: 0.018, from: 'random' },
-      }, 0.1)
-      .from('.gr-inc circle', { autoAlpha: 0, duration: 0.6, stagger: 0.03 }, '-=0.6')
-      .to(lines.slice(0, 3), { strokeDashoffset: 0, duration: 0.7, ease: 'power2.inOut', stagger: 0.08 }, '-=0.2')
-      .from($$('.gr-in', fig), { autoAlpha: 0, y: 14, duration: 0.6, ease: 'expo.out', stagger: 0.1 }, '-=0.35')
-      .to(lines.slice(3), { strokeDashoffset: 0, duration: 0.7, ease: 'power2.inOut', stagger: 0.08 }, '-=0.2')
-      .from('.gr-model', { autoAlpha: 0, scale: 0.8, svgOrigin: '300 738', duration: 0.8, ease: 'back.out(2)' }, '-=0.3');
-    return tl;
-  },
+
 };
 
 /* ── схема: узлы проявляются по порядку чтения, связи прорисовываются (pathLength=1), один раз ── */

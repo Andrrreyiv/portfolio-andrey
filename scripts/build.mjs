@@ -4,6 +4,7 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { recentWork } from './recent.mjs';
 import { fragments } from './fragments.mjs';
 import { studio, compare, mail } from './studio.mjs';
 import { handoff } from './handoff.mjs';
@@ -71,6 +72,12 @@ const sec = (b, cls, inner) => `
 </section>`;
 
 const blocks = {
+  sources: (b) => sec(b, '', `${head(b)}
+  <div class="c-resources">${b.items.map(it => `
+    <a class="c-resource" href="${esc(it.href)}" target="_blank" rel="noopener">
+      <span>${esc(it.label)}</span><small>${esc(it.host)}</small><b aria-hidden="true">↗</b>
+    </a>`).join('')}
+  </div>`),
   handoff: (b) => sec(b, ' c-block--wide', `${head(b)}${handoff()}`),
   compare: (b, root) => sec(b, ' c-block--wide', `${head(b)}${compare(root)}`),
   mail: (b) => sec(b, '', `${head(b)}${mail()}`),
@@ -156,6 +163,7 @@ export function validate(cases) {
       if (b.type === 'diagram' && (!b.alt || b.alt.length < 30)) err.push(`${c.slug}: у схемы ${b.svg} нет описания`);
     });
     if (c.nda) {
+      err.push('NDA: закрытые работы исключены из публичной сборки');
       if (c.blocks.some((b) => b.type === 'metrics')) err.push(`${c.slug}: у NDA-кейса не бывает цифр (metrics)`);
       const text = JSON.stringify({ ...c, cover: c.cover.alt, row: { ...c.row, shot: '' }, slug: '', updated: '', blocks: c.blocks.map((b) => ({ ...b, svg: '' })) });
       const digits = text.replace(NDA_OK, '').match(/.{0,24}\d.{0,12}/);
@@ -183,7 +191,7 @@ export function renderMain(c, all, root) {
   return `<main id="main" class="case-main">
 <header class="c-hero wrap">
   <div class="c-hero-txt">
-    <a class="c-back mono" href="${root}#more"><span aria-hidden="true">←</span> Примеры работ</a>
+    <a class="c-back mono" href="${root}#more"><span aria-hidden="true">←</span> Все работы</a>
     <p class="c-kicker mono">${esc(c.dir)} · ${esc(c.year)}</p>
     <h1 class="c-title" data-split>${c.titleHtml.replace(/ — /g, '&nbsp;— ')}</h1>
     <p class="c-task" data-reveal>${esc(c.task || c.lead)}</p>${num}
@@ -200,7 +208,7 @@ export function renderMain(c, all, root) {
 ${c.blocks.map((b) => renderBlock(b, root)).join('\n')}
 <section class="c-cta wrap" aria-labelledby="cta-h">
   <p class="mono">Нужно похожее?</p>
-  <h2 id="cta-h" class="c-cta-h">Расскажите задачу&nbsp;— <em>предложу решение</em></h2>
+  <h2 id="cta-h" class="c-cta-h">Обсудим <em>вашу задачу?</em></h2>
   <a class="btn btn-accent" data-magnet href="${TG}" target="_blank" rel="noopener">Обсудить в Telegram <span class="arr ne" aria-hidden="true">↗</span></a>
 </section>
 <nav class="c-next" aria-label="Следующий кейс">
@@ -230,7 +238,7 @@ export function renderCase(c, all, parts) {
     styles: features.map(name => `<link rel="stylesheet" href="${root}assets/css/${name}.css">`).join('\n'),
     modules: features.map(name => `<script type="module" src="${root}assets/js/${name}.js"></script>`).join('\n'),
     root, url,
-    pageTitle: esc(`${c.title} — кейс Андрея Брыкуна`),
+    pageTitle: esc(`${c.title} | Андрей Брыкун`),
     description: esc(c.description),
     ogImage: `${SITE}assets/og/${c.slug}.png`,
     jsonld: JSON.stringify(jsonld).replace(/</g, '\\u003c'),
@@ -290,7 +298,9 @@ export function build({ write = true, cases = loadCases() } = {}) {
   home = inject(home, 'nav', fill(parts.nav, { root: './' }));
   home = inject(home, 'footer', fill(parts.footer, { root: './' }));
   home = inject(home, 'studio', studio());
-  home = inject(home, 'index', renderIndex(cases, loadIndex()));
+  const index = loadIndex();
+  home = inject(home, 'recent', recentWork(cases, index, img, esc));
+  home = inject(home, 'index', renderIndex(cases, index));
   out['index.html'] = home;
   const last = cases.map((c) => c.updated).sort().pop();
   out['sitemap.xml'] = `<?xml version="1.0" encoding="UTF-8"?>

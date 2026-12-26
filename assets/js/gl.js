@@ -184,7 +184,7 @@ function drawAsk(ctx) {
   ctx.fillText('?', 50, 56);
 }
 
-/* знаки «Индекса работ» сверх фигур глав: конь (бот), QR (комнаты по коду), зёрна шлифа (ML) */
+/* знаки «Индекса работ» сверх фигур глав: конь (бот), QR (комнаты по коду) */
 function drawKnight(ctx) {
   // силуэт коня по контуру фигуры python-chess (45×45), растянут на квадрат 100
   ctx.save(); ctx.translate(4, 3); ctx.scale(2.62, 2.62); ctx.translate(-5, -6);
@@ -209,26 +209,7 @@ function drawQR(ctx) {
   for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (!inFinder(x, y) && rnd() < .47) at(x, y);
   finder(0, 0); finder(n - 7, 0); finder(0, n - 7);
 }
-function drawGrains(ctx) {
-  // шлиф под микроскопом: круг поля, внутри зёрна Вороного с тонкими границами (рисуем прямо в пиксели)
-  const S = ctx.canvas.width, k = S / 100, img = ctx.createImageData(S, S), d = img.data;
-  let seed = 7032;
-  const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
-  const pts = Array.from({ length: 15 }, () => [10 + rnd() * 80, 10 + rnd() * 80]);
-  for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) {
-    const u = x / k, v = y / k, dx0 = u - 50, dy0 = v - 50, r = Math.hypot(dx0, dy0);
-    if (r > 46) continue;
-    let a = 1e9, b = 1e9;
-    for (const [px, py] of pts) {
-      const q = (u - px) ** 2 + (v - py) ** 2;
-      if (q < a) { b = a; a = q; } else if (q < b) b = q;
-    }
-    if (Math.sqrt(b) - Math.sqrt(a) < 3.4 && r < 43) continue;   // граница зерна — широкая, иначе точки её заливают
-    d[(y * S + x) * 4 + 3] = 255;
-  }
-  ctx.putImageData(img, 0, 0);
-}
-const GLYPHS = { knight: drawKnight, qr: drawQR, grains: drawGrains };
+const GLYPHS = { knight: drawKnight, qr: drawQR };
 
 function sample(draw, n, edgeShare) {
   // 200 px хватает: точка всё равно разбрасывается внутри пикселя, а обход в 3,2 раза короче (на телефоне ×4

@@ -1,0 +1,90 @@
+.home #about{padding-block:clamp(80px,6.6vw,104px);scroll-margin-top:0;background:var(--bg)}
+.latest{position:relative;isolation:isolate}
+.latest-head,.latest-heading,.latest-all,.latest-heading span{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.latest-head{align-items:baseline;margin-bottom:clamp(25px,3.8vw,52px)}
+.latest h2{font:600 clamp(56px,6.5vw,97px)/1.04 var(--f-text);letter-spacing:-.065em}
+.latest h2 em{font:italic 500 1.05em/1 var(--f-display);letter-spacing:-.04em;color:var(--accent)}
+.latest-all,.latest-heading span{font-size:16px;font-weight:550;white-space:nowrap;min-height:44px}
+.latest-all span,.latest-heading b{font:400 1.4em/1 var(--f-text);color:var(--accent)}
+.latest-all:hover,.latest-link:hover span,.pick:hover{color:var(--accent)}
+.latest-body{display:grid;grid-template-columns:minmax(0, .88fr) minmax(0,1.52fr);gap:clamp(28px,5vw,88px)}
+.choices{align-self:start;position:relative;display:flex;flex-direction:column;border-top:1px solid var(--line-2)}
+.pick{position:relative;display:flex;gap:8px;align-items:center;justify-content:space-between;min-height:clamp(60px,5vw,78px);border-bottom:1px solid var(--line-2);font-size:clamp(17px,1.42vw,24px);font-weight:550;line-height:1.2;letter-spacing:-.029em}
+.pick small{font-size:clamp(13px,.96vw,15px);font-weight:400;color:var(--fg-3);letter-spacing:0;text-align:right}
+.pick-arrow{display:none}
+.pick[aria-selected="true"]{color:var(--accent);border-color:currentColor}
+.pick[aria-selected="true"] small{display:none}
+.pick[aria-selected="true"] .pick-arrow{display:block;font:400 30px/1 var(--f-text)}
+.pick:focus-visible,.latest-link:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.latest-window{min-width:0}
+.latest-link{display:block}
+.latest-story[hidden]{display:none}
+.latest-shot{overflow:hidden;aspect-ratio:1.81;background:#100e0c;border-radius:12px}
+.latest-shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+#story-sales-assistant img,#story-field-report img,#story-englishgamematters img{object-fit:contain;object-position:center}
+#story-field-report .latest-shot{background:#163748}
+.latest-heading{margin-top:16px;flex-wrap:wrap;gap:2px 12px}
+.latest-heading h3{font:600 clamp(24px,2.1vw,36px)/1.15 var(--f-text);letter-spacing:-.04em;text-wrap:balance}
+.latest-story p{font-size:clamp(16px,1.25vw,19px);line-height:1.48;color:var(--fg-2);max-width:65ch;margin-top:8px}
+.latest:not(.is-interactive) article+article{margin-top:40px}
+.home .manifest-cols{grid-template-columns:1fr 1.3fr;gap:clamp(26px,5vw,84px);margin-top:clamp(58px,6vw,92px);align-items:center;padding-top:36px;border-top:1px solid var(--line-2)}
+.home .manifest-note{line-height:1.52;font-size:clamp(16px,1.33vw,20px)}
+.home .manifest .hero-stats{padding:0;border:0;justify-content:space-between;grid-area:auto}
+.home .manifest .hero-stats dt{white-space:nowrap}
+.home .manifest .hero-stats dd{max-width:17ch}
+.home .hero-lead{text-wrap:pretty}
+.home .hero-title em{letter-spacing:-.032em}
+.home .hero .hero-kicker{font-size:clamp(14px,1.15vw,18px)}
+@media(prefers-reduced-motion:no-preference){
+ .is-interactive .latest-story:not([hidden]) .latest-shot img{animation:unfold .4s var(--e-out) both}
+ .is-interactive .latest-heading,.is-interactive .latest-story p{animation:caption-in .32s var(--e-out) both}
+ .pick{transition:color .18s,border-color .18s}
+ .pick-arrow{animation:slide-in .24s var(--e-out)}
+ @keyframes unfold{from{clip-path:inset(0 95% 0 0);transform:scale(1.025)}to{clip-path:inset(0);transform:none}}
+ @keyframes caption-in{from{opacity:.45;transform:translateY(6px)}to{opacity:1;transform:none}}
+ @keyframes slide-in{from{transform:translateX(-12px)}to{transform:none}}
+}
+@media(max-width:899px){
+ .latest-body,.home .manifest-cols{grid-template-columns:minmax(0,1fr);gap:22px}
+ .latest-head{align-items:center;flex-wrap:wrap;gap:4px 12px;margin-bottom:14px}
+ .latest h2{font-size:clamp(34px,7vw,52px)}
+ .latest-all{font-size:14px;gap:5px}
+ .choices{padding:0 2px;overflow-x:auto;flex-direction:row;gap:22px;scrollbar-width:thin;scrollbar-color:var(--line-2) transparent;border-top:0;scroll-padding-inline:var(--gut)}
+ .pick{flex:none;white-space:nowrap;min-height:50px;border-bottom:2px solid transparent;font-size:17px}
+ .pick:focus-visible{outline-offset:-2px}
+ .pick small,.pick[aria-selected="true"] .pick-arrow{display:none}
+ .latest-story{display:flex;flex-direction:column}
+ .latest-link{display:contents}
+ .latest-link:focus-visible .latest-shot{outline:3px solid var(--accent);outline-offset:3px}
+ .latest-heading{display:contents}
+ .latest-heading h3{margin-top:20px;font-size:clamp(25px,5vw,34px)}
+ .latest-heading span{order:4;align-self:start;gap:7px;margin-top:8px;color:var(--accent)}
+ .latest-shot{aspect-ratio:1.72}
+ .home .manifest .hero-stats{display:grid;grid-template-columns:1.12fr .86fr 1fr;gap:12px}
+ .home .manifest .hero-stats dt{font-size:clamp(24px,6.7vw,42px)}
+ .home .manifest .hero-stats dd{font-size:13px}
+}
+@media(max-width:480px){
+ .latest h2{font-size:clamp(27px,8.35vw,41px)}
+ .latest-all{font-size:13px}
+ .home .hero .hero-kicker{font-size:13px}
+ .latest-story p{margin-top:12px}
+}
+
+.home .scene-title a{background:none}
+.home .scene-title a:hover{text-decoration:underline;text-underline-offset:.14em;text-decoration-thickness:1px}
+.home .scene-end-text{font-size:clamp(42px,4.7vw,72px);line-height:1.04}
+.home .mono,.home .ix-s,.home .scene-tag{font-family:var(--f-text);font-size:14px;text-transform:none;letter-spacing:.01em}
+.home .sec-head:has(>h2:only-child){display:block}
+.home .sec-head>h2:only-child{margin-top:0}
+.home .scene-text .mono{font-size:14px;text-transform:none}
+.home .manifest .hero-stats dd{font-size:14px}
+.home .latest-shot{border-radius:14px}
+.home .room-edge svg{display:block;width:24px;height:24px}
+@media(max-width:899px){
+  .choices{scroll-snap-type:x proximity;scroll-padding-inline:2px}
+  .pick{scroll-snap-align:start}
+  .pick[aria-selected="true"]{border-bottom-color:currentColor}
+  .latest-head{margin-bottom:8px}
+  .home .manifest .hero-stats dd{font-size:13px}
+}

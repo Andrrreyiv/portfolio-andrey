@@ -53,7 +53,7 @@ export function compare(root) {
     <div class="room-frame">
       <img src="${root}assets/img/room-stone-960.webp" width="960" height="466" alt="Вариант с орехом, чёрным мрамором и камнем" loading="lazy">
       <img src="${root}assets/img/room-wood-960.webp" width="960" height="466" alt="Вариант с деревянными панелями" loading="lazy">
-      <div class="room-edge" aria-hidden="true"><span>‹ ›</span></div>
+      <div class="room-edge" aria-hidden="true"><span><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 7l-5 5 5 5m6-10 5 5-5 5"/></svg></span></div>
       <input type="range" min="0" max="100" value="44" aria-label="Доля интерьера с деревянными панелями">
     </div>
     <div class="room-options"><button type="button" data-value="100">Дерево</button><button type="button" data-value="44">Сравнить</button><button type="button" data-value="0">Камень</button></div>
