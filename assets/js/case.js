@@ -19,6 +19,17 @@ function animateCase() {
   // первый экран целиком: подводка, табло и кнопка выходят лесенкой сразу, а не по порогу прокрутки
   // (низ левой колонки на 900 px высоты лежал ниже порога batchReveal и кнопка не появлялась)
   gsap.to('.c-hero [data-reveal]', { opacity: 1, y: 0, duration: 0.9, ease: 'expo.out', stagger: 0.09, delay: 0.35 });
+  // Запускаем только при появлении схемы, один раз. withMotion учитывает настройку ОС.
+  const flow = $('.scope-flow');
+  if (flow) {
+    const timeline = gsap.timeline({scrollTrigger:{trigger:flow,start:'top 84%',once:true}});
+    $$('.scope-flow li').forEach((item, index) => {
+      const t = index * .16;
+      timeline.from($('.scope-symbol',item), {scale:.8, duration:.45, ease:'back.out(1.7)'}, t)
+        .from(item, {'--draw':0, duration:.47, ease:'power2.inOut'}, t)
+        .from([$('h3',item),$('p',item)], {y:10,opacity:.6,stagger:.05,duration:.48,ease:'power2.out'},t);
+    });
+  }
   shots();   // до batchReveal: кадры работ выходят своим языком, а не общим проявлением
   batchReveal('main [data-reveal]:not(.c-hero [data-reveal])');
   countUp('.c-metrics dt');

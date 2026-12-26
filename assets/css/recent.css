@@ -176,3 +176,29 @@
  .home .ix-row+.ix-row{margin-top:32px}
  .home .ix-s{white-space:normal}
 }
+
+/* Один урок с двух сторон. Оригинальные экраны учителя и ученика. */
+.lesson-stage{height:100%;position:relative;overflow:hidden;--room-stage:#322e50;background:var(--room-stage)}
+.lesson-browser,.lesson-device{position:absolute;overflow:hidden}
+.lesson-browser{width:69%;top:12%;left:4.4%;aspect-ratio:1.51;border-radius:2% / 3%}
+#story-englishgamematters .lesson-browser img{max-width:none;width:101.6%;height:auto}
+.lesson-device{width:22.7%;bottom:5%;right:4.4%;border:clamp(2px,.3vw,6px) solid #120e21;border-radius:12% / 6%;background:#272046;outline:1px solid #ffffff50}
+#story-englishgamematters .lesson-device img{height:auto}
+.home .latest-heading h3{max-width:100%;text-wrap:pretty}
+.home .latest-heading span{color:var(--accent)}
+@media(prefers-reduced-motion:no-preference){
+ .is-interactive #story-englishgamematters .lesson-stage img{animation:none}
+ .is-interactive .lesson-browser{animation:lesson-in .57s var(--e-out) both}
+ .is-interactive .lesson-device{animation:lesson-in .57s .1s var(--e-out) both}
+ .lesson-device img,.lesson-browser img{transition:scale .45s var(--e-out)}
+ .latest-link:is(:hover,:focus-visible) .lesson-device img{scale:1.04}
+ @keyframes lesson-in{from{opacity:.5;transform:translate(0,7%)}to{opacity:1;transform:none}}
+}
+@media(min-width:900px){
+ .home .latest-body{gap:clamp(32px,4.2vw,72px);grid-template-columns:minmax(0,.84fr) minmax(0,1.56fr)}
+ .home .pick{padding-inline:clamp(10px,1vw,18px)}
+ .home .pick small{font-size:clamp(12px,.91vw,15px)}
+ .home .latest-heading{gap:8px 18px}
+ .home .latest-heading h3{font-size:clamp(24px,1.94vw,36px)}
+}
+@media(max-width:899px){.lesson-browser{top:12%}.lesson-device{width:24%}}

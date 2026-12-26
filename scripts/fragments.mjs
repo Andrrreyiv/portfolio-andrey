@@ -158,6 +158,10 @@ import { study } from './studio.mjs';
 
 export const fragments = {
   video: videoFrag, room: roomFrag, chat: chatFrag, mask: maskFrag,
+  landing: (f, c, root, { esc, img }) => `<figure class="folio-shot land-shot">
+    <a href="${esc(c.links[0].href)}" target="_blank" rel="noopener">${img(c.cover,root,'(min-width:1100px) 55vw,92vw',true)}</a>
+    <figcaption class="frag-cap">${esc(f.caption)}</figcaption>
+  </figure>`,
   folio: (f,c,root,{ esc }) => `<figure class="folio-shot">
     ${c.slug === 'field-report'
       ? `<img class="device" src="${root}assets/img/report-empty.png" width="390" height="844" alt="Разделы отчёта на Android. Люди, техника, выполненные работы">`

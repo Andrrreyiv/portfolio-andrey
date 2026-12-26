@@ -178,6 +178,8 @@ export function validate(cases) {
   if (err.length) throw new Error('content/cases.json:\n  ' + err.join('\n  '));
 }
 
+import { renderScope } from './scope.mjs';
+
 export function renderMain(c, all, root) {
   const next = all.find((x) => x.slug === c.next);
   const links = c.links.map((l) => (l.primary
@@ -187,7 +189,7 @@ export function renderMain(c, all, root) {
   const acts = links || `<a class="btn btn-accent" data-magnet href="${TG}" target="_blank" rel="noopener">Обсудить похожую задачу <span class="arr ne" aria-hidden="true">↗</span></a>`;
   const num = c.hero ? `
     <p class="c-num" data-reveal><span class="c-num-v" data-odo>${figure(c.hero.v)}</span><span class="c-num-k">${esc(c.hero.k)}</span></p>` : '';
-  const frag = fragments[c.fragment.type](c.fragment, c, root, { esc, video });
+  const frag = fragments[c.fragment.type](c.fragment, c, root, { esc, video, img });
   return `<main id="main" class="case-main">
 <header class="c-hero wrap">
   <div class="c-hero-txt">
@@ -205,11 +207,12 @@ export function renderMain(c, all, root) {
   ${c.task ? `<p class="c-lead" data-reveal>${esc(c.lead)}</p>` : '<span></span>'}
   <dl class="c-meta" data-reveal>${c.meta.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
 </section>
+${renderScope(c.scope, esc)}
 ${c.blocks.map((b) => renderBlock(b, root)).join('\n')}
 <section class="c-cta wrap" aria-labelledby="cta-h">
-  <p class="mono">Нужно похожее?</p>
-  <h2 id="cta-h" class="c-cta-h">Обсудим <em>вашу задачу?</em></h2>
-  <a class="btn btn-accent" data-magnet href="${TG}" target="_blank" rel="noopener">Обсудить в Telegram <span class="arr ne" aria-hidden="true">↗</span></a>
+  <p class="mono">Обсудить проект</p>
+  <h2 id="cta-h" class="c-cta-h">${esc(c.cta)}</h2>
+  <a class="btn btn-accent" data-magnet href="${TG}" target="_blank" rel="noopener">Написать в Telegram <span class="arr ne" aria-hidden="true">↗</span></a>
 </section>
 <nav class="c-next" aria-label="Следующий кейс">
   <a class="wrap c-next-in" href="../${next.slug}/">

@@ -338,3 +338,55 @@
 .folio-shot .device{width:min(82%,310px,40svh);max-height:90%;object-fit:contain;border:6px solid #252833;border-radius:26px}
 .c-hero .c-task{text-wrap:pretty}
 .c-resources a:focus-visible{outline-offset:4px}
+
+/* Вклад исполнителя. Связи горизонтальные на широком экране и вертикальные на узком. */
+.scope{padding-bottom:clamp(54px,7vw,114px)}
+.scope h2{font:600 clamp(38px,4.2vw,72px)/1.07 var(--f-text);letter-spacing:-.052em;text-wrap:balance}
+.scope h2 em{font:inherit;letter-spacing:inherit;color:var(--accent)}
+.scope-flow{--gap:clamp(22px,2.4vw,48px);display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:var(--gap);list-style:none;padding:0;margin:clamp(28px,3vw,54px) 0 0}
+.scope-flow li{position:relative;--draw:1}
+.scope-flow li:not(:last-child)::after{content:"";position:absolute;top:26px;left:64px;width:calc(100% + var(--gap) - 74px);height:2px;background:var(--accent);opacity:.46;transform-origin:left;transform:scaleX(var(--draw))}
+.scope-symbol{display:grid;place-items:center;width:52px;aspect-ratio:1;border-radius:50%;background:var(--bg-3);color:var(--accent)}
+.scope-flow h3{margin:20px 0 10px;font:600 clamp(21px,1.65vw,29px)/1.12 var(--f-text);letter-spacing:-.035em;text-wrap:balance}
+.scope-flow p{font-size:clamp(16px,1.17vw,19px);line-height:1.55;color:var(--fg-2);max-width:41ch;text-wrap:pretty}
+.case-body .c-cta-h{max-width:22ch;line-height:1.05;text-wrap:balance}
+.case-body .c-hero-txt{min-width:0;grid-template-columns:minmax(0,1fr)}
+.case-body .c-title{font-size:clamp(42px,min(4.85vw,8.2vh),80px);line-height:1.02;max-width:100%;text-wrap:balance}
+.case-body .c-num-k{max-width:42ch}
+.case-body .c-meta dd{overflow-wrap:anywhere}
+.case-body .c-meta dt{font-family:var(--f-text);font-size:14px;letter-spacing:normal;text-transform:none}
+.case-body .c-hero .c-kicker{font:550 15px/1.45 var(--f-text);letter-spacing:normal;text-transform:none}
+.land-shot a{display:block;overflow:hidden;border-radius:14px}
+.land-shot img{display:block}
+@media (prefers-reduced-motion:no-preference){
+ .land-shot img{transition:transform .6s var(--e-out)}
+ .land-shot a:hover img{transform:scale(1.025)}
+}
+@media (max-width:1020px){
+ .scope-flow{display:flex;flex-direction:column;--gap:28px}
+ .scope-flow li{display:grid;gap:8px 18px;grid-template-columns:46px minmax(0,1fr)}
+ .scope-symbol{width:46px;grid-row:1/3}
+ .scope-flow li:not(:last-child)::after{top:54px;left:22px;width:2px;height:calc(100% + var(--gap) - 62px);transform-origin:top;transform:scaleY(var(--draw))}
+ .scope-flow h3{margin:3px 0 0}
+ .scope-flow p{grid-column:2;max-width:60ch}
+}
+@media (max-width:640px){
+ .case-body .c-title{font-size:clamp(30px,9vw,54px);max-width:100%}
+ .case-body .c-num-v{font-size:clamp(36px,10.6vw,52px)}
+ .case-body .c-meta div{grid-template-columns: minmax(0,28%) minmax(0,1fr)}
+ .case-body .c-meta dt{overflow-wrap:anywhere}
+ .case-body .c-next-title{font-size:clamp(27px,7.1vw,39px)}
+ .case-body .c-cta-h{font-size:clamp(29px,8.35vw,44px)}
+ .scope-flow li{column-gap:13px}
+}
+
+@media (max-width:640px){
+ .case-body .c-hero{row-gap:15px}
+ .case-body .c-hero-txt{display:contents}
+ .case-body .c-hero .c-num,.case-body .c-hero .c-acts{order:2}
+ .case-body .c-hero .watch{margin:0;gap:4px 13px}
+ .case-body .c-hero .watch a{font-size:15px;gap:7px}
+ .case-body .c-hero .c-frag{margin-block:8px 18px}
+ .case-body .c-title{font-size:clamp(35px,10.5vw,56px)}
+ .case-body .c-back{justify-self:start}
+}

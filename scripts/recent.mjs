@@ -7,21 +7,27 @@ export function recentWork(cases, index, image, esc) {
       <a class="pick" href="cases/${slug}/" id="pick-${slug}" aria-controls="story-${slug}">
         <span>${esc(r.name)}</span><small>${esc(r.tag)}</small><span class="pick-arrow" aria-hidden="true">→</span>
       </a>`).join('');
+  const preview = (slug, cover) => slug === 'englishgamematters'
+    ? `<div class="lesson-stage">
+            <div class="lesson-browser"><img src="assets/img/egm-catalog.png" width="1315" height="897" alt="Каталог игр для учителя" loading="lazy" decoding="async"></div>
+            <div class="lesson-device"><img src="assets/img/egm-speaker-390.webp" width="390" height="800" alt="На телефоне ученика задание для объяснения напарнику" loading="lazy" decoding="async"></div>
+          </div>`
+    : image(cover,'','(min-width: 1200px) 705px, (min-width: 900px) 56vw, 94vw');
   const stories = featured.map(({slug,cover,recent:r,clips:films}) => `
       <article class="latest-story" id="story-${slug}" aria-labelledby="pick-${slug}">
         <a class="latest-link" href="cases/${slug}/">
-          <div class="latest-shot">${image(cover,'','(min-width: 1200px) 705px, (min-width: 900px) 56vw, 94vw')}</div>
+          <div class="latest-shot">${preview(slug,cover)}</div>
           <div class="latest-heading"><h3>${esc(r.title)}</h3><span>Смотреть кейс <b aria-hidden="true">↗</b></span></div>
         </a>
         <p>${esc(r.summary)}</p>${films ? `\n        ${clips({clips:films}, '', esc, true)}` : ''}
       </article>`).join('');
   return `    <div class="latest" data-recent>
       <div class="latest-head">
-        <h2 id="latest-h">Свежие <em>работы</em></h2>
+        <h2 id="latest-h">Ключевые <em>кейсы</em></h2>
         <a class="latest-all" href="#catalog">Все работы <span aria-hidden="true">↓</span></a>
       </div>
       <div class="latest-body">
-        <div class="choices" aria-label="Свежие работы">${tabs}
+        <div class="choices" aria-label="Ключевые кейсы">${tabs}
         </div>
         <div class="latest-window">${stories}
         </div>
