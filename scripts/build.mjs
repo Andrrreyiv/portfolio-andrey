@@ -210,7 +210,6 @@ export function renderMain(c, all, root) {
 ${renderScope(c.scope, esc)}
 ${c.blocks.map((b) => renderBlock(b, root)).join('\n')}
 <section class="c-cta wrap" aria-labelledby="cta-h">
-  <p class="mono">Обсудить проект</p>
   <h2 id="cta-h" class="c-cta-h">${esc(c.cta)}</h2>
   <a class="btn btn-accent" data-magnet href="${TG}" target="_blank" rel="noopener">Написать в Telegram <span class="arr ne" aria-hidden="true">↗</span></a>
 </section>
