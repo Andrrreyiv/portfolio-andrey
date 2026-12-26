@@ -54,3 +54,19 @@ test('Все страницы подключают общие стили, лог
     assert.doesNotMatch(read(path), /border-radius:\s*\d+(?:\.\d+)?px\b/, path + ' / используйте --r');
   }
 });
+
+test('Ссылки на главной ведут в существующие подборки без автопрокрутки', () => {
+  const built = Object.fromEntries(pages);
+  const home = built['index.html'];
+  const shortcuts = home.match(/<nav class="case-shortcuts"[\s\S]*?<\/nav>/)?.[0];
+  assert.ok(shortcuts);
+  const keys = [...shortcuts.matchAll(/href="cases\/#([\w-]+)"/g)].map(([, key]) => key);
+  assert.ok(keys.length > 0);
+  assert.equal(new Set(keys).size, keys.length);
+  for (const key of keys) {
+    assert.ok(built['cases/index.html'].includes('data-filter="' + key + '"'), key);
+    assert.ok(built['cases/index.html'].includes('data-category="' + key + '"'), key);
+  }
+  assert.doesNotMatch(home, /class="(?:ticker-track|contact-track)"/);
+  assert.doesNotMatch(read('assets/css/base.css'), /animation:shot-wait[^;}]*infinite/);
+});

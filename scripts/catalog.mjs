@@ -14,7 +14,7 @@ export function catalog(cases, index, esc) {
     return [group, labels.get(group)];
   }));
   const filters = [['all', 'Все'], ...groups.values()].map(([key, title]) =>
-    `<button type="button" data-filter="${key}" aria-controls="catalog-list" aria-pressed="${key === 'all'}">${title}</button>`
+    `<button type="button" id="${key}" data-filter="${key}" aria-controls="catalog-list" aria-pressed="${key === 'all'}">${title}</button>`
   ).join('\n      ');
 
   const entries = [

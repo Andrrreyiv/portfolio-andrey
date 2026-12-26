@@ -56,10 +56,6 @@
 .home .manifest .hero-stats dt{font-size:clamp(42px,5.5vw,94px);color:var(--accent);letter-spacing:-.044em}
 .home .manifest .hero-stats dd{max-width:none;font-size:clamp(15px,1.3vw,20px)}
 .home .manifest-cols{margin-top:clamp(36px,6vw,80px)}
-.home .ticker{background:var(--bg);padding-block:clamp(14px,2.1vw,38px)}
-.home .ticker span{font-size:clamp(36px,5.2vw,90px);color:var(--fg);-webkit-text-stroke:0}
-.home .ticker span::after{width:.42em;height:.42em;margin-inline:.6em;border-radius:0;clip-path:polygon(50% 0,62% 36%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 36%)}
-.home .ticker span:nth-child(even){font:520 clamp(30px,4.6vw,78px)/1.1 var(--f-text);letter-spacing:-.055em}
 .home .sec-head h2, .home .more-head h2, .home .contact-in h2 {
   font:570 clamp(44px,6.1vw,102px)/1.08 var(--f-text);letter-spacing:-.06em;
 }

@@ -44,15 +44,24 @@ main{position:relative;z-index:1}
 .hero-scroll span{display:inline-block;animation:nudge 2.4s var(--e-io) infinite}
 @keyframes nudge{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
 
-/* ── бегущая строка направлений: скорость и наклон берёт от прокрутки (JS) ── */
-.ticker{position:relative;z-index:1;overflow:hidden;padding-block:clamp(18px,2.6vw,34px);border-block:1px solid var(--line)}
-.ticker-track{display:flex;width:max-content;animation:tick 60s linear infinite}
-.js .ticker-track{animation:none}
-@keyframes tick{to{transform:translateX(-50%)}}
-.ticker span{display:flex;align-items:center;font-family:var(--f-display);font-style:italic;font-size:clamp(40px,6.6vw,100px);line-height:1.05;
-  white-space:nowrap;color:transparent;-webkit-text-stroke:1px var(--fg-3)}
-.ticker span::after{content:"";width:.16em;height:.16em;border-radius:50%;background:var(--accent);margin-inline:.45em}
-.ticker span:nth-child(3n+1){color:var(--fg);-webkit-text-stroke:0}
+/* Прямые ссылки на подборки работ. */
+.case-shortcuts{position:relative;z-index:1;background:var(--bg-2);color:var(--fg)}
+.case-shortcuts .wrap{display:flex;align-items:center;justify-content:space-between;padding-block:clamp(12px,1.8vw,26px)}
+.case-shortcuts a{display:flex;align-items:center;gap:.45em;min-height:44px;padding-block:8px;
+  font:530 clamp(20px,2.52vw,38px)/1.3 var(--f-text);letter-spacing:-.045em;transition:color var(--t-ui)}
+.case-shortcuts a:nth-child(odd){font:italic 510 clamp(23px,2.86vw,44px)/1.3 var(--f-display);letter-spacing:-.02em}
+.case-shortcuts a::before{content:"";flex:none;width:.5em;aspect-ratio:1;background:var(--accent);
+  clip-path:polygon(50% 0,62% 36%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 36%)}
+.case-shortcuts a:is(:hover,:focus-visible){color:var(--accent)}
+@media (prefers-reduced-motion:no-preference){
+  .case-shortcuts a::before{transition:transform .45s var(--e-out)}
+  .case-shortcuts a:is(:hover,:focus-visible)::before{transform:rotate(90deg) scale(1.25)}
+}
+@media (max-width:760px){
+  .case-shortcuts .wrap{display:grid;grid-template-columns:1.04fr 1fr;column-gap:8px}
+  .case-shortcuts a{font-size:clamp(15px,4.52vw,24px)}
+  .case-shortcuts a:nth-child(odd){font-size:clamp(16px,4.96vw,27px)}
+}
 
 /* ════════ манифест ════════ */
 .manifest-kicker{margin-bottom:28px}
@@ -315,16 +324,6 @@ main{position:relative;z-index:1}
 /* ════════ финал: сцена, залитая акцентом; при подходе раскрывается из карточки (home.js) ════════ */
 .contact{--ink:var(--on-accent);padding-block:clamp(72px,9vw,140px);overflow:clip;background:var(--accent);color:var(--ink);
   clip-path:inset(0 round 0)}
-.contact-ticker{overflow:hidden;margin-bottom:clamp(48px,6vw,88px)}
-/* края строки растворяются в заливку, повторы разделены точкой: слово, срезанное краем, не читается как «бсудить» (владелец 25.10) */
-.contact-ticker{-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
-.contact-track{display:flex;width:max-content}
-
-/* фраза целиком помещается в кадр (на 1440 — 56 % ширины, было 87 %), повторы разделены точкой языком верхней строки */
-.contact-track span{display:flex;align-items:center;font-family:var(--f-display);font-style:italic;font-size:clamp(48px,8.4vw,168px);line-height:1;white-space:nowrap;color:var(--ink)}
-.contact-track span::after{content:"";flex:none;width:.14em;height:.14em;border-radius:50%;background:var(--ink);margin-inline:.42em}
-.contact-track span:nth-child(even){color:transparent;-webkit-text-stroke:max(1.5px,.012em) var(--ink)}
-@media (prefers-reduced-motion:reduce){.contact-track{padding-left:var(--gut)}.contact-track span+span{display:none}}
 .contact-in{display:grid;gap:24px;justify-items:start}
 .contact-in .mono{display:flex;align-items:center;gap:12px;color:var(--ink);opacity:.8}
 .contact-in .dot,.contact-in .dot::after{background:var(--ink)}

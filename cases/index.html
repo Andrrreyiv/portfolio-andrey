@@ -59,13 +59,13 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
 <section class="catalog wrap" data-catalog aria-labelledby="catalog-title">
     <h1 id="catalog-title">Все работы</h1>
     <div class="catalog-filters" role="group" aria-label="Фильтр по задаче" hidden>
-      <button type="button" data-filter="all" aria-controls="catalog-list" aria-pressed="true">Все</button>
-      <button type="button" data-filter="sites" aria-controls="catalog-list" aria-pressed="false">Сайты и сервисы</button>
-      <button type="button" data-filter="builders" aria-controls="catalog-list" aria-pressed="false">Конструкторы</button>
-      <button type="button" data-filter="ai" aria-controls="catalog-list" aria-pressed="false">AI и боты</button>
-      <button type="button" data-filter="apps" aria-controls="catalog-list" aria-pressed="false">Приложения</button>
-      <button type="button" data-filter="audit" aria-controls="catalog-list" aria-pressed="false">Аудит</button>
-      <button type="button" data-filter="editing" aria-controls="catalog-list" aria-pressed="false">Редактура</button>
+      <button type="button" id="all" data-filter="all" aria-controls="catalog-list" aria-pressed="true">Все</button>
+      <button type="button" id="sites" data-filter="sites" aria-controls="catalog-list" aria-pressed="false">Сайты и сервисы</button>
+      <button type="button" id="builders" data-filter="builders" aria-controls="catalog-list" aria-pressed="false">Конструкторы</button>
+      <button type="button" id="ai" data-filter="ai" aria-controls="catalog-list" aria-pressed="false">AI и боты</button>
+      <button type="button" id="apps" data-filter="apps" aria-controls="catalog-list" aria-pressed="false">Приложения</button>
+      <button type="button" id="audit" data-filter="audit" aria-controls="catalog-list" aria-pressed="false">Аудит</button>
+      <button type="button" id="editing" data-filter="editing" aria-controls="catalog-list" aria-pressed="false">Редактура</button>
     </div>
     <ul class="catalog-list" id="catalog-list">
       <li data-category="sites">

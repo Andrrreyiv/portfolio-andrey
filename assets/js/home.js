@@ -20,7 +20,13 @@ ready(() => {
     hero();
     $$('main [data-split]').forEach((h) => { if (!h.closest('.hero')) splitHeading(h); });
     batchReveal('main [data-reveal]:not(.hero [data-reveal])');
-    const tickers = [ticker('.ticker-track', 34), ticker('.contact-track', 17)];
+    const shortcuts = $('.case-shortcuts');
+    if (shortcuts) {
+      gsap.from(shortcuts.querySelectorAll('a'), {
+        y: 12, opacity: 0, duration: .56, ease: 'power3.out', stagger: .06,
+        scrollTrigger: { trigger: shortcuts, start: 'top 99%', once: true },
+      });
+    }
     const stopOrbit = orbit();
     finale();
     const sheet = $('#about');
@@ -31,7 +37,7 @@ ready(() => {
       });
     }
     startGLAfter();
-    return () => { stopOrbit(); tickers.forEach(dispose => dispose?.()); };
+    return stopOrbit;
   });
 });
 /* ── первый экран: заголовок по словам, потом подводка лесенкой ── */
@@ -43,34 +49,6 @@ function hero() {
   return gsap.timeline({ delay: 0 })
     .from(words, { yPercent: 100, duration: .68, ease: 'expo.out', stagger: 0.06 }, 0)
     .to($$('.hero [data-reveal]'), { opacity: 1, y: 0, duration: .56, ease: 'expo.out', stagger: 0.05 }, 0.13);
-}
-
-/* ── бегущие строки: бесконечная петля; рывок прокрутки разгоняет её и задаёт направление,
-   разгон гаснет сам в общем тике (без новых твинов на каждое событие прокрутки) ── */
-function ticker(sel, dur) {
-  const track = $(sel);
-  if (!track || reduce) return;
-  const loop = gsap.to(track, { xPercent: -50, ease: 'none', duration: dur, repeat: -1 });
-  let dir = 1, boost = 0;
-  ScrollTrigger.create({
-    onUpdate(self) {
-      const v = self.getVelocity();
-      if (v) dir = Math.sign(v);
-      boost = Math.max(boost, Math.min(Math.abs(v) / 350, 5));
-    },
-  });
-  // скорость подтягивается к цели, а не прыгает: смена направления прокрутки разворачивает строку плавно, через ноль;
-  // затухания по времени (deltaRatio), иначе на экране 144 Гц всё гасло в 2,4 раза быстрее
-  let ts = 1, on = true;
-  const update = () => {
-    if (!on) return;
-    const k = gsap.ticker.deltaRatio(60);
-    boost *= 0.93 ** k; ts += (dir * (1 + boost) - ts) * (1 - 0.92 ** k); loop.timeScale(ts);
-  };
-  gsap.ticker.add(update);
-  // вне экрана строка стоит: зачем двигать то, чего не видно
-  ScrollTrigger.create({ trigger: track, start: 'top bottom', end: 'bottom top', onToggle: (s) => { on = s.isActive; loop.paused(!on); } });
-  return () => gsap.ticker.remove(update);
 }
 
 function orbit() {

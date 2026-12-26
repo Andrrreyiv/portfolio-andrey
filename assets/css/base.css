@@ -68,7 +68,7 @@ section{position:relative;padding-block:clamp(88px,11vw,150px)}
    не выглядывать из нижнего запаса до старта. */
 .w-mask{padding:.04em .12em .16em .04em;margin:-.04em -.12em -.16em -.04em}
 /* пока снимок в пути — блик вместо пустой рамки; core.js снимает его по load */
-.shot:has(>img)::before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 25%,rgba(var(--fg-rgb),.08) 50%,transparent 75%);transform:translateX(-100%);animation:shot-wait 1.5s var(--e-io) infinite}
+.shot:has(>img)::before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 25%,rgba(var(--fg-rgb),.08) 50%,transparent 75%);transform:translateX(-100%);animation:shot-wait 1.5s var(--e-io) both}
 .shot>img{position:relative}
 .shot.is-ready::before{content:none}
 @keyframes shot-wait{to{transform:translateX(100%)}}

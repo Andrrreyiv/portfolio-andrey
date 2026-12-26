@@ -94,7 +94,6 @@
 .home .scene-title{margin-top:0}
 .home .wc-bar{height:4px;border-radius:var(--r-tip)}
 .home .wc-bar i{border-radius:inherit}
-.home .ticker{border:0;background:var(--bg-2)}
 .home .kit-inputs:not([hidden]),.home .shot,.home .study,.home .study-board,.home .kit-images,.home .room-frame,
 .home .ix-frame,.home .mock-glass,.home .dash,.home .tg,.home .report,.home .chart{border:0;box-shadow:none}
 .home .kit-inputs:not([hidden]){background:var(--night-raised)}
