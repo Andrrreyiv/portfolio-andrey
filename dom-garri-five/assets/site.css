@@ -255,7 +255,7 @@
 
 #mg5 .mg-venues .mg-switch{border:0;gap:4px}
 #mg5 .mg-portrait{position:absolute;inset:0;z-index:2;display:grid;place-items:center}
-#mg5 .mg-portrait span{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;border:1px solid var(--gold);background:#091223d9;position:absolute;top:44%;left:65%;transform:translate(-50%,-50%);transition:transform .35s ease}
+#mg5 .mg-portrait span{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;border:1px solid var(--gold);background:#091223d9;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);transition:transform .35s ease}
 #mg5 .mg-portrait:hover span,#mg5 .mg-portrait:focus-visible span{transform:translate(-50%,-50%) scale(1.13)}
 #mg5 .mg-portrait span:before{content:"";position:absolute;inset:-1px;border-radius:50%;border:1px solid var(--gold);animation:mg-ring 3.2s ease-out infinite}
 #mg5 .mg-portrait .mg-i{fill:var(--gold)}
