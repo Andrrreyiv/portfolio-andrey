@@ -1,0 +1,37 @@
+.frag--story {
+  align-content:center;
+  grid-template-rows:auto auto;
+  gap:20px;
+}
+.frag--story .frag-stage {width:100%; align-self:center}
+.frag--story .frag-cap {
+  max-width:58ch;
+  font:450 clamp(15px,1.2vw,18px)/1.55 var(--f-text);
+  color:var(--fg-2);
+  text-transform:none;
+  letter-spacing:normal;
+}
+.frag--story .frag-win {border-radius:var(--r)}
+.frag--story .frag-bar:has(span:empty) {display:none}
+.frag--story video {background:var(--night);pointer-events:auto}
+.frag--story video:focus-visible {outline:3px solid var(--accent);outline-offset:-4px}
+.choice-list {align-self:start;display:grid;min-width:0}
+.choice-list p {font:450 clamp(17px,1.3vw,20px)/1.55 var(--f-text);color:var(--fg-2);max-width:49ch;margin:0 0 20px}
+.choice-list details {border-block-start:1px solid var(--line-2)}
+.choice-list details:last-child {border-block-end:1px solid var(--line-2)}
+.choice-list summary {display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px 12px;cursor:pointer;font:550 clamp(19px,1.7vw,25px)/1.35 var(--f-text);letter-spacing:-.02em;list-style:none}
+.choice-list summary::-webkit-details-marker {display:none}
+.choice-list summary span {font:450 30px/1 var(--f-text);color:var(--accent);flex:none}
+.choice-list details[open] summary span {transform:rotate(45deg)}
+.choice-list details[open] summary,.choice-list summary:focus-visible {color:var(--accent)}
+.choice-list details p {padding-inline:12px}
+@media (hover:hover) {.choice-list summary:hover {color:var(--accent)}}
+@media (prefers-reduced-motion:no-preference) {
+ .choice-list summary span {transition:transform .23s var(--e-out)}
+ .choice-list details[open] p {animation:answer-in .26s var(--e-out) both}
+ @keyframes answer-in {from {opacity:0;transform:translateY(7px)}}
+}
+@media (max-width:900px) {
+ .frag--story .frag-cap {font-size:15px}
+ .frag--story {gap:12px}
+}

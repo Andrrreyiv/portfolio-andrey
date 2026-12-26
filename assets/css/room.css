@@ -1,0 +1,50 @@
+/* ── englishgamematters: лобби комнаты Sketch Relay (реконструкция интерфейса, цвета игры) ── */
+/* телефон ученика висит под окном слева, QR и кнопку не закрывает: место под ним заложено в высоту */
+.rm{
+  --lesson-ink:#F3F0FF;
+  --lesson-lime:#C9F55C;
+  --lesson-online:#7EE08F;
+  --lesson-pink:#FF8BC1;
+  --lesson-dark:#15122C;
+  --lesson-lilac:#B9A6FF;
+  --lesson-sky:#8FD8FF;
+}
+.rm{position:relative;align-self:center;justify-self:center;width:min(100cqw,calc((100cqh - 230px) * 1.45));margin-bottom:190px;
+  padding:clamp(18px,2.6cqw,30px);border-radius:var(--r-device);color:var(--lesson-ink);font-family:var(--f-text);
+  background:radial-gradient(90% 70% at 0% 0%,#3B2C7E 0%,rgba(59,44,126,0) 60%),linear-gradient(165deg,#251B4D 0%,var(--lesson-dark) 58%,#100E21 100%);
+  box-shadow:0 30px 80px -30px rgba(10,6,30,.9);border:1px solid rgba(255,255,255,.08)}
+.rm-top{display:flex;justify-content:space-between;align-items:center;font:800 12px/1 var(--f-text);letter-spacing:.06em}
+.rm-logo{display:inline-flex;align-items:center;gap:8px}
+.rm-logo i{width:20px;height:20px;border-radius:var(--r-small);background:var(--lesson-lime);box-shadow:inset -5px -5px 0 rgba(21,18,44,.35)}
+.rm-live{display:inline-flex;align-items:center;gap:7px;padding:7px 11px;border-radius:var(--r-pill);background:rgba(255,255,255,.07);font-size:11.5px}
+.rm-live i{width:7px;height:7px;border-radius:50%;background:var(--lesson-online)}
+.rm-k{margin-top:clamp(14px,3cqh,28px);text-align:center;font:800 12px/1.25 var(--f-text);letter-spacing:.16em;color:var(--lesson-lime)}
+.rm-h{margin-top:10px;text-align:center;font:800 clamp(26px,5.2cqw,44px)/1.04 var(--f-text);letter-spacing:-.02em}
+.rm-h em{font-style:normal;color:var(--lesson-pink);display:block}
+.rm-card{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(12px,2cqw,22px);margin-top:clamp(16px,3cqh,28px);
+  padding:clamp(12px,2cqw,20px);border-radius:var(--r);background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.08)}
+.rm-row{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px}
+.rm-count{padding:6px 10px;border-radius:var(--r-pill);background:rgba(201,245,92,.12);color:var(--lesson-lime);font-weight:700;white-space:nowrap}
+.rm-n{display:inline-block;min-width:1ch;text-align:right}
+.rm-players{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}
+.rm-players li{display:flex;align-items:center;gap:8px;padding:7px 9px;border-radius:var(--r-control);background:rgba(255,255,255,.06);font-size:13px;font-weight:600}
+.rm-players i{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;font:800 11px/1 var(--f-text);font-style:normal;color:var(--lesson-dark);background:var(--lesson-lime)}
+.rm-players li:nth-child(4n+2) i{background:var(--lesson-pink)}
+.rm-players li:nth-child(4n+3) i{background:var(--lesson-lilac)}
+.rm-players li:nth-child(4n+4) i{background:var(--lesson-sky)}
+.rm-btn{display:inline-block;padding:11px 16px;border-radius:var(--r-pill);background:var(--lesson-lime);color:var(--lesson-dark);font:800 13px/1 var(--f-text)}
+.rm-right{position:relative;display:grid;justify-items:center;align-content:center;gap:10px;text-align:center}
+.rm-scan{font:800 13px/1 var(--f-text)}
+.rm-qr{width:min(100%,150px);display:block}
+.rm-qr rect{fill:#fff}
+.rm-qr path{fill:var(--lesson-dark)}
+.rm-code{font:700 12px/1 var(--f-mono);letter-spacing:.2em;color:rgba(243,240,255,.75)}
+.rm-beam{position:absolute;left:8%;right:8%;top:30px;height:2px;background:var(--lesson-lime);box-shadow:0 0 18px 4px rgba(201,245,92,.55);opacity:0}
+.rm-phone{position:absolute;right:clamp(36px,11cqw,96px);top:calc(100% - 22px);width:clamp(112px,17cqw,136px);aspect-ratio:9/16;
+  padding:9px;border-radius:var(--r-device);background:#0B0A16;border:1px solid rgba(255,255,255,.14);transform:rotate(-7deg);
+  box-shadow:0 24px 50px -16px rgba(0,0,0,.7)}
+.rm-phone-in{height:100%;display:grid;align-content:center;justify-items:center;gap:8px;border-radius:var(--r);text-align:center;
+  background:linear-gradient(170deg,#2A1F57,var(--lesson-dark));font-size:12px;color:rgba(243,240,255,.7)}
+.rm-phone-in b{font:800 15px/1.1 var(--f-text);color:#fff}
+.rm-ok{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--lesson-lime);color:var(--lesson-dark);font-weight:900}
+.rm-ok svg{width:18px;height:18px;fill:none;stroke:var(--lesson-dark);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}

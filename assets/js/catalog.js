@@ -9,7 +9,7 @@ if (catalog) {
   const works = [...list.children];
   const reset = catalog.querySelector('.catalog-return');
   const canvas = catalog.querySelector('.catalog-art');
-  const symbols = { sites: 'browser', builders: 'jersey', ai: 'chat', apps: 'knight', audit: 'loupe', editing: 'net' };
+  const symbols = { sites: 'browser', builders: 'jersey', ai: 'chat', automation:'spool', apps: 'knight', audit: 'loupe', editing: 'net' };
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   let active;
   let hovered;

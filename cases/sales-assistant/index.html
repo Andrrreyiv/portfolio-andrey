@@ -23,7 +23,7 @@
 <link rel="preload" href="../../assets/fonts/onest.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../assets/css/tokens.css">
 <link rel="stylesheet" href="../../assets/css/base.css?v=2">
-<link rel="stylesheet" href="../../assets/css/case.css?v=2">
+<link rel="stylesheet" href="../../assets/css/case.css?v=3">
 <link rel="stylesheet" href="../../assets/css/viewer.css">
 <link rel="stylesheet" href="../../assets/css/handoff.css?v=2">
 <script>
@@ -63,12 +63,16 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
   <div class="c-hero-txt">
     <a class="c-back mono" href="../../cases/"><span aria-hidden="true">←</span> Все работы</a>
     <p class="c-kicker mono">Пилот для интернет-магазина · 2026</p>
-    <h1 class="c-title" data-split>Из переписки <em>в amoCRM</em></h1>
-    <p class="c-task" data-reveal>Разработал ассистента, который собирает заказ из коротких сообщений покупателя. В пилоте связал диалог с карточкой сделки в amoCRM и настроил передачу менеджеру.</p>
+    <h1 class="c-title" data-split>Заказ из чата <em>в amoCRM</em></h1>
+    <p class="c-task" data-reveal>Разработал серверную часть AI-ассистента для магазина. Связал переписку в Instagram с расчётом заказа, базой знаний и карточкой сделки в amoCRM. Сопровождал пилот и дорабатывал ответы по итогам проверок.</p>
     <p class="c-num" data-reveal><span class="c-num-v" data-odo>304 / 304</span><span class="c-num-k">контрольных ответа без критических ошибок. Каждую из 152 ситуаций проверил дважды</span></p>
     <div class="c-acts" data-reveal>
       <a class="btn btn-accent" data-magnet href="https://t.me/Guru_Blockchain" target="_blank" rel="noopener">Обсудить похожую задачу <span class="arr ne" aria-hidden="true">↗</span></a>
     </div>
+    <div class="watch"><a href="../../assets/video/assistant.mp4" data-film="Диалог и передача заказа" data-explain="Реконструкция с вымышленными данными. Покупатель выбирает упаковку без доплаты и уточняет срок доставки. Ассистент передаёт вопрос менеджеру." aria-label="Смотреть видео. Диалог и передача заказа, 16 с">
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 2.8c0-1 .9-1.6 1.8-1.1L14 7c.8.5.8 1.5 0 2l-9.2 5.3c-.9.5-1.8-.1-1.8-1.1Z"/></svg>
+        Диалог и передача заказа <span>16 с</span>
+      </a></div>
   </div>
   <div class="c-frag vt-sales-assistant"><figure class="frag frag--mask" data-frag="mask">
     <div class="as">
@@ -96,7 +100,7 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
   </figure></div>
 </header>
 <section class="c-intro wrap" aria-label="Коротко о проекте">
-  <p class="c-lead" data-reveal>Покупатель может сначала назвать один вариант, через несколько сообщений выбрать другой и только потом спросить о цене. Сотруднику приходится перечитывать переписку, чтобы восстановить последний выбор.</p>
+  <p class="c-lead" data-reveal>«Да» после вопроса «Показать варианты?» означает просьбу показать их. Если записать это как согласие на платное дополнение, в карточке появится лишняя сумма. В декабре я доработал обработку таких коротких реплик.</p>
   <dl class="c-meta" data-reveal><div><dt>Клиент</dt><dd>интернет-магазин, название скрыто по договорённости</dd></div><div><dt>Год</dt><dd>2026</dd></div><div><dt>Роль</dt><dd>Сценарии продаж, сервер, интеграция с amoCRM, тестирование и сопровождение пилота</dd></div><div><dt>Стек</dt><dd>Python 3.11, FastAPI, PostgreSQL, Docker, YandexGPT</dd></div></dl>
 </section>
 <section class="scope wrap" aria-labelledby="scope-h">
@@ -127,8 +131,8 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
 </section>
 
 <section class="c-block wrap">
-  <h2 class="c-h">Как проверял длинные переписки</h2>
-  <div class="c-body"><p data-reveal>В пилоте я разбирал ситуации, когда покупатель менял решение по ходу разговора. Из повторяющихся ошибок собрал отдельный набор проверок. В локальной сборке после правок прошли все 20 выбранных примеров.</p><p data-reveal>В демонстрации ниже использованы учебные данные. Можно увидеть, как меняется карточка заказа и в какой момент управление переходит к сотруднику.</p></div>
+  <h2 class="c-h">Как проверял изменения заказа</h2>
+  <div class="c-body"><p data-reveal>Собрал примеры, где покупатель передумывает, отказывается от дополнения или просит сравнить цены. Научил ассистента учитывать, на какой именно вопрос пришло короткое подтверждение. В локальной проверке прошли все 20 выбранных сценариев.</p><p data-reveal>В декабрьской сборке отдельно проверил отказ от дополнения и запрос цены без оформления заказа. Пример ниже позволяет проследить, как разговор переходит к сотруднику.</p></div>
 </section>
 
 <section class="c-block c-block--wide wrap">
@@ -174,11 +178,11 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
   <a class="btn btn-accent" data-magnet href="https://t.me/Guru_Blockchain" target="_blank" rel="noopener">Написать в Telegram <span class="arr ne" aria-hidden="true">↗</span></a>
 </section>
 <nav class="c-next" aria-label="Следующий кейс">
-  <a class="wrap c-next-in" href="../chess-tools/">
-    <span class="mono">Следующий кейс · Автоматизация работы с архивом</span>
-    <h2 class="c-next-title">Шахматный архив. Три программы для Windows</h2>
+  <a class="wrap c-next-in" href="../jetron/">
+    <span class="mono">Следующий кейс · Интернет-магазин</span>
+    <h2 class="c-next-title">Jetron. Три конструктора для интернет-магазина</h2>
     <span class="c-next-arr" aria-hidden="true">→</span>
-    <span class="shot c-next-shot is-center"><img src="../../assets/img/chess-tools-800.webp" srcset="../../assets/img/chess-tools-800.webp 800w, ../../assets/img/chess-tools-1440.webp 1440w" sizes="(min-width:1320px) 1224px, 92vw" width="1440" height="1080" alt="" loading="lazy" decoding="async"></span>
+    <span class="shot c-next-shot"><img src="../../assets/img/jetron-form-800.webp" srcset="../../assets/img/jetron-form-800.webp 800w, ../../assets/img/jetron-form-1280.webp 1280w" sizes="(min-width:1320px) 1224px, 92vw" width="1280" height="820" alt="" loading="lazy" decoding="async"></span>
   </a>
 </nav>
 </main>

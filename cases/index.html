@@ -66,6 +66,7 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
       <button type="button" id="sites" data-filter="sites" aria-controls="catalog-list" aria-pressed="false">Сайты и сервисы</button>
       <button type="button" id="builders" data-filter="builders" aria-controls="catalog-list" aria-pressed="false">Конструкторы</button>
       <button type="button" id="ai" data-filter="ai" aria-controls="catalog-list" aria-pressed="false">AI и боты</button>
+      <button type="button" id="automation" data-filter="automation" aria-controls="catalog-list" aria-pressed="false">Автоматизация</button>
       <button type="button" id="apps" data-filter="apps" aria-controls="catalog-list" aria-pressed="false">Приложения</button>
       <button type="button" id="audit" data-filter="audit" aria-controls="catalog-list" aria-pressed="false">Аудит</button>
       <button type="button" id="editing" data-filter="editing" aria-controls="catalog-list" aria-pressed="false">Редактура</button>
@@ -82,15 +83,59 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
           <p>Создал сервис подписок, связал две кассы с кабинетом учителя и игровыми комнатами.</p>
         </a>
       </li>
+      <li data-category="ai" data-glyph="sales">
+        <a class="catalog-link" href="./sales-assistant/">
+          <div class="catalog-cover is-wide is-center">
+            <img src="../assets/img/assistant-cover-800.webp" srcset="../assets/img/assistant-cover-800.webp 800w, ../assets/img/assistant-cover-1600.webp 1600w"
+              sizes="(min-width: 1320px) 600px, (min-width: 700px) 45vw, 92vw"
+              width="1600" height="686" alt="" loading="eager" decoding="async">
+          </div>
+          <h2>AI-ассистент продаж<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></h2>
+          <p>Связал Instagram и amoCRM, настроил пересчёт заказа, проверку согласия покупателя и передачу диалога менеджеру.</p>
+        </a>
+      </li>
       <li data-category="builders" data-glyph="jersey">
         <a class="catalog-link" href="./jetron/">
           <div class="catalog-cover">
             <img src="../assets/img/jetron-form-800.webp" srcset="../assets/img/jetron-form-800.webp 800w, ../assets/img/jetron-form-1280.webp 1280w"
               sizes="(min-width: 1320px) 600px, (min-width: 700px) 45vw, 92vw"
-              width="1280" height="820" alt="" loading="eager" decoding="async">
+              width="1280" height="820" alt="" loading="lazy" decoding="async">
           </div>
           <h2>Jetron<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></h2>
           <p>Встроил три конструктора, настройку зон печати и расчёт цены в магазин.</p>
+        </a>
+      </li>
+      <li data-category="sites" data-glyph="freight">
+        <a class="catalog-link" href="./aervik/">
+          <div class="catalog-cover is-center">
+            <img src="../assets/img/aervik-800.webp" srcset="../assets/img/aervik-800.webp 800w, ../assets/img/aervik-1600.webp 1600w"
+              sizes="(min-width: 1320px) 600px, (min-width: 700px) 45vw, 92vw"
+              width="1600" height="900" alt="" loading="lazy" decoding="async">
+          </div>
+          <h2>Aervik Logistics<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></h2>
+          <p>Создал интерактивную карту офисов, поиск и форму для подготовки запроса на перевозку.</p>
+        </a>
+      </li>
+      <li data-category="automation" data-glyph="spool">
+        <a class="catalog-link" href="./estimate/">
+          <div class="catalog-cover is-center">
+            <img src="../assets/img/estimate-800.webp" srcset="../assets/img/estimate-800.webp 800w, ../assets/img/estimate-1600.webp 1600w"
+              sizes="(min-width: 1320px) 600px, (min-width: 700px) 45vw, 92vw"
+              width="1600" height="900" alt="" loading="lazy" decoding="async">
+          </div>
+          <h2>Сверка сметы<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></h2>
+          <p>Разработал сверку заявки с прайсом, разбор исключений и выгрузку черновика предложения.</p>
+        </a>
+      </li>
+      <li data-category="automation" data-glyph="people">
+        <a class="catalog-link" href="./lookup/">
+          <div class="catalog-cover is-center">
+            <img src="../assets/img/lookup-800.webp" srcset="../assets/img/lookup-800.webp 800w, ../assets/img/lookup-1600.webp 1600w"
+              sizes="(min-width: 1320px) 600px, (min-width: 700px) 45vw, 92vw"
+              width="1600" height="900" alt="" loading="lazy" decoding="async">
+          </div>
+          <h2>Контакты в Битрикс24<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></h2>
+          <p>Настроил права менеджеров и проверку контакта по телефону до сохранения сделки на демопортале.</p>
         </a>
       </li>
       <li data-category="ai" data-glyph="chat">
@@ -126,6 +171,17 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
           <p>Создал шесть страниц с выбором билетов, программ и расчётом стоимости.</p>
         </a>
       </li>
+      <li data-category="sites" data-glyph="citation">
+        <a class="catalog-link" href="./visibility/">
+          <div class="catalog-cover is-center">
+            <img src="../assets/img/visibility-800.webp" srcset="../assets/img/visibility-800.webp 800w, ../assets/img/visibility-1600.webp 1600w"
+              sizes="(min-width: 1320px) 600px, (min-width: 700px) 45vw, 92vw"
+              width="1600" height="900" alt="" loading="lazy" decoding="async">
+          </div>
+          <h2>Эксперт в поиске<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></h2>
+          <p>Собрал раздел статей и проверил, где в ответах поисковиков появляются имя эксперта и ссылки на его работы.</p>
+        </a>
+      </li>
       <li data-category="ai" data-glyph="knight">
         <a class="catalog-link" href="./neurochessai/">
           <div class="catalog-cover is-wide is-center">
@@ -148,6 +204,28 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
           <p>Создал приложение для учёта смен и сервер отправки отчётов с фотографиями.</p>
         </a>
       </li>
+      <li data-category="automation" data-glyph="carton">
+        <a class="catalog-link" href="./inventory/">
+          <div class="catalog-cover is-center">
+            <img src="../assets/img/inventory-800.webp" srcset="../assets/img/inventory-800.webp 800w, ../assets/img/inventory-1600.webp 1600w"
+              sizes="(min-width: 1320px) 600px, (min-width: 700px) 45vw, 92vw"
+              width="1600" height="900" alt="" loading="lazy" decoding="async">
+          </div>
+          <h2>Прайс WooCommerce<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></h2>
+          <p>Создал инструмент сравнения прайсов с выгрузкой магазина и проверил его на синтетическом каталоге.</p>
+        </a>
+      </li>
+      <li data-category="sites" data-glyph="pool">
+        <a class="catalog-link" href="./ritm/">
+          <div class="catalog-cover is-center">
+            <img src="../assets/img/ritm-800.webp" srcset="../assets/img/ritm-800.webp 800w, ../assets/img/ritm-1600.webp 1600w"
+              sizes="(min-width: 1320px) 600px, (min-width: 700px) 45vw, 92vw"
+              width="1600" height="900" alt="" loading="lazy" decoding="async">
+          </div>
+          <h2>Ритм 7:15<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></h2>
+          <p>Разработал концепцию клуба и собрал на Tilda лендинг с расписанием и ответами для новичков.</p>
+        </a>
+      </li>
       <li data-category="builders" data-glyph="wall">
         <a class="catalog-link" href="./stenarium/">
           <div class="catalog-cover is-wide">
@@ -157,17 +235,6 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
           </div>
           <h2>Стенариум<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></h2>
           <p>Собрал комнату для сравнения 68 покрытий и сохранения проекта по ссылке.</p>
-        </a>
-      </li>
-      <li data-category="ai" data-glyph="sales">
-        <a class="catalog-link" href="./sales-assistant/">
-          <div class="catalog-cover is-wide is-center">
-            <img src="../assets/img/assistant-cover-800.webp" srcset="../assets/img/assistant-cover-800.webp 800w, ../assets/img/assistant-cover-1600.webp 1600w"
-              sizes="(min-width: 1320px) 600px, (min-width: 700px) 45vw, 92vw"
-              width="1600" height="686" alt="" loading="lazy" decoding="async">
-          </div>
-          <h2>Instagram и amoCRM<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></h2>
-          <p>Связал диалоги покупателей с расчётом заказа и карточкой сделки в пилоте магазина.</p>
         </a>
       </li>
       <li data-category="apps" data-glyph="rook">

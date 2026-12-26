@@ -21,7 +21,7 @@ export function videoFrag(f, c, root, { esc, video }) {
   // второй предмет той же работы (ревью 25.10): мобильная версия в телефоне или второе окно — колонка не пустует
   const s = f.sub;
   const sub = s ? `<div class="frag-sub frag-sub--${s.pos}"><img src="${root}assets/img/${s.img}-${s.w}.webp" width="${s.w}" height="${s.h}" alt="${esc(s.alt)}" loading="lazy" decoding="async"></div>` : '';
-  return `<figure class="frag frag--video${f.h > f.w ? ' frag--tall' : ''}" data-frag="video" style="--ar:${(f.w / f.h).toFixed(4)}">
+  return `<figure class="frag frag--video${f.controls ? ' frag--story' : ''}${f.h > f.w ? ' frag--tall' : ''}" data-frag="video" style="--ar:${(f.w / f.h).toFixed(4)}">
     <div class="frag-stage${s ? ` has-${s.pos}` : ''}"><div class="frag-win shot"><div class="frag-bar" aria-hidden="true"><i></i><i></i><i></i><span>${esc(label)}</span></div>${video(f, root)}</div>${sub}</div>
     <figcaption class="frag-cap mono">${esc(f.caption)}</figcaption>
   </figure>`;

@@ -41,9 +41,9 @@ function img({ img: name, widths, w, h, alt }, root, sizes, eager = false) {
 
 /* ── видео работы: без звука по кругу, грузится только когда видно (core.js → loopVideos),
    при reduced-motion и saveData остаётся постер ── */
-export function video({ name, w, h, alt }, root, cls = '') {
+export function video({ name, w, h, alt, controls }, root, cls = '') {
   const base = `${root}assets/video/${name}`;
-  return `<video class="loop${cls ? ' ' + cls : ''}" muted loop playsinline preload="none" poster="${base}.webp" width="${w}" height="${h}" aria-label="${esc(alt)}">`
+  return `<video class="loop${cls ? ' ' + cls : ''}" muted loop playsinline preload="none" poster="${base}.webp" width="${w}" height="${h}" aria-label="${esc(alt)}"${controls ? ' controls' : ''}>`
     + `<source src="${base}.webm" type="video/webm"><source src="${base}.mp4" type="video/mp4"></video>`;
 }
 
@@ -73,6 +73,14 @@ const sec = (b, cls, inner) => `
 </section>`;
 
 const blocks = {
+  choice: b => sec(b, ' case-choice', `${head(b)}
+  <div class="choice-list">
+    <p>Выберите ответ, чтобы разобрать решение.</p>
+    ${b.actions.map(([option, reason]) => `<details name="decision">
+      <summary>${esc(option)}<span aria-hidden="true">+</span></summary>
+      <p>${esc(reason)}</p>
+    </details>`).join('')}
+  </div>`),
   sources: (b) => sec(b, '', `${head(b)}
   <div class="c-resources">${b.items.map(it => `
     <a class="c-resource" href="${esc(it.href)}" target="_blank" rel="noopener">
@@ -234,13 +242,17 @@ export function renderCase(c, all, parts) {
     creator: { '@type': 'Person', '@id': `${SITE}#person`, name: 'Андрей Брыкун' },
   };
   const features = [];
+  const fragmentStyle = ['room','chat'].includes(c.fragment.type)
+    ? '<link rel="stylesheet" href="' + root + 'assets/css/' + c.fragment.type + '.css">'
+    : '';
+  if (c.fragment.controls) features.push('story');
   if (c.blocks.some(b => b.type === 'handoff')) features.push('handoff');
   if (c.fragment.type === 'audit') features.push('audit');
   if (c.fragment.type === 'study' || c.blocks.some(b => ['compare', 'mail'].includes(b.type))) features.push('studio');
   return fill(parts.tpl, {
     styles: features.map(name => `<link rel="stylesheet" href="${root}assets/css/${name}.css?v=2">`).join('\n'),
-    modules: features.map(name => `<script type="module" src="${root}assets/js/${name}.js"></script>`).join('\n'),
-    root, url,
+    modules: features.filter(name => name !== 'story').map(name => `<script type="module" src="${root}assets/js/${name}.js"></script>`).join('\n'),
+    root, url, fragmentStyle,
     pageTitle: esc(`${c.title} | Андрей Брыкун`),
     description: esc(c.description),
     ogImage: `${SITE}assets/og/${c.slug}.png`,

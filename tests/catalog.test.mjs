@@ -21,7 +21,7 @@ test('до запуска скриптов каждая работа досту�
 test('у фильтров есть работы, у каждой работы есть фильтр', () => {
   const filters = [...html.matchAll(/data-filter="([^"]+)"/g)].map(m => m[1]);
   const groups = new Set([...html.matchAll(/data-category="([^"]+)"/g)].map(m => m[1]));
-  assert.deepEqual(filters, ['all', 'sites', 'builders', 'ai', 'apps', 'audit', 'editing']);
+  assert.deepEqual(filters, ['all', 'sites', 'builders', 'ai', 'automation', 'apps', 'audit', 'editing']);
   assert.deepEqual(groups, new Set(filters.slice(1)));
   assert.equal(html.match(/aria-pressed="true"/g).length, 1);
 });
