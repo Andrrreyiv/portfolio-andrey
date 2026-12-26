@@ -4,7 +4,7 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { recentWork } from './recent.mjs';
+import { recentWork, clips } from './recent.mjs';
 import { fragments } from './fragments.mjs';
 import { studio, compare, mail } from './studio.mjs';
 import { handoff } from './handoff.mjs';
@@ -104,7 +104,7 @@ const blocks = {
   </div>`),
 
   metrics: (b) => sec(b, '', `${head(b)}
-  <dl class="c-metrics">${b.items.map((m) => `<div data-reveal><dt>${figure(m.v)}</dt><dd>${esc(m.k)}</dd></div>`).join('')}</dl>`),
+  ${b.note ? `<div class="c-measure"><p>${esc(b.note)}</p>` : ''}<dl class="c-metrics">${b.items.map((m) => `<div data-reveal><dt>${figure(m.v)}</dt><dd>${esc(m.k)}</dd></div>`).join('')}</dl>${b.note ? '</div>' : ''}`),
 
   list: (b) => sec(b, '', `${head(b)}
   <ol class="c-list">${b.items.map((t, i) => `<li data-reveal><span class="mono">${pad(i + 1)}</span><p>${esc(t)}</p></li>`).join('')}</ol>`),
@@ -197,7 +197,7 @@ export function renderMain(c, all, root) {
     <p class="c-task" data-reveal>${esc(c.task || c.lead)}</p>${num}
     <div class="c-acts" data-reveal>
       ${acts}
-    </div>
+    </div>${c.clips ? `\n    ${clips(c, root, esc)}` : ''}
   </div>
   <div class="c-frag vt-${c.slug}">${frag}</div>
 </header>

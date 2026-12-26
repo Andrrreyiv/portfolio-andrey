@@ -81,10 +81,9 @@ export function studio() {
     </div>
     ${works.map(([,label,title,desc,slug,scene],i)=>`<div class="sample" id="sample-${i}"${i?' hidden':''}>
       <div class="sample-description">
-        <p class="mono">${label}</p>
         <h3>${title}</h3>
         <p>${desc}</p>
-        <a href="cases/${slug}/">О проекте <span aria-hidden="true">↗</span></a>
+        <a href="cases/${slug}/">${label} <span aria-hidden="true">↗</span></a>
       </div>
       <div class="sample-stage">${scene}</div>
     </div>`).join('\n')}

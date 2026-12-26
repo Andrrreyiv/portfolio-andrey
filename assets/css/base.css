@@ -23,7 +23,7 @@ h1,h2,h3,h4{font-family:var(--f-display);font-weight:500;line-height:1;letter-sp
 em{font-style:italic}
 h1 em,h2 em,h3 em{color:var(--accent);font-weight:400}
 p{text-wrap:pretty}
-.mono{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--fg-3)}
+.mono{font-family:var(--f-mono);font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--fg-3)}
 
 .wrap{max-width:var(--wrap);margin-inline:auto;padding-inline:var(--gut)}
 section{position:relative;padding-block:clamp(88px,11vw,150px)}

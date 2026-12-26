@@ -7,13 +7,13 @@ export function recentWork(cases, index, image, esc) {
       <a class="pick" href="cases/${slug}/" id="pick-${slug}" aria-controls="story-${slug}">
         <span>${esc(r.name)}</span><small>${esc(r.tag)}</small><span class="pick-arrow" aria-hidden="true">→</span>
       </a>`).join('');
-  const stories = featured.map(({slug,cover,recent:r}) => `
+  const stories = featured.map(({slug,cover,recent:r,clips:films}) => `
       <article class="latest-story" id="story-${slug}" aria-labelledby="pick-${slug}">
         <a class="latest-link" href="cases/${slug}/">
           <div class="latest-shot">${image(cover,'','(min-width: 1200px) 705px, (min-width: 900px) 56vw, 94vw')}</div>
           <div class="latest-heading"><h3>${esc(r.title)}</h3><span>Смотреть кейс <b aria-hidden="true">↗</b></span></div>
         </a>
-        <p>${esc(r.summary)}</p>
+        <p>${esc(r.summary)}</p>${films ? `\n        ${clips({clips:films}, '', esc, true)}` : ''}
       </article>`).join('');
   return `    <div class="latest" data-recent>
       <div class="latest-head">
@@ -27,4 +27,17 @@ export function recentWork(cases, index, image, esc) {
         </div>
       </div>
     </div>`;
+}
+
+// Обычные ссылки сохраняют доступ к видео, даже если скрипты отключены.
+export function clips(c, root, esc, first = false) {
+  if (!c.clips?.length) return '';
+  const videos = first ? c.clips.slice(0, 1) : c.clips;
+  return `<div class="watch">${videos.map(clip => {
+    const title = esc(clip.title);
+    return `<a href="${root}assets/video/${clip.name}.mp4" data-film="${title}" data-explain="${esc(clip.description)}" aria-label="Смотреть видео. ${title}, ${clip.seconds} с">
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 2.8c0-1 .9-1.6 1.8-1.1L14 7c.8.5.8 1.5 0 2l-9.2 5.3c-.9.5-1.8-.1-1.8-1.1Z"/></svg>
+        ${first ? 'Смотреть видео' : title} <span>${clip.seconds} с</span>
+      </a>`;
+  }).join('')}</div>`;
 }

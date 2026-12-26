@@ -121,7 +121,7 @@ function work() {
     const dist = () => track.scrollWidth - innerWidth;
     // где стоит дорожка, когда сцена k в кадре: сцена по центру экрана (первая — у своего края)
     const restX = (k) => () => -Math.min(dist(), Math.max(0, scenes[k].offsetLeft - (innerWidth - scenes[k].offsetWidth) / 2));
-    const cur = $('.work-count b'), bar = $('.wc-bar i');
+    const bar = $('.wc-bar i');
     // Лента — таймлайн «переезд → пауза»: сцена доезжает до центра и стоит, пока человек листает дальше, и в любой
     // точке покоя кадр законченный. Прокрутку не перехватываем: автодоводку (lenis.scrollTo после остановки)
     // владелец 18.10 ощутил как «дёргается резко», а паузы зашиты в саму ленту. scrub: true — сглаживает один Lenis.
@@ -132,7 +132,7 @@ function work() {
     // ScrollTrigger зовёт onUpdate прямо при создании — до того, как метки посчитаны: sync() до этого молчит
     // armed: страница, открытая (или перезагруженная) ниже ленты, звала sync() из ScrollTrigger до объявления warm/show —
     // ReferenceError обрывал весь сценарий главной: индекс, финал и частицы не запускались (замер 25.10)
-    let at = [], T = 0, shown = '', armed = false;
+    let at = [], T = 0, armed = false;
     const tl = gsap.timeline({
       defaults: { ease: 'power2.inOut' },
       scrollTrigger: {
@@ -146,11 +146,6 @@ function work() {
     tl.to(track, { x: () => -dist(), duration: MOVE * 0.6 });     // к «Ещё проекты ниже»
     at = scenes.map((sc, k) => tl.labels[`s${k}`]);
     T = tl.duration();
-    // огромный номер сцены плывёт медленнее ленты — глубина без 3D; живёт от въезда сцены до её ухода
-    scenes.forEach((sc, k) => {
-      const t0 = k ? at[k] - MOVE : 0, t1 = k < scenes.length - 1 ? at[k + 1] : T;
-      tl.fromTo($('.scene-big', sc), { xPercent: 40 }, { xPercent: -40, ease: 'none', duration: t1 - t0 }, t0);
-    });
     // появление сцены — обычной анимацией по времени, когда сцена въехала наполовину; первая — ещё до закрепления,
     // иначе низ экрана перед лентой полсекунды пустой («арт-директор» 18.10)
     const rv = scenes.map((sc) => gsap.timeline({ paused: true })
@@ -180,10 +175,6 @@ function work() {
         if (k && t >= at[k] - MOVE * 0.55) show(k);
         if (!warmed[k] && t >= at[k - 1] - MOVE) { warmed[k] = true; warm(sc); }
       });
-      let n = 0;
-      at.forEach((a, k) => { if (t >= a - MOVE / 2) n = k; });
-      const txt = String(n + 1).padStart(2, '0');
-      if (cur && txt !== shown) cur.textContent = shown = txt;
       if (bar) bar.style.transform = `scaleX(${p})`;
     }
     armed = true;

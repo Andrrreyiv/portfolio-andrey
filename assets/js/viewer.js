@@ -164,3 +164,65 @@ function mount() {
     }
   };
 }
+
+// Пользователь сам запускает показ. Загружать записи при открытии страницы не нужно.
+if (document.querySelector('[data-film]') && window.HTMLDialogElement?.prototype.showModal) {
+  const film = document.createElement('dialog');
+  film.className = 'film';
+  film.setAttribute('aria-labelledby', 'film-name');
+  film.setAttribute('data-lenis-prevent', '');
+  film.innerHTML = `
+    <div class="film-head">
+      <strong id="film-name"></strong>
+      <button autofocus type="button" aria-label="Закрыть видео">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M6 6l12 12M6 18L18 6"/>
+        </svg>
+      </button>
+    </div>
+    <video playsinline controls muted preload="none" aria-labelledby="film-name" aria-describedby="film-description"></video>
+    <p id="film-description"></p>
+    <a hidden>Открыть файл MP4</a>`;
+  document.body.append(film);
+  const player = film.querySelector('video');
+  const fallback = film.querySelector('a');
+  let opener, resumeScroll, paused;
+  for (const link of document.querySelectorAll('a[data-film]')) {
+    link.addEventListener('click', event => {
+      if (event.defaultPrevented || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      opener = link;
+      film.querySelector('strong').textContent = link.dataset.film;
+      film.querySelector('p').textContent = link.dataset.explain;
+      fallback.href = link.href;
+      fallback.hidden = true;
+      paused = [...document.querySelectorAll('video.loop')].filter(v => !v.paused);
+      paused.forEach(v => v.pause());
+      resumeScroll = !lenis?.isStopped;
+      if (resumeScroll) lenis?.stop();
+      document.documentElement.classList.add('viewer-active');
+      film.showModal();
+      player.poster = link.href.replace(/\.mp4$/, '.webp');
+      player.src = link.href;
+      player.play().catch(() => { /* Остаются штатные кнопки видео. */ });
+    });
+  }
+  player.addEventListener('error', () => { if (film.open) fallback.hidden = false; });
+  film.querySelector('button').onclick = () => film.close();
+  film.addEventListener('click', e => {
+    if (e.target !== film) return;
+    const rect = film.getBoundingClientRect();
+    if (e.clientX < rect.left || e.clientX > rect.right || e.clientY < rect.top || e.clientY > rect.bottom) film.close();
+  });
+  film.addEventListener('close', () => {
+    player.pause();
+    player.removeAttribute('src');
+    player.removeAttribute('poster');
+    player.load();
+    document.documentElement.classList.remove('viewer-active');
+    if (resumeScroll) lenis?.start();
+    if (!reduce && !document.hidden) paused.forEach(v => v.play().catch(() => {}));
+    opener.focus({preventScroll:true});
+  });
+  window.addEventListener('pagehide', () => { if (film.open) film.close(); });
+}
