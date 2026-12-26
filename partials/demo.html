@@ -1,0 +1,155 @@
+<section class="playground wrap" aria-labelledby="demo-h">
+  <div class="page-intro">
+    <h1 id="demo-h" data-split>Демо</h1>
+    <p>Сравните отделку, проверьте шахматный ход или подберите цвет формы. Всё работает в браузере без регистрации.</p>
+  </div>
+  {{studio}}
+</section>
+<section class="solutions tone-paper" id="solutions" aria-labelledby="sol-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="sol-h" data-split>Примеры <em>решений</em></h2>
+      <p>Пять типовых задач. Числа в этих примерах иллюстрируют сценарии и не относятся к результатам клиентов.</p>
+    </div>
+
+    <div class="example-choices" role="group" aria-label="Выбрать пример" hidden>
+      <button type="button" aria-controls="example-support" data-topic="support">Поддержка</button>
+      <button type="button" aria-controls="example-pricing" data-topic="pricing">Цены</button>
+      <button type="button" aria-controls="example-booking" data-topic="booking">Запись</button>
+      <button type="button" aria-controls="example-contract" data-topic="contract">Аудит</button>
+      <button type="button" aria-controls="example-search" data-topic="search">SEO</button>
+    </div>
+    <article class="sol" id="example-support">
+      <div class="sol-visual" id="support">
+        <div class="mock-glass">
+          <div class="mock-bar"><span></span><span></span><span></span><div class="ttl">Поддержка магазина · AI-ассистент</div></div>
+          <div class="chat">
+            <div class="bub u">Где мой заказ №4821?</div>
+            <div class="bub a">Заказ №4821 уже в пути&nbsp;— курьер доставит сегодня до 18:00. Трек-номер отправил вам в SMS.<span class="src">→ проверил статус в вашей системе</span></div>
+            <div class="bub u">Хочу вернуть один товар</div>
+            <div class="bub a">Оформлю возврат. Подскажите, пожалуйста, причину&nbsp;— и я пришлю готовую заявку и адрес пункта приёма.</div>
+          </div>
+        </div>
+      </div>
+      <div class="sol-info">
+        <h3>AI-ассистент поддержки для магазина</h3>
+        <p class="desc">Менеджеры тонули в одинаковых вопросах: где заказ, есть ли размер, как вернуть. Сделал ассистента на Claude API, подключил к базе товаров и заказов.</p>
+        <ul class="did">
+          <li>Отвечает по вашим данным&nbsp;— не выдумывает и не путает факты</li>
+          <li>Сложное и спорное аккуратно передаёт живому менеджеру</li>
+          <li>Экономия на запросах за счёт кэширования (prompt caching)</li>
+        </ul>
+        <dl class="sol-metrics"><div><dt>~70%</dt><dd>вопросов без менеджера</dd></div><div><dt>24/7</dt><dd>ответ за секунды</dd></div><div><dt>−40%</dt><dd>нагрузка на поддержку</dd></div></dl>
+      </div>
+    </article>
+
+    <article class="sol sol--rev" id="example-pricing">
+      <div class="sol-visual" id="pricing">
+        <div class="dash">
+          <div class="dash-top"><div class="ttl">Мониторинг цен конкурентов</div><div class="live">обновлено 08:00</div></div>
+          <table class="tbl">
+            <thead><tr><th>Товар</th><th>Конкурент</th><th>Цена</th><th>Δ за ночь</th></tr></thead>
+            <tbody>
+              <tr><td>Крем SPF 50</td><td class="m">shop-a.ru</td><td>1 290 ₽</td><td class="down">↓ −8%</td></tr>
+              <tr><td>Сыворотка C</td><td class="m">shop-b.ru</td><td>2 450 ₽</td><td class="up">↑ +3%</td></tr>
+              <tr><td>Тонер</td><td class="m">shop-a.ru</td><td>890 ₽</td><td class="down">↓ −12%</td></tr>
+              <tr><td>Маска ночная</td><td class="m">shop-c.ru</td><td>1 750 ₽</td><td>—</td></tr>
+            </tbody>
+          </table>
+          <div class="dash-foot">В Telegram пришло уведомление о снижении цен на два товара</div>
+        </div>
+      </div>
+      <div class="sol-info">
+        <h3>Автомониторинг цен конкурентов</h3>
+        <p class="desc">Раньше сотрудник вручную проверял цены у 12 конкурентов&nbsp;— почти полдня в неделю. Сделал парсер, который обходит сайты сам по расписанию, даже с антиботом.</p>
+        <ul class="did">
+          <li>Данные собираются каждое утро и ложатся в Google Sheets</li>
+          <li>Если конкурент демпингует&nbsp;— приходит уведомление в Telegram</li>
+          <li>Работает с защитой (Cloudflare, JS-рендер), не падает</li>
+        </ul>
+        <dl class="sol-metrics"><div><dt>12</dt><dd>конкурентов на автопилоте</dd></div><div><dt>~4 ч</dt><dd>экономии в неделю</dd></div><div><dt>в&nbsp;день</dt><dd>реакция на демпинг</dd></div></dl>
+      </div>
+    </article>
+
+    <article class="sol" id="example-booking">
+      <div class="sol-visual" id="booking">
+        <div class="tg">
+          <div class="tg-bar"><div class="tg-ava">Б</div><div><div class="n">Барбершоп · запись</div><div class="st">бот</div></div></div>
+          <div class="tg-body">
+            <div class="tg-msg bot">Привет! Выберите услугу.</div>
+            <div class="tg-kb"><span>Стрижка</span><span>Борода</span><span>Комплекс</span></div>
+            <div class="tg-msg me">Комплекс</div>
+            <div class="tg-msg bot">Отлично! Свободное время на завтра:</div>
+            <div class="tg-kb"><span>11:00</span><span>14:30</span><span>17:00</span></div>
+            <div class="tg-pay"><div class="row"><span>Комплекс · 14:30</span><span>1 800 ₽</span></div><div class="row"><span>Предоплата</span><span>30%</span></div><div class="pb">Оплатить 540 ₽</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="sol-info">
+        <h3>Бот записи с онлайн-оплатой</h3>
+        <p class="desc">Запись через директ и звонки терялась, было много неявок. Сделал Telegram-бота: выбор услуги и времени, предоплата через ЮКассу, авто-напоминания.</p>
+        <ul class="did">
+          <li>Клиент записывается сам в любое время&nbsp;— без администратора</li>
+          <li>Предоплата отсекает неявки и «забыл прийти»</li>
+          <li>Напоминание накануне снижает пропуски</li>
+        </ul>
+        <dl class="sol-metrics"><div><dt>24/7</dt><dd>запись без оператора</dd></div><div><dt>−60%</dt><dd>неявок после предоплаты</dd></div><div><dt>ЮКасса</dt><dd>+ Stripe для зарубежья</dd></div></dl>
+      </div>
+    </article>
+
+    <article class="sol sol--rev" id="example-contract">
+      <div class="sol-visual" id="contract">
+        <div class="report">
+          <div class="report-top"><h4>Аудит смарт-контракта Solana</h4></div>
+          <div class="sev-row">
+            <div class="sev crit"><div class="v">1</div><div class="k">Critical</div></div>
+            <div class="sev high"><div class="v">3</div><div class="k">High</div></div>
+            <div class="sev med"><div class="v">5</div><div class="k">Medium</div></div>
+            <div class="sev low"><div class="v">8</div><div class="k">Low</div></div>
+          </div>
+          <div class="finding"><span class="badge c">crit</span><div><div class="ft">missing_signer_check</div><div class="fd">Вывод средств без проверки подписи владельца</div></div></div>
+          <div class="finding"><span class="badge h">high</span><div><div class="ft">integer_overflow</div><div class="fd">Переполнение при расчёте награды стейкинга</div></div></div>
+          <div class="finding"><span class="badge m">med</span><div><div class="ft">unchecked_account_owner</div><div class="fd">Не проверяется владелец переданного аккаунта</div></div></div>
+        </div>
+      </div>
+      <div class="sol-info">
+        <h3>Аудит смарт-контракта перед запуском</h3>
+        <p class="desc">Перед запуском протокола нужна была проверка на уязвимости, чтобы не потерять деньги пользователей. Провёл аудит, нашёл критичную дыру в выводе средств.</p>
+        <ul class="did">
+          <li>Проверка под конкретную сеть (Solana, EVM, TON, Cosmos и др.)</li>
+          <li>Понятный отчёт: уязвимость → риск → как починить</li>
+          <li>Fuzzing-харнес и SARIF-отчёт для встройки в ваш пайплайн</li>
+        </ul>
+        <dl class="sol-metrics"><div><dt>1 крит.</dt><dd>уязвимость до релиза</dd></div><div><dt>7 сетей</dt><dd>сканер под каждую</dd></div><div><dt>OWASP</dt><dd>отчёты по стандартам</dd></div></dl>
+      </div>
+    </article>
+
+    <article class="sol" id="example-search">
+      <div class="sol-visual" id="search">
+        <div class="chart">
+          <h4>Органический трафик из поиска</h4>
+          <div class="sub">после техаудита + программатических страниц, 6 месяцев</div>
+          <div class="bars">
+            <div class="col"><div class="bar" style="--h:22"></div><span>1</span></div>
+            <div class="col"><div class="bar" style="--h:30"></div><span>2</span></div>
+            <div class="col"><div class="bar" style="--h:44"></div><span>3</span></div>
+            <div class="col"><div class="bar" style="--h:58"></div><span>4</span></div>
+            <div class="col"><div class="bar" style="--h:78"></div><span>5</span></div>
+            <div class="col"><div class="bar" style="--h:100"></div><span>6</span></div>
+          </div>
+          <div class="chart-foot"><span>Старт</span><span><b>×3,2</b> к 6-му месяцу</span></div>
+        </div>
+      </div>
+      <div class="sol-info">
+        <h3>Рост поискового трафика на шаблонных страницах</h3>
+        <p class="desc">Нужно было собрать трафик по тысячам низкочастотных запросов («услуга + город»). Починил техническую базу и сгенерировал страницы по шаблону.</p>
+        <ul class="did">
+          <li>Технический аудит: скорость, Core Web Vitals, индексация</li>
+          <li>Сотни страниц по шаблону + Schema.org и sitemap</li>
+          <li>Настройка под попадание в AI-ответы (ChatGPT, AI Overviews)</li>
+        </ul>
+        <dl class="sol-metrics"><div><dt>×3,2</dt><dd>органики за 6 мес.</dd></div><div><dt>800+</dt><dd>страниц по шаблону</dd></div><div><dt>AI</dt><dd>цитирование в ChatGPT</dd></div></dl>
+      </div>
+    </article>
+  </div>
+</section>

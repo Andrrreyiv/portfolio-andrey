@@ -24,12 +24,29 @@ function choices(el, select) {
 
 for (const el of document.querySelectorAll('[data-choice]')) {
   const samples = [...el.querySelectorAll('.sample')];
-  choices(q(el, '.studio-nav'), i => {
+  const nav = q(el, '.studio-nav');
+  const names = ['room','chess','kit'];
+  const keys = [...nav.querySelectorAll('button')];
+  let following = false;
+  samples.forEach((s,j) => { s.hidden = j !== 0; });
+  choices(nav, i => {
+    if (!following) history.replaceState(history.state,'','#'+names[i]);
     samples.forEach((s,j) => { s.hidden = i !== j; });
     appear(samples[i]);
-    // На телефоне высота меняется. Пересчитываем бумажные полосы и метки прокрутки.
+
     window.ScrollTrigger?.refresh();
   });
+  function follow(){
+    const hash = location.hash.slice(1);
+    const i = names.findIndex((key,j) => hash === key || hash === samples[j].id);
+    if(i < 0) return;
+    following = true;
+    keys[i].click();
+    following = false;
+    el.scrollIntoView({block:'start',behavior:'instant'});
+  }
+  follow();
+  addEventListener('hashchange',follow);
 }
 for (const el of document.querySelectorAll('.kit')) {
   const imgs = [...el.querySelectorAll('img')];

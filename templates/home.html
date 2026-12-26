@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Андрей Брыкун | Сайты, AI, приложения и автоматизация</title>
+<meta name="description" content="Андрей Брыкун. Создаю сайты и сервисы с подпиской, конструкторы товаров, AI-ассистентов и приложения. Кейсы с демонстрациями, замерами и описанием моей работы.">
+<script>
+// Старые ссылки из переписки и поисковой выдачи остаются рабочими на GitHub Pages.
+(function () {
+  const routes = new Map([
+    ['work','cases/'], ['more','cases/'], ['catalog','cases/'],
+    ['demo','demo/'], ['solutions','demo/#solutions'],
+    ['sample-0','demo/#room'], ['sample-1','demo/#chess'], ['sample-2','demo/#kit'],
+    ['services','services/'], ['process','services/#process'], ['faq','services/#faq']
+  ]);
+  function follow() {
+    const path = routes.get(location.hash.slice(1));
+    if (!path) return;
+    const url = new URL(path, location.href);
+    url.search = location.search;
+    location.replace(url.href);
+  }
+  follow();
+  addEventListener('hashchange', follow);
+})();
+</script>
+<link rel="canonical" href="https://andrrreyiv.github.io/portfolio-andrey/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://andrrreyiv.github.io/portfolio-andrey/">
+<meta property="og:title" content="Андрей Брыкун | Сайты, AI, приложения и автоматизация">
+<meta property="og:description" content="Андрей Брыкун. Создаю сайты и сервисы с подпиской, конструкторы товаров, AI-ассистентов и приложения. Кейсы с демонстрациями, замерами и описанием моей работы.">
+<meta property="og:image" content="https://andrrreyiv.github.io/portfolio-andrey/assets/og/home.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#090F20">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="assets/img/kit-640.webp" media="(max-width: 760px)" as="image" fetchpriority="high">
+<link rel="preload" href="assets/img/kit-980.webp" media="(min-width: 761px)" as="image" fetchpriority="high">
+<link rel="modulepreload" fetchpriority="high" href="assets/js/showcase.js?v=2">
+<link rel="modulepreload" href="assets/js/cloth.js?v=2" media="(prefers-reduced-motion:no-preference)">
+<link rel="preload" href="assets/fonts/playfair-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/onest.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/home.css">
+<link rel="stylesheet" href="assets/css/studio.css">
+<link rel="stylesheet" href="assets/css/viewer.css">
+<link rel="stylesheet" href="assets/css/showcase.css?v=2">
+<link rel="stylesheet" href="assets/css/recent.css?v=4">
+<link rel="stylesheet" href="assets/css/paths.css">
+<script>
+/* Блокирующий и крошечный нарочно: тема и класс .js должны стоять на <html> до первой
+   отрисовки, иначе светлая тема мигнёт тёмной, а без JS блоки остались бы скрытыми. */
+(function(){var d=document.documentElement;d.classList.add('js');
+try{if(localStorage.getItem('theme')==='light')d.dataset.theme='light';}catch(e){}
+/* страховка: модуль не стартовал за 4 с (ошибка, старый браузер) — показываем всё как есть */
+setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"Person","@id":"https://andrrreyiv.github.io/portfolio-andrey/#person","name":"Андрей Брыкун",
+"jobTitle":"Разработчик: AI, автоматизация, веб","url":"https://andrrreyiv.github.io/portfolio-andrey/",
+"email":"mailto:brycun@mail.ru","telephone":"+7 905 590-54-36","sameAs":["https://t.me/Guru_Blockchain"],
+"knowsAbout":["AI-ассистенты","LLM","автоматизация","конструкторы товаров","WordPress","Tilda","SEO","безопасность"]},
+{"@type":"WebSite","@id":"https://andrrreyiv.github.io/portfolio-andrey/#site","url":"https://andrrreyiv.github.io/portfolio-andrey/",
+"name":"Портфолио Андрея Брыкуна","inLanguage":"ru","publisher":{"@id":"https://andrrreyiv.github.io/portfolio-andrey/#person"}}
+]}
+</script>
+</head>
+<body class="home landing">
+<a class="skip" href="#main">К содержанию</a>
+<canvas class="gl" id="gl" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+<div class="progress" aria-hidden="true"></div>
+
+<!--#nav-->
+<!--/#nav-->
+
+<main id="main">
+
+<!-- ════════ ПЕРВЫЙ ЭКРАН ════════ -->
+<section class="hero" id="top" aria-labelledby="hero-h">
+  <div class="wrap hero-in">
+    <h1 class="hero-title" id="hero-h" data-split>Сайты и AI <br><em>для бизнеса</em></h1>
+    <div class="hero-foot">
+      <p class="hero-lead" data-reveal>Проектирую и запускаю сайты, сервисы с&nbsp;подпиской и&nbsp;приложения. Связываю оплату, AI и&nbsp;CRM так, чтобы заказ прошёл весь путь до менеджера.</p>
+      <div class="hero-cta" data-reveal>
+        <a href="#about" class="btn btn-accent" data-magnet>Смотреть кейсы<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 5l14 14m0-14v14H5"/></svg></a>
+        <a href="demo/#kit" class="btn btn-line try-kit"><svg viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><path d="M4 3a1 1 0 0 1 1.5-.86l10 6a1 1 0 0 1 0 1.72l-10 6A1 1 0 0 1 4 15Z"/></svg>Настроить форму</a>
+      </div>
+    </div>
+  </div>
+  <div class="exhibit" id="kit" aria-label="Демонстрация конструктора формы" role="group">
+    <div class="kit-art" aria-hidden="true">
+      <svg class="tracks" viewBox="0 0 1000 1000" fill="none">
+        <defs>
+          <path id="lane" d="M-330 908C480 888 105 165 1330 90" />
+          <linearGradient id="track" x1="0" x2="1" y1="0" y2="0">
+            <stop stop-color="currentColor" stop-opacity="0"/>
+            <stop offset=".45" stop-color="currentColor" stop-opacity=".88"/>
+            <stop offset="1" stop-color="currentColor" stop-opacity=".16"/>
+          </linearGradient>
+        </defs>
+        <g stroke="url(#track)" stroke-width="1.25">
+          <use href="#lane" transform="rotate(-10.44 555 455) translate(0 -108)"/>
+          <use href="#lane" transform="rotate(-9.57 555 455) translate(0 -99)"/>
+          <use href="#lane" transform="rotate(-8.7 555 455) translate(0 -90)"/>
+          <use href="#lane" transform="rotate(-7.83 555 455) translate(0 -81)"/>
+          <use href="#lane" transform="rotate(-6.96 555 455) translate(0 -72)"/>
+          <use href="#lane" transform="rotate(-6.09 555 455) translate(0 -63)"/>
+          <use href="#lane" transform="rotate(-5.22 555 455) translate(0 -54)"/>
+          <use href="#lane" transform="rotate(-4.35 555 455) translate(0 -45)"/>
+          <use href="#lane" transform="rotate(-3.48 555 455) translate(0 -36)"/>
+          <use href="#lane" transform="rotate(-2.61 555 455) translate(0 -27)"/>
+          <use href="#lane" transform="rotate(-1.74 555 455) translate(0 -18)"/>
+          <use href="#lane" transform="rotate(-0.87 555 455) translate(0 -9)"/>
+          <use href="#lane" transform="rotate(0 555 455) translate(0 0)"/>
+          <use href="#lane" transform="rotate(0.87 555 455) translate(0 9)"/>
+          <use href="#lane" transform="rotate(1.74 555 455) translate(0 18)"/>
+          <use href="#lane" transform="rotate(2.61 555 455) translate(0 27)"/>
+          <use href="#lane" transform="rotate(3.48 555 455) translate(0 36)"/>
+          <use href="#lane" transform="rotate(4.35 555 455) translate(0 45)"/>
+          <use href="#lane" transform="rotate(5.22 555 455) translate(0 54)"/>
+          <use href="#lane" transform="rotate(6.09 555 455) translate(0 63)"/>
+          <use href="#lane" transform="rotate(6.96 555 455) translate(0 72)"/>
+          <use href="#lane" transform="rotate(7.83 555 455) translate(0 81)"/>
+          <use href="#lane" transform="rotate(8.7 555 455) translate(0 90)"/>
+          <use href="#lane" transform="rotate(9.57 555 455) translate(0 99)"/>
+        </g>
+        <g stroke="url(#track)" stroke-width="3" stroke-linecap="round" stroke-dasharray="160 1680" class="runs">
+          <use href="#lane" transform="rotate(-8.7 555 455) translate(0 -90)"/>
+          <use href="#lane" transform="rotate(4.35 555 455) translate(0 45)" stroke-dashoffset="810"/>
+        </g>
+      </svg>
+      <div class="kit-body">
+        <div class="fabric">
+          <picture>
+            <source media="(max-width: 760px)" srcset="assets/img/kit-640.webp">
+            <img width="980" height="980" src="assets/img/kit-980.webp" alt="" fetchpriority="high" decoding="async" draggable="false">
+          </picture>
+
+        </div>
+        <canvas class="lettering" width="432" height="488"></canvas>
+        <canvas class="cloth"></canvas>
+        <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="kit-color" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 1 0"/></filter></defs></svg>
+        <svg class="print" viewBox="0 0 1000 1000">
+          <path id="name-arc" d="M310 267 Q500 222 690 267" fill="none"/>
+          <text font-size="68" letter-spacing="3.5" text-anchor="middle" font-weight="830"><textPath href="#name-arc" startOffset="50%">БРЫКУН</textPath></text>
+          <text class="digits" text-anchor="middle" font-weight="850" font-size="340" letter-spacing="-17" y="575" x="642" transform="scale(.765 1)">10</text>
+        </svg>
+      </div>
+    </div>
+    <div class="kit-panel">
+      <div class="kit-inputs" hidden>
+        <div class="swatches" role="group" aria-label="Цвет формы">
+          <button type="button" aria-label="Оранжевый" aria-pressed="true" style="--swatch:#ff531e" data-dye="1 0.155 0.01"></button>
+          <button type="button" aria-label="Синий" aria-pressed="false" style="--swatch:#347aff" data-dye="0.06 0.39 1.08" data-white></button>
+          <button type="button" aria-label="Лаймовый" aria-pressed="false" style="--swatch:#ccfa4c" data-dye="0.76 1.09 0.1"></button>
+          <button type="button" aria-label="Красный" aria-pressed="false" style="--swatch:#f0293c" data-dye="1 0.015 0.075" data-white></button>
+          <button type="button" aria-label="Янтарный" aria-pressed="false" style="--swatch:#ffc328" data-dye="1.14 0.72 0.01"></button>
+          <button type="button" aria-label="Зелёный" aria-pressed="false" style="--swatch:#12c774" data-dye="0.015 0.79 0.37"></button>
+          <button type="button" aria-label="Бирюзовый" aria-pressed="false" style="--swatch:#29eddb" data-dye="0.05 0.95 0.83"></button>
+          <button type="button" aria-label="Фиолетовый" aria-pressed="false" style="--swatch:#9960ff" data-dye="0.54 0.18 1" data-white></button>
+          <button type="button" aria-label="Розовый" aria-pressed="false" style="--swatch:#ff63ac" data-dye="1 0.26 0.61"></button>
+          <button type="button" aria-label="Белый" aria-pressed="false" style="--swatch:#fcf8f2" data-dye="1.12 1.08 1.04"></button>
+          <button type="button" aria-label="Графитовый" aria-pressed="false" style="--swatch:#82828a" data-dye="0.36 0.37 0.43" data-white></button>
+          <button type="button" aria-label="Чёрный" aria-pressed="false" style="--swatch:#141419" data-dye="0.091 0.089 0.104" data-white></button>
+        </div>
+        <div class="kit-fields">
+        <label class="kit-surname">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16.5 16 4.5a2.5 2.5 0 0 1 3.5 3.5l-12 12L3 21l1-4.5Zm10-10 3.5 3.5"/></svg>
+          <input type="text" aria-label="Фамилия на форме" placeholder="Ваша фамилия" autocomplete="off" spellcheck="false" value="Брыкун">
+        </label>
+        <label class="kit-number">№ <input aria-label="Номер на форме" type="text" inputmode="numeric" pattern="[0-9]{1,2}" autocomplete="off" maxlength="2" value="10"></label>
+        <button type="button" class="freeze" aria-label="Приостановить показ" aria-pressed="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/><path d="M6 3l14 9-14 9Z"/></svg>
+        </button>
+        </div>
+      </div>
+      <nav class="example" aria-label="Конструктор формы Jetron"><a href="assets/video/jetron.mp4" data-film="Конструктор формы Jetron" data-explain="Выбор модели и расцветки, ввод фамилии и номера игрока.">Видео · 12 с</a><a href="cases/jetron/">Кейс Jetron ↗</a></nav>
+    </div>
+  </div>
+  <div class="hero-mark" aria-hidden="true">АБ</div>
+  <div class="signature" role="group" aria-label="Быстрый переход к проекту" hidden>
+    <button type="button" aria-label="Предыдущий проект" data-step="-1">←</button>
+    <a href="cases/" aria-live="polite" aria-atomic="true">Все работы</a>
+    <button type="button" aria-label="Следующий проект" data-step="1">→</button>
+  </div>
+  <nav class="wrap flight-bar" aria-label="К работам и смене оформления">
+    <a class="hero-scroll" href="#about"><span aria-hidden="true">↓</span><b>Кейсы</b></a>
+    <div class="flight-tools" hidden>
+      <button type="button" class="change-sky" title="Показать монограмму из частиц">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9a9.3 9.3 0 0 1 16-3l1.5 2M21 3v5h-5M21 15a9.3 9.3 0 0 1-16 3l-1.5-2M3 21v-5h5"/></svg><span>Монограмма</span>
+      </button>
+    </div>
+  </nav>
+</section>
+<script type="module" async fetchpriority="high" src="assets/js/showcase.js?v=2"></script>
+
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <span>AI-ассистенты</span><span>Конструкторы товаров</span><span>Автоматизация</span><span>Telegram-боты</span><span>Парсинг данных</span><span>Сайты и сервисы</span><span>SEO</span><span>Безопасность</span><span>Платежи</span>
+    <span>AI-ассистенты</span><span>Конструкторы товаров</span><span>Автоматизация</span><span>Telegram-боты</span><span>Парсинг данных</span><span>Сайты и сервисы</span><span>SEO</span><span>Безопасность</span><span>Платежи</span>
+  </div>
+</div>
+
+<!-- Витрина -->
+<section class="manifest tone-paper" id="about" aria-labelledby="latest-h">
+  <div class="wrap">
+    <!--#recent-->
+<!--/#recent-->
+  </div>
+</section>
+<section class="routes" id="explore" aria-labelledby="explore-title">
+  <div class="wrap routes-in">
+    <div class="route-art" aria-hidden="true">
+      <svg viewBox="0 0 360 254" width="360" height="254" fill="none" stroke="currentColor">
+        <g transform="translate(180,127)"><ellipse rx="146" ry="62" transform="rotate(-43)"/><ellipse rx="146" ry="62" transform="rotate(-37.2)"/><ellipse rx="146" ry="62" transform="rotate(-31.4)"/><ellipse rx="146" ry="62" transform="rotate(-25.6)"/><ellipse rx="146" ry="62" transform="rotate(-19.8)"/><ellipse rx="146" ry="62" transform="rotate(-14)"/><ellipse rx="146" ry="62" transform="rotate(-8.2)"/><ellipse rx="146" ry="62" transform="rotate(-2.4)"/><ellipse rx="146" ry="62" transform="rotate(3.4)"/><ellipse rx="146" ry="62" transform="rotate(9.2)"/><ellipse rx="146" ry="62" transform="rotate(15)"/><ellipse rx="146" ry="62" transform="rotate(20.8)"/><ellipse rx="146" ry="62" transform="rotate(26.6)"/><ellipse rx="146" ry="62" transform="rotate(32.4)"/><ellipse rx="146" ry="62" transform="rotate(38.2)"/><ellipse rx="146" ry="62" transform="rotate(44)"/></g>
+      </svg>
+      <div class="samples">
+        <video class="interior" muted playsinline preload="none" poster="assets/video/viz.webp" aria-label="Как выглядит комната с разной отделкой стен" width="960" height="466"><source src="assets/video/viz.webm" type="video/webm"><source src="assets/video/viz.mp4" type="video/mp4"></video>
+        <img src="assets/img/chess-line-390.webp" alt="" width="390" height="950" loading="lazy" decoding="async">
+      </div>
+    </div>
+    <div class="routes-copy">
+      <h2 id="explore-title" data-split>Как я <em>работаю</em></h2>
+      <p>Сначала собираю рабочий пример, который можно проверить. Для магазина отделки это примерка панелей в интерьере. Когда согласуем, как всё работает, подключу каталог и оформление заказа.</p>
+      <a class="route" href="demo/" data-symbol="knight">Попробовать демо <span aria-hidden="true">↗</span></a>
+      <a class="route" href="services/" data-symbol="browser">Услуги и этапы работы <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+</section>
+<!--#contact-->
+<!--/#contact-->
+</main>
+
+<!--#footer-->
+<!--/#footer-->
+
+<script defer src="assets/vendor/gsap.min.js"></script>
+<script defer src="assets/vendor/ScrollTrigger.min.js"></script>
+<script defer src="assets/vendor/SplitText.min.js"></script>
+<script defer src="assets/vendor/lenis.min.js"></script>
+<script type="module" src="assets/js/recent.js?v=4"></script>
+<script type="module" src="assets/js/home.js?v=4"></script>
+<script type="module" src="assets/js/viewer.js"></script>
+</body>
+</html>

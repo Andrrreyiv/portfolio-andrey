@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { execSync } from 'node:child_process';
 import { join } from 'node:path';
-import { build, loadCases, validate, ROOT } from '../scripts/build.mjs';
+import { build, loadCases, loadIndex, validate, ROOT } from '../scripts/build.mjs';
 
 const out = build({ write: false });
 const pages = Object.entries(out).filter(([p]) => p.endsWith('.html'));
@@ -42,15 +42,17 @@ test('закрытые проекты исключены из публичной
   assert.throws(() => validate([synthetic]), /NDA: закрытые работы/);
 });
 
-test('«Индекс работ»: каждый кейс и внешние работы, без вложенных глав и нумерации', () => {
-  const home = out['index.html'];
-  const more = home.match(/<section class="more tone-paper" id="more"[\s\S]*?<\/section>/)[0];
-  for (const c of cases) assert.ok(more.includes(`href="cases/${c.slug}/"`), `в индексе нет кейса ${c.slug}`);
-  for (const ext of JSON.parse(readFileSync(join(ROOT, 'content/index.json'), 'utf8')).items) assert.ok(more.includes(ext.t), `в индексе нет «${ext.t}»`);
-  assert.doesNotMatch(more.slice(10), /<section|class="scene/, 'внутри #more не должно быть глав');
-  assert.doesNotMatch(more, /ix-n|>\s*0\d\s*</, 'строки индекса не нумеруем (число работ не показываем)');
-  for (const [p, html] of pages.filter(([x]) => x.startsWith('cases/'))) {
-    assert.match(html, /class="c-back mono" href="\.\.\/\.\.\/#more"/, `${p}: «Все работы» ведёт не в индекс`);
+test('каталог включает каждую работу без нумерации, из каждого кейса можно вернуться', () => {
+  const catalog = out['cases/index.html'].match(/<main\b[^>]*>([\s\S]+?)<\/main>/)[1];
+  assert.equal(catalog.match(/<section\b/g)?.length, 1, 'внутри каталога не должно быть других глав');
+  assert.doesNotMatch(catalog, /class="scene|ix-n|>\s*0\d\s*<|\d+(?:\s|&nbsp;)+(?:работ|кейс)/u);
+  for (const { slug } of cases) {
+    assert.ok(catalog.includes(`href="./${slug}/"`), `нет кейса ${slug}`);
+    const page = out[`cases/${slug}/index.html`];
+    assert.match(page, /class="c-back mono" href="\.\.\/\.\.\/cases\/"/, slug + ' не ведёт в каталог');
+  }
+  for (const row of loadIndex().items) {
+    assert.ok(catalog.includes(row.t) && catalog.includes(`href="../${row.href}"`), row.t);
   }
 });
 

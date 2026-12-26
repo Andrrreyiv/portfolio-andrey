@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
-import { build, loadCases, inject, ROOT } from '../scripts/build.mjs';
+import { build, loadCases, inject, ROOT, SITE } from '../scripts/build.mjs';
 
 const out = build({ write: false });
 const pages = Object.entries(out).filter(([p]) => p.endsWith('.html'));
@@ -25,17 +25,61 @@ test('inject без маркеров падает, а не пропускает 
   assert.throws(() => inject('<body></body>', 'nav', 'x'), /нет маркеров/);
 });
 
-test('все локальные ссылки и картинки существуют', () => {
+test('все локальные ссылки, файлы и якоря работают с учётом вложенности страниц', () => {
+  const base = new URL(SITE);
   for (const [p, html] of pages) {
-    const dir = join(ROOT, p, '..');
-    const refs = [...html.matchAll(/(?:src|href|srcset)="([^"]+)"/g)].flatMap((m) => m[1].split(',').map((s) => s.trim().split(' ')[0]));
+    const refs = [...html.matchAll(/\s(src|href|poster|srcset|data-full|data-cover)="([^"]+)"/g)]
+      .flatMap(([, name, value]) => name === 'srcset' ? value.split(',').map(s => s.trim().split(' ')[0]) : value);
     for (const ref of refs) {
-      if (/^(https?:|mailto:|tel:|#|data:)/.test(ref)) continue;
-      const path = ref.split(/[?#]/, 1)[0];
-      if (!path) continue;
-      const file = join(dir, path.endsWith('/') ? path + 'index.html' : path);
-      assert.ok(existsSync(file) || existsSync(join(ROOT, file.replace(dir, ''))), `${p}: нет файла для ${ref}`);
+      if (/^(https?:|mailto:|tel:|data:)/.test(ref)) continue;
+      const target = new URL(ref, new URL(p, base));
+      assert.ok(target.href.startsWith(SITE), `${p}: ${ref} выходит из каталога сайта`);
+      const path = decodeURIComponent(target.pathname.slice(base.pathname.length));
+      const file = path + (target.pathname.endsWith('/') ? 'index.html' : '');
+      const disk = join(ROOT, file);
+      assert.ok(existsSync(disk) && statSync(disk).isFile(), `${p}: нет файла для ${ref}`);
+      if (target.hash) {
+        const id = decodeURIComponent(target.hash.slice(1));
+        const destination = out[file] ?? readFileSync(disk, 'utf8');
+        assert.ok(destination.includes(`id="${id}"`), `${p}: у ссылки ${ref} нет цели в ${file}`);
+      }
     }
+  }
+});
+
+test('меню, логотип, контакты и подвал ведут к разделам с любой страницы', () => {
+  const links = html => [...html.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)].map(m => m[1]);
+  for (const [p, html] of pages) {
+    const root = '../'.repeat(p.split('/').length - 1) || './';
+    const header = html.match(/<header [^>]*id="nav"[^>]*>[\s\S]+?<\/header>/)[0];
+    const menu = header.match(/<nav [^>]*id="nav-links"[^>]*>[\s\S]+?<\/nav>/)[0];
+    const footer = html.match(/<footer\b[\s\S]+?<\/footer>/)[0];
+    const items = ['cases/', 'demo/', 'services/', 'services/#process', 'services/#faq'];
+    assert.deepEqual(links(menu), items.map(item => root + item), p);
+    for (const hash of ['#top', '#contact']) {
+      assert.ok(links(header).includes(root + hash) && links(footer).includes(root + hash), p + ' ' + hash);
+    }
+    for (const section of ['cases/', 'demo/', 'services/']) {
+      assert.ok(links(footer).includes(root + section), p + ' ' + section);
+      if (p === section + 'index.html') {
+        assert.equal(menu.match(/aria-current="page"/g)?.length, 1, p);
+        assert.ok(menu.includes(`href="${root}${section}" aria-current="page"`), p);
+      }
+    }
+  }
+});
+
+test('карта сайта и канонические URL покрывают главную, разделы и все кейсы ровно по разу', () => {
+  const urls = ['', 'cases/', 'demo/', 'services/', ...loadCases().map(c => 'cases/' + c.slug + '/')];
+  const expected = urls.map(path => SITE + path).sort();
+  const sitemap = [...out['sitemap.xml'].matchAll(/<loc>(.*?)<\/loc>/g)].map(m => m[1]);
+  assert.deepEqual(sitemap.sort(), expected);
+  assert.deepEqual(pages.map(([p]) => SITE + p.replace(/index\.html$/, '')).sort(), expected);
+  for (const path of urls) {
+    const html = out[path + 'index.html'];
+    const canonical = [...html.matchAll(/<link rel="canonical" href="([^"]+)"/g)].map(m => m[1]);
+    assert.deepEqual(canonical, [SITE + path], path);
+    assert.ok(html.includes(`property="og:url" content="${SITE}${path}"`), path);
   }
 });
 
@@ -47,12 +91,13 @@ test('запрещённые ссылки: демо конструкторов �
   }
 });
 
-test('боевые ссылки jetronsport.ru на месте', () => {
-  const home = out['index.html'];
+test('кейсы Jetron и Спаркс содержат ссылки на действующие сайты и все конструкторы', () => {
+  const jetron = out['cases/jetron/index.html'];
   for (const u of ['https://jetronsport.ru/', 'https://jetronsport.ru/onlajn-konstruktor-formy/',
-    'https://jetronsport.ru/onlajn-konstruktor-futbolok/', 'https://jetronsport.ru/onlajn-konstruktor-posterov/', 'https://sparks.su/']) {
-    assert.ok(home.includes(`href="${u}"`), `на главной нет ${u}`);
+    'https://jetronsport.ru/onlajn-konstruktor-futbolok/', 'https://jetronsport.ru/onlajn-konstruktor-posterov/']) {
+    assert.ok(jetron.includes(`href="${u}"`), `в кейсе Jetron нет ${u}`);
   }
+  assert.ok(out['cases/sparks/index.html'].includes('href="https://sparks.su/"'));
 });
 
 test('честность: у каждой цифры реального кейса есть источник', () => {
@@ -63,14 +108,18 @@ test('честность: у каждой цифры реального кейс
   }
 });
 
-test('честность: цифры первого экрана взяты из кейсов с источником', () => {
-  const cases = loadCases();
-  const sourced = new Set(cases.flatMap((c) => c.blocks.filter((b) => b.type === 'metrics')
-    .flatMap((b) => b.items.filter((m) => m.source).map((m) => m.v))));
-  // Число сайтов и кейсов не показываем вовсе (владелец 17.10), поэтому «N = число кейсов» больше не источник.
-  const stats = out['index.html'].match(/<dl class="hero-stats"[\s\S]*?<\/dl>/)[0];
-  for (const [, v] of stats.matchAll(/<dt[^>]*>([^<]+)<\/dt>/g)) {
-    assert.ok(sourced.has(v.replace(/&nbsp;/g, ' ').trim()), `первый экран: у «${v}» нет источника в content/cases.json`);
+test('цифры на первом экране и в таблицах совпадают с проверенными данными своего кейса', () => {
+  assert.doesNotMatch(out['index.html'], /hero-stats/);
+  const text = s => s.replace(/<[^>]+>/g, '').replace(/&nbsp;|\u00a0/g, ' ').trim();
+  for (const c of loadCases()) {
+    const page = out[`cases/${c.slug}/index.html`];
+    if (c.hero) assert.ok(c.hero.source?.trim().length > 8, `${c.slug}: нет источника для ${c.hero.v}`);
+    const hero = [...page.matchAll(/<span class="c-num-v"[^>]*>([\s\S]*?)<\/span>\s*<span class="c-num-k">/g)];
+    assert.deepEqual(hero.map(m => text(m[1])), c.hero ? [text(c.hero.v)] : [], c.slug);
+    const tables = [...page.matchAll(/<dl class="c-metrics">([\s\S]*?)<\/dl>/g)];
+    const numbers = tables.flatMap(([, body]) => [...body.matchAll(/<dt>([\s\S]*?)<\/dt>/g)].map(m => text(m[1])));
+    const expected = c.blocks.filter(b => b.type === 'metrics').flatMap(b => b.items.map(item => text(item.v)));
+    assert.deepEqual(numbers, expected, c.slug);
   }
 });
 
@@ -78,7 +127,12 @@ test('видео работ: постер, оба формата и вес до 
   const vids = pages.flatMap(([p, html]) => [...html.matchAll(/<video\b[^>]*>[\s\S]*?<\/video>/g)].map(([tag]) => [p, tag]));
   assert.ok(vids.length >= 5, 'видео пропали со страниц');
   for (const [p, tag] of vids) {
-    assert.match(tag, /^<video class="loop" muted loop playsinline preload="none" poster="[^"]+\.webp"/, `${p}: видео без постера или автозагрузка`);
+    if (p === 'index.html' && tag.startsWith('<video class="interior"')) {
+      assert.match(tag, /^<video class="interior" muted playsinline preload="none" poster="assets\/video\/viz\.webp"/);
+      assert.doesNotMatch(tag, /\s(?:autoplay|loop)\b/);
+    } else {
+      assert.match(tag, /^<video class="loop" muted loop playsinline preload="none" poster="[^"]+\.webp"/, `${p}: видео без постера или автозагрузка`);
+    }
     assert.match(tag, /aria-label="[^"]{12,}"/, `${p}: у видео нет описания`);
     const dir = join(ROOT, p, '..');
     const files = [...tag.matchAll(/(?:poster|src)="([^"]+)"/g)].map((m) => m[1]);
@@ -99,7 +153,11 @@ test('andrianov: только о новом сайте, без закрытых 
     const low = html.toLowerCase();
     for (const w of banned) assert.ok(!low.includes(w), `${p}: закрытая тема клиента`);
   }
-  const andr = [out['cases/andrianov/index.html'], out['index.html'].match(/<article class="scene"[^>]*aria-labelledby="s4-h"[\s\S]*?<\/article>/)[0]];
+  const andr = [
+    out['cases/andrianov/index.html'],
+    out['index.html'].match(/<article [^>]*id="story-andrianov"[\s\S]*?<\/article>/)[0],
+    out['cases/index.html'].match(/<a [^>]*href="\.\/andrianov\/"[\s\S]*?<\/a>/)[0],
+  ];
   for (const html of andr) {
     assert.doesNotMatch(html, /стар(ый|ого|ом) сайт|было\s*\/\s*стало|5,5\s*МБ/i, 'andrianov: речь о старом сайте');
     // владелец 18.10: «с использованием макета в Figma», без «макета клиента»
@@ -107,10 +165,15 @@ test('andrianov: только о новом сайте, без закрытых 
   }
 });
 
-test('главы главной идут вперемежку — чёрная, бежевая, чёрная… — и петроля нет (владелец 18.10)', () => {
-  const secs = [...out['index.html'].matchAll(/<section class="([^"]*)" id="([^"]+)"/g)].map(([, cls, id]) => [id, /\btone-paper\b/.test(cls)]);
-  assert.ok(secs.length >= 8, 'главы главной не нашлись');
-  for (let i = 1; i < secs.length; i++) assert.notEqual(secs[i][1], secs[i - 1][1], `«${secs[i - 1][0]}» и «${secs[i][0]}» одного цвета`);
+test('короткая главная и светлые главы остаются на своих страницах', () => {
+  const sections = file => [...out[file].matchAll(/<section\b[^>]*>/g)].map(([tag]) => ({
+    id: tag.match(/\sid="([^"]+)"/)?.[1],
+    paper: /\btone-paper\b/.test(tag),
+  }));
+  assert.deepEqual(sections('index.html').map(s => s.id), ['top', 'about', 'explore', 'contact']);
+  for (const [file, id] of [['index.html','about'], ['demo/index.html','solutions'], ['services/index.html','faq']]) {
+    assert.deepEqual(sections(file).filter(s => s.paper).map(s => s.id), [id], file);
+  }
   for (const [p, html] of pages) assert.doesNotMatch(html, /tone-ink/, `${p}: петроль снят`);
 });
 

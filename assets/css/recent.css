@@ -44,13 +44,13 @@
  @keyframes caption-in{from{opacity:.45;transform:translateY(6px)}to{opacity:1;transform:none}}
  @keyframes slide-in{from{transform:translateX(-12px)}to{transform:none}}
 }
-@media(max-width:899px){
+@media(max-width:760px){
  .latest-body,.home .manifest-cols{grid-template-columns:minmax(0,1fr);gap:22px}
  .latest-head{align-items:center;flex-wrap:wrap;gap:4px 12px;margin-bottom:14px}
  .latest h2{font-size:clamp(34px,7vw,52px)}
  .latest-all{font-size:14px;gap:5px}
- .choices{padding:0 2px;overflow-x:auto;flex-direction:row;gap:22px;scrollbar-width:thin;scrollbar-color:var(--line-2) transparent;border-top:0;scroll-padding-inline:var(--gut)}
- .pick{flex:none;white-space:nowrap;min-height:50px;border-bottom:2px solid transparent;font-size:17px}
+ .choices{gap:2px}
+ .pick{min-height:44px;font-size:17px}
  .pick:focus-visible{outline-offset:-2px}
  .pick small,.pick[aria-selected="true"] .pick-arrow{display:none}
  .latest-story{display:flex;flex-direction:column}
@@ -80,11 +80,9 @@
 .home .manifest .hero-stats dd{font-size:14px}
 .home .latest-shot{border-radius:14px}
 .home .room-edge svg{display:block;width:24px;height:24px}
-@media(max-width:899px){
-  .choices{scroll-snap-type:x proximity;scroll-padding-inline:2px}
-  .pick{scroll-snap-align:start}
-  .pick[aria-selected="true"]{border-bottom-color:currentColor}
-  .latest-head{margin-bottom:8px}
+
+@media(max-width:760px){
+ .latest-head{margin-bottom:14px}
   .home .manifest .hero-stats dd{font-size:13px}
 }
 
@@ -140,9 +138,7 @@
  .home .contact-in h2{grid-row:span 2;max-width:13ch;line-height:1.03}
  .home .contact-lead{align-self:end}
  .home .contact-acts{align-self:start;margin:0}
- .home .pick{padding-inline:16px;border-radius:12px}
- .home .pick[aria-selected="true"]{background:var(--accent);color:var(--on-accent)}
- .home .pick:not([aria-selected="true"]):hover{background:var(--bg-2);color:var(--fg)}
+
 }
 @media(max-width:899px){
  .home .svc{grid-template-columns:1fr;gap:18px;padding-block:40px}
@@ -194,7 +190,7 @@
  .latest-link:is(:hover,:focus-visible) .lesson-device img{scale:1.04}
  @keyframes lesson-in{from{opacity:.5;transform:translate(0,7%)}to{opacity:1;transform:none}}
 }
-@media(min-width:900px){
+@media(min-width:761px){
  .home .latest-body{gap:clamp(32px,4.2vw,72px);grid-template-columns:minmax(0,.84fr) minmax(0,1.56fr)}
  .home .pick{padding-inline:clamp(10px,1vw,18px)}
  .home .pick small{font-size:clamp(12px,.91vw,15px)}

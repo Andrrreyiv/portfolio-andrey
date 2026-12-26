@@ -1,26 +1,32 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
 import { ROOT, build, loadCases } from '../scripts/build.mjs';
 
 const pages = build({ write: false });
-const index = pages['index.html'];
+const demo = pages['demo/index.html'];
 const story = slug => pages[`cases/${slug}/index.html`];
 
 test('демо доступны из меню, переключатели связаны с существующими примерами', () => {
   for (const [file, html] of Object.entries(pages)) {
     if (!file.endsWith('.html')) continue;
-    assert.match(html, /href="(?:\.\/|\.\.\/\.\.\/)#demo"/);
+    const menu = html.match(/<nav [^>]*id="nav-links"[^>]*>[\s\S]*?<\/nav>/)[0];
+    assert.match(menu, /href="(?:\.\/|(?:\.\.\/){1,2})demo\/"/, file);
     for (const [, ref] of html.matchAll(/aria-controls="([\w-]+)"/g)) {
       assert.ok(html.includes(`id="${ref}"`), file + ': ' + ref);
     }
-    for (const [, alt] of html.matchAll(/data-full="(.+?)"/g)) assert.ok(existsSync(join(ROOT, alt)), alt);
+    for (const [, src] of html.matchAll(/data-full="(.+?)"/g)) assert.ok(existsSync(join(ROOT, dirname(file), src)), src);
   }
-  assert.equal((index.match(/class="sample"/g) || []).length, 3);
-  assert.match(index, /class="room-frame"/);
-  assert.match(index, /class="kit-colors"/);
-  assert.match(index, /id="catalog"/);
+  assert.equal((demo.match(/class="sample"/g) || []).length, 3);
+  assert.match(demo, /class="room-frame"/);
+  assert.match(demo, /class="kit-colors"/);
+  assert.match(demo, /src="\.\.\/assets\/js\/studio\.js"/);
+  for (const slug of ['stenarium', 'chess-tools', 'jetron']) {
+    assert.ok(demo.includes(`href="../cases/${slug}/"`), slug);
+  }
+  assert.match(demo, /href="\.\.\/cases\/"/);
+  assert.match(pages['cases/index.html'], /href="\.\.\/demo\/"/);
 });
 
 test('проверка хода, почта, передача диалога и аудит подключены к своим сценариям', () => {
@@ -30,7 +36,7 @@ test('проверка хода, почта, передача диалога и 
     const js = readFileSync(join(ROOT, 'assets/js', feature + '.js'), 'utf8');
     assert.doesNotMatch(js, /\b(?:fetch|WebSocket|XMLHttpRequest|sendBeacon)\b/);
   }
-  for (const html of [index, story('chess-tools')]) {
+  for (const html of [demo, story('chess-tools')]) {
     assert.match(html, /class="study-queen" href="#study-white-queen"/);
     assert.match(html, /id="study-white-queen"/);
   }

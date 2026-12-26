@@ -3,11 +3,15 @@ for (const group of document.querySelectorAll('[data-recent]')) {
   const list = group.querySelector('.choices');
   const tabs = [...list.querySelectorAll('.pick')];
   const panels = tabs.map(t => document.getElementById(t.getAttribute('aria-controls')));
-  const horizontal = matchMedia('(max-width: 899px)');
-  const orientation = () => list.setAttribute('aria-orientation', horizontal.matches ? 'horizontal' : 'vertical');
-  list.setAttribute('role', 'tablist');
-  orientation();
-  horizontal.addEventListener('change', orientation);
+  const picker = group.querySelector('.case-picker');
+  const select = picker.querySelector('select');
+  list.setAttribute('role','tablist');
+  list.setAttribute('aria-orientation','vertical');
+  picker.hidden = false;
+  select.addEventListener('change', () => choose(select.selectedIndex));
+  picker.querySelectorAll('button').forEach(button => button.addEventListener('click', () => {
+    choose((select.selectedIndex + Number(button.dataset.change) + tabs.length) % tabs.length);
+  }));
 
   function choose(i, focus = false) {
     for (const [j, tab] of tabs.entries()) {
@@ -17,9 +21,8 @@ for (const group of document.querySelectorAll('[data-recent]')) {
     }
     const current = tabs[i];
     if (focus) current.focus({preventScroll:true});
-    if (horizontal.matches) {
-      list.scrollLeft = current.offsetLeft - (list.clientWidth - current.offsetWidth) / 2;
-    }
+    select.selectedIndex = i;
+    picker.querySelector('label span').textContent = select.options[i].textContent;
     try { sessionStorage.setItem('recent-work',current.id); } catch {}
   }
 
@@ -47,7 +50,7 @@ for (const group of document.querySelectorAll('[data-recent]')) {
   } catch {}
   choose(start);
   group.classList.add('is-interactive');
-  // The pinned reel farther down needs the final height after a selection.
+  // Sync the background with the current preview height.
   if ('ResizeObserver' in window) {
     new ResizeObserver(() => window.ScrollTrigger?.refresh()).observe(group);
   }

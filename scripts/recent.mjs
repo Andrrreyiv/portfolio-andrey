@@ -3,9 +3,10 @@ export function recentWork(cases, index, image, esc) {
   if (new Set(featured).size !== featured.length || featured.some(c => !c?.recent || c.nda)) {
     throw new Error('Проверьте порядок, доступность и тексты свежих работ');
   }
-  const tabs = featured.map(({slug, recent: r}) => `
+  const tabs = featured.map(({slug,cover,recent: r}) => `
       <a class="pick" href="cases/${slug}/" id="pick-${slug}" aria-controls="story-${slug}">
-        <span>${esc(r.name)}</span><small>${esc(r.tag)}</small><span class="pick-arrow" aria-hidden="true">→</span>
+        <img class="pick-cover" width="72" height="50" loading="lazy" decoding="async" alt="" src="assets/img/${esc(cover.img)}-${cover.widths[0]}.webp">
+        <span class="pick-label">${esc(r.name)}<small>${esc(r.tag)}</small></span><span class="pick-arrow" aria-hidden="true">→</span>
       </a>`).join('');
   const preview = (slug, cover) => slug === 'englishgamematters'
     ? `<div class="lesson-stage">
@@ -23,13 +24,18 @@ export function recentWork(cases, index, image, esc) {
       </article>`).join('');
   return `    <div class="latest" data-recent>
       <div class="latest-head">
-        <h2 id="latest-h">Ключевые <em>кейсы</em></h2>
-        <a class="latest-all" href="#catalog">Все работы <span aria-hidden="true">↓</span></a>
+        <h2 id="latest-h">Кейсы</h2>
+        <a class="latest-all" href="cases/">Все работы <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="case-picker" hidden>
+        <button type="button" aria-label="Предыдущий кейс" data-change="-1">←</button>
+        <label><select aria-label="Выбрать кейс">${featured.map(c=>`<option value="${c.slug}">${esc(c.recent.name)}</option>`).join('')}</select><span aria-hidden="true"></span><svg aria-hidden="true" viewBox="0 0 16 16" width="17" height="17"><path fill="none" stroke="currentColor" stroke-width="1.8" d="m3 6 5 5 5-5"/></svg></label>
+        <button type="button" aria-label="Следующий кейс" data-change="1">→</button>
       </div>
       <div class="latest-body">
-        <div class="choices" aria-label="Ключевые кейсы">${tabs}
+        <div class="choices" aria-label="Кейсы">${tabs}
         </div>
-        <div class="latest-window">${stories}
+        <div class="latest-window" aria-live="polite">${stories}
         </div>
       </div>
     </div>`;

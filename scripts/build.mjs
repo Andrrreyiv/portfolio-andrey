@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { recentWork, clips } from './recent.mjs';
 import { fragments } from './fragments.mjs';
 import { studio, compare, mail } from './studio.mjs';
+import { catalog } from './catalog.mjs';
 import { handoff } from './handoff.mjs';
 
 export const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -193,7 +194,7 @@ export function renderMain(c, all, root) {
   return `<main id="main" class="case-main">
 <header class="c-hero wrap">
   <div class="c-hero-txt">
-    <a class="c-back mono" href="${root}#more"><span aria-hidden="true">←</span> Все работы</a>
+    <a class="c-back mono" href="${root}cases/"><span aria-hidden="true">←</span> Все работы</a>
     <p class="c-kicker mono">${esc(c.dir)} · ${esc(c.year)}</p>
     <h1 class="c-title" data-split>${c.titleHtml.replace(/ — /g, '&nbsp;— ')}</h1>
     <p class="c-task" data-reveal>${esc(c.task || c.lead)}</p>${num}
@@ -250,38 +251,42 @@ export function renderCase(c, all, parts) {
   });
 }
 
-/* ── «Индекс работ» на главной: группы по задачам, строка ведёт в кейс; кадр выбранной работы — справа
-   (home.js → workIndex), на телефоне у каждой строки своя миниатюра ── */
-export function renderIndex(cases, index) {
-  const rows = [
-    // у кейсов без скриншота свой кадр 4:3 под индекс (row.shot), у остальных — обложка
-    ...cases.map((c) => ({ ...c.row, year: c.year, href: `cases/${c.slug}/`, shot: c.row.shot || c.cover })),
-    ...index.items,
-  ];
-  for (const r of rows) if (!index.groups.includes(r.group)) throw new Error(`индекс: неизвестная группа «${r.group}»`);
-  const row = (r) => {
-    const src = `assets/img/${r.shot.img}-800.webp`;
-    const full = r.href?.endsWith('.webp') ? ` data-full="${esc(r.href)}" data-description="${esc(r.t + '. ' + r.did[0].toUpperCase() + r.did.slice(1) + '.')}"` : '';
-    const th = `<img class="ix-th" src="${src}" width="${r.shot.w}" height="${r.shot.h}" alt="" loading="lazy" decoding="async"${full}>`;
-    const body = `${th}<span class="ix-t">${esc(r.t)}</span><span class="ix-d">${esc(r.did)}${r.note ? ` <em>· ${esc(r.note)}</em>` : ''}</span>`
-      + `<span class="ix-s mono">${esc(r.stack)}${r.year ? ` · ${esc(r.year)}` : ''}</span>`;
-    const outer = /^https?:/.test(r.href || '');
-    const a = r.href
-      ? `<a class="ix-a" href="${esc(r.href)}"${outer ? ' target="_blank" rel="noopener"' : ''}>${body}<span class="ix-ar" aria-hidden="true">${outer ? '↗' : '→'}</span></a>`
-      : `<div class="ix-a ix-a--off">${body}</div>`;
-    return `<li class="ix-row" data-shot="${src}" data-glyph="${r.glyph || 'browser'}">${a}</li>`;
+// Страницы разделов используют одну оболочку. Ссылки всегда относительны каталогу сайта.
+const sections = {
+  cases: {
+    title: 'Все работы', description: 'Сайты, конструкторы, AI-ассистенты, приложения и аудит. Выберите задачу и посмотрите, как я её решал.',
+    styles:['catalog'], scripts:['catalog'], classes:'directory', image:'jetron',
+    next:'../demo/', label:'Попробовать демо'
+  },
+  demo: {
+    title:'Интерактивные демо', description:'Сравните отделку в интерьере, проверьте ход на доске и настройте цвет формы. Три интерактивных примера в браузере.',
+    styles:['home','studio','recent'], scripts:['studio'], classes:'home inner demo-page', image:'stenarium',
+    next:'../cases/', label:'Все работы'
+  },
+  services: {
+    title:'Услуги и этапы работы', description:'Разработка и доработка сайтов, приложений и AI-ассистентов. Этапы, оценка стоимости, ответы на вопросы и поддержка.',
+    styles:['home','recent'], scripts:[], classes:'home inner service-page', image:'home',
+    next:'../cases/', label:'Смотреть кейсы'
+  }
+};
+
+function renderSection(key, parts, body) {
+  const section = sections[key];
+  const root = '../';
+  const url = SITE + key + '/';
+  const {title,description} = section;
+  const meta = {
+    '@context':'https://schema.org','@type':key==='cases'?'CollectionPage':'WebPage',
+    name:title,description,url,inLanguage:'ru',isPartOf:{'@id': SITE+'#site'},author:{'@id':SITE+'#person'}
   };
-  const groups = index.groups.map((g) => {
-    const list = rows.filter((r) => r.group === g);
-    return list.length ? `<div class="ix-group"><h3 class="ix-g mono">${esc(g)}</h3><ul class="ix-list">${list.map(row).join('')}</ul></div>` : '';
-  }).join('\n      ');
-  const first = rows.find((r) => r.group === index.groups[0]);
-  return `    <div class="ix">
-      <div class="ix-groups">
-      ${groups}
-      </div>
-      <figure class="ix-view" aria-hidden="true"><span class="ix-frame shot"><img src="assets/img/${first.shot.img}-800.webp" width="${first.shot.w}" height="${first.shot.h}" alt="" loading="lazy" decoding="async"></span></figure>
-    </div>`;
+  return fill(parts.section, {
+    ...section, body, title:esc(title), description:esc(description), url,
+    image: SITE + 'assets/og/' + section.image + '.png', jsonld: JSON.stringify(meta),
+    nav: fill(parts.nav,{root}).replace('href="../'+key+'/"', 'href="../'+key+'/" aria-current="page"'),
+    footer: fill(parts.footer,{root}),
+    styles:section.styles.map(n=>`<link rel="stylesheet" href="../assets/css/${n}.css">`).join('\n'),
+    modules:section.scripts.map(n=>`<script type="module" src="../assets/js/${n}.js"></script>`).join('\n')
+  });
 }
 
 /** Вставляет кусок между <!--#имя--> и <!--/#имя-->. Без маркеров — ошибка, а не тихий пропуск. */
@@ -293,21 +298,30 @@ export function inject(html, name, chunk) {
 
 export function build({ write = true, cases = loadCases() } = {}) {
   validate(cases);
-  const parts = { tpl: read('templates/case.html'), nav: read('partials/nav.html'), footer: read('partials/footer.html') };
+  const parts = { section:read('templates/section.html'), tpl: read('templates/case.html'), nav: read('partials/nav.html'), footer: read('partials/footer.html') };
   const out = {};
   for (const c of cases) out[`cases/${c.slug}/index.html`] = renderCase(c, cases, parts);
-  let home = read('index.html');
+  let home = read('templates/home.html');
   home = inject(home, 'nav', fill(parts.nav, { root: './' }));
   home = inject(home, 'footer', fill(parts.footer, { root: './' }));
-  home = inject(home, 'studio', studio());
+  home = inject(home, 'contact', read('partials/contact.html'));
   const index = loadIndex();
   home = inject(home, 'recent', recentWork(cases, index, img, esc));
-  home = inject(home, 'index', renderIndex(cases, index));
+
   out['index.html'] = home;
+  out['cases/index.html'] = renderSection('cases', parts, catalog(cases,index,esc));
+  out['demo/index.html'] = renderSection('demo', parts, fill(read('partials/demo.html'), {studio:studio('../')}));
+  // Use the same cover for the focused service as for the linked case in the catalog.
+  const offers = read('partials/services.html').replace(/<a href="\.\.\/cases\/([\w-]+)\/"/g, (link, slug) => {
+    const {cover} = cases.find(c=>c.slug === slug);
+    return link + ' data-cover="../assets/img/' + esc(cover.img) + '-' + cover.widths[0] + '.webp"';
+  });
+  out['services/index.html'] = renderSection('services', parts, offers);
   const last = cases.map((c) => c.updated).sort().pop();
   out['sitemap.xml'] = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>${SITE}</loc><lastmod>${last}</lastmod></url>
+${Object.keys(sections).map(k=>`  <url><loc>${SITE}${k}/</loc><lastmod>${last}</lastmod></url>`).join('\n')}
 ${cases.map((c) => `  <url><loc>${SITE}cases/${c.slug}/</loc><lastmod>${c.updated}</lastmod></url>`).join('\n')}
 </urlset>
 `;

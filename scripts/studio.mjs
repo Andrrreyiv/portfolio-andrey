@@ -60,30 +60,30 @@ export function compare(root) {
   </div>`;
 }
 
-function kit() {
+function kit(root) {
   return `<div class="kit">
-    <div class="kit-images"><img src="assets/img/jersey-blue-790.webp" width="790" height="790" alt="Синяя форма, вид спереди и сзади" loading="lazy"><img src="assets/img/jersey-red-790.webp" width="790" height="790" alt="Красная форма, вид спереди и сзади" loading="lazy" hidden></div>
+    <div class="kit-images"><img src="${root}assets/img/jersey-blue-790.webp" width="790" height="790" alt="Синяя форма, вид спереди и сзади" loading="lazy"><img src="${root}assets/img/jersey-red-790.webp" width="790" height="790" alt="Красная форма, вид спереди и сзади" loading="lazy" hidden></div>
     <div class="kit-colors" role="group" aria-label="Выберите цвет формы">
       <button type="button" aria-pressed="true">Синий</button><button type="button" aria-pressed="false">Красный</button>
     </div>
   </div>`;
 }
 
-export function studio() {
+export function studio(root = '') {
   const works = [
-    ['Интерьер', 'Стенариум', 'Одна комната, две отделки', 'Потяните границу между снимками. Диван и свет останутся на месте, а отделка стен изменится.', 'stenarium', compare('')],
+    ['Интерьер', 'Стенариум', 'Одна комната, две отделки', 'Потяните границу между снимками. Диван и свет останутся на месте, а отделка стен изменится.', 'stenarium', compare(root)],
     ['Шахматы', 'Программа для Windows', 'Какой ход записал игрок?', 'Распознавание пропустило цифру в записи хода. Подтвердите ход на доске и проверьте, как изменится бланк.', 'chess-tools', study()],
-    ['Форма', 'Jetron', 'Цвета вашей команды', 'Переключите цвет и сравните форму с двух сторон. В полном конструкторе можно выбрать шрифт, добавить имя и номер.', 'jetron', kit()]
+    ['Форма', 'Jetron', 'Цвета вашей команды', 'Переключите цвет и сравните форму с двух сторон. В полном конструкторе можно выбрать шрифт, добавить имя и номер.', 'jetron', kit(root)]
   ];
   return `<div class="studio" id="demo" data-choice>
     <div class="studio-nav" role="group" aria-label="Выберите демонстрацию" hidden>
       ${works.map(([name],i)=>`<button type="button" aria-pressed="${i===0}" aria-controls="sample-${i}">${name}</button>`).join('')}
     </div>
-    ${works.map(([,label,title,desc,slug,scene],i)=>`<div class="sample" id="sample-${i}"${i?' hidden':''}>
-      <div class="sample-description">
+    ${works.map(([,label,title,desc,slug,scene],i)=>`<div class="sample" id="sample-${i}">
+      <div class="sample-description" id="${['room','chess','kit'][i]}">
         <h3>${title}</h3>
         <p>${desc}</p>
-        <a href="cases/${slug}/">${label} <span aria-hidden="true">↗</span></a>
+        <a href="${root}cases/${slug}/">${label} <span aria-hidden="true">↗</span></a>
       </div>
       <div class="sample-stage">${scene}</div>
     </div>`).join('\n')}

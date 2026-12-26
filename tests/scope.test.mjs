@@ -34,8 +34,25 @@ test('первый выбор показывает сервис подписки
 test('лендинги открываются из каталога и ведут к демонстрациям', () => {
   for (const [slug, demo] of [['gglass','gglass-academy'],['sheymarket','sheymarket-landing']]) {
     const path = 'cases/' + slug + '/';
-    assert.ok(pages['index.html'].includes('href="' + path + '"'));
+    assert.ok(pages['cases/index.html'].includes('href="./' + slug + '/"'));
     assert.ok(pages[path + 'index.html'].includes('https://andrrreyiv.github.io/' + demo + '/'));
     assert.ok(pages['sitemap.xml'].includes(path));
   }
+});
+
+test('кейс с обложки не повторяется в подборке, список и переключатель показывают одни работы', () => {
+  const home = pages['index.html'];
+  const hero = home.match(/<section [^>]*id="top"[^>]*>([\s\S]+?)<\/section>/)[1];
+  const about = home.match(/<section [^>]*id="about"[^>]*>([\s\S]+?)<\/section>/)[1];
+  const featured = [...hero.matchAll(/href="cases\/([\w-]+)\/"/g)].map(m => m[1]);
+  const stories = [...about.matchAll(/<article [^>]*id="story-([\w-]+)"/g)].map(m => m[1]);
+  const options = [...about.matchAll(/<option value="([\w-]+)"/g)].map(m => m[1]);
+  assert.deepEqual(featured, ['jetron']);
+  assert.deepEqual(stories, loadIndex().recent);
+  assert.deepEqual(options, stories);
+  const all = [...featured, ...stories];
+  assert.equal(new Set(all).size, all.length);
+  assert.ok(all.length < cases.length);
+  assert.match(about, /href="cases\/"/);
+  assert.doesNotMatch(home, /data-catalog|id="(?:catalog|more|demo|solutions|process|faq)"|class="scene"/);
 });
