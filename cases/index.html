@@ -16,10 +16,10 @@
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/onest.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/tokens.css">
-<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/base.css?v=2">
 <link rel="stylesheet" href="../assets/css/viewer.css">
-<link rel="stylesheet" href="../assets/css/catalog.css">
-<link rel="stylesheet" href="../assets/css/paths.css">
+<link rel="stylesheet" href="../assets/css/catalog.css?v=2">
+<link rel="stylesheet" href="../assets/css/paths.css?v=2">
 <script>
 /* Блокирующий и крошечный нарочно: тема и класс .js должны стоять на <html> до первой
    отрисовки, иначе светлая тема мигнёт тёмной, а без JS блоки остались бы скрытыми. */
@@ -36,7 +36,7 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
 <div class="progress" aria-hidden="true"></div>
 <header class="nav" id="nav">
   <div class="wrap nav-in">
-    <a href="../#top" class="logo"><svg class="orbit-logo" viewBox="0 0 56 48" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M0 41 16 7h8l6 34h-8l-1-7h-9l-3 7ZM14.8 27.5h5.3L19 17.7ZM30 7h24l-1.2 7H37v6h6c16 0 16 21 0 21H30Zm7 19.5V34h6c6 0 6-7.5 0-7.5Z"/></svg><span class="logo-name">Андрей Брыкун</span></a>
+    <a href="../#top" class="logo"><svg class="orbit-logo" viewBox="0 0 56 48" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M0 41 16 7h8l6 34h-8l-1-7h-9l-3 7ZM14.8 27.5h5.3L19 17.7Z"/><path fill="currentColor" fill-rule="evenodd" d="M30 7h24l-1.2 7H37v6h6c16 0 16 21 0 21H30Zm7 19.5V34h6c6 0 6-7.5 0-7.5Z"/></svg><span class="logo-name">Андрей Брыкун</span></a>
     <nav class="nav-links" id="nav-links" aria-label="Разделы">
       <a href="../cases/" aria-current="page">Кейсы</a>
       <a href="../demo/">Демо</a>
@@ -57,9 +57,12 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
 
 <main id="main">
 <section class="catalog wrap" data-catalog aria-labelledby="catalog-title">
-    <h1 id="catalog-title">Все работы</h1>
+    <div class="catalog-head">
+      <h1 id="catalog-title">Проекты</h1>
+      <canvas class="catalog-art" aria-hidden="true" data-shape="ab" width="230" height="125" hidden></canvas>
+    </div>
     <div class="catalog-filters" role="group" aria-label="Фильтр по задаче" hidden>
-      <button type="button" id="all" data-filter="all" aria-controls="catalog-list" aria-pressed="true">Все</button>
+      <button type="button" id="all" data-filter="all" aria-controls="catalog-list" aria-pressed="true"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 16 16" fill="currentColor"><path d="M1 1h6v6H1zM9 1h6v6H9zM1 9h6v6H1zM9 9h6v6H9z"/></svg>Все работы</button>
       <button type="button" id="sites" data-filter="sites" aria-controls="catalog-list" aria-pressed="false">Сайты и сервисы</button>
       <button type="button" id="builders" data-filter="builders" aria-controls="catalog-list" aria-pressed="false">Конструкторы</button>
       <button type="button" id="ai" data-filter="ai" aria-controls="catalog-list" aria-pressed="false">AI и боты</button>
@@ -68,7 +71,7 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
       <button type="button" id="editing" data-filter="editing" aria-controls="catalog-list" aria-pressed="false">Редактура</button>
     </div>
     <ul class="catalog-list" id="catalog-list">
-      <li data-category="sites">
+      <li data-category="sites" data-glyph="game">
         <a class="catalog-link" href="./englishgamematters/">
           <div class="catalog-cover">
             <img src="../assets/img/egm-gallery-800.webp" srcset="../assets/img/egm-gallery-800.webp 800w, ../assets/img/egm-gallery-1100.webp 1100w"
@@ -79,7 +82,7 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
           <p>Создал сервис подписок, связал две кассы с кабинетом учителя и игровыми комнатами.</p>
         </a>
       </li>
-      <li data-category="builders">
+      <li data-category="builders" data-glyph="jersey">
         <a class="catalog-link" href="./jetron/">
           <div class="catalog-cover">
             <img src="../assets/img/jetron-form-800.webp" srcset="../assets/img/jetron-form-800.webp 800w, ../assets/img/jetron-form-1280.webp 1280w"
@@ -90,7 +93,7 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
           <p>Встроил три конструктора, настройку зон печати и расчёт цены в магазин.</p>
         </a>
       </li>
-      <li data-category="ai">
+      <li data-category="ai" data-glyph="chat">
         <a class="catalog-link" href="./sparks/">
           <div class="catalog-cover">
             <img src="../assets/img/sparks-site-800.webp" srcset="../assets/img/sparks-site-800.webp 800w, ../assets/img/sparks-site-1440.webp 1440w"
@@ -101,7 +104,7 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
           <p>Разработал поиск оборудования и возможных замен с передачей заявки в amoCRM.</p>
         </a>
       </li>
-      <li data-category="sites">
+      <li data-category="sites" data-glyph="browser">
         <a class="catalog-link" href="./andrianov/">
           <div class="catalog-cover">
             <img src="../assets/img/andr-home-800.webp" srcset="../assets/img/andr-home-800.webp 800w, ../assets/img/andr-home-1440.webp 1440w"
@@ -112,7 +115,7 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
           <p>Запустил сайт на WordPress, провёл SEO-аудит и подготовил экспертные публикации.</p>
         </a>
       </li>
-      <li data-category="sites">
+      <li data-category="sites" data-glyph="castle">
         <a class="catalog-link" href="./visitor-guide/">
           <div class="catalog-cover is-wide">
             <img src="../assets/img/visit-800.webp" srcset="../assets/img/visit-800.webp 800w, ../assets/img/visit-1360.webp 1360w"
@@ -123,7 +126,7 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
           <p>Создал шесть страниц с выбором билетов, программ и расчётом стоимости.</p>
         </a>
       </li>
-      <li data-category="ai">
+      <li data-category="ai" data-glyph="knight">
         <a class="catalog-link" href="./neurochessai/">
           <div class="catalog-cover is-wide is-center">
             <img src="../assets/img/bot-cover-800.webp" srcset="../assets/img/bot-cover-800.webp 800w, ../assets/img/bot-cover-1600.webp 1600w"
@@ -134,7 +137,7 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
           <p>Создал бота и веб-кабинет для проверки ходов и разбора партии на доске.</p>
         </a>
       </li>
-      <li data-category="apps">
+      <li data-category="apps" data-glyph="mail">
         <a class="catalog-link" href="./field-report/">
           <div class="catalog-cover is-center">
             <img src="../assets/img/report-800.webp" srcset="../assets/img/report-800.webp 800w, ../assets/img/report-1360.webp 1360w"
@@ -145,7 +148,7 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
           <p>Создал приложение для учёта смен и сервер отправки отчётов с фотографиями.</p>
         </a>
       </li>
-      <li data-category="builders">
+      <li data-category="builders" data-glyph="wall">
         <a class="catalog-link" href="./stenarium/">
           <div class="catalog-cover is-wide">
             <img src="../assets/img/stenarium-800.webp" srcset="../assets/img/stenarium-800.webp 800w, ../assets/img/stenarium-1432.webp 1432w"
@@ -156,7 +159,7 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
           <p>Собрал комнату для сравнения 68 покрытий и сохранения проекта по ссылке.</p>
         </a>
       </li>
-      <li data-category="ai">
+      <li data-category="ai" data-glyph="sales">
         <a class="catalog-link" href="./sales-assistant/">
           <div class="catalog-cover is-wide is-center">
             <img src="../assets/img/assistant-cover-800.webp" srcset="../assets/img/assistant-cover-800.webp 800w, ../assets/img/assistant-cover-1600.webp 1600w"
@@ -167,7 +170,7 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
           <p>Связал диалоги покупателей с расчётом заказа и карточкой сделки в пилоте магазина.</p>
         </a>
       </li>
-      <li data-category="apps">
+      <li data-category="apps" data-glyph="rook">
         <a class="catalog-link" href="./chess-tools/">
           <div class="catalog-cover is-center">
             <img src="../assets/img/chess-tools-800.webp" srcset="../assets/img/chess-tools-800.webp 800w, ../assets/img/chess-tools-1440.webp 1440w"
@@ -178,7 +181,7 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
           <p>Написал три программы для оцифровки партий, сверки имён и ответов по почте.</p>
         </a>
       </li>
-      <li data-category="sites">
+      <li data-category="sites" data-glyph="thread">
         <a class="catalog-link" href="./sheymarket/">
           <div class="catalog-cover">
             <img src="../assets/img/sheymarket-800.webp" srcset="../assets/img/sheymarket-800.webp 800w, ../assets/img/sheymarket-1280.webp 1280w"
@@ -189,7 +192,7 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
           <p>Создал лендинг с фотокаталогом и отдельными маршрутами для пошива и оптовых закупок.</p>
         </a>
       </li>
-      <li data-category="sites">
+      <li data-category="sites" data-glyph="academy">
         <a class="catalog-link" href="./gglass/">
           <div class="catalog-cover is-wide">
             <img src="../assets/img/gglass-800.webp" srcset="../assets/img/gglass-800.webp 800w, ../assets/img/gglass-1600.webp 1600w"
@@ -200,7 +203,7 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
           <p>Перенёс сайт школы на её хостинг и разработал обработку заявок с резервной записью.</p>
         </a>
       </li>
-      <li data-category="audit">
+      <li data-category="audit" data-glyph="loupe">
         <a class="catalog-link" href="./ux-audit/">
           <div class="catalog-cover is-center">
             <img src="../assets/img/ux-review-800.webp" srcset="../assets/img/ux-review-800.webp 800w, ../assets/img/ux-review-1440.webp 1440w"
@@ -211,7 +214,7 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
           <p>Проверил запись к врачу и поиск цен, составил план правок и чек-лист приёмки.</p>
         </a>
       </li>
-      <li data-category="audit">
+      <li data-category="audit" data-glyph="loupe">
         <a class="catalog-link ix-a" href="../assets/img/analytics-1600.webp">
           <div class="catalog-cover">
             <img class="ix-th" data-full="../assets/img/analytics-1600.webp" data-description="Яндекс Метрика. Сверил цели магазина с тремя действиями покупателя, от добавления в корзину через начало оформления до покупки." src="../assets/img/analytics-800.webp" srcset="../assets/img/analytics-800.webp 800w, ../assets/img/analytics-1600.webp 1600w"
@@ -222,7 +225,7 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
           <p>Сверил цели магазина с тремя действиями покупателя, от добавления в корзину через начало оформления до покупки.</p>
         </a>
       </li>
-      <li data-category="editing">
+      <li data-category="editing" data-glyph="browser">
         <a class="catalog-link ix-a" href="../assets/img/editorial-1440.webp">
           <div class="catalog-cover">
             <img class="ix-th" data-full="../assets/img/editorial-1440.webp" data-description="Статья для Википедии. Сверил биографию и результаты выступлений по прессе и справочникам, подготовил статью с 47 сносками и проверил их после переноса." src="../assets/img/editorial-800.webp" srcset="../assets/img/editorial-800.webp 800w, ../assets/img/editorial-1440.webp 1440w"
@@ -234,6 +237,12 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
         </a>
       </li>
     </ul>
+    <div class="catalog-return" hidden>
+      <button type="button" class="btn btn-line" aria-controls="catalog-list">
+        Показать все работы
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg>
+      </button>
+    </div>
   </section>
 <div class="page-out wrap">
   <a class="page-other" href="../demo/">Попробовать демо <span aria-hidden="true">↗</span></a>
@@ -242,7 +251,7 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
 </main>
 <footer class="foot">
   <div class="wrap foot-in">
-    <a href="../#top" class="logo"><svg class="orbit-logo" viewBox="0 0 56 48" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M0 41 16 7h8l6 34h-8l-1-7h-9l-3 7ZM14.8 27.5h5.3L19 17.7ZM30 7h24l-1.2 7H37v6h6c16 0 16 21 0 21H30Zm7 19.5V34h6c6 0 6-7.5 0-7.5Z"/></svg><span>Андрей Брыкун</span></a>
+    <a href="../#top" class="logo"><svg class="orbit-logo" viewBox="0 0 56 48" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M0 41 16 7h8l6 34h-8l-1-7h-9l-3 7ZM14.8 27.5h5.3L19 17.7Z"/><path fill="currentColor" fill-rule="evenodd" d="M30 7h24l-1.2 7H37v6h6c16 0 16 21 0 21H30Zm7 19.5V34h6c6 0 6-7.5 0-7.5Z"/></svg><span>Андрей Брыкун</span></a>
     <nav class="foot-links" aria-label="Разделы внизу">
       <a href="../cases/">Кейсы</a>
       <a href="../services/">Услуги</a>
@@ -259,7 +268,7 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
 <script defer src="../assets/vendor/SplitText.min.js"></script>
 <script defer src="../assets/vendor/lenis.min.js"></script>
 <script type="module" src="../assets/js/sections.js"></script>
-<script type="module" src="../assets/js/catalog.js"></script>
+<script type="module" src="../assets/js/catalog.js?v=2"></script>
 <script type="module" src="../assets/js/viewer.js"></script>
 </body>
 </html>

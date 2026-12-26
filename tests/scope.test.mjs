@@ -40,7 +40,7 @@ test('лендинги открываются из каталога и веду�
   }
 });
 
-test('кейс с обложки не повторяется в подборке, список и переключатель показывают одни работы', () => {
+test('переключатель на главной открывает каждый кейс ровно один раз, конструктор доступен отдельно', () => {
   const home = pages['index.html'];
   const hero = home.match(/<section [^>]*id="top"[^>]*>([\s\S]+?)<\/section>/)[1];
   const about = home.match(/<section [^>]*id="about"[^>]*>([\s\S]+?)<\/section>/)[1];
@@ -50,9 +50,9 @@ test('кейс с обложки не повторяется в подборке
   assert.deepEqual(featured, ['jetron']);
   assert.deepEqual(stories, loadIndex().recent);
   assert.deepEqual(options, stories);
-  const all = [...featured, ...stories];
-  assert.equal(new Set(all).size, all.length);
-  assert.ok(all.length < cases.length);
+  assert.equal(new Set(stories).size, stories.length);
+  assert.deepEqual(stories.slice().sort(), cases.map(c => c.slug).sort());
+  for (const item of loadIndex().items) assert.ok(about.includes('href="' + item.href + '"'));
   assert.match(about, /href="cases\/"/);
   assert.doesNotMatch(home, /data-catalog|id="(?:catalog|more|demo|solutions|process|faq)"|class="scene"/);
 });

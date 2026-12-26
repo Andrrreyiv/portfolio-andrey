@@ -1,16 +1,25 @@
-.catalog{padding-block:clamp(106px,10.5vw,154px) clamp(72px,9vw,132px)}
+.catalog{padding-block:clamp(104px,9vw,132px) clamp(72px,9vw,132px)}
 .catalog h1,.catalog h2{font-family:var(--f-text);font-stretch:normal;font-weight:550}
+.catalog-head{position:relative}
+.catalog-art{position:absolute;inset:50% 0 auto auto;transform:translateY(-50%);pointer-events:none;
+  width:clamp(144px,18vw,230px);height:clamp(80px,10vw,125px)}
+.catalog-art[hidden]{display:none}
 
-.catalog-filters:not([hidden]){display:flex;flex-wrap:wrap;column-gap:clamp(14px,2.4vw,36px);
-  margin-top:clamp(18px,2.5vw,36px);border-bottom:1px solid var(--line-2)}
+.catalog-filters:not([hidden]){display:flex;align-items:center;flex-wrap:wrap;gap:4px clamp(14px,2.2vw,34px);
+  margin-top:clamp(20px,2.2vw,32px);border-bottom:1px solid var(--line-2)}
 .catalog-filters button{position:relative;scroll-margin-top:clamp(240px,25vw,380px);min-width:44px;min-height:48px;color:var(--fg-2);
   font-size:clamp(14px,1.35vw,18px);font-weight:500;line-height:1.3;
   transition:color var(--t-ui) var(--e-out)}
+.catalog-filters [data-filter="all"]{display:inline-flex;align-items:center;gap:8px;
+  font-weight:600;color:var(--fg)}
+.catalog-filters [data-filter="all"] svg{color:var(--accent)}
 .catalog-filters button::after{content:"";position:absolute;inset:auto 0 -1px;height:2px;
   background:var(--accent);transform:scaleX(0);transform-origin:left;
   transition:transform var(--t-ui) var(--e-out)}
 .catalog-filters [aria-pressed="true"]{color:var(--accent)}
 .catalog-filters [aria-pressed="true"]::after{transform:scaleX(1)}
+.catalog-return:not([hidden]){display:flex;justify-content:center;margin-top:clamp(32px,4vw,60px)}
+.catalog-return svg{color:var(--accent)}
 
 .catalog-list{display:grid;grid-template-columns:minmax(0,1fr);margin-top:clamp(24px,3vw,44px);
   gap:clamp(44px,5vw,76px) clamp(20px,2.4vw,36px)}
@@ -42,9 +51,10 @@
   html:not(.js) .catalog{padding-top:36px}
 }
 @media (max-width:699px){
+  .catalog-art{width:76px;height:64px}
   .catalog-filters button{min-height:44px}
   .catalog-filters button::after{bottom:3px}
-  .catalog-filters:not([hidden]){border-bottom:0}
+  .catalog-filters:not([hidden]){border-bottom:0;row-gap:0}
   .catalog-cover.is-wide{aspect-ratio:1.88}
 }
 @media (max-width:345px){

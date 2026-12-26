@@ -14,7 +14,7 @@
 .dg-t{font-family:var(--f-text);font-size:18px;font-weight:500;fill:var(--fg)}
 .dg-t.dg-dim{fill:var(--fg-2)}
 .dg-s{font-family:var(--f-text);font-size:15px;fill:var(--fg-2)}
-.dg-m{font-family:var(--f-mono);font-size:13px;letter-spacing:.06em;fill:var(--fg-3)}
+.dg-m{font-family:var(--f-mono);font-size:13px;letter-spacing:.015em;fill:var(--fg-2)}
 .dg-h{font-family:var(--f-display);font-size:28px;fill:var(--fg)}
 .dg-tall .dg-t{font-size:22px}
 .dg-tall .dg-s{font-size:18px}

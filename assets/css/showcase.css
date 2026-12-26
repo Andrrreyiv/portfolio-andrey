@@ -86,7 +86,7 @@
 
  .home .hero-title{font-size:clamp(50px,min(13.2vw,9.3svh),100px);line-height:1}
  .home .hero-foot{max-width:min(100%,490px);margin-top:19px;gap:22px}
- .home .hero-lead{font-size:clamp(15px,3.84vw,19px);line-height:1.42;text-wrap:balance}
+ .home .hero-lead{font-size:clamp(15px,3.84vw,19px);line-height:1.5;text-wrap:balance}
  .home .hero-cta{justify-content:center}
  .home .hero-cta .btn{font-size:clamp(14px,3.24vw,16px);min-height:48px;padding:12px clamp(13px,3.2vw,22px);gap:8px}
  .home .hero-cta .btn-accent svg{width:16px}
@@ -168,7 +168,7 @@
  .home .hero-in{padding-inline:var(--gut);align-items:flex-start;text-align:left;align-self:center}
  .home .hero-title{font-size:min(7.7vw,13.7svh);line-height:1}
  .home .hero-foot{max-width:51vw;margin-top:11px;gap:12px}
- .home .hero-lead{font-size:clamp(14px,1.96vw,16px);line-height:1.32;text-wrap:pretty}
+ .home .hero-lead{font-size:clamp(14px,1.96vw,16px);line-height:1.45;text-wrap:pretty}
  .home .hero-cta{gap:7px;justify-content:start}
  .home .hero-cta .btn{font-size:13px;gap:4px;padding-inline:9px;min-height:44px}
  .home .hero-cta svg{display:none}
@@ -401,3 +401,33 @@
 .home .kit-art,.home .exhibit{touch-action:manipulation}
 .home .kit-inputs button{touch-action:manipulation}
 .home .exhibit .kit-fields input{touch-action:manipulation}
+
+/* Свободное поле справа от текста задаёт размеры и для WebGL, и для 2D. */
+.home .hero.classic{background:radial-gradient(ellipse 42% 52% at 75% 44%,rgba(var(--fg-rgb),.05),transparent)}
+.hero:not(.classic) .signature-stage,.hero.classic .exhibit{display:none}
+.signature-stage{position:absolute;inset:13% 3% 26% 52%;isolation:isolate}
+.signature-fallback{display:block;width:100%;height:100%;position:absolute;inset:0;pointer-events:none}
+.gl-on .signature-fallback{visibility:hidden}
+.gl[data-idle]{opacity:0;transition-duration:.2s}
+.home .hero.classic .signature-stage .hero-mark{inset:0;transform:none;display:grid;place-items:center;
+  text-align:center;font-size:min(24vw,33vh);line-height:1;transition:opacity .5s}
+.signature-fallback[data-ready]~.signature{visibility:visible}
+.hero-mark:has(+.signature-fallback[data-ready]){opacity:0}
+.home .hero.classic .signature-stage .signature:not([hidden]){
+  display:flex;top:calc(100% + 6px);left:50%;gap:8px;white-space:nowrap;align-items:center}
+.signature button{display:grid;place-items:center;flex:none;color:var(--fg);background:var(--bg-2);font-size:21px}
+.signature button[hidden],.signature-play[aria-pressed=false] path+path,.signature-play[aria-pressed=true] path:first-child{display:none}
+.signature a{font-size:16px;font-weight:550;color:var(--fg);text-decoration-color:var(--accent);text-underline-offset:5px}
+.signature button:is(:hover,:focus-visible){color:var(--on-accent);background:var(--accent)}
+@media(max-width:800px), (max-aspect-ratio:9/10){
+  .home .hero.classic{background:radial-gradient(ellipse 60% 42% at 50% 70%,rgba(var(--fg-rgb),.05),transparent)}
+  .home .hero.classic .signature-stage{position:relative;inset:auto;grid-area:2/1/3/2;min-height:180px;margin:0 12px 54px}
+  .home .hero.classic .signature-stage .hero-mark{font-size:min(44vw,24vh)}
+  .home .hero.classic .signature-stage .signature:not([hidden]){gap:5px;top:100%}
+  .signature a{width:clamp(124px,38vw,180px);font-size:15px}
+}
+@media(min-width:520px) and (max-width:950px) and (max-height:500px) and (min-aspect-ratio:3/2){
+  .home .hero.classic .signature-stage{position:absolute;inset:14% 1% 26% 50%;min-height:0;margin:0}
+  .signature a{font-size:14px;width:116px}
+  .home .hero.classic .signature-stage .signature:not([hidden]){gap:3px}
+}

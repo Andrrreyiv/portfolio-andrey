@@ -322,7 +322,7 @@ main{position:relative;z-index:1}
 .work .sec-head h2 em{color:var(--accent)}
 
 /* ════════ финал: сцена, залитая акцентом; при подходе раскрывается из карточки (home.js) ════════ */
-.contact{--ink:var(--on-accent);padding-block:clamp(72px,9vw,140px);overflow:clip;background:var(--accent);color:var(--ink);
+.contact{--ink:var(--on-accent);padding:clamp(72px,9vw,140px) 0;overflow:clip;background:var(--accent);color:var(--ink);
   clip-path:inset(0 round 0)}
 .contact-in{display:grid;gap:24px;justify-items:start}
 .contact-in .mono{display:flex;align-items:center;gap:12px;color:var(--ink);opacity:.8}

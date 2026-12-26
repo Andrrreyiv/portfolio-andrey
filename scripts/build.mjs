@@ -80,7 +80,7 @@ const blocks = {
     </a>`).join('')}
   </div>`),
   handoff: (b) => sec(b, ' c-block--wide', `${head(b)}${handoff()}`),
-  compare: (b, root) => sec(b, ' c-block--wide', `${head(b)}${compare(root)}`),
+  compare: (b, root) => sec(b, ' c-block--wide', `${head(b)}<div class="compare-demo"><p>Переместите разделитель или выберите материал под снимком.</p>${compare(root)}</div>`),
   mail: (b) => sec(b, '', `${head(b)}${mail()}`),
   text: (b) => sec(b, '', `${head(b)}
   <div class="c-body">${b.paras.map((p) => `<p data-reveal>${esc(p)}</p>`).join('')}</div>`),
@@ -217,7 +217,7 @@ ${c.blocks.map((b) => renderBlock(b, root)).join('\n')}
 <nav class="c-next" aria-label="Следующий кейс">
   <a class="wrap c-next-in" href="../${next.slug}/">
     <span class="mono">Следующий кейс · ${esc(next.dir)}</span>
-    <span class="c-next-title">${esc(next.title)}</span>
+    <h2 class="c-next-title">${esc(next.title)}</h2>
     <span class="c-next-arr" aria-hidden="true">→</span>
     <span class="shot c-next-shot${next.cover.center ? ' is-center' : ''}">${img({ ...next.cover, alt: '' }, root, '(min-width:1320px) 1224px, 92vw')}</span>
   </a>
@@ -238,7 +238,7 @@ export function renderCase(c, all, parts) {
   if (c.fragment.type === 'audit') features.push('audit');
   if (c.fragment.type === 'study' || c.blocks.some(b => ['compare', 'mail'].includes(b.type))) features.push('studio');
   return fill(parts.tpl, {
-    styles: features.map(name => `<link rel="stylesheet" href="${root}assets/css/${name}.css">`).join('\n'),
+    styles: features.map(name => `<link rel="stylesheet" href="${root}assets/css/${name}.css?v=2">`).join('\n'),
     modules: features.map(name => `<script type="module" src="${root}assets/js/${name}.js"></script>`).join('\n'),
     root, url,
     pageTitle: esc(`${c.title} | Андрей Брыкун`),
@@ -284,8 +284,8 @@ function renderSection(key, parts, body) {
     image: SITE + 'assets/og/' + section.image + '.png', jsonld: JSON.stringify(meta),
     nav: fill(parts.nav,{root}).replace('href="../'+key+'/"', 'href="../'+key+'/" aria-current="page"'),
     footer: fill(parts.footer,{root}),
-    styles:section.styles.map(n=>`<link rel="stylesheet" href="../assets/css/${n}.css">`).join('\n'),
-    modules:section.scripts.map(n=>`<script type="module" src="../assets/js/${n}.js"></script>`).join('\n')
+    styles:section.styles.map(n=>`<link rel="stylesheet" href="../assets/css/${n}.css?v=2">`).join('\n'),
+    modules:section.scripts.map(n=>`<script type="module" src="../assets/js/${n}.js${n === 'catalog' ? '?v=2' : ''}"></script>`).join('\n')
   });
 }
 

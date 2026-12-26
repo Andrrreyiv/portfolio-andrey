@@ -22,8 +22,8 @@
 <link rel="preload" href="../../assets/fonts/playfair.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/onest.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../assets/css/tokens.css">
-<link rel="stylesheet" href="../../assets/css/base.css">
-<link rel="stylesheet" href="../../assets/css/case.css">
+<link rel="stylesheet" href="../../assets/css/base.css?v=2">
+<link rel="stylesheet" href="../../assets/css/case.css?v=2">
 <link rel="stylesheet" href="../../assets/css/viewer.css">
 
 <script>
@@ -39,7 +39,7 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
 <div class="progress" aria-hidden="true"></div>
 <header class="nav" id="nav">
   <div class="wrap nav-in">
-    <a href="../../#top" class="logo"><svg class="orbit-logo" viewBox="0 0 56 48" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M0 41 16 7h8l6 34h-8l-1-7h-9l-3 7ZM14.8 27.5h5.3L19 17.7ZM30 7h24l-1.2 7H37v6h6c16 0 16 21 0 21H30Zm7 19.5V34h6c6 0 6-7.5 0-7.5Z"/></svg><span class="logo-name">Андрей Брыкун</span></a>
+    <a href="../../#top" class="logo"><svg class="orbit-logo" viewBox="0 0 56 48" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M0 41 16 7h8l6 34h-8l-1-7h-9l-3 7ZM14.8 27.5h5.3L19 17.7Z"/><path fill="currentColor" fill-rule="evenodd" d="M30 7h24l-1.2 7H37v6h6c16 0 16 21 0 21H30Zm7 19.5V34h6c6 0 6-7.5 0-7.5Z"/></svg><span class="logo-name">Андрей Брыкун</span></a>
     <nav class="nav-links" id="nav-links" aria-label="Разделы">
       <a href="../../cases/" aria-current="location">Кейсы</a>
       <a href="../../demo/">Демо</a>
@@ -131,7 +131,7 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
 </section>
 
 <section class="c-block wrap">
-  <div class="c-hd"><p class="c-chap mono">Перенос подписок</p><h2 class="c-h">Как сохранить оплаченный доступ</h2></div>
+  <h2 class="c-h">Как я перенёс действующие подписки</h2>
   <div class="c-body"><p data-reveal>Восстановил историю оплат и сроки доступа по выгрузкам, перенёс записи в PostgreSQL. Чтобы убедиться, что резервные копии пригодятся, я развернул тестовую базу и сверил платежи и подписки с оригиналом.</p><p data-reveal>Перенёс платные игры в закрытое хранилище. Для урока учителю достаточно открыть карточку игры. Если ученик перешлёт прямую ссылку на платный файл, она не даст доступ к нему.</p></div>
 </section>
 
@@ -154,7 +154,7 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
 .dg-t{font-family:var(--f-text);font-size:18px;font-weight:500;fill:var(--fg)}
 .dg-t.dg-dim{fill:var(--fg-2)}
 .dg-s{font-family:var(--f-text);font-size:15px;fill:var(--fg-2)}
-.dg-m{font-family:var(--f-mono);font-size:13px;letter-spacing:.06em;fill:var(--fg-3)}
+.dg-m{font-family:var(--f-mono);font-size:13px;letter-spacing:.015em;fill:var(--fg-2)}
 .dg-h{font-family:var(--f-display);font-size:28px;fill:var(--fg)}
 .dg-tall .dg-t{font-size:22px}
 .dg-tall .dg-s{font-size:18px}
@@ -247,7 +247,7 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
 .dg-t{font-family:var(--f-text);font-size:18px;font-weight:500;fill:var(--fg)}
 .dg-t.dg-dim{fill:var(--fg-2)}
 .dg-s{font-family:var(--f-text);font-size:15px;fill:var(--fg-2)}
-.dg-m{font-family:var(--f-mono);font-size:13px;letter-spacing:.06em;fill:var(--fg-3)}
+.dg-m{font-family:var(--f-mono);font-size:13px;letter-spacing:.015em;fill:var(--fg-2)}
 .dg-h{font-family:var(--f-display);font-size:28px;fill:var(--fg)}
 .dg-tall .dg-t{font-size:22px}
 .dg-tall .dg-s{font-size:18px}
@@ -332,7 +332,7 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
 </section>
 
 <section class="c-block wrap">
-  <div class="c-hd"><p class="c-chap mono">Скорость запуска</p><h2 class="c-h">Когда класс уже ждёт</h2></div>
+  <h2 class="c-h">Каталог игр открылся за 2,4 секунды</h2>
   <div class="c-body"><p data-reveal>При сбое внешнего сервиса учитель ждал каталог 8,7–8,8 секунды. Я изменил загрузку страниц. В контрольном замере 27 октября каталог открылся за 2,4 секунды, при повторном входе за 1,1 секунды.</p><p data-reveal>На iPhone карточка могла появиться раньше ответа о подписке. Теперь сайт запоминает нажатие, дожидается подтверждения и открывает игру один раз. Проверил медленную загрузку в WebKit и Chromium с эмуляцией iPhone.</p></div>
 </section>
 <div class="c-band tone-paper">
@@ -347,7 +347,7 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
 <nav class="c-next" aria-label="Следующий кейс">
   <a class="wrap c-next-in" href="../jetron/">
     <span class="mono">Следующий кейс · Интернет-магазин</span>
-    <span class="c-next-title">Jetron. Три конструктора для интернет-магазина</span>
+    <h2 class="c-next-title">Jetron. Три конструктора для интернет-магазина</h2>
     <span class="c-next-arr" aria-hidden="true">→</span>
     <span class="shot c-next-shot"><img src="../../assets/img/jetron-form-800.webp" srcset="../../assets/img/jetron-form-800.webp 800w, ../../assets/img/jetron-form-1280.webp 1280w" sizes="(min-width:1320px) 1224px, 92vw" width="1280" height="820" alt="" loading="lazy" decoding="async"></span>
   </a>
@@ -355,7 +355,7 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
 </main>
 <footer class="foot">
   <div class="wrap foot-in">
-    <a href="../../#top" class="logo"><svg class="orbit-logo" viewBox="0 0 56 48" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M0 41 16 7h8l6 34h-8l-1-7h-9l-3 7ZM14.8 27.5h5.3L19 17.7ZM30 7h24l-1.2 7H37v6h6c16 0 16 21 0 21H30Zm7 19.5V34h6c6 0 6-7.5 0-7.5Z"/></svg><span>Андрей Брыкун</span></a>
+    <a href="../../#top" class="logo"><svg class="orbit-logo" viewBox="0 0 56 48" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M0 41 16 7h8l6 34h-8l-1-7h-9l-3 7ZM14.8 27.5h5.3L19 17.7Z"/><path fill="currentColor" fill-rule="evenodd" d="M30 7h24l-1.2 7H37v6h6c16 0 16 21 0 21H30Zm7 19.5V34h6c6 0 6-7.5 0-7.5Z"/></svg><span>Андрей Брыкун</span></a>
     <nav class="foot-links" aria-label="Разделы внизу">
       <a href="../../cases/">Кейсы</a>
       <a href="../../services/">Услуги</a>

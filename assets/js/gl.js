@@ -31,7 +31,7 @@ vec2 shape(float i){
   vec2 p = i < .5 ? aP0 : i < 1.5 ? aP1 : i < 2.5 ? aP2 : i < 3.5 ? aP3 : i < 4.5 ? aP4
          : i < 5.5 ? aP5 : i < 6.5 ? aP6 : i < 7.5 ? aP7 : i < 8.5 ? aP8 : i < 9.5 ? aP9 : aP10;
   vec3 a = uAnchor[int(i + .5)];
-  return a.xy + p * a.z + vec2(0., i > 5.5 && i < 8.5 ? uShift : i < .5 ? uShiftAB : 0.);
+  return a.xy + p * a.z + vec2(0., i > 5.5 && i < 8.5 ? uShift : i < .5 || (i > 1.5 && i < 5.5) ? uShiftAB : 0.);
 }
 // точка над листом бумаги: z = (верх, низ, полуширина); край по высоте мягкий на uEdge — на тач-экранах
 // прокрутка нативная, и граница, посчитанная в главном потоке, на кадр-другой отстаёт от листа
@@ -209,7 +209,21 @@ function drawQR(ctx) {
   for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (!inFinder(x, y) && rnd() < .47) at(x, y);
   finder(0, 0); finder(n - 7, 0); finder(0, n - 7);
 }
+// Distinct silhouettes for the service, venue, mobile report, sales, archive, workshop and school.
+const silhouettes = {
+  "game": "M31 24Q16 21 12 38L4 69C0 86 13 92 25 78L36 65H64L75 78C87 92 100 86 96 69L88 38Q84 21 69 24L60 28H40ZM24 35H31V43H39V50H31V58H24V50H16V43H24ZM65 49a5 5 0 1 0 10 0a5 5 0 1 0-10 0M75 39a5 5 0 1 0 10 0a5 5 0 1 0-10 0",
+  "castle": "M6 90V35L17 14L28 35V54H35V32L50 5L65 32V54H72V35L83 14L94 35V90H60V77A10 10 0 0 0 40 77V90ZM46 35V48H54V35ZM13 40V50H21V40ZM79 40V50H87V40Z",
+  "mail": "M5 25Q5 20 10 20H90Q95 20 95 25V75Q95 80 90 80H10Q5 80 5 75ZM11 27L50 54L89 27H76L50 45L24 27ZM12 72L35 53L30 49L9 66ZM88 72L65 53L70 49L91 66Z",
+  "sales": "M5 64H26V91H5ZM38 48H59V91H38ZM71 33H92V91H71ZM5 43L30 18L47 31L70 10H61V3H85V26H78V14L48 42L31 29L11 49Z",
+  "rook": "M19 9H32V21H43V9H57V21H68V9H81V31L70 43V65L79 73V78H21V73L30 65V43L19 31ZM31 32V37H69V32ZM35 63V68H65V63ZM14 82H86V93H14Z",
+  "thread": "M25 25C21 14 32 5 42 13L50 21L58 13C68 5 79 14 75 25L60 45L88 81L81 87L50 56L19 87L12 81L40 45ZM30 21a7 7 0 1 0 14 0a7 7 0 1 0-14 0M56 21a7 7 0 1 0 14 0a7 7 0 1 0-14 0M47 46a3 3 0 1 0 6 0a3 3 0 1 0-6 0",
+  "academy": "M4 36L50 14L96 36L50 58ZM20 51L50 65L80 51V72Q50 94 20 72ZM87 44H93V66H87ZM90 64L97 83H83Z"
+};
 const GLYPHS = { knight: drawKnight, qr: drawQR };
+for (const [key,path] of Object.entries(silhouettes)) {
+  GLYPHS[key] = ctx => ctx.fill(new Path2D(path),'evenodd');
+}
+
 
 function sample(draw, n, edgeShare) {
   // 200 px хватает: точка всё равно разбрасывается внутри пикселя, а обход в 3,2 раза короче (на телефоне ×4
@@ -239,6 +253,13 @@ function sample(draw, n, edgeShare) {
     out[j * 2 + 1] = 1 - (((i / S | 0) + Math.random()) / S) * 2;
   }
   return out;
+}
+// Те же исходные рисунки в небольших холстах каталога и в резервном 2D-режиме.
+const drawings = {ab:drawAB, jersey:drawJersey, chat:drawChat, wall:drawWall,
+  browser:drawBrowser, loupe:drawLoupe, net:drawNet, ask:drawAsk, ...GLYPHS};
+export const shapeNames = Object.keys(drawings);
+export function sampleShape(name, count) {
+  return sample(drawings[name] || drawAB, count, name === 'qr' ? .18 : .36);
 }
 function dust(n, aspect) {
   const out = new Float32Array(n * 2), w = aspect + .15;
@@ -306,7 +327,7 @@ export async function createGL(canvas, { count, layout }) {
     return lib[key] || lib.browser;
   };
   if (matchMedia('(pointer: fine)').matches) {
-    (async () => { for (const key of Object.keys(GLYPHS)) { await idle(); glyphOf(key); } })();
+    (async () => { for (const key of ['game','knight','castle']) { await idle(); glyphOf(key); } })();
   }
   const r = new Float32Array(count * 4);
   for (let i = 0; i < r.length; i++) r[i] = Math.random();
@@ -322,12 +343,12 @@ export async function createGL(canvas, { count, layout }) {
   const pinned = {};
   const putAnchors = () => gl.uniform3fv(U.uAnchor, L.anchors.map((a, i) => pinned[i] || a).flat());
 
-  function resize() {
+  function resize(force = false) {
     // Холст стоит на 100lvh (home.css): на телефоне адресная строка меняет innerHeight при каждой прокрутке,
     // а холст — нет. Пересоздавать буфер и сдвигать фигуры незачем: это и давало рывки.
     const w = innerWidth, h = canvas.clientHeight || innerHeight;
     const d = Math.min(devicePixelRatio || 1, 1.5);
-    if (w === vw && h === vh && d === dpr) return;
+    if (force !== true && w === vw && h === vh && d === dpr) return;
     vw = w; vh = h; dpr = d;
     canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
     gl.viewport(0, 0, canvas.width, canvas.height);
@@ -424,10 +445,15 @@ export async function createGL(canvas, { count, layout }) {
   addEventListener('resize', resize, { passive: true });
   addEventListener('themechange', theme);
   addEventListener('pointermove', (e) => {
+    if (e.target.closest?.('button,a,input,select')) {
+      state.tx = state.ty = state.mx = state.my = 9;
+      return;
+    }
     state.tx = (e.clientX / innerWidth * 2 - 1) * aspect;
     state.ty = 1 - e.clientY / vh * 2;
   }, { passive: true });
   const pulse = (e) => {
+    if (e.target.closest?.('button,a,input,select')) return;
     state.px = (e.clientX / innerWidth * 2 - 1) * aspect;
     state.py = 1 - e.clientY / vh * 2;
     state.pulse = 1;
@@ -437,7 +463,7 @@ export async function createGL(canvas, { count, layout }) {
   addEventListener('pointerdown', (e) => { if (e.pointerType === 'mouse') pulse(e); }, { passive: true });
   if (!fine) addEventListener('click', pulse, { passive: true });
   const preference = matchMedia('(prefers-reduced-motion: reduce)');
-  const sync = () => document.hidden || preference.matches || document.documentElement.hasAttribute('data-orbit-cover') ? stop() : start();
+  const sync = () => document.hidden || preference.matches || canvas.hasAttribute('data-idle') || document.documentElement.hasAttribute('data-orbit-cover') ? stop() : start();
   addEventListener('orbit-cover', sync);
   // A click on the scene switch should not repel the letters as they assemble.
   addEventListener('orbit-scene', () => {

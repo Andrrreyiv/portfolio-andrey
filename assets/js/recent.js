@@ -3,6 +3,21 @@ for (const group of document.querySelectorAll('[data-recent]')) {
   const list = group.querySelector('.choices');
   const tabs = [...list.querySelectorAll('.pick')];
   const panels = tabs.map(t => document.getElementById(t.getAttribute('aria-controls')));
+  const glyph = group.querySelector('.case-glyph');
+  const layer = group.querySelector('.sketch-layer');
+  const toggle = layer.querySelector('button');
+  function setSketchMode(on) {
+    group.classList.toggle('show-sketch',on);
+    toggle.setAttribute('aria-pressed',String(on));
+    toggle.querySelector('span').textContent = on ? 'Обложки' : 'Эскизы';
+    toggle.setAttribute('aria-label', on ? 'Показать обложки проектов' : 'Показать эскизы из точек');
+  }
+  import('./particles.js').then(({mountParticles}) => {
+    mountParticles(glyph);
+    layer.hidden = false;
+    toggle.addEventListener('click',()=>setSketchMode(!group.classList.contains('show-sketch')));
+    group.addEventListener('keydown', e => { if (e.key==='Escape') setSketchMode(false); });
+  });
   const picker = group.querySelector('.case-picker');
   const select = picker.querySelector('select');
   list.setAttribute('role','tablist');
@@ -20,7 +35,12 @@ for (const group of document.querySelectorAll('[data-recent]')) {
       panels[j].hidden = i !== j;
     }
     const current = tabs[i];
-    if (focus) current.focus({preventScroll:true});
+    glyph.dataset.shape = current.dataset.glyph;
+    if (focus) {
+      current.focus({preventScroll:true});
+      const rect = current.getBoundingClientRect();
+      if (rect.top<82 || rect.bottom>innerHeight-8) current.scrollIntoView({block:'center',behavior:'instant'});
+    }
     select.selectedIndex = i;
     picker.querySelector('label span').textContent = select.options[i].textContent;
     try { sessionStorage.setItem('recent-work',current.id); } catch {}

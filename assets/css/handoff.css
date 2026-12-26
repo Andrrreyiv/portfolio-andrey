@@ -14,10 +14,11 @@
 .hf-route i{position:absolute;left:100%;top:50%;width:11px;height:11px;transform:translate(-50%,-50%);border-radius:50%;background:var(--accent)}
 .hf-crm h3{justify-content:space-between;color:var(--fg-2);font-weight:400}
 .hf-crm h3 span{color:var(--cool);font-size:1.1em;font-weight:700}
-.hf-crm dl>div{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding-block:.85em;border-bottom:1px solid var(--line)}
+.hf-crm dl>div{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:14px 0;border-bottom:1px solid var(--line)}
+.hf-crm dl>div:last-child{padding-bottom:10px}
 .hf-crm dt{color:var(--fg-2)}
 .hf-crm dd{text-align:right;font-weight:600}
-.hf-crm dl>div:last-child{padding-bottom:0;border-bottom:0;color:var(--ok)}
+.hf-crm dl>div:last-child{border-bottom:0;color:var(--ok)}
 .hf-act{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;padding-block:var(--pad)}
 .hf-act p{font-size:clamp(16px,1.5vw,21px);max-width:62ch}
 .hf-act button{flex:none;min-width:242px;justify-content:space-between}

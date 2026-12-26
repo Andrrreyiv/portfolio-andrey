@@ -89,7 +89,18 @@ section{position:relative;padding-block:clamp(88px,11vw,150px)}
 .nav.scrolled .nav-in{height:64px}
 .logo{display:flex;align-items:center;font-size:17px;font-weight:650;letter-spacing:-.04em;gap:10px}
 .orbit-logo{width:46px;height:44px;color:var(--accent);transition:transform .65s var(--e-out)}
-.logo:hover .orbit-logo{transform:rotate(-25deg)}
+.logo:hover .orbit-logo{transform:rotate(-8deg)}
+@media(prefers-reduced-motion:no-preference){
+  @keyframes sign-lift{
+    0%,100%{transform:translateY(0)}
+    36%{transform:translateY(-6px)}
+    70%{transform:translateY(2px)}
+  }
+  .logo:is(:hover,:focus-visible) .orbit-logo path,.nav.scrolled .orbit-logo path{
+    animation:sign-lift .58s var(--e-out) both}
+  .logo:is(:hover,:focus-visible) .orbit-logo path+path,.nav.scrolled .orbit-logo path+path{
+    animation-delay:.1s}
+}
 .nav .btn{font-weight:600}
 .nav-in{width:100%}
 .nav-links a:not(.btn){font-weight:500}

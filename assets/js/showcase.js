@@ -14,7 +14,7 @@ const toggle = hero.querySelector('.change-sky');
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 const shades = swatches.map(btn=>({rgb:btn.dataset.dye.split(' ').map(Number),white:btn.hasAttribute('data-white')}));
 const matrix = scene.querySelector('feColorMatrix');
-let paused=false, manual=false, classic=false, visible=true, active=0, previous=0;
+let paused=false, manual=false, classic=hero.classList.contains("classic"), visible=true, active=0, previous=0;
 let ready=false, engine=null, loading=false, anim=0, timer, last=0, start=0, blend=1;
 let dirty=false, inputFrame=0, frameMs=16, currentScale=1, sinceResize=0;
 function queuePrint(){
@@ -151,6 +151,7 @@ function cover(){
     dispatchEvent(new Event('orbit-cover'));
   }
 }
+scene.inert=classic;
 function swap(){
   classic=!classic;
   hero.classList.toggle('classic',classic);

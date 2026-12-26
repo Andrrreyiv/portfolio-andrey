@@ -1,3 +1,4 @@
+import { shapeNames } from '../assets/js/gl.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
@@ -23,6 +24,21 @@ test('у фильтров есть работы, у каждой работы е
   assert.deepEqual(filters, ['all', 'sites', 'builders', 'ai', 'apps', 'audit', 'editing']);
   assert.deepEqual(groups, new Set(filters.slice(1)));
   assert.equal(html.match(/aria-pressed="true"/g).length, 1);
+});
+
+test('кнопки возврата к полному каталогу доступны после загрузки модуля', () => {
+  assert.match(html, /class="catalog-filters"[^>]*hidden>\s*<button [^>]*data-filter="all"[^>]*>.*Все работы<\/button>/);
+  assert.match(html, /<\/ul>\s*<div class="catalog-return" hidden>\s*<button [^>]*aria-controls="catalog-list">\s*Показать все работы/);
+});
+
+test('общий холст декоративный, символы работ соответствуют исходным данным', () => {
+  assert.equal(html.match(/<canvas\b/g).length, 1);
+  assert.match(html, /<canvas class="catalog-art" aria-hidden="true" data-shape="ab"[^>]*hidden>/);
+  const rows = [...cases.map(c => c.row), ...index.items];
+  const symbols = [...html.matchAll(/<li [^>]*data-glyph="([^"]+)"/g)].map(m => m[1]);
+  assert.deepEqual(symbols, rows.map(row => row.glyph || 'ab'));
+  for (const glyph of symbols) assert.ok(shapeNames.includes(glyph), glyph);
+  assert.equal(new Set(cases.map(c => c.row.glyph)).size, cases.length);
 });
 
 test('все разрешения обложек доступны, полные снимки передаются просмотрщику', () => {

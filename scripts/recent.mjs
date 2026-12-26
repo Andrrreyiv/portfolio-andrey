@@ -3,8 +3,8 @@ export function recentWork(cases, index, image, esc) {
   if (new Set(featured).size !== featured.length || featured.some(c => !c?.recent || c.nda)) {
     throw new Error('Проверьте порядок, доступность и тексты свежих работ');
   }
-  const tabs = featured.map(({slug,cover,recent: r}) => `
-      <a class="pick" href="cases/${slug}/" id="pick-${slug}" aria-controls="story-${slug}">
+  const tabs = featured.map(({slug,cover,recent: r,row}) => `
+      <a class="pick" href="cases/${slug}/" id="pick-${slug}" aria-controls="story-${slug}" data-glyph="${esc(row.glyph)}">
         <img class="pick-cover" width="72" height="50" loading="lazy" decoding="async" alt="" src="assets/img/${esc(cover.img)}-${cover.widths[0]}.webp">
         <span class="pick-label">${esc(r.name)}<small>${esc(r.tag)}</small></span><span class="pick-arrow" aria-hidden="true">→</span>
       </a>`).join('');
@@ -35,8 +35,23 @@ export function recentWork(cases, index, image, esc) {
       <div class="latest-body">
         <div class="choices" aria-label="Кейсы">${tabs}
         </div>
-        <div class="latest-window" aria-live="polite">${stories}
+        <div class="latest-window" aria-live="polite">
+          <div class="sketch-layer" hidden>
+            <canvas class="case-glyph" width="680" height="380" aria-hidden="true"></canvas>
+            <button type="button" class="sketch-toggle" aria-pressed="false" aria-label="Эскизы из точек">
+              <svg width="17" height="17" viewBox="0 0 17 17" fill="currentColor" aria-hidden="true">
+                <path d="M1 1h3v3H1zM7 1h3v3H7zM13 1h3v3h-3zM1 7h3v3H1zM7 7h3v3H7zM13 7h3v3h-3zM1 13h3v3H1zM7 13h3v3H7zM13 13h3v3h-3z"/>
+              </svg>
+              <span>Эскизы</span>
+            </button>
+          </div>${stories}
         </div>
+      </div>
+      <div class="more-examples">
+        ${index.items.map(item => `<a class="ix-a" href="${esc(item.href)}">
+          <img class="ix-th" data-full="${esc(item.href)}" data-description="${esc(item.t+'. '+item.did)}" src="assets/img/${esc(item.shot.img)}-800.webp" width="80" height="56" alt="" loading="lazy">
+          <span>${esc(item.t)}<small>${esc(item.stack)}</small></span><b aria-hidden="true">↗</b>
+        </a>`).join('')}
       </div>
     </div>`;
 }
@@ -49,7 +64,7 @@ export function clips(c, root, esc, first = false) {
     const title = esc(clip.title);
     return `<a href="${root}assets/video/${clip.name}.mp4" data-film="${title}" data-explain="${esc(clip.description)}" aria-label="Смотреть видео. ${title}, ${clip.seconds} с">
         <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 2.8c0-1 .9-1.6 1.8-1.1L14 7c.8.5.8 1.5 0 2l-9.2 5.3c-.9.5-1.8-.1-1.8-1.1Z"/></svg>
-        ${first ? 'Смотреть видео' : title} <span>${clip.seconds} с</span>
+        ${first ? 'Видео' : title} <span>${clip.seconds} с</span>
       </a>`;
   }).join('')}</div>`;
 }

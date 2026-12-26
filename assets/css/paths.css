@@ -11,7 +11,7 @@
 .page-other span,.route span,.page-other:hover,.route:hover{color:var(--accent)}
 
 /* Витрина */
-.landing #about{padding-block:clamp(54px,5vw,84px) clamp(56px,6.4vw,108px);scroll-margin-top:36px}
+.landing #about{padding:clamp(54px,5vw,84px) 0 clamp(56px,6.4vw,108px);scroll-margin-top:36px}
 .landing .routes{padding:0}
 .pick-cover{display:block;width:clamp(66px,5.6vw,92px);height:auto;aspect-ratio:1.55;border-radius:var(--r-small);object-fit:cover;flex-shrink:0}
 .landing .pick{justify-content:flex-start;gap:clamp(12px,1.05vw,18px)}
@@ -89,7 +89,7 @@
  .routes-in:has(.route:last-of-type:is(:hover,:focus-visible)) .samples img{transform:translate(-6%,-5%) scale(1.08)}
 }
 .route-art svg{width:100%;height:auto;overflow:visible;stroke-width:.8px}
-.landing .contact{padding-block:clamp(56px,6vw,92px)}
+.landing .contact{padding:clamp(56px,6vw,92px) 0}
 @media(max-width:760px){
  .routes-in{display:block;position:relative;isolation:isolate;overflow:clip}
  .samples{display:none}
@@ -146,4 +146,51 @@
  .inner .page-intro h1,.directory .catalog h1{font-size:clamp(44px,11vw,84px)}
  .example-choices:not([hidden]){gap:6px}
  .example-choices button{padding:10px 12px}
+}
+
+/* Один список и одно превью, которое следует за выбором проекта. */
+.landing #about{overflow:visible}
+.latest-window{position:relative}
+.landing .latest-story .latest-heading{min-height:68px;align-content:center;gap:4px 16px}
+.landing .latest-heading h3{line-height:1.2}
+.landing .latest-heading span{min-height:34px}
+.landing .latest-story p{margin-top:12px}
+.sketch-layer{position:absolute;inset:0 0 auto;z-index:2;aspect-ratio:1.81;pointer-events:none}
+.sketch-toggle{display:flex;align-items:center;gap:7px;position:absolute;right:14px;top:14px;
+  min-height:44px;background:var(--night);color:var(--bone);padding:10px 16px;border-radius:var(--r-pill);pointer-events:auto;font:550 15px/1.4 var(--f-text)}
+.sketch-toggle:is(:hover,:focus-visible),.sketch-toggle[aria-pressed=true]{background:var(--bone);color:var(--night)}
+.sketch-toggle:focus-visible{outline:3px solid var(--ember)}
+.case-glyph{display:none;position:absolute;inset:0;width:100%;height:100%;background:var(--night);
+  --fg:var(--bone);--accent:var(--ember);border-radius:var(--r)}
+.show-sketch .case-glyph{display:block}
+.show-sketch .watch{visibility:hidden}
+.show-sketch .latest-shot{opacity:0}
+.show-sketch .latest-link:focus-visible .latest-heading h3{text-decoration:underline;text-underline-offset:5px}
+.sketch-layer[hidden]{display:none}
+@media (prefers-reduced-motion:no-preference){
+ .show-sketch .case-glyph{animation:page-in .3s var(--e-out) both}
+}
+.more-examples{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,4vw,72px);margin-top:clamp(28px,4vw,62px)}
+.more-examples a{display:flex;align-items:center;gap:16px;padding:20px 0;border-top:1px solid var(--line-2);font-size:clamp(18px,1.65vw,24px);font-weight:550;line-height:1.35}
+.more-examples img{width:clamp(60px,6vw,90px);height:auto;aspect-ratio:1.5;object-fit:cover;object-position:top;border-radius:var(--r-small)}
+.more-examples small{display:block;font-size:14px;color:var(--fg-2);font-weight:400;margin-top:3px}
+.more-examples b{color:var(--accent);font-weight:400;margin-left:auto}
+.more-examples a:is(:hover,:focus-visible){color:var(--accent)}
+@media(min-width:761px){
+  .landing .is-interactive .latest-window{position:sticky;align-self:start;top:clamp(84px,11vh,116px)}
+  .landing .pick{padding:9px 12px;min-height:62px;scroll-margin-block:110px}
+  .landing .pick .pick-cover{width:clamp(48px,4.2vw,72px)}
+  .landing .pick{font-size:clamp(16px,1.31vw,21px)}
+  .landing .pick-label small{margin-top:1px;font-size:13px}
+}
+@media(max-width:760px){
+  .more-examples{grid-template-columns:1fr;gap:0}
+  .more-examples a{padding:14px 0;gap:12px}
+  .sketch-layer{aspect-ratio:1.72}
+  .sketch-toggle{right:8px;top:8px;gap:6px;padding:8px 12px;font-size:14px}
+  .show-sketch .sketch-toggle{justify-content:center;width:44px;padding:0}
+  .show-sketch .sketch-toggle span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  .show-sketch .sketch-toggle svg{display:none}
+  .show-sketch .sketch-toggle::after{content:"×";font:400 25px/1 var(--f-text)}
+  .landing .latest-story .watch{left:8px;top:8px}
 }

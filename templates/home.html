@@ -41,18 +41,18 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="assets/img/kit-640.webp" media="(max-width: 760px)" as="image" fetchpriority="high">
 <link rel="preload" href="assets/img/kit-980.webp" media="(min-width: 761px)" as="image" fetchpriority="high">
-<link rel="modulepreload" fetchpriority="high" href="assets/js/showcase.js?v=2">
+<link rel="modulepreload" fetchpriority="high" href="assets/js/showcase.js?v=3">
 <link rel="modulepreload" href="assets/js/cloth.js?v=2" media="(prefers-reduced-motion:no-preference)">
 <link rel="preload" href="assets/fonts/playfair-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/onest.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/tokens.css">
-<link rel="stylesheet" href="assets/css/base.css">
-<link rel="stylesheet" href="assets/css/home.css">
-<link rel="stylesheet" href="assets/css/studio.css">
+<link rel="stylesheet" href="assets/css/base.css?v=2">
+<link rel="stylesheet" href="assets/css/home.css?v=2">
+<link rel="stylesheet" href="assets/css/studio.css?v=2">
 <link rel="stylesheet" href="assets/css/viewer.css">
-<link rel="stylesheet" href="assets/css/showcase.css?v=2">
-<link rel="stylesheet" href="assets/css/recent.css?v=4">
-<link rel="stylesheet" href="assets/css/paths.css">
+<link rel="stylesheet" href="assets/css/showcase.css?v=3">
+<link rel="stylesheet" href="assets/css/recent.css?v=5">
+<link rel="stylesheet" href="assets/css/paths.css?v=2">
 <script>
 /* Блокирующий и крошечный нарочно: тема и класс .js должны стоять на <html> до первой
    отрисовки, иначе светлая тема мигнёт тёмной, а без JS блоки остались бы скрытыми. */
@@ -84,7 +84,7 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
 <main id="main">
 
 <!-- ════════ ПЕРВЫЙ ЭКРАН ════════ -->
-<section class="hero" id="top" aria-labelledby="hero-h">
+<section class="hero classic" id="top" aria-labelledby="hero-h">
   <div class="wrap hero-in">
     <h1 class="hero-title" id="hero-h" data-split>Сайты и AI <br><em>для бизнеса</em></h1>
     <div class="hero-foot">
@@ -95,7 +95,7 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
       </div>
     </div>
   </div>
-  <div class="exhibit" id="kit" aria-label="Демонстрация конструктора формы" role="group">
+  <div inert class="exhibit" id="kit" aria-label="Демонстрация конструктора формы" role="group">
     <div class="kit-art" aria-hidden="true">
       <svg class="tracks" viewBox="0 0 1000 1000" fill="none">
         <defs>
@@ -185,22 +185,28 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
       <nav class="example" aria-label="Конструктор формы Jetron"><a href="assets/video/jetron.mp4" data-film="Конструктор формы Jetron" data-explain="Выбор модели и расцветки, ввод фамилии и номера игрока.">Видео · 12 с</a><a href="cases/jetron/">Кейс Jetron ↗</a></nav>
     </div>
   </div>
-  <div class="hero-mark" aria-hidden="true">АБ</div>
-  <div class="signature" role="group" aria-label="Быстрый переход к проекту" hidden>
-    <button type="button" aria-label="Предыдущий проект" data-step="-1">←</button>
-    <a href="cases/" aria-live="polite" aria-atomic="true">Все работы</a>
-    <button type="button" aria-label="Следующий проект" data-step="1">→</button>
+  <div class="signature-stage">
+    <div class="hero-mark" aria-hidden="true">АБ</div>
+    <canvas class="signature-fallback" data-shape="ab" aria-hidden="true"></canvas>
+    <div class="signature" role="group" aria-label="Проекты в точках" hidden>
+      <button type="button" aria-label="Предыдущий эскиз" data-step="-1">←</button>
+      <a href="cases/" aria-atomic="true">Все работы</a>
+      <button type="button" aria-label="Следующий эскиз" data-step="1">→</button>
+      <button type="button" class="signature-play" aria-label="Остановить смену эскизов" aria-pressed="false">
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M3 2h3v12H3zm7 0h3v12h-3z"/><path d="M4 2l10 6-10 6z"/></svg>
+      </button>
+    </div>
   </div>
   <nav class="wrap flight-bar" aria-label="К работам и смене оформления">
     <a class="hero-scroll" href="#about"><span aria-hidden="true">↓</span><b>Кейсы</b></a>
     <div class="flight-tools" hidden>
-      <button type="button" class="change-sky" title="Показать монограмму из частиц">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9a9.3 9.3 0 0 1 16-3l1.5 2M21 3v5h-5M21 15a9.3 9.3 0 0 1-16 3l-1.5-2M3 21v-5h5"/></svg><span>Монограмма</span>
+      <button type="button" class="change-sky" title="Показать конструктор формы">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9a9.3 9.3 0 0 1 16-3l1.5 2M21 3v5h-5M21 15a9.3 9.3 0 0 1-16 3l-1.5-2M3 21v-5h5"/></svg><span>Конструктор</span>
       </button>
     </div>
   </nav>
 </section>
-<script type="module" async fetchpriority="high" src="assets/js/showcase.js?v=2"></script>
+<script type="module" async fetchpriority="high" src="assets/js/showcase.js?v=3"></script>
 
 <nav class="case-shortcuts" aria-label="Кейсы по направлениям">
   <div class="wrap">
@@ -248,8 +254,8 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
 <script defer src="assets/vendor/ScrollTrigger.min.js"></script>
 <script defer src="assets/vendor/SplitText.min.js"></script>
 <script defer src="assets/vendor/lenis.min.js"></script>
-<script type="module" src="assets/js/recent.js?v=4"></script>
-<script type="module" src="assets/js/home.js?v=5"></script>
+<script type="module" src="assets/js/recent.js?v=5"></script>
+<script type="module" src="assets/js/home.js?v=6"></script>
 <script type="module" src="assets/js/viewer.js"></script>
 </body>
 </html>

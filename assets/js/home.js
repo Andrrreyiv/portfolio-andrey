@@ -16,6 +16,7 @@ ready(() => {
   });
   loopVideos();
   alignInitialSection();
+  startGLAfter().catch(err=>console.warn("Particle cover",err));
   withMotion(() => {
     hero();
     $$('main [data-split]').forEach((h) => { if (!h.closest('.hero')) splitHeading(h); });
@@ -36,7 +37,7 @@ ready(() => {
         scrollTrigger:{trigger:sheet,start:'top 96%',end:'top 26%',scrub:true}
       });
     }
-    startGLAfter();
+
     return stopOrbit;
   });
 });
@@ -93,171 +94,151 @@ function finale() {
     scrollTrigger: { trigger: el, start: 'top 95%', end: 'top 25%', scrub: true },
   });
 }
-let glApi=null;
-const SEQ=[0,1,1,0];
-
-function canGL() {
-  if (reduce || navigator.connection?.saveData) return false;
-  if ((navigator.hardwareConcurrency || 4) < 4) return false;
-  try { return !!document.createElement('canvas').getContext('webgl2'); } catch (e) { return false; }
+// All coordinates are derived from the space reserved beside or below the text.
+function stage() {
+  const box = $('.signature-stage').getBoundingClientRect();
+  const h = $('#gl').clientHeight || innerHeight;
+  const x = (2 * box.left + box.width - innerWidth) / h;
+  const y = 1 - (2 * (box.top + scrollY) + box.height) / h;
+  return [x, y, Math.min(box.width * .94, box.height * 1.18) / h];
 }
 
 function layout(aspect) {
-  const landscape = matchMedia('(min-width:520px) and (min-aspect-ratio:3/2) and (max-height:500px)').matches;
-  const wide = aspect >= 1.2 && (innerWidth > 800 || landscape);
-  // формы сцен (2–5) стоят призраком за текстом: слева на десктопе, по центру на телефоне
-  const scene = wide ? [-aspect * 0.44, -0.04, 0.82] : [0, 0.18, aspect * 0.9];
-  // фигуры бежевых глав встают в свободное поле главы: лупа — слева над карточками, напротив
-  // заголовка; сеть — справа от шапки, выше первого примера; вопрос — под заголовком слева; на телефоне призраком по центру
-  const ghost = [0, 0.2, aspect * 0.86];
-  // «АБ» крупнее и выше (низ знака над цифрами первого экрана); альфы на чёрном ниже, чем были: точки теперь
-  // светятся и складываются, свет не должен спорить с текстом. На телефоне «?» — у заголовка, а не на ответах.
-  return wide
-    ? { anchors: [[aspect * 0.50, 0.06, Math.min(0.76, aspect * 0.46)], [0, 0, 1], scene, scene, scene, scene,
-        [-aspect * 0.5, 0.22, 0.52], [aspect * 0.5, 0.2, 0.55], [-aspect * 0.62, -0.62, 0.46],
-        [aspect * 0.5, -0.5, 0.3], [aspect * 0.5, -0.5, 0.3]],
-        alphas: [0.72, 0.3, 0.26, 0.26, 0.26, 0.26, 0.45, 0.4, 0.5, 0.62, 0.62], size: 2.2 }
-    : { anchors: [innerWidth <= 800 || aspect <= .9 ? [0, -.46, Math.min(.38, aspect * .78)] : [aspect * .5, .04, aspect * .44], [0, 0, 1], scene, scene, scene, scene, ghost, ghost, [0, 0.62, aspect * 0.5], ghost, ghost],
-        alphas: [0.60, 0.26, 0.24, 0.24, 0.24, 0.24, 0.24, 0.22, 0.26, 0.24, 0.24], size: 1.8 };
+  const [x,y,z] = stage();
+  const sketch = [x, y, Math.min(z*.82, .5)];
+  const opposite = [-.52 * aspect, -.13, Math.min(.38,aspect*.4)];
+  return {
+    anchors: [[x,y,z],[0,0,1],sketch,sketch,sketch,sketch,opposite,opposite,opposite,sketch,sketch],
+    alphas: [.85,.22,.52,.52,.46,.54,.24,.25,.28,.8,.8],
+    size:innerWidth<760 ? 1.75 : 2.25
+  };
 }
 
-let loadingGL = false;
-function startGL() {
-  if (glApi || loadingGL || !canGL()) return;
-  loadingGL = true;
-  const go = () => import('./gl.js').then(async ({ createGL }) => {
-    if (reduce) return;
-    const mobile = innerWidth < 768;
-    const count = mobile ? 3600 : (navigator.hardwareConcurrency || 4) >= 8 ? 11000 : 7500;
-    let api;
-    try { api = await createGL($('#gl'), { count, layout }); } catch (e) { console.warn('[gl]', e); return; }
-    if (!api) return;
-    root.classList.toggle('gl-on', !reduce);
-    glApi = api;
-    signature(api);
-    const preference = matchMedia('(prefers-reduced-motion: reduce)');
-    preference.addEventListener('change', () => root.classList.toggle('gl-on', !preference.matches));
-    driveGL(api);
-    dispatchEvent(new Event('gl-ready'));
-  }).catch(e => console.warn('[gl]', e)).finally(() => { loadingGL = false; });
-  ('requestIdleCallback' in window) ? requestIdleCallback(go, { timeout: 1500 }) : setTimeout(go, 600);
+async function startGLAfter() {
+  const canvas = $('#gl'), fallback = $('.signature-fallback');
+  const pref = matchMedia('(prefers-reduced-motion: reduce)');
+  const cores = navigator.hardwareConcurrency || 4;
+  let api;
+  if (!reduce && !navigator.connection?.saveData && cores >= 4) {
+    try {
+      const { createGL } = await import('./gl.js?v=2');
+      const count = innerWidth<768 ? 3600 : cores>=8 ? 11000 : 7500;
+      api = await createGL(canvas,{count, layout});
+    } catch (e) { console.warn('2D mode',e); }
+  }
+  const { mountParticles } = await import('./particles.js');
+  const sync = () => {
+    root.classList.toggle('gl-on',!!api && !pref.matches);
+    if (!api || pref.matches) {
+      if (!fallback.dataset.ready) {
+        fallback.dataset.ready='true';
+        mountParticles(fallback);
+      }
+    }
+  };
+  sync();
+  pref.addEventListener('change',sync);
+  signature(api,fallback,pref);
+  if (!api) return;
+  driveGL(api);
+  // A lost context should not leave an empty cover.
+  canvas.addEventListener('webglcontextlost', () => {api=null;sync();});
+  dispatchEvent(new Event('gl-ready'));
 }
-// WebGL стартует после вступления первого экрана: импорт, компиляция и выборка фигур на телефоне ×4 давали
-// кадры 160/55/38 мс прямо посреди выезда заголовка (замер 18.10)
-// При уходе с обложки возвращаем их прокрутке.
-function signature(api) {
-  const box = $('.signature'), link = $('a', box);
+
+function signature(api, fallback, pref) {
+  const box = $('.signature'), link = $('a',box), pause = $('.signature-play',box);
   const items = [
-    ['', 'Все работы', 'cases/'],
-    ['knight', 'Проверка хода', 'cases/chess-tools/'],
-    ['jersey', 'Форма Jetron', 'cases/jetron/'],
-    ['chat', 'Ассистент в чате', 'cases/sparks/'],
-    ['wall', 'Стенариум', 'cases/stenarium/'],
-    ['browser', 'Сайт агентства', 'cases/andrianov/'],
-    ['loupe', 'UX-аудит', 'cases/ux-audit/']
+    ['ab','Все работы','cases/'],
+    ['jersey','Форма Jetron','cases/jetron/'],
+    ['chat','ТД «Спаркс»','cases/sparks/'],
+    ['knight','NeuroChessAI','cases/neurochessai/'],
+    ['wall','Стенариум','cases/stenarium/'],
+    ['browser','Сайт агентства','cases/andrianov/'],
+    ['game','Game Matters','cases/englishgamematters/'],
+    ['castle','Дом Гарри','cases/visitor-guide/'],
+    ['mail','Отчёт за смену','cases/field-report/'],
+    ['loupe','UX-аудит','cases/ux-audit/']
   ];
-  let pos = 0;
+  let pos=0, timer, stopped=false, near=true;
+  const active = () => $('.hero').classList.contains('classic');
+  function schedule() {
+    clearTimeout(timer);
+    pause.hidden=pref.matches || !!navigator.connection?.saveData;
+    pause.setAttribute('aria-pressed',String(stopped));
+    pause.setAttribute('aria-label',stopped ? 'Продолжить смену эскизов' : 'Остановить смену эскизов');
+    if (!near || !active() || stopped || pause.hidden || document.hidden ||
+        box.matches(':hover') || (box.contains(document.activeElement) && document.activeElement!==pause)) return;
+    timer=setTimeout(()=>show(pos+1),pos===0 ? 6200 : 4100);
+  }
   function show(next) {
-    pos = (next + items.length) % items.length;
-    const [key, title, href] = items[pos];
-    const a = innerWidth / innerHeight;
-    if (key) {
-      api.place(a * .50, .06, Math.min(.45, .29 * a));
+    pos=(next+items.length)%items.length;
+    const [key,title,href]=items[pos];
+    if (api && pos && active()) {
+      const [x,y,z]=stage();
+      api.place(x,y,Math.min(z*.82,.5));
       api.glyph(key);
     }
-    api.focus(key ? 1 : 0);
-    link.textContent = title;
-    link.href = href;
+    api?.focus(pos ? 1 : 0);
+    fallback.dataset.shape=key;
+    link.textContent=title;
+    link.href=href;
+    schedule();
   }
-  box.hidden = false;
-  link.href = items[0][2];
-  $$('button', box).forEach(btn => btn.addEventListener('click', () => show(pos + Number(btn.dataset.step))));
-  box.addEventListener('keydown', e => {
-    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-    e.preventDefault();
-    show(pos + (e.key === 'ArrowRight' ? 1 : -1));
+  function manual(delta) {stopped=true;show(pos+delta)}
+  box.hidden=false;
+  for (const btn of $$('[data-step]',box)) btn.addEventListener('click',()=>manual(Number(btn.dataset.step)));
+  pause.addEventListener('click',()=>{stopped=!stopped;schedule()});
+  box.addEventListener('keydown',e=>{
+    if (!['ArrowRight','ArrowLeft'].includes(e.key)) return;
+    e.preventDefault();manual(e.key==='ArrowRight' ? 1 : -1);
   });
-  const reset = () => { if (pos) show(0); };
-  addEventListener('resize', reset);
-  addEventListener('orbit-scene', reset);
-  addEventListener('scroll', () => { if (pos && scrollY > innerHeight * .12) reset(); }, { passive: true });
+  for (const event of ['pointerenter','pointerleave','focusin','focusout']) box.addEventListener(event,()=>queueMicrotask(schedule));
+  pref.addEventListener('change',schedule);
+  document.addEventListener('visibilitychange',schedule);
+  addEventListener('orbit-scene',()=>show(0));
+  addEventListener('resize',()=>{if (pos) show(pos)});
+  addEventListener('scroll',()=>{
+    const next=scrollY<innerHeight*.1;
+    if (next!==near) {near=next;show(0)}
+  },{passive:true});
+  show(0);
 }
 
-function startGLAfter() {
-  // The particle program is only needed for the monogram or the next section.
-  const gate = new AbortController();
-  const startWhenNeeded = () => {
-    if (!$('.hero').classList.contains('classic') && scrollY < 12 && !location.hash) return;
-    if (gate.signal.aborted) return;
-    gate.abort();
-    startGL();
-  };
-  for (const event of ['scroll','orbit-scene','hashchange']) {
-    addEventListener(event,startWhenNeeded,{passive:true,signal:gate.signal});
-  }
-  startWhenNeeded();
-}
-
+// Scroll reverses the transformation. No pinned screen or hijacking the scroll wheel.
 function driveGL(api) {
-  let keys = [], firstHold = 0;
-  const docTop = (el) => el.getBoundingClientRect().top + scrollY;
-  function build() {
-    const vh = innerHeight;
-    firstHold = Math.max(0, $('.hero').offsetHeight - vh);
-    const contact = docTop($('#contact'));
-    keys = [
-      [firstHold, 0], [firstHold + vh * .56, 1],
-      [contact - vh*.96, 2], [contact - vh*.22, 3]
-    ];
-    for (let k=1; k<keys.length; k++) keys[k][0] = Math.max(keys[k][0], keys[k-1][0]+1);
-  }
-  // Высота холста (100lvh), а не innerHeight: на телефоне адресная строка меняет innerHeight при прокрутке,
-  // ScrollTrigger такие ресайзы пропускает, и «АБ» прыгал на ~20 px в момент, когда строка пряталась.
-  let ch = innerHeight;
-  const fine = matchMedia('(pointer: fine)').matches;
-  // Вступление: если страница открыта сверху, «АБ» собирается из пыли — у первого экрана появляется событие.
-  // Первая же прокрутка отдаёт фазу прокрутке, без борьбы двух анимаций.
-  let intro = scrollY < innerHeight * 0.3 ? 0 : 1, introTw = null;
-  const endIntro = () => { if (intro < 1) { introTw?.kill(); intro = 1; update(); } };
-  if (intro < 1) {
-    const o = { v: 0 };
-    introTw = gsap.to(o, { v: 1, duration: 2.6, ease: 'power3.out', onUpdate: () => { intro = o.v; update(); } });
-    ['wheel', 'touchmove', 'keydown'].forEach((t) => addEventListener(t, endIntro, { passive: true, once: true }));
-  }
-  // Reassemble the original signature when the illustration gives way to it.
-  addEventListener('orbit-scene', () => {
-    if (reduce || !$('.hero').classList.contains('classic') || scrollY > firstHold + innerHeight * .3) return;
-    introTw?.kill();
-    const o = { v: 0 };
-    intro = 0;
-    introTw = gsap.to(o, {v: 1, duration: 2.2, ease: 'power3.out',
-      onUpdate: () => { intro = o.v; update(); }});
-  });
-  function phase(y) {
-    if (!keys.length) return 0;
-    if (y <= keys[0][0]) return keys[0][1];
-    for (let k = 1; k < keys.length; k++) {
-      const [y1, p1] = keys[k], [y0, p0] = keys[k - 1];
-      if (y <= y1) return y1 === y0 ? p1 : p0 + (p1 - p0) * (y - y0) / (y1 - y0);
+  const canvas=$('#gl');
+  let intro={v:scrollY<40 ? 0 : 1}, tween;
+  const limit=(v)=>Math.max(0,Math.min(1,v));
+  function update() {
+    const y=scrollY, h=canvas.clientHeight || innerHeight;
+    const progress=y/h;
+    const idle = progress>1.16 || !$('.hero').classList.contains('classic');
+    if (canvas.hasAttribute('data-idle')!==idle) {
+      canvas.toggleAttribute('data-idle',idle);
+      dispatchEvent(new Event('orbit-cover'));
     }
-    return keys[keys.length - 1][1];
-  }
-  function update(self) {
-    // позиция из прохода ScrollTrigger (кэш), а не scrollY: чтение scrollY после записи стилей — пересчёт стиля в кадре
-    const y = self && self.scroll ? self.scroll() : scrollY;
-    if (intro < 1 && y > firstHold + 40) endIntro();
-    const p = Math.max(0, Math.min(SEQ.length - 1, phase(y)));
-    const seg = Math.min(Math.floor(p), SEQ.length - 2);
-    if (intro < 1) api.set(1, 0, intro);   // пыль → «АБ»
-    else api.set(SEQ[seg], SEQ[seg + 1], p - seg);
+    if (idle) return;
     api.scroll(y);
-    api.shift(0, seg === 0 && fine ? Math.max(0, y - firstHold) / ch * 2 : 0);
+    api.shift(0,Math.min(1.65,progress*1.65));
+    if (progress>.02 && intro.v<1) {tween?.kill();intro.v=1}
+    if (intro.v<1) api.set(1,0,intro.v);
+    else if (progress<.26) api.set(0,2,limit(progress/.26));
+    else if (progress<.45) api.set(2,3,limit((progress-.26)/.19));
+    else api.set(3,1,limit((progress-.45)/.24));
   }
-  // Опоры строятся до триггера: create() сразу зовёт onUpdate.
-  const remeasure = () => { ch = $('#gl').clientHeight || innerHeight; build(); update(); };
-  remeasure();
-  ScrollTrigger.addEventListener('refresh', remeasure);
-  ScrollTrigger.create({ start: 0, end: 'max', onUpdate: update });
+  function assemble() {
+    tween?.kill();
+    if (reduce || scrollY>innerHeight*.2) {intro.v=1;update();return}
+    intro.v=0;
+    tween=gsap.to(intro,{v:1,duration:2.05,ease:'power3.out',onUpdate:update});
+  }
+  new ResizeObserver(()=>{api.resize(true);update()}).observe($('.signature-stage'));
+  addEventListener('orbit-scene',()=>{api.resize(true);assemble()});
+  addEventListener('scroll',update,{passive:true});
+  addEventListener('resize',update);
+  ScrollTrigger.addEventListener('refresh',update);
+  update();assemble();
 }
 // Align a fresh navigation after layout, without disturbing history or manual scrolling.
 function alignInitialSection() {
