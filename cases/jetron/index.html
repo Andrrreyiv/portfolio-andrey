@@ -21,10 +21,10 @@
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
 <link rel="preload" href="../../assets/fonts/playfair.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/onest.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/tokens.css?v=4">
 <link rel="stylesheet" href="../../assets/css/base.css?v=2">
-<link rel="stylesheet" href="../../assets/css/case.css?v=3">
-<link rel="stylesheet" href="../../assets/css/viewer.css?v=3">
+<link rel="stylesheet" href="../../assets/css/case.css?v=4">
+<link rel="stylesheet" href="../../assets/css/viewer.css?v=4">
 
 <script>
 (function(){var d=document.documentElement;d.classList.add('js');
@@ -72,18 +72,18 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
     <div class="watch"><a href="../../assets/video/jetron.mp4" data-film="Конструктор формы" data-explain="Выбор модели и расцветки, ввод фамилии и номера игрока." aria-label="Смотреть видео. Конструктор формы, 12 с">
         <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 2.8c0-1 .9-1.6 1.8-1.1L14 7c.8.5.8 1.5 0 2l-9.2 5.3c-.9.5-1.8-.1-1.8-1.1Z"/></svg>
         Конструктор формы <span>12 с</span>
-      </a><a href="../../assets/video/tshirt.mp4" data-film="Макет футболки" data-explain="Настройка футболки в конструкторе Jetron." aria-label="Смотреть видео. Макет футболки, 12 с">
+      </a><a href="../../assets/video/tshirt.mp4" data-film="Макет футболки" data-explain="На трёх футболках показываю, как цвет ткани и выбранный принт сочетаются в готовом макете." aria-label="Смотреть видео. Макет футболки, 12 с">
         <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 2.8c0-1 .9-1.6 1.8-1.1L14 7c.8.5.8 1.5 0 2l-9.2 5.3c-.9.5-1.8-.1-1.8-1.1Z"/></svg>
         Макет футболки <span>12 с</span>
       </a></div>
   </div>
   <div class="c-frag vt-jetron"><figure class="frag frag--video" data-frag="video" style="--ar:1.0000">
-    <div class="frag-stage has-phone"><div class="frag-win shot"><div class="frag-bar" aria-hidden="true"><i></i><i></i><i></i><span>jetronsport.ru</span></div><video class="loop" muted loop playsinline preload="none" poster="../../assets/video/jetron.webp" width="790" height="790" aria-label="Настройка формы, ввод фамилии и номера, смена шрифта"><source src="../../assets/video/jetron.webm" type="video/webm"><source src="../../assets/video/jetron.mp4" type="video/mp4"></video></div><div class="frag-sub frag-sub--phone"><img src="../../assets/img/jetron-mobile-375.webp" width="375" height="812" alt="Конструктор формы на телефоне" loading="lazy" decoding="async"></div></div>
+    <div class="frag-stage has-phone"><div class="frag-win shot"><div class="frag-bar" aria-hidden="true"><i></i><i></i><i></i><span>jetronsport.ru</span></div><video class="loop" muted loop playsinline preload="none" poster="../../assets/video/jetron.webp" width="790" height="790" aria-label="Настройка формы, ввод фамилии и номера, смена шрифта" controls><source src="../../assets/video/jetron.webm" type="video/webm"><source src="../../assets/video/jetron.mp4" type="video/mp4"></video></div><div class="frag-sub frag-sub--phone"><img src="../../assets/img/jetron-mobile-375.webp" width="375" height="812" alt="Конструктор формы на телефоне" loading="lazy" decoding="async"></div></div>
     <figcaption class="frag-cap mono">Выбор модели, расцветки и надписей на форме</figcaption>
   </figure></div>
 </header>
 <section class="c-intro wrap" aria-label="Коротко о проекте">
-  <p class="c-lead" data-reveal>Для заказа командной формы менеджер собирал фамилии, размеры и логотипы по переписке. Любое изменение требовало новой сверки. Я перенёс выбор на страницу товара и дал магазину инструменты для настройки печати.</p>
+  <p class="c-lead" data-reveal>Менеджер собирал фамилии, размеры и логотипы команды по переписке. При каждой правке приходилось снова сверять заказ. Теперь покупатель видит надпись прямо на форме, а магазин сам настраивает зоны печати.</p>
   <dl class="c-meta" data-reveal><div><dt>Клиент</dt><dd>Jetron, магазин спортивной формы</dd></div><div><dt>Год</dt><dd>2026</dd></div><div><dt>Роль</dt><dd>Проектирование, редакторы на сайте и в админке, расчёт цены, интеграция с WooCommerce</dd></div><div><dt>Стек</dt><dd>Vanilla JS, Fabric.js, PHP 8.3, WooCommerce</dd></div></dl>
 </section>
 <section class="scope wrap" aria-labelledby="scope-h">
@@ -124,7 +124,7 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
   <h2 class="c-h">Футболки вживую</h2>
   <div class="c-videos c-videos--1">
     <figure class="c-video" data-reveal>
-      <div class="shot"><video class="loop" muted loop playsinline preload="none" poster="../../assets/video/tshirt.webp" width="720" height="720" aria-label="Выбор принтов из библиотеки магазина для футболок базового кроя и оверсайз"><source src="../../assets/video/tshirt.webm" type="video/webm"><source src="../../assets/video/tshirt.mp4" type="video/mp4"></video></div>
+      <div class="shot"><video class="loop" muted loop playsinline preload="none" poster="../../assets/video/tshirt.webp" width="720" height="720" aria-label="Выбор принтов из библиотеки магазина для футболок базового кроя и оверсайз" controls><source src="../../assets/video/tshirt.webm" type="video/webm"><source src="../../assets/video/tshirt.mp4" type="video/mp4"></video></div>
       <figcaption class="mono">Примерка принта и выбор цвета футболки</figcaption>
     </figure>
   </div>
@@ -147,7 +147,7 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
       <div class="c-prod-body">
         <p class="mono">02</p>
         <h3>Конструктор футболок</h3>
-        <ul class="did"><li>Базовая и оверсайз модели, четыре плотности ткани, перёд и спина</li><li>Библиотека принтов по категориям и загрузка своего, своя надпись</li><li>Способ печати выбирается сам под принт, цена ступенчатая по размеру нанесения</li><li>Заказ уходит в корзину WooCommerce с макетом</li></ul>
+        <ul class="did"><li>Базовая и оверсайз модели, четыре плотности ткани, перёд и спина</li><li>Покупатель может выбрать принт из библиотеки, загрузить свой или добавить надпись</li><li>Конструктор подбирает способ печати по принту и рассчитывает цену по размеру нанесения</li><li>Заказ уходит в корзину WooCommerce с макетом</li></ul>
         <a class="link-arrow" href="https://jetronsport.ru/onlajn-konstruktor-futbolok/" target="_blank" rel="noopener">Открыть на сайте <span aria-hidden="true">↗</span></a>
       </div>
     </article>
@@ -184,14 +184,17 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
 
 <section class="c-block wrap">
   <h2 class="c-h">Что проверяет магазин</h2>
-  <ol class="c-list"><li data-reveal><span class="mono">01</span><p>Остатки берутся из карточки конкретной модели и цвета. При смене расцветки список размеров обновляется.</p></li><li data-reveal><span class="mono">02</span><p>Для постера проверяю разрешение загруженной картинки. Покупатель заранее видит, подходит ли она для печати в выбранном размере.</p></li><li data-reveal><span class="mono">03</span><p>При проверке расчёта я отправил из браузера цену в один рубль. Сервер заново сложил стоимость пластины и рамы и получил правильные 2 100 рублей.</p></li><li data-reveal><span class="mono">04</span><p>Встроил редакторы через плагины WordPress, настроил переходы с главной и из меню. Покупатель остаётся в том же магазине.</p></li></ol>
+  <ol class="c-list"><li data-reveal><span class="mono">01</span><p>Остатки берутся из карточки конкретной модели и цвета. При смене расцветки список размеров обновляется.</p></li><li data-reveal><span class="mono">02</span><p>Для постера конструктор проверяет разрешение загруженной картинки. Покупатель заранее видит, подходит ли она для печати в выбранном размере.</p></li><li data-reveal><span class="mono">03</span><p>При проверке расчёта я отправил из браузера цену в один рубль. Сервер заново сложил стоимость пластины и рамы и получил правильные 2 100 рублей.</p></li><li data-reveal><span class="mono">04</span><p>Встроил редакторы через плагины WordPress, настроил переходы с главной и из меню. Покупатель остаётся в том же магазине.</p></li></ol>
 </section>
 
 <section class="c-gallery wrap" aria-label="Галерея"><figure class="shot" data-reveal><img src="../../assets/img/tshirt-text-800.webp" srcset="../../assets/img/tshirt-text-800.webp 800w, ../../assets/img/tshirt-text-1492.webp 1492w" sizes="(min-width:1024px) 60vw, 92vw" width="1492" height="1060" alt="Настройка текста, шрифта и цвета надписи на футболке" loading="lazy" decoding="async"></figure><figure class="shot shot--tall" data-reveal><img src="../../assets/img/jetron-mobile-375.webp" width="375" height="812" alt="Первая версия конструктора формы на смартфоне" loading="lazy" decoding="async"></figure>
 </section>
 <section class="c-cta wrap" aria-labelledby="cta-h">
   <h2 id="cta-h" class="c-cta-h">Хотите принимать заказы с готовым макетом?</h2>
-  <a class="btn btn-accent" data-magnet href="https://t.me/Guru_Blockchain" target="_blank" rel="noopener">Написать в Telegram <span class="arr ne" aria-hidden="true">↗</span></a>
+  <div class="case-contact">
+    <a class="btn btn-accent" data-magnet href="https://t.me/Guru_Blockchain" target="_blank" rel="noopener">Написать в Telegram <span class="arr ne" aria-hidden="true">↗</span></a>
+    <a class="btn btn-line" href="mailto:brycun@mail.ru?subject=%D0%9E%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82%20%D0%BF%D0%BE%20%D0%BF%D1%80%D0%B8%D0%BC%D0%B5%D1%80%D1%83%20%C2%ABJetron%C2%BB">По почте <span aria-hidden="true">↗</span></a>
+  </div>
 </section>
 <nav class="c-next" aria-label="Следующий кейс">
   <a class="wrap c-next-in" href="../sparks/">
@@ -220,8 +223,8 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
 <script defer src="../../assets/vendor/ScrollTrigger.min.js"></script>
 <script defer src="../../assets/vendor/SplitText.min.js"></script>
 <script defer src="../../assets/vendor/lenis.min.js"></script>
-<script type="module" src="../../assets/js/case.js"></script>
-<script type="module" src="../../assets/js/viewer.js?v=3"></script>
+<script type="module" src="../../assets/js/case.js?v=4"></script>
+<script type="module" src="../../assets/js/viewer.js?v=4"></script>
 
 </body>
 </html>

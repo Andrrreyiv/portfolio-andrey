@@ -20,10 +20,10 @@
 .hf-crm dd{text-align:right;font-weight:600}
 .hf-crm dl>div:last-child{border-bottom:0;color:var(--ok)}
 .hf-act{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;padding-block:var(--pad)}
-.hf-act p{font-size:clamp(16px,1.5vw,21px);max-width:62ch}
+.hf-act p{font-size:clamp(16px,1.5vw,22px);max-width:62ch;min-height:2lh}
 .hf-act button{flex:none;min-width:242px;justify-content:space-between}
 .hf-act [hidden]{display:none}
-.handoff figcaption{color:var(--fg-2);font-size:14px}
+.handoff figcaption{color:var(--fg-2);font-size:15px}
 @media(max-width:800px){
   .hf-pair{grid-template-columns:minmax(0,1fr);justify-items:center;gap:0;padding:12px}
   .hf-chat,.hf-crm{width:100%;font-size:14px;padding:14px}

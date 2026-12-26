@@ -671,7 +671,9 @@ if(page==='cafe'){
   function show(i){
    const [group,num]=entries[i];
    current=qa('li',groups[group])[num];
-   const name=q('strong',current).textContent,amount=(q('b',current)||q('.tm-vol',groups[group])).textContent;
+   const name=q('strong',current).textContent;
+   const price=q('b',current)||q('.tm-vol',groups[group]);
+   const amount=price.children.length ? [...price.children].map(el=>el.textContent.trim()).join(' / ') : price.textContent;
    output.replaceChildren();
    [group===0?'Классическое сливочное пиво':name,q('span',current)?.textContent||'',amount].forEach((text,j)=>{
     const part=document.createElement(['strong','p','span'][j]);part.textContent=text;output.append(part);

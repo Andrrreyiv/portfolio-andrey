@@ -9,7 +9,7 @@
 .c-back{display:inline-flex;align-items:center;gap:10px;min-height:44px;transition:color var(--t-ui) var(--e-out)}
 .c-back:hover{color:var(--fg)}
 .c-kicker{color:var(--accent)}
-.c-title{font-size:clamp(42px,min(5.2vw,8.6vh),84px);line-height:.96;letter-spacing:-.03em;max-width:16ch}   /* две строки (ревью 25.10) */
+.c-title{font-size:clamp(40px,min(5.2vw,8.6vh),76px);line-height:.96;letter-spacing:-.03em;max-width:16ch}   /* две строки (ревью 25.10) */
 .c-task{font-size:clamp(17px,1.3vw,19px);line-height:1.5;color:var(--fg-2);max-width:31em}
 /* цифра-табло: разряды стоят на месте, значение перекатывается по цифре (case.js → odometer) */
 .c-num{display:grid;gap:6px;padding-top:14px;border-top:1px solid var(--line);width:min(100%,30em)}
@@ -27,6 +27,21 @@
 .c-frag{position:relative;height:min(calc(100svh - 150px),860px);min-height:520px;container-type:size;view-transition-name:shot}
 .frag{margin:0;height:100%;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:12px}
 .frag-cap{color:var(--fg-3);font:400 14px/1.5 var(--f-text);text-transform:none;letter-spacing:normal;line-height:1.5;max-width:60ch}
+.frag:is(.frag--chat,.frag--room,.frag--mask){scroll-margin-top:76px}
+.frag-cap:has(.frag-play){max-width:none;display:grid;grid-template-columns:minmax(0,1fr) 132px;gap:14px;align-items:start}
+.frag-play{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;
+  border:1px solid var(--line-2);border-radius:var(--r-pill);color:var(--fg);font:550 14px/1.2 var(--f-text);touch-action:manipulation}
+.frag-play::before{content:"";color:var(--accent);box-sizing:border-box}
+.frag-play[data-action=pause]::before{width:10px;height:12px;border-inline:3px solid currentColor}
+.frag-play[data-action=play]::before{border-left:10px solid currentColor;border-block:6px solid transparent}
+.frag-play[data-action=replay]::before{content:"↻";font:600 20px/1 var(--f-text)}
+.frag-play:is(:focus-visible,:hover){border-color:var(--accent)}
+@media(max-width:640px){
+  .frag-cap:has(.frag-play){grid-template-columns:1fr;gap:8px}
+  .frag-play{grid-row:1;justify-self:start;min-width:132px}
+  .case-body .post-response{min-height:3lh}
+  .case-body .post button{min-width:min(100%,180px)}
+}
 
 /* видео работы в окне браузера */
 /* окно прижато к верху колонки (к строке «направление · год»), второй предмет внахлёст снизу */
@@ -50,11 +65,11 @@
 
 .ss-paper{fill:#F4EEE2}
 .ss-l{fill:none;stroke:rgba(40,32,24,.22);stroke-width:.8}
-.ss-t{font:600 9px var(--f-mono);letter-spacing:.12em;text-anchor:middle;fill:#5A5046}
+.ss-t{font:600 9px var(--f-mono);letter-spacing:.12em;text-anchor:middle;fill:#4A4038}
 .ss-c{font:600 10px var(--f-text);text-anchor:middle;fill:#6B6054}
-.ss-n{font:500 9px var(--f-mono);fill:#8A7E70}
-.ss-h{font:500 19px 'Hand',var(--f-display);fill:#1E2B63}
-.ss-blot{fill:rgba(30,43,99,.26)}
+.ss-n{font:500 9px var(--f-mono);fill:#6B6054}
+.ss-h{font:500 19px 'Hand',var(--f-display);fill:var(--scoresheet-ink)}
+.ss-blot{fill:color-mix(in srgb,var(--scoresheet-ink) 26%,transparent)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 /* ── ассистент продаж: окно amoCRM (светлое, как сама CRM) и телефон с чатом магазина внахлёст справа ── */
@@ -87,7 +102,7 @@
 .as-crm dt{font:500 11.5px/1.4 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--crm-muted)}
 .as-crm dd{font-size:14px;margin-top:2px}
 .as-hand{display:inline-flex;align-items:center;gap:9px;margin-top:16px;padding:7px 12px;border-radius:var(--r-pill);background:var(--crm-success-bg);color:var(--crm-success);font-size:13px;font-weight:600}
-.as-hand i{width:8px;height:8px;border-radius:50%;background:var(--crm-success);box-shadow:0 0 0 4px rgba(30,138,94,.18)}
+.as-hand i{width:8px;height:8px;border-radius:50%;background:var(--crm-success);box-shadow:0 0 0 4px color-mix(in srgb,var(--crm-success) 18%,transparent)}
 .as-phone{position:absolute;right:0;top:0;bottom:0;width:min(360px,43%);display:grid;grid-template-rows:auto minmax(0,1fr) auto;
   border-radius:var(--r-handset);border:8px solid var(--device-rim);overflow:hidden;background:var(--crm-surface);color:var(--crm-ink);font-family:var(--f-text);
   box-shadow:0 40px 80px -30px rgba(0,0,0,.85)}
@@ -101,9 +116,7 @@
 .as-m{align-self:flex-start;max-width:86%;padding:10px 12px;border-radius:var(--r-control) var(--r-control) var(--r-control) var(--r-tip);background:#fff;font-size:14px;line-height:1.45;
   box-shadow:0 1px 1px rgba(0,0,0,.05)}
 .as-me{align-self:flex-end;border-radius:var(--r-control) var(--r-control) var(--r-tip) var(--r-control);background:var(--crm-ink);color:#fff}
-.as-input{display:flex;align-items:center;justify-content:space-between;margin:0 10px 12px;padding:10px 14px;border-radius:var(--r-pill);background:#fff;
-  font-size:13px;color:#646B75;border:1px solid rgba(0,0,0,.07)}   /* плейсхолдер 5,4:1 (был 3,2:1) */
-.as-input i{width:22px;height:22px;border-radius:50%;background:var(--crm-ink)}
+.as-home{width:36%;height:4px;justify-self:center;margin-block:6px 10px;border-radius:var(--r-pill);background:var(--crm-ink)}
 
 /* паспорт проекта под первым экраном */
 .c-intro{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px clamp(32px,6vw,96px);align-items:start;
@@ -116,11 +129,11 @@
 
 .c-block{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:28px clamp(32px,6vw,96px);
   padding:clamp(44px,5.6vw,84px) var(--gut);border-top:1px solid var(--line)}
-.c-h{font-size:clamp(32px,3.5vw,54px);line-height:1.13;overflow-wrap:anywhere;hyphens:auto;align-self:start;position:sticky;top:104px}
+.c-h{font-size:clamp(32px,3.5vw,60px);line-height:1.13;overflow-wrap:anywhere;hyphens:auto;align-self:start;position:sticky;top:104px}
 .c-hd{align-self:start;position:sticky;top:104px}
 .c-hd .c-h{position:static}
 .c-chap{color:var(--accent);margin-bottom:16px}
-.c-body p{font-size:clamp(17px,1.35vw,20px);line-height:1.6;color:var(--fg-2);max-width:62ch}
+.c-body p{font-size:clamp(17px,1.35vw,19px);line-height:1.6;color:var(--fg-2);max-width:62ch}
 .c-body p+p{margin-top:20px}
 .c-block--wide{grid-template-columns:minmax(0,1fr);row-gap:clamp(24px,3vw,44px)}
 .compare-demo>p{margin:0 0 16px;color:var(--fg-2);line-height:1.55}
@@ -194,8 +207,8 @@
 .c-video figcaption{margin-top:12px}
 
 /* «Нужно похожее?» — после каждого кейса, до следующей работы */
-.c-cta{display:grid;justify-items:start;gap:20px;padding-block:clamp(72px,10vw,140px);border-top:1px solid var(--line)}
-.c-cta-h{font-size:clamp(36px,5vw,80px);line-height:.98;letter-spacing:-.03em;max-width:15ch;margin-bottom:10px}
+.c-cta{display:grid;justify-items:start;gap:20px;padding-top:clamp(72px,10vw,140px);padding-bottom:clamp(72px,10vw,140px);border-top:1px solid var(--line)}
+.c-cta-h{font-size:clamp(34px,5vw,76px);line-height:.98;letter-spacing:-.03em;max-width:15ch;margin-bottom:10px}
 
 .c-next{border-top:1px solid var(--line)}
 .c-next-in{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 32px;align-items:end;padding-block:clamp(56px,8vw,120px)}
@@ -205,16 +218,16 @@
 .c-next-shot img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform 1.2s var(--e-out)}
 .c-next-in:hover .c-next-shot img{transform:scale(1.03)}
 .c-next-shot.is-center img{object-position:center}   /* обложка-фрагмент по центру тёмного поля (covers.py) */
-.c-next-title{overflow-wrap:anywhere;font-family:var(--f-display);font-size:clamp(36px,4.7vw,80px);line-height:1.2;text-wrap:balance;letter-spacing:-.03em;font-stretch:87.5%;
+.c-next-title{overflow-wrap:anywhere;font-family:var(--f-display);font-size:clamp(34px,4.7vw,76px);line-height:1.2;text-wrap:balance;letter-spacing:-.03em;font-stretch:87.5%;
   transition:color var(--t-ui) var(--e-out)}
-.c-next-arr{font-size:clamp(40px,5.6vw,92px);line-height:1;color:var(--accent);transition:transform .6s var(--e-out)}
+.c-next-arr{font-size:clamp(40px,5.6vw,96px);line-height:1;color:var(--accent);transition:transform .6s var(--e-out)}
 .c-next-in:hover .c-next-title{color:var(--accent)}
 .c-next-in:hover .c-next-arr{transform:translateX(16px)}
 @media (max-width:480px){
   .c-next-in{column-gap:12px}
   .c-next .mono{grid-column:1;align-self:center}
   .c-next-arr{grid-column:2;grid-row:1}
-  .c-next-title{grid-column:1/-1;font-size:clamp(29px,8.7vw,36px)}
+  .c-next-title{grid-column:1/-1;font-size:clamp(30px,8.7vw,34px)}
   .c-next-in:hover .c-next-arr{transform:translateX(4px)}
 }
 
@@ -256,11 +269,42 @@
   .rm-qr{width:96px;grid-row:span 2}
   .rm-phone{display:none}
   .rm{margin-bottom:0}
-  .as{height:auto;display:grid;gap:16px}
+  .as{height:auto;display:grid;gap:12px}
   .as-crm,.as-phone{position:static;width:auto}
-  .as-phone{order:-1;height:520px;max-width:380px;width:100%;margin-inline:auto}
-  .as-crm-in{padding-right:20px}
+  .as-phone{order:-1;height:auto;max-width:380px;width:100%;margin-inline:auto}
+  .as-head{padding-block:8px}
+  .as-feed{padding:9px;gap:7px}
+  .as-m{max-width:95%;padding:8px 11px;line-height:1.35}
+  .as-feed .as-m:first-child{display:none}
+  .as-home{margin-block:0 6px}
+  .as-crm-in{padding:10px 12px 12px}
+  .as-crm dl{grid-auto-flow:dense;gap:6px}
+  .as-crm dl div{padding-top:5px}
+  .as-crm dl div:nth-child(4){grid-column:1/-1}
+  .as-crm dt{font-size:12px;letter-spacing:.02em}
+  .as-crm dd{margin-top:0;line-height:1.25}
+  .as-prompt{padding:9px}
+  .as-k--card{margin:10px 0 7px;padding-top:9px}
+  .as-hand{margin-top:10px}
+}
+@media(max-width:360px){
+  .case-body .post-response{min-height:4lh}
   .as-crm dl{grid-template-columns:minmax(0,1fr)}
+}
+
+/* Не накладывать подпись и управление на телефон при небольшой высоте окна. */
+@media(min-width:1101px){
+  .vt-englishgamematters,.vt-sales-assistant,.vt-neurochessai{min-height:730px}
+}
+/* В статичной версии читается вся переписка, включая фото исходного бланка. */
+@media (prefers-reduced-motion:reduce), (scripting:none){
+  .vt-neurochessai{height:auto;min-height:0;container-type:inline-size}
+  .frag--chat,.frag--chat .ch{height:auto}
+  .frag--chat .tg{position:relative;margin-left:auto}
+  .frag--chat .tg-feed{mask-image:none;overflow:visible}
+  .frag--chat .tg-photo{width:66px;height:78px}
+  .frag--chat .tg-board{max-width:256px;margin-inline:auto}
+  .case-body .c-next-in:hover :is(.c-next-shot img,.c-next-arr){transform:none}
 }
 
 /* Ссылки на опубликованные страницы и материал в реальном масштабе */
@@ -292,7 +336,7 @@
 .case-body .c-title{font:600 clamp(40px,min(4.55vw,8vh),76px)/1.07 var(--f-text);letter-spacing:-.057em;max-width:100%;text-wrap:balance}
 .case-body .c-title em{font:italic 500 1.04em/1.05 var(--f-display);font-stretch:87.5%;letter-spacing:-.032em}
 .case-body .c-back{font:520 15px/1.4 var(--f-text);text-transform:none;letter-spacing:normal;color:var(--fg-2)}
-.c-back span{font-size:21px;color:var(--accent);transition:transform var(--t-ui) var(--e-out)}
+.c-back span{font-size:22px;color:var(--accent);transition:transform var(--t-ui) var(--e-out)}
 .c-back:is(:hover,:focus-visible) span{transform:translateX(-4px)}
 .c-back:is(:hover,:focus-visible){color:var(--accent)}
 .c-resource b{transition:transform var(--t-ui) var(--e-out)}
@@ -300,7 +344,7 @@
 .case-body .c-cta-h{font:600 clamp(36px,4.35vw,72px)/1.1 var(--f-text);letter-spacing:-.05em}
 .case-body .c-num-k{max-width:42ch}
 .case-body .c-meta dd{overflow-wrap:anywhere}
-.case-body .c-meta dt{font-family:var(--f-text);font-size:14px;letter-spacing:normal;text-transform:none}
+.case-body .c-meta dt{font-family:var(--f-text);font-size:15px;letter-spacing:normal;text-transform:none}
 .case-body .c-hero .c-kicker{font:550 15px/1.45 var(--f-text);letter-spacing:normal;text-transform:none}
 .land-shot a{display:block;overflow:hidden;border-radius:var(--r)}
 .land-shot img{display:block}
@@ -317,12 +361,12 @@
  .scope-flow p{grid-column:2;max-width:60ch}
 }
 @media (max-width:640px){
- .case-body .c-title{font-size:clamp(30px,9vw,54px);max-width:100%}
- .case-body .c-num-v{font-size:clamp(36px,10.6vw,52px)}
+ .case-body .c-title{font-size:clamp(30px,9vw,60px);max-width:100%}
+ .case-body .c-num-v{font-size:clamp(34px,10.6vw,60px)}
  .case-body .c-meta div{grid-template-columns: minmax(0,28%) minmax(0,1fr)}
  .case-body .c-meta dt{overflow-wrap:anywhere}
- .case-body .c-next-title{font-size:clamp(27px,7.1vw,39px);line-height:1.25}
- .case-body .c-cta-h{font-size:clamp(29px,8.35vw,44px)}
+ .case-body .c-next-title{font-size:clamp(28px,7.1vw,40px);line-height:1.25}
+ .case-body .c-cta-h{font-size:clamp(30px,8.35vw,44px)}
  .scope-flow li{column-gap:13px}
 }
 
@@ -333,6 +377,6 @@
  .case-body .c-hero .watch{margin:0;gap:4px 13px}
  .case-body .c-hero .watch a{font-size:15px;gap:7px}
  .case-body .c-hero .c-frag{margin-block:8px 18px}
- .case-body .c-title{font-size:clamp(33px,9.8vw,54px)}
+ .case-body .c-title{font-size:clamp(34px,9.8vw,60px)}
  .case-body .c-back{justify-self:start}
 }

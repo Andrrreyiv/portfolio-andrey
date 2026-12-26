@@ -70,9 +70,9 @@ export function roomFrag(f, c, root, { esc }) {
         <div class="rm-left">
           <p class="rm-row"><b>ROOM 4QKTX</b><span class="rm-count"><b class="rm-n">${players.length}</b> / 30 joined</span></p>
           <ul class="rm-players">${players.map((p) => `<li><i>${p[0]}</i>${p}</li>`).join('')}</ul>
-          <span class="rm-btn">Shuffle teams &amp; start</span>
+          <span class="rm-ready">Ready to play</span>
         </div>
-        <div class="rm-right"><span class="rm-scan">Scan to join</span>${pseudoQr()}<span class="rm-code">4QKTX</span><i class="rm-beam"></i></div>
+        <div class="rm-right"><span class="rm-scan">QR preview</span>${pseudoQr()}<span class="rm-code">4QKTX</span><i class="rm-beam"></i></div>
       </div>
       <div class="rm-phone"><div class="rm-phone-in"><span class="rm-ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><b>You’re in!</b><span>Waiting for the teacher…</span></div></div>
     </div>
@@ -111,7 +111,8 @@ export function chatFrag(f, c, root, { esc }) {
         <ol class="tg-feed">
           <li class="tg-m tg-me"><span class="sr">Игрок:</span><span class="tg-photo" aria-hidden="true">${scoresheet()}</span><span class="tg-cap">Фото бланка</span></li>
           ${msg('<p>Прочитал партию: 17 ходов. Один ход записан неразборчиво.</p>')}
-          ${msg('<p>10-й ход белых: как было?</p><p class="tg-btns"><span class="tg-b is-on">10. К:b5<span class="tg-picked" aria-hidden="true">10. К:b5</span></span><span class="tg-b">10. Кd5</span></p>', ' tg-ask')}
+          ${msg('<p>Какой был 10-й ход белых, К:b5 или Кd5?</p>')}
+          <li class="tg-m tg-answer"><span class="sr">Игрок:</span>10. К:b5</li>
           ${msg('<p>Принято. Все ходы легальны, партия до мата. Разбор:</p>')}
           ${msg(`<img class="tg-board" src="${root}assets/img/morphy-16.svg" width="360" height="360" alt="Позиция перед 16-м ходом белых: стрелка ферзя с b3 на b8" loading="lazy" decoding="async"><p><b>16. Фb8+!!</b> Ферзь отдаётся, чтобы увести коня с d7: 16…К:b8 17. Лd8#.</p><p class="tg-sub">Угроза соперника: 14…Фe6 предлагал размен ферзей на b3.</p>`, ' tg-last')}
         </ol>
@@ -146,7 +147,7 @@ export function maskFrag(f, c, root, { esc }) {
           <li class="as-m as-me"><span class="sr">Покупатель:</span>Здравствуйте! Хочу заказать два изделия к 15 декабря. Меня зовут Ольга, телефон ${phone}, доставка в Минск.</li>
           <li class="as-m"><span class="sr">Ассистент:</span>Спасибо! Записал: два изделия к 15 декабря, доставка в Минск. Модель и цвет уточнит менеджер&nbsp;— передаю ему заказ.</li>
         </ol>
-        <p class="as-input" aria-hidden="true"><span>Сообщение…</span><i></i></p>
+          <div class="as-home" aria-hidden="true"></div>
       </div>
     </div>
     <figcaption class="frag-cap mono">${esc(f.caption)}</figcaption>

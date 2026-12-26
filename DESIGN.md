@@ -50,6 +50,11 @@ colors:
   jetron-day: "#FFECC7"
   jetron-ink: "#10192E"
   report-stage: "#163748"
+  scoresheet-ink: "#1E2B63"
+  lesson-glow: "#3B2C7E"
+  lesson-depth: "#251B4D"
+  lesson-screen: "#2A1F57"
+  lesson-shadow: "rgba(10,6,30,.9)"
   lesson-stage: "#322E50"
   lesson-phone: "#272046"
   lesson-ink: "#F3F0FF"
@@ -136,6 +141,12 @@ typography:
     fontSize: "17px"
     fontWeight: 400
     lineHeight: 1.6
+  # Реплики в макетах мессенджеров и поля карточки CRM.
+  demo-message:
+    fontFamily: "Onest, system-ui, sans-serif"
+    fontSize: "14px"
+    fontWeight: 400
+    lineHeight: 1.45
   label:
     fontFamily: "'JetBrains Mono', ui-monospace, Consolas, monospace"
     fontSize: "12px"

@@ -21,11 +21,11 @@
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
 <link rel="preload" href="../../assets/fonts/playfair.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/onest.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/tokens.css?v=4">
 <link rel="stylesheet" href="../../assets/css/base.css?v=2">
-<link rel="stylesheet" href="../../assets/css/case.css?v=3">
-<link rel="stylesheet" href="../../assets/css/viewer.css?v=3">
-<link rel="stylesheet" href="../../assets/css/story.css?v=2">
+<link rel="stylesheet" href="../../assets/css/case.css?v=4">
+<link rel="stylesheet" href="../../assets/css/viewer.css?v=4">
+<link rel="stylesheet" href="../../assets/css/story.css?v=4">
 <script>
 (function(){var d=document.documentElement;d.classList.add('js');
 try{if(localStorage.getItem('theme')==='light')d.dataset.theme='light';}catch(e){}
@@ -64,7 +64,7 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
     <a class="c-back mono" href="../../cases/"><span aria-hidden="true">←</span> Все работы</a>
     <p class="c-kicker mono">Сайт образовательного курса · 2026</p>
     <h1 class="c-title" data-split>Лендинг <em>Gglass Academy</em></h1>
-    <p class="c-task" data-reveal>Перенёс готовый лендинг из Lovable на хостинг школы. Доработал мобильную версию и написал обработчик заявок, который сохраняет обращение на сервере и передаёт его для отправки по почте.</p>
+    <p class="c-task" data-reveal>Перенёс готовый лендинг из Lovable на хостинг школы. Доработал мобильную версию и написал обработчик формы. Он сохраняет заявку на сервере и передаёт её почтовой службе.</p>
     <div class="c-acts" data-reveal>
       <a class="btn btn-accent" data-magnet href="https://andrrreyiv.github.io/gglass-academy/" target="_blank" rel="noopener">Посмотреть лендинг <span class="arr ne" aria-hidden="true">↗</span></a>
     </div>
@@ -79,7 +79,7 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
   </figure></div>
 </header>
 <section class="c-intro wrap" aria-label="Коротко о проекте">
-  <p class="c-lead" data-reveal>Школе нужно было сохранить узнаваемый вид курса и получить контроль над приёмом заявок. Я разделил страницу и серверную обработку. Теперь можно менять способ доставки писем, сохраняя привычную форму для учеников.</p>
+  <p class="c-lead" data-reveal>Школе было важно сохранить оформление курса и контролировать приём заявок. Теперь у школы остаётся запись об обращении, даже если письмо задержится. На сервере я проверил, что тестовая заявка появилась в журнале.</p>
   <dl class="c-meta" data-reveal><div><dt>Проект</dt><dd>Gglass Academy</dd></div><div><dt>Роль</dt><dd>Перенос готовой страницы, мобильная вёрстка и разработка серверной части</dd></div><div><dt>Стек</dt><dd>HTML, CSS, JavaScript, PHP</dd></div></dl>
 </section>
 <section class="scope wrap" aria-labelledby="scope-h">
@@ -104,7 +104,7 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
         <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h20v14H2z M2 6l10 7L22 6"/></svg>
       </span>
       <h3>Обработка формы</h3>
-      <p>Добавил проверку полей, почтовую отправку и резервную запись обращения на хостинге. Проверил на сервере, что тестовый запрос появился в журнале.</p>
+      <p>Добавил проверку полей, отправку по почте и резервную запись на хостинге. Способ доставки писем можно менять, сохраняя привычную форму для учеников.</p>
     </li>
   </ul>
 </section>
@@ -115,7 +115,10 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
 </section>
 <section class="c-cta wrap" aria-labelledby="cta-h">
   <h2 id="cta-h" class="c-cta-h">Хотите перенести лендинг на свой хостинг?</h2>
-  <a class="btn btn-accent" data-magnet href="https://t.me/Guru_Blockchain" target="_blank" rel="noopener">Написать в Telegram <span class="arr ne" aria-hidden="true">↗</span></a>
+  <div class="case-contact">
+    <a class="btn btn-accent" data-magnet href="https://t.me/Guru_Blockchain" target="_blank" rel="noopener">Написать в Telegram <span class="arr ne" aria-hidden="true">↗</span></a>
+    <a class="btn btn-line" href="mailto:brycun@mail.ru?subject=%D0%9E%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82%20%D0%BF%D0%BE%20%D0%BF%D1%80%D0%B8%D0%BC%D0%B5%D1%80%D1%83%20%C2%ABGglass%20Academy%C2%BB">По почте <span aria-hidden="true">↗</span></a>
+  </div>
 </section>
 <nav class="c-next" aria-label="Следующий кейс">
   <a class="wrap c-next-in" href="../inventory/">
@@ -144,8 +147,8 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
 <script defer src="../../assets/vendor/ScrollTrigger.min.js"></script>
 <script defer src="../../assets/vendor/SplitText.min.js"></script>
 <script defer src="../../assets/vendor/lenis.min.js"></script>
-<script type="module" src="../../assets/js/case.js"></script>
-<script type="module" src="../../assets/js/viewer.js?v=3"></script>
+<script type="module" src="../../assets/js/case.js?v=4"></script>
+<script type="module" src="../../assets/js/viewer.js?v=4"></script>
 
 </body>
 </html>

@@ -1,5 +1,6 @@
 // Снимки внутри кейса. Кадр и его исходное изображение остаются на месте:
 // их появлением по-прежнему управляют core.js и case.js.
+import { moments } from './moments.js';
 import { lenis, reduce } from './core.js';
 
 const photos = [...document.querySelectorAll(
@@ -174,13 +175,22 @@ if (document.querySelector('[data-film]') && window.HTMLDialogElement?.prototype
   film.innerHTML = `
     <div class="film-head">
       <strong id="film-name"></strong>
-      <button autofocus type="button" aria-label="Закрыть видео">
+      <button class="film-focus" type="button" hidden aria-pressed="false" aria-label="Увеличить детали">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6"/><path class="zoom-plus" d="M10 7v6"/>
+        </svg>
+      </button>
+      <button autofocus type="button" aria-label="Закрыть видео" class="film-close">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <path d="M6 6l12 12M6 18L18 6"/>
         </svg>
       </button>
     </div>
     <video playsinline controls muted preload="none" aria-labelledby="film-name" aria-describedby="film-description"></video>
+    <label class="film-pan" hidden>Область кадра
+      <input type="range" min="0" max="100" step="1" value="50" aria-label="Сместить крупный план по горизонтали">
+    </label>
+    <div class="film-chapters" role="group" aria-label="Перейти к моменту видео"></div>
     <div class="film-browse" hidden>
       <a class="film-project"></a>
       <div class="film-paging">
@@ -196,6 +206,69 @@ if (document.querySelector('[data-film]') && window.HTMLDialogElement?.prototype
   const fallback = film.querySelector('.film-file');
   const browse = film.querySelector('.film-browse');
   const caseLink = browse.querySelector('a');
+  const chapters = film.querySelector('.film-chapters');
+  const focus = film.querySelector('.film-focus');
+  let steps = [], activeStep = -1;
+  const rail = film.querySelector('.film-pan');
+  const pan = rail.querySelector('input');
+  let manualPan = false;
+  function moveTo(percent) {
+    pan.value = percent;
+    player.style.objectPosition = percent + '% 50%';
+  }
+  pan.addEventListener('input', () => {
+    manualPan = true;
+    moveTo(pan.value);
+  });
+  const portrait = matchMedia('(max-width:760px) and (min-height:501px)');
+  portrait.addEventListener('change',() => setFocus(false));
+  function setFocus(on) {
+    rail.hidden = !on;
+    manualPan = false;
+    moveTo(steps[activeStep]?.[2] ?? 50);
+    player.classList.toggle('is-detail',on);
+    focus.setAttribute('aria-pressed',String(on));
+    focus.title = on ? 'Показать весь кадр' : 'Увеличить детали';
+    focus.setAttribute('aria-label',focus.title);
+  }
+  focus.onclick = () => setFocus(!player.classList.contains('is-detail'));
+  player.addEventListener('loadedmetadata',() => {
+    focus.hidden = player.videoWidth <= 1.2 * player.videoHeight;
+  });
+  function markStep() {
+    const n = Math.max(0,steps.findLastIndex(([sec]) => sec <= player.currentTime + 0.02));
+    if (n === activeStep || !steps.length) return;
+    activeStep = n;
+    if (!manualPan) moveTo(steps[n][2] ?? 50);
+    for (const [i,button] of [...chapters.children].entries()) {
+      if (i===n) button.setAttribute('aria-current','step');
+      else button.removeAttribute('aria-current');
+    }
+  }
+  for (const e of ['timeupdate','seeking','seeked','loadedmetadata']) player.addEventListener(e,markStep);
+  function cueFilm(link) {
+    const key = new URL(link.href).pathname.split('/').pop().replace(/\.mp4$/,'');
+    steps = moments[key] || [];
+    activeStep = -1;
+    setFocus(false);
+    focus.hidden = true;
+    chapters.hidden = steps.length===0;
+    chapters.replaceChildren(...steps.map(([sec,caption]) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = caption;
+      button.title = caption + ' · ' + sec.toLocaleString('ru') + ' с';
+      button.onclick = () => {
+        manualPan = false;
+        activeStep = -1;
+        player.currentTime = sec;
+        markStep();
+        player.play().catch(() => {});
+      };
+      return button;
+    }));
+    markStep();
+  }
   let opener, resumeScroll, paused, playlist, position;
   function showClip(link) {
     film.querySelector('strong').textContent = link.dataset.film;
@@ -212,6 +285,7 @@ if (document.querySelector('[data-film]') && window.HTMLDialogElement?.prototype
     }
     player.poster = link.href.replace(/\.mp4$/, '.webp');
     player.src = link.href;
+    cueFilm(link);
     player.play().catch(() => { /* Остаются штатные кнопки видео. */ });
   }
   for (const button of browse.querySelectorAll('button')) {
@@ -239,7 +313,7 @@ if (document.querySelector('[data-film]') && window.HTMLDialogElement?.prototype
     });
   }
   player.addEventListener('error', () => { if (film.open) fallback.hidden = false; });
-  film.querySelector('button').onclick = () => film.close();
+  film.querySelector('.film-close').onclick = () => film.close();
   film.addEventListener('click', e => {
     if (e.target !== film) return;
     const rect = film.getBoundingClientRect();
@@ -249,6 +323,9 @@ if (document.querySelector('[data-film]') && window.HTMLDialogElement?.prototype
     player.pause();
     player.removeAttribute('src');
     player.removeAttribute('poster');
+    setFocus(false);
+    steps = [];
+    chapters.replaceChildren();
     player.load();
     document.documentElement.classList.remove('viewer-active');
     if (resumeScroll) lenis?.start();

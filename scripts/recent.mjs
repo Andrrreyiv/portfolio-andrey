@@ -25,7 +25,7 @@ export function recentWork(cases, index, image, esc) {
   return `    <div class="latest" data-recent>
       <div class="latest-head">
         <h2 id="latest-h">Кейсы</h2>
-        <a class="latest-all" href="cases/">Все работы <span aria-hidden="true">↗</span></a>
+        <a class="latest-all" href="cases/">Все работы (${featured.length}) <span aria-hidden="true">↗</span></a>
       </div>
       <div class="case-picker" hidden>
         <button type="button" aria-label="Предыдущий кейс" data-change="-1">←</button>

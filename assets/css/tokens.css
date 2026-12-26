@@ -40,7 +40,10 @@
   --paper-ember:#BF401C;--paper-deep-ember:#A8361A;
   --white:#fff;
   --device-rim:#050709;
-  --report-stage:#163748;--lesson-stage:#322E50;--lesson-phone:#272046;
+  --report-stage:#163748;--scoresheet-ink:#1E2B63;
+  --lesson-glow:#3B2C7E;--lesson-depth:#251B4D;--lesson-screen:#2A1F57;
+  --lesson-shadow:rgba(10,6,30,.9);
+  --lesson-stage:#322E50;--lesson-phone:#272046;
 
   /* движение (emil-design-eng): интерфейс ≤ 300 мс, раскрытия 600–1200 мс */
   --e-out:cubic-bezier(.23,1,.32,1);

@@ -18,6 +18,10 @@ for (const group of document.querySelectorAll('[data-recent]')) {
     toggle.addEventListener('click',()=>setSketchMode(!group.classList.contains('show-sketch')));
     group.addEventListener('keydown', e => { if (e.key==='Escape') setSketchMode(false); });
   });
+  const counter = document.createElement('span');
+  counter.className = 'case-number';
+  counter.setAttribute('aria-hidden','true');
+  layer.parentElement.append(counter);
   const picker = group.querySelector('.case-picker');
   const select = picker.querySelector('select');
   list.setAttribute('role','tablist');
@@ -35,6 +39,7 @@ for (const group of document.querySelectorAll('[data-recent]')) {
       panels[j].hidden = i !== j;
     }
     const current = tabs[i];
+    counter.textContent = (i+1) + ' / ' + tabs.length;
     glyph.dataset.shape = current.dataset.glyph;
     if (focus) {
       current.focus({preventScroll:true});

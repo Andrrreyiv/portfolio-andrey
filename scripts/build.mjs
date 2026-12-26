@@ -41,7 +41,7 @@ function img({ img: name, widths, w, h, alt }, root, sizes, eager = false) {
 
 /* ── видео работы: без звука по кругу, грузится только когда видно (core.js → loopVideos),
    при reduced-motion и saveData остаётся постер ── */
-export function video({ name, w, h, alt, controls }, root, cls = '') {
+export function video({ name, w, h, alt, controls = true }, root, cls = '') {
   const base = `${root}assets/video/${name}`;
   return `<video class="loop${cls ? ' ' + cls : ''}" muted loop playsinline preload="none" poster="${base}.webp" width="${w}" height="${h}" aria-label="${esc(alt)}"${controls ? ' controls' : ''}>`
     + `<source src="${base}.webm" type="video/webm"><source src="${base}.mp4" type="video/mp4"></video>`;
@@ -220,7 +220,10 @@ ${renderScope(c.scope, esc)}
 ${c.blocks.map((b) => renderBlock(b, root)).join('\n')}
 <section class="c-cta wrap" aria-labelledby="cta-h">
   <h2 id="cta-h" class="c-cta-h">${esc(c.cta)}</h2>
-  <a class="btn btn-accent" data-magnet href="${TG}" target="_blank" rel="noopener">Написать в Telegram <span class="arr ne" aria-hidden="true">↗</span></a>
+  <div class="case-contact">
+    <a class="btn btn-accent" data-magnet href="${TG}" target="_blank" rel="noopener">Написать в Telegram <span class="arr ne" aria-hidden="true">↗</span></a>
+    <a class="btn btn-line" href="mailto:brycun@mail.ru?subject=${encodeURIComponent('Обсудить проект по примеру «'+c.row.t+'»')}">По почте <span aria-hidden="true">↗</span></a>
+  </div>
 </section>
 <nav class="c-next" aria-label="Следующий кейс">
   <a class="wrap c-next-in" href="../${next.slug}/">
@@ -243,15 +246,15 @@ export function renderCase(c, all, parts) {
   };
   const features = [];
   const fragmentStyle = ['room','chat'].includes(c.fragment.type)
-    ? '<link rel="stylesheet" href="' + root + 'assets/css/' + c.fragment.type + '.css">'
+    ? '<link rel="stylesheet" href="' + root + 'assets/css/' + c.fragment.type + '.css?v=4">'
     : '';
   if (c.fragment.controls) features.push('story');
   if (c.blocks.some(b => b.type === 'handoff')) features.push('handoff');
   if (c.fragment.type === 'audit') features.push('audit');
   if (c.fragment.type === 'study' || c.blocks.some(b => ['compare', 'mail'].includes(b.type))) features.push('studio');
   return fill(parts.tpl, {
-    styles: features.map(name => `<link rel="stylesheet" href="${root}assets/css/${name}.css?v=2">`).join('\n'),
-    modules: features.filter(name => name !== 'story').map(name => `<script type="module" src="${root}assets/js/${name}.js"></script>`).join('\n'),
+    styles: features.map(name => `<link rel="stylesheet" href="${root}assets/css/${name}.css?v=4">`).join('\n'),
+    modules: features.filter(name => name !== 'story').map(name => `<script type="module" src="${root}assets/js/${name}.js?v=4"></script>`).join('\n'),
     root, url, fragmentStyle,
     pageTitle: esc(`${c.title} | Андрей Брыкун`),
     description: esc(c.description),
@@ -296,7 +299,7 @@ function renderSection(key, parts, body) {
     image: SITE + 'assets/og/' + section.image + '.png', jsonld: JSON.stringify(meta),
     nav: fill(parts.nav,{root}).replace('href="../'+key+'/"', 'href="../'+key+'/" aria-current="page"'),
     footer: fill(parts.footer,{root}),
-    styles:section.styles.map(n=>`<link rel="stylesheet" href="../assets/css/${n}.css?v=${n === 'catalog' ? 3 : 2}">`).join('\n'),
+    styles:section.styles.map(n=>`<link rel="stylesheet" href="../assets/css/${n}.css?v=${n === 'catalog' ? 4 : 2}">`).join('\n'),
     modules:section.scripts.map(n=>`<script type="module" src="../assets/js/${n}.js${n === 'catalog' ? '?v=2' : ''}"></script>`).join('\n')
   });
 }

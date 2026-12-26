@@ -15,11 +15,11 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/onest.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/tokens.css?v=4">
 <link rel="stylesheet" href="../assets/css/base.css?v=2">
-<link rel="stylesheet" href="../assets/css/viewer.css?v=3">
-<link rel="stylesheet" href="../assets/css/catalog.css?v=3">
-<link rel="stylesheet" href="../assets/css/paths.css?v=2">
+<link rel="stylesheet" href="../assets/css/viewer.css?v=4">
+<link rel="stylesheet" href="../assets/css/catalog.css?v=4">
+<link rel="stylesheet" href="../assets/css/paths.css?v=4">
 <script>
 /* Блокирующий и крошечный нарочно: тема и класс .js должны стоять на <html> до первой
    отрисовки, иначе светлая тема мигнёт тёмной, а без JS блоки остались бы скрытыми. */
@@ -75,15 +75,15 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
       <li data-category="sites" data-glyph="game">
         <a class="catalog-link" href="./englishgamematters/">
           <div class="catalog-cover">
-            <img src="../assets/img/egm-gallery-800.webp" srcset="../assets/img/egm-gallery-800.webp 800w, ../assets/img/egm-gallery-1100.webp 1100w"
+            <img src="../assets/img/lesson-stage-800.webp" srcset="../assets/img/lesson-stage-800.webp 800w, ../assets/img/lesson-stage-1100.webp 1100w"
               sizes="(min-width: 1320px) 600px, (min-width: 700px) 45vw, 92vw"
               width="1100" height="720" alt="" loading="eager" decoding="async">
           </div>
           <h2>Game Matters<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></h2>
-          <p>Создал сервис подписок, связал две кассы с кабинетом учителя и игровыми комнатами.</p>
+          <p>Создал сервис подписок на игры для уроков английского и подключил вход по QR-коду.</p>
         </a>
         <a class="catalog-film" href="../assets/video/game-matters.mp4" data-film="Как проходит урок"
-           data-project="Game Matters" data-explain="Каталог учителя и экраны тестового урока в Sketch Relay. Один ученик описывает картинку, второй рисует по описанию, класс сравнивает результат с оригиналом."
+           data-project="Game Matters" data-explain="Иллюстрация урока Sketch Relay. Один ученик описывает картинку по-английски, второй рисует по описанию. Класс сравнивает рисунок с оригиналом."
            aria-label="Смотреть видео. Game Matters, 12 с">
           <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 3q0-2 2-1l9 5q1.6 1 0 2l-9 5q-2 1-2-1Z"/></svg>
           <span>12 с</span>
@@ -97,7 +97,7 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
               width="1280" height="820" alt="" loading="eager" decoding="async">
           </div>
           <h2>Jetron<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></h2>
-          <p>Встроил три конструктора, настройку зон печати и расчёт цены в магазин.</p>
+          <p>Встроил в магазин три конструктора с расчётом цены и передачей макета в заказ.</p>
         </a>
         <a class="catalog-film" href="../assets/video/jetron.mp4" data-film="Конструктор формы"
            data-project="Jetron" data-explain="Выбор модели и расцветки, ввод фамилии и номера игрока."
@@ -114,7 +114,7 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
               width="1440" height="900" alt="" loading="lazy" decoding="async">
           </div>
           <h2>ТД «Спаркс»<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></h2>
-          <p>Разработал поиск оборудования и возможных замен с передачей заявки в amoCRM.</p>
+          <p>Настроил подбор приводов по маркировке и параметрам с передачей заявки в amoCRM.</p>
         </a>
         <a class="catalog-film" href="../assets/video/drive-pick.mp4" data-film="Подбор привода"
            data-project="ТД «Спаркс»" data-explain="Локальная демонстрация подбора мотор-редуктора на 1,5 кВт и 140 об/мин. Ответы подготовлены для показа, заявка не отправляется."
@@ -131,7 +131,7 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
               width="1600" height="686" alt="" loading="lazy" decoding="async">
           </div>
           <h2>AI-ассистент продаж<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></h2>
-          <p>Связал Instagram и amoCRM, настроил пересчёт заказа, проверку согласия покупателя и передачу диалога менеджеру.</p>
+          <p>Разработал пилотную версию ассистента для расчёта заказа в Instagram и передачи в amoCRM.</p>
         </a>
         <a class="catalog-film" href="../assets/video/assistant.mp4" data-film="Диалог и передача заказа"
            data-project="AI-ассистент продаж" data-explain="Реконструкция с вымышленными данными. Покупатель выбирает упаковку без доплаты и уточняет срок доставки. Ассистент передаёт вопрос менеджеру."
@@ -165,7 +165,7 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
               width="1600" height="686" alt="" loading="lazy" decoding="async">
           </div>
           <h2>NeuroChessAI<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></h2>
-          <p>Создал бота и веб-кабинет для проверки ходов и разбора партии на доске.</p>
+          <p>Создал бота для чтения шахматных бланков по фото и веб-кабинет для разбора партий.</p>
         </a>
         <a class="catalog-film" href="../assets/video/neurochessai.mp4" data-film="С бланка на доску"
            data-project="NeuroChessAI" data-explain="Реконструкция работы бота на открытой партии Морфи. Бот читает бланк, просит уточнить ход и показывает разбор жертвы ферзя."
@@ -182,7 +182,7 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
               width="1360" height="750" alt="" loading="lazy" decoding="async">
           </div>
           <h2>Дом Гарри<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></h2>
-          <p>Создал шесть страниц с выбором билетов, программ и расчётом стоимости.</p>
+          <p>Создал шесть страниц для гостей и калькулятор стоимости праздника для всей группы.</p>
         </a>
         <a class="catalog-film" href="../assets/video/visit-event.mp4" data-film="Расчёт праздника"
            data-project="Дом Гарри" data-explain="Как меняется стоимость праздника при выборе числа детей, программы и площадки."
@@ -199,7 +199,7 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
               width="1432" height="690" alt="" loading="lazy" decoding="async">
           </div>
           <h2>Стенариум<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></h2>
-          <p>Собрал комнату для сравнения 68 покрытий и сохранения проекта по ссылке.</p>
+          <p>Собрал виртуальную комнату для сравнения 68 покрытий и добавил ссылку на выбранную отделку.</p>
         </a>
         <a class="catalog-film" href="../assets/video/viz.mp4" data-film="Примерка панелей"
            data-project="Стенариум" data-explain="Подбор отделки стен по каталогу на примере одной комнаты."
@@ -216,7 +216,7 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
               width="1360" height="816" alt="" loading="lazy" decoding="async">
           </div>
           <h2>Отчёт за смену<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></h2>
-          <p>Создал приложение для учёта смен и сервер отправки отчётов с фотографиями.</p>
+          <p>Разработал Android-приложение для прораба и сервер, который распределяет фото по письмам.</p>
         </a>
         <a class="catalog-film" href="../assets/video/field-report.mp4" data-film="Отчёт перед отправкой"
            data-project="Отчёт за смену" data-explain="Реконструкция на учебных данных. Прораб вводит часы двух сотрудников и сверяет недоработку и переработку перед отправкой отчёта."
@@ -233,7 +233,7 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
               width="1600" height="900" alt="" loading="lazy" decoding="async">
           </div>
           <h2>Aervik Logistics<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></h2>
-          <p>Создал интерактивную карту офисов, поиск и форму для подготовки запроса на перевозку.</p>
+          <p>Создал демосайт логистической сети с картой офисов и черновиком запроса на перевозку.</p>
         </a>
         <a class="catalog-film" href="../assets/video/aervik.mp4" data-film="Запрос на перевозку"
            data-project="Aervik Logistics" data-explain="Запись демосайта. Выбор офиса, заполнение формы и предварительный просмотр запроса без отправки."
@@ -267,7 +267,7 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
               width="1440" height="1080" alt="" loading="lazy" decoding="async">
           </div>
           <h2>UX-аудит медцентра<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></h2>
-          <p>Проверил запись к врачу и поиск цен, составил план правок и чек-лист приёмки.</p>
+          <p>Выяснил, почему пропала запись к врачу в версии для слабовидящих, и составил план правок.</p>
         </a>
         <a class="catalog-film" href="../assets/video/ux-audit.mp4" data-film="Запись в доступной версии"
            data-project="UX-аудит медцентра" data-explain="Реконструкция проблемы. При переключении версии сайта исчезает виджет записи. В конце показана рекомендация для команды."
@@ -284,7 +284,7 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
               width="1600" height="900" alt="" loading="lazy" decoding="async">
           </div>
           <h2>Контакты в Битрикс24<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></h2>
-          <p>Настроил права менеджеров и проверку контакта по телефону до сохранения сделки на демопортале.</p>
+          <p>Сделал на демопортале проверку контакта по телефону без доступа к договорам коллег.</p>
         </a>
         <a class="catalog-film" href="../assets/video/lookup.mp4" data-film="Проверка контакта"
            data-project="Контакты в Битрикс24" data-explain="Реконструкция на вымышленных данных. Менеджер видит совпадение, а доступ к документам коллеги остаётся закрытым."
@@ -301,7 +301,7 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
               width="1600" height="900" alt="" loading="lazy" decoding="async">
           </div>
           <h2>Сверка сметы<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></h2>
-          <p>Разработал сверку заявки с прайсом, разбор исключений и выгрузку черновика предложения.</p>
+          <p>Разработал прототип для сверки сметы с прайсом и подготовки коммерческого предложения.</p>
         </a>
         <a class="catalog-film" href="../assets/video/estimate.mp4" data-film="Проверка отрезка"
            data-project="Сверка сметы" data-explain="Учебный пример. Менеджер проверяет возможность поставки кабеля одним отрезком до подтверждения заказа."
@@ -318,7 +318,7 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
               width="1600" height="900" alt="" loading="lazy" decoding="async">
           </div>
           <h2>Эксперт в поиске<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></h2>
-          <p>Собрал раздел статей и проверил, где в ответах поисковиков появляются имя эксперта и ссылки на его работы.</p>
+          <p>Собрал раздел статей и проверил, когда нейросети называют эксперта и ссылаются на его работы.</p>
         </a>
         <a class="catalog-film" href="../assets/video/visibility.mp4" data-film="Проверка источника"
            data-project="Эксперт в поиске" data-explain="Иллюстрация метода без данных специалиста. Один запрос, два замера и отдельная проверка упоминания автора."
@@ -335,9 +335,9 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
               width="1280" height="917" alt="" loading="lazy" decoding="async">
           </div>
           <h2>Швеймаркет<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></h2>
-          <p>Создал лендинг с фотокаталогом и отдельными маршрутами для пошива и оптовых закупок.</p>
+          <p>Собрал на одной странице фотокаталог одежды, этапы пошива и ассортимент фурнитуры.</p>
         </a>
-        <a class="catalog-film" href="../assets/video/sheymarket.mp4" data-film="Подбор фурнитуры"
+        <a class="catalog-film" href="../assets/video/sheymarket.mp4" data-film="Пошив и фурнитура"
            data-project="Швеймаркет" data-explain="Запись демосайта. Перехожу в фотокаталог одежды, смотрю этапы пошива и ассортимент фурнитуры."
            aria-label="Смотреть видео. Швеймаркет, 16 с">
           <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 3q0-2 2-1l9 5q1.6 1 0 2l-9 5q-2 1-2-1Z"/></svg>
@@ -352,7 +352,7 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
               width="1600" height="813" alt="" loading="lazy" decoding="async">
           </div>
           <h2>Gglass Academy<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></h2>
-          <p>Перенёс сайт школы на её хостинг и разработал обработку заявок с резервной записью.</p>
+          <p>Перенёс лендинг школы на её хостинг и настроил сохранение заявок на случай сбоя почты.</p>
         </a>
         <a class="catalog-film" href="../assets/video/gglass.mp4" data-film="Программа курса и вопросы"
            data-project="Gglass Academy" data-explain="Запись демонстрационного лендинга. Открываю программу пяти дней обучения и ответы на вопросы об опыте и практике."
@@ -369,7 +369,7 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
               width="1600" height="900" alt="" loading="lazy" decoding="async">
           </div>
           <h2>Прайс WooCommerce<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></h2>
-          <p>Создал инструмент сравнения прайсов с выгрузкой магазина и проверил его на синтетическом каталоге.</p>
+          <p>Написал программу для сверки прайса с выгрузкой магазина и проверил её на учебном файле.</p>
         </a>
         <a class="catalog-film" href="../assets/video/inventory.mp4" data-film="Разбор прайса"
            data-project="Прайс WooCommerce" data-explain="Синтетический прогон на 300 строках. Числа описывают сверку файла. Цены в действующем магазине не менялись."
@@ -386,7 +386,7 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
               width="1600" height="900" alt="" loading="lazy" decoding="async">
           </div>
           <h2>Яндекс Метрика<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></h2>
-          <p>Проверил настройки трёх целей магазина и разделил этапы от добавления товара до покупки.</p>
+          <p>Проверил настройки трёх целей и показал, как отличить начало оформления заказа от покупки.</p>
         </a>
         <a class="catalog-film" href="../assets/video/analytics.mp4" data-film="Три этапа покупки"
            data-project="Яндекс Метрика" data-explain="Анимация по материалам аудита. Каждому действию на пути к заказу соответствует своя цель."
@@ -403,9 +403,9 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
               width="1600" height="900" alt="" loading="lazy" decoding="async">
           </div>
           <h2>Ритм 7:15<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></h2>
-          <p>Разработал концепцию клуба и собрал на Tilda лендинг с расписанием и ответами для новичков.</p>
+          <p>Собрал на Tilda учебный сайт фитнес-клуба с расписанием и подсказками для новичков.</p>
         </a>
-        <a class="catalog-film" href="../assets/video/ritm.mp4" data-film="Прогулка по лендингу"
+        <a class="catalog-film" href="../assets/video/ritm.mp4" data-film="Выбор тренировки"
            data-project="Ритм 7:15" data-explain="Фрагменты опубликованной учебной страницы клуба. Форматы занятий, бассейн и расписание в будни."
            aria-label="Смотреть видео. Ритм 7:15, 13 с">
           <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 3q0-2 2-1l9 5q1.6 1 0 2l-9 5q-2 1-2-1Z"/></svg>
@@ -462,6 +462,6 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
 <script defer src="../assets/vendor/lenis.min.js"></script>
 <script type="module" src="../assets/js/sections.js"></script>
 <script type="module" src="../assets/js/catalog.js?v=2"></script>
-<script type="module" src="../assets/js/viewer.js?v=3"></script>
+<script type="module" src="../assets/js/viewer.js?v=4"></script>
 </body>
 </html>

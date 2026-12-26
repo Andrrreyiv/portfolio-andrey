@@ -21,11 +21,11 @@
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
 <link rel="preload" href="../../assets/fonts/playfair.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/onest.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/tokens.css?v=4">
 <link rel="stylesheet" href="../../assets/css/base.css?v=2">
-<link rel="stylesheet" href="../../assets/css/case.css?v=3">
-<link rel="stylesheet" href="../../assets/css/viewer.css?v=3">
-<link rel="stylesheet" href="../../assets/css/story.css?v=2">
+<link rel="stylesheet" href="../../assets/css/case.css?v=4">
+<link rel="stylesheet" href="../../assets/css/viewer.css?v=4">
+<link rel="stylesheet" href="../../assets/css/story.css?v=4">
 <script>
 (function(){var d=document.documentElement;d.classList.add('js');
 try{if(localStorage.getItem('theme')==='light')d.dataset.theme='light';}catch(e){}
@@ -80,7 +80,7 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
   </figure></div>
 </header>
 <section class="c-intro wrap" aria-label="Коротко о проекте">
-  <p class="c-lead" data-reveal>В заметке можно встретить имя участника, а в справочнике найти его результат. Чтобы читателю не пришлось повторять весь поиск, рядом с утверждением нужна точная ссылка на подтверждающий фрагмент.</p>
+  <p class="c-lead" data-reveal>В заметке можно встретить имя участника, а в справочнике найти его результат. Я поставил ссылки рядом с фактами, которые они подтверждают. Для книг указал издание и страницу, чтобы читатель мог сверить сведения.</p>
   <dl class="c-meta" data-reveal><div><dt>Задача</dt><dd>Подготовка биографической статьи</dd></div><div><dt>Моя роль</dt><dd>Проверка фактов, написание, оформление ссылок</dd></div><div><dt>Материалы</dt><dd>Пресса, справочники и книги</dd></div></dl>
 </section>
 <section class="scope wrap" aria-labelledby="scope-h">
@@ -120,18 +120,21 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
 
 <section class="c-block wrap">
   <h2 class="c-h">Что получил заказчик</h2>
-  <div class="c-body"><p data-reveal>Подготовил текст с проверяемыми ссылками. Читатель может перейти от результата выступления к публикации, а редактор при следующем обновлении видит, на основании чего написан фрагмент. Решение о размещении статьи принимает сообщество Википедии.</p></div>
+  <div class="c-body"><p data-reveal>Заказчик получил текст с проверенными ссылками. Читатель может найти публикацию о выступлении, а редактор при следующем обновлении видит источник каждого факта. Решение о размещении статьи принимает сообщество Википедии.</p></div>
 </section>
 <section class="c-cta wrap" aria-labelledby="cta-h">
   <h2 id="cta-h" class="c-cta-h">Нужно проверить факты и собрать источники?</h2>
-  <a class="btn btn-accent" data-magnet href="https://t.me/Guru_Blockchain" target="_blank" rel="noopener">Написать в Telegram <span class="arr ne" aria-hidden="true">↗</span></a>
+  <div class="case-contact">
+    <a class="btn btn-accent" data-magnet href="https://t.me/Guru_Blockchain" target="_blank" rel="noopener">Написать в Telegram <span class="arr ne" aria-hidden="true">↗</span></a>
+    <a class="btn btn-line" href="mailto:brycun@mail.ru?subject=%D0%9E%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82%20%D0%BF%D0%BE%20%D0%BF%D1%80%D0%B8%D0%BC%D0%B5%D1%80%D1%83%20%C2%AB%D0%A1%D1%82%D0%B0%D1%82%D1%8C%D1%8F%20%D0%B4%D0%BB%D1%8F%20%D0%92%D0%B8%D0%BA%D0%B8%D0%BF%D0%B5%D0%B4%D0%B8%D0%B8%C2%BB">По почте <span aria-hidden="true">↗</span></a>
+  </div>
 </section>
 <nav class="c-next" aria-label="Следующий кейс">
   <a class="wrap c-next-in" href="../englishgamematters/">
     <span class="mono">Следующий кейс · Онлайн-образование</span>
     <h2 class="c-next-title">Game Matters. Сервис подписки и игровые комнаты для уроков</h2>
     <span class="c-next-arr" aria-hidden="true">→</span>
-    <span class="shot c-next-shot"><img src="../../assets/img/egm-gallery-800.webp" srcset="../../assets/img/egm-gallery-800.webp 800w, ../../assets/img/egm-gallery-1100.webp 1100w" sizes="(min-width:1320px) 1224px, 92vw" width="1100" height="720" alt="" loading="lazy" decoding="async"></span>
+    <span class="shot c-next-shot"><img src="../../assets/img/lesson-stage-800.webp" srcset="../../assets/img/lesson-stage-800.webp 800w, ../../assets/img/lesson-stage-1100.webp 1100w" sizes="(min-width:1320px) 1224px, 92vw" width="1100" height="720" alt="" loading="lazy" decoding="async"></span>
   </a>
 </nav>
 </main>
@@ -153,8 +156,8 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
 <script defer src="../../assets/vendor/ScrollTrigger.min.js"></script>
 <script defer src="../../assets/vendor/SplitText.min.js"></script>
 <script defer src="../../assets/vendor/lenis.min.js"></script>
-<script type="module" src="../../assets/js/case.js"></script>
-<script type="module" src="../../assets/js/viewer.js?v=3"></script>
+<script type="module" src="../../assets/js/case.js?v=4"></script>
+<script type="module" src="../../assets/js/viewer.js?v=4"></script>
 
 </body>
 </html>

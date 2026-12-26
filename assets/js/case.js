@@ -1,4 +1,4 @@
-// Сценарий страницы кейса: заголовок по словам, живой фрагмент разыгрывает действие продукта (один раз),
+// Сценарий страницы кейса: заголовок по словам, управляемый фрагмент с действием продукта,
 // цифра-табло перекатывается по разрядам, схемы и шаги дорисовываются прокруткой.
 // Разметку сборка отдаёт в финальном состоянии: без JS и при reduced-motion всё видно сразу.
 import { gsap, ScrollTrigger, withMotion, ready, splitHeading, batchReveal, countUp, loopVideos } from './core.js';
@@ -13,12 +13,12 @@ ready(() => {
 
 function animateCase() {
   // These decorative fragments rearrange text nodes. Restore them along with GSAP's styles.
-  const snapshots = $$('.c-num-v, .c-frag [data-frag="room"], .c-frag [data-frag="chat"]')
+  const snapshots = $$('.c-num-v, .c-frag .rm-n')
     .map(el => [el, el.cloneNode(true)]);
   splitHeading($('.c-title'), { trigger: false });
   // первый экран целиком: подводка, табло и кнопка выходят лесенкой сразу, а не по порогу прокрутки
   // (низ левой колонки на 900 px высоты лежал ниже порога batchReveal и кнопка не появлялась)
-  gsap.to('.c-hero [data-reveal]', { opacity: 1, y: 0, duration: 0.9, ease: 'expo.out', stagger: 0.09, delay: 0.35 });
+  gsap.to('.c-hero [data-reveal]', { opacity: 1, y: 0, duration: 0.65, ease: 'expo.out', stagger: 0.055, delay: 0.12 });
   // Запускаем только при появлении схемы, один раз. withMotion учитывает настройку ОС.
   const flow = $('.scope-flow');
   if (flow) {
@@ -36,8 +36,9 @@ function animateCase() {
   odometer($('.c-num-v'));
   const frag = $('.c-frag [data-frag]');
   const play = frag && players[frag.dataset.frag]?.(frag);
-  // на компьютере фрагмент уже на экране — ждём, пока заголовок выедет; на телефоне он ниже — по прокрутке
-  if (play) ScrollTrigger.create({ trigger: frag, start: 'top 80%', once: true, onEnter: () => play.delay(0.55).play() });
+  let release;
+  if (play && frag.dataset.frag !== 'video') release = sceneControls(frag, play);
+  else if (play) ScrollTrigger.create({ trigger: frag, start: 'top 80%', once: true, onEnter: () => play.delay(0.55).play() });
   $$('.c-dg').forEach(diagram);
   $$('.c-steps').forEach(steps);
   // бежевая полоса цифр входит карточкой, как листы главной и финал (только мышь: clip-path по прокрутке на таче дорог)
@@ -56,9 +57,59 @@ function animateCase() {
     });
   }
   return () => {
+    release?.();
     snapshots.forEach(([el, original]) => el.replaceChildren(...original.childNodes));
     $$('.c-steps').forEach(el => el.style.removeProperty('--p'));
     $$('.c-steps .on').forEach(el => el.classList.remove('on'));
+  };
+}
+
+// Тот же элемент сохраняет фокус, пока действие меняется с паузы на повтор.
+// Выход за экран и открытие видео не сбрасывают ручную паузу.
+function sceneControls(fig, timeline) {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'frag-play';
+  const caption = $('.frag-cap', fig);
+  caption.append(button);
+  const label = { play: 'Продолжить', pause: 'Пауза', replay: 'Повторить' };
+  let inView = false, paused = false, finished = false;
+  function sync() {
+    const active = inView && !document.hidden && !paused && !finished &&
+      !document.documentElement.classList.contains('viewer-active');
+    timeline.paused(!active);
+    fig.classList.toggle('is-running', active);
+    const state = finished ? 'replay' : paused ? 'play' : 'pause';
+    if (button.dataset.action !== state) {
+      button.dataset.action = state;
+      button.textContent = label[state];
+    }
+  }
+  timeline.eventCallback('onComplete', () => { finished = true; sync(); });
+  button.addEventListener('click', () => {
+    if (finished) {
+      finished = false;
+      timeline.pause(0);
+      if (fig.getBoundingClientRect().top < 0) fig.scrollIntoView({block:'start', behavior:'instant'});
+    } else paused = !paused;
+    sync();
+  });
+  const observer = new IntersectionObserver(([entry]) => {
+    inView = entry.isIntersecting;
+    sync();
+  }, {rootMargin:'0px 0px -14% 0px'});
+  observer.observe(fig);
+  const viewer = new MutationObserver(sync);
+  viewer.observe(document.documentElement, {attributes:true, attributeFilter:['class']});
+  document.addEventListener('visibilitychange', sync);
+  sync();
+  return () => {
+    observer.disconnect();
+    viewer.disconnect();
+    document.removeEventListener('visibilitychange', sync);
+    fig.classList.remove('is-running');
+    button.remove();
+    $('.tg-typing', fig)?.remove();
   };
 }
 
@@ -71,8 +122,8 @@ function shots() {
     const frame = f.matches('.shot') ? f : $('.shot', f);
     if (!frame) return;
     const tl = gsap.timeline({ paused: true })
-      .from(frame, { clipPath: `inset(100% 0% 0% 0% round ${corner})`, duration: 1.2, ease: 'expo.out' }, 0)
-      .from($$('img, video', frame), { scale: 1.18, duration: 1.6, ease: 'expo.out' }, 0);
+      .from(frame, { clipPath: `inset(100% 0% 0% 0% round ${corner})`, duration: .85, ease: 'expo.out' }, 0)
+      .from($$('img, video', frame), { scale: 1.055, duration: 1.1, ease: 'expo.out' }, 0);
     const text = $$('.c-prod-body > *, figcaption', f);
     if (text.length) tl.from(text, { x: () => Math.min(innerWidth * .03, 36), autoAlpha: 0, duration: 1, ease: 'expo.out', stagger: 0.06 }, 0.1);
     ScrollTrigger.create({ trigger: f, start: 'top 82%', once: true, onEnter: () => tl.play() });
@@ -127,13 +178,13 @@ const players = {
     return gsap.timeline({ paused: true }).from(sub, { autoAlpha: 0, y: 70, rotation: 5, duration: 1.2, ease: 'expo.out' });
   },
 
-  // englishgamematters: телефон подносят к QR, луч сканирует, ученики входят, счётчик растёт, кнопка старта загорается
+  // Телефон подносят к QR, ученики входят, комната готова к игре.
   room(fig) {
-    const n = $('.rm-n', fig), qr = $('.rm-qr', fig), beam = $('.rm-beam', fig), btn = $('.rm-btn', fig), phone = $('.rm-phone', fig);
+    const n = $('.rm-n', fig), qr = $('.rm-qr', fig), beam = $('.rm-beam', fig), status = $('.rm-ready', fig), phone = $('.rm-phone', fig);
     const people = $$('.rm-players li', fig);
     const tl = gsap.timeline({ paused: true, defaults: { ease: 'expo.out' } });
     gsap.set(people, { autoAlpha: 0, scale: 0.6 });
-    gsap.set(btn, { autoAlpha: 0.3 });
+    gsap.set(status, { autoAlpha: 0 });
     n.textContent = '0';
     if (getComputedStyle(phone).display !== 'none') {
       gsap.set(phone, { yPercent: 70, rotation: -16, autoAlpha: 0 });
@@ -142,52 +193,43 @@ const players = {
     beam.style.top = `${qr.offsetTop}px`;
     tl.fromTo(beam, { autoAlpha: 1, y: 0 }, { y: qr.offsetHeight, duration: 0.6, ease: 'sine.inOut', yoyo: true, repeat: 1 }, '-=0.5')
       .to(beam, { autoAlpha: 0, duration: 0.25 });
-    people.forEach((p, i) => tl.to(p, {
-      autoAlpha: 1, scale: 1, duration: 0.7,
-      onStart: () => { n.textContent = String(i + 1); gsap.fromTo(n, { yPercent: 70, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, duration: 0.35, ease: 'power3.out' }); },
-    }, i ? '>-0.45' : '>-0.1'));
-    tl.to(btn, { autoAlpha: 1, duration: 0.5 }).to(btn, { scale: 1.06, duration: 0.22, ease: 'power2.out', yoyo: true, repeat: 1 });
+    const joined = tl.duration();
+    people.forEach((p, i) => {
+      const time = joined + i * .28;
+      tl.to(p, { autoAlpha: 1, scale: 1, duration: .55 }, time)
+        .set(n, { textContent: String(i + 1) }, time)
+        .fromTo(n, { yPercent: 45, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, duration: .24, immediateRender: false }, time);
+    });
+    tl.to(status, { autoAlpha: 1, duration: .3 });
     return tl;
   },
 
-  // NeurochessAI: фото бланка → бот печатает → вопрос с кнопками → игрок жмёт К:b5 → разбор с доской
+  // Все реплики на одной шкале времени. Пауза и повтор не переставляют сообщения в DOM.
   chat(fig) {
     const feed = $('.tg-feed', fig), items = $$('.tg-feed > li', fig), sheet = $('.ch-sheet', fig);
-    const pick = $('.tg-b.is-on', fig);
-    pick.classList.remove('is-on');
-    items.forEach((li) => { li.style.display = 'none'; });
     const typing = document.createElement('li');
     typing.className = 'tg-m tg-typing';
     typing.setAttribute('aria-hidden', 'true');
     typing.innerHTML = '<i></i><i></i><i></i>';
-    typing.style.display = 'none';
     feed.append(typing);
-    // новое сообщение снизу выталкивает прежние вверх — как в настоящем чате, без скачка
-    const push = (li) => {
-      li.style.display = '';
-      feed.append(li);
-      const h = li.offsetHeight + 8;
-      gsap.fromTo(feed, { y: h }, { y: 0, duration: 0.55, ease: 'expo.out', overwrite: true });
-      gsap.fromTo(li, { autoAlpha: 0, scale: 0.94, transformOrigin: li.classList.contains('tg-me') ? '100% 100%' : '0% 100%' },
-        { autoAlpha: 1, scale: 1, duration: 0.55, ease: 'expo.out' });
-    };
+    const sizes = items.map(li => li.offsetHeight + 8);
+    const indicator = typing.offsetHeight + 8;
+    gsap.set([...items, typing], { display: 'none' });
     const tl = gsap.timeline({ paused: true });
     if (sheet && getComputedStyle(sheet).display !== 'none') {
-      tl.from(sheet, { autoAlpha: 0, y: 40, rotation: -14, duration: 1.1, ease: 'expo.out' });
+      tl.from(sheet, { autoAlpha: 0, y: 28, rotation: -11, duration: .65, ease: 'expo.out' });
     }
-    const say = (li, wait) => {
-      tl.call(() => push(typing), null, '+=0.25').to({}, { duration: wait })
-        .call(() => { typing.style.display = 'none'; push(li); });
-    };
-    tl.call(() => push(items[0]), null, sheet ? '-=0.6' : 0).to({}, { duration: 0.5 });
-    say(items[1], 0.75);
-    say(items[2], 0.7);
-    tl.to({}, { duration: 0.9 })
-      .to(pick, { scale: 0.94, duration: 0.12, ease: 'power2.in' })
-      .call(() => pick.classList.add('is-on'))
-      .to(pick, { scale: 1, duration: 0.4, ease: 'back.out(3)' });
-    say(items[3], 0.6);
-    say(items[4], 1.0);
+    items.forEach((li, i) => {
+      const answer = li.classList.contains('tg-answer');
+      const bot = i > 0 && !answer;
+      if (bot) tl.set(typing, { display:'flex' }, '+=.22')
+        .fromTo(feed, {y:indicator}, {y:0, duration:.28, immediateRender:false})
+        .set(typing, {display:'none'}, '+=.32');
+      const at = tl.duration() + (answer ? .85 : 0);
+      tl.set(li, {display: i ? 'block' : 'grid'}, at)
+        .fromTo(feed, {y:sizes[i] - (bot ? indicator : 0)}, {y:0, duration:.42, ease:'expo.out', immediateRender:false}, at)
+        .fromTo(li, {opacity:0}, {opacity:1, duration:.32, immediateRender:false}, at);
+    });
     return tl;
   },
 
