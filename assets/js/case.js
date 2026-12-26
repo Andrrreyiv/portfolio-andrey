@@ -1,7 +1,7 @@
 // Сценарий страницы кейса: заголовок по словам, управляемый фрагмент с действием продукта,
 // цифра-табло перекатывается по разрядам, схемы и шаги дорисовываются прокруткой.
 // Разметку сборка отдаёт в финальном состоянии: без JS и при reduced-motion всё видно сразу.
-import { gsap, ScrollTrigger, withMotion, ready, splitHeading, batchReveal, countUp, loopVideos } from './core.js';
+import { gsap, ScrollTrigger, withMotion, ready, batchReveal, countUp, loopVideos } from './core.js';
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -15,10 +15,12 @@ function animateCase() {
   // These decorative fragments rearrange text nodes. Restore them along with GSAP's styles.
   const snapshots = $$('.c-num-v, .c-frag .rm-n')
     .map(el => [el, el.cloneNode(true)]);
-  splitHeading($('.c-title'), { trigger: false });
-  // первый экран целиком: подводка, табло и кнопка выходят лесенкой сразу, а не по порогу прокрутки
-  // (низ левой колонки на 900 px высоты лежал ниже порога batchReveal и кнопка не появлялась)
-  gsap.to('.c-hero [data-reveal]', { opacity: 1, y: 0, duration: 0.65, ease: 'expo.out', stagger: 0.055, delay: 0.12 });
+  // С первого кадра читаются и задача, и способы связи.
+  gsap.from('.c-title', {y: 10, duration: .58, ease: 'power3.out'});
+  gsap.from('.c-frag', {scale: .975, y: 12, duration: .76, ease: 'power3.out'});
+  gsap.from('.c-implementation', {'--progress':0, duration:.85, ease:'power2.out',
+    scrollTrigger:{trigger:'.c-implementation', start:'top 94%', once:true}});
+  gsap.from('.c-kicker, .c-task, .c-acts, .work-tools', {y:6, duration:.45, ease:'power2.out', stagger:.04});
   // Запускаем только при появлении схемы, один раз. withMotion учитывает настройку ОС.
   const flow = $('.scope-flow');
   if (flow) {

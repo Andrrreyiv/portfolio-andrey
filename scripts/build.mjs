@@ -197,23 +197,30 @@ export function renderMain(c, all, root) {
   // у закрытых работ (бот у заказчика, NDA) основное действие — обсудить похожую задачу
   const acts = links || `<a class="btn btn-accent" data-magnet href="${TG}" target="_blank" rel="noopener">Обсудить похожую задачу <span class="arr ne" aria-hidden="true">↗</span></a>`;
   const num = c.hero ? `
-    <p class="c-num" data-reveal><span class="c-num-v" data-odo>${figure(c.hero.v)}</span><span class="c-num-k">${esc(c.hero.k)}</span></p>` : '';
+    <p class="c-num"><span class="c-num-v" data-odo>${figure(c.hero.v)}</span><span class="c-num-k">${esc(c.hero.k)}</span></p>` : '';
   const frag = fragments[c.fragment.type](c.fragment, c, root, { esc, video, img });
   return `<main id="main" class="case-main">
 <header class="c-hero wrap">
   <div class="c-hero-txt">
     <a class="c-back mono" href="${root}cases/"><span aria-hidden="true">←</span> Все работы</a>
     <p class="c-kicker mono">${esc(c.dir)} · ${esc(c.year)}</p>
-    <h1 class="c-title" data-split>${c.titleHtml.replace(/ — /g, '&nbsp;— ')}</h1>
-    <p class="c-task" data-reveal>${esc(c.task || c.lead)}</p>${num}
-    <div class="c-acts" data-reveal>
+    <h1 class="c-title">${c.titleHtml.replace(/ — /g, '&nbsp;— ')}</h1>
+    <p class="c-task">${esc(c.task || c.lead)}</p>
+    <a class="work-tools" href="#implementation">${esc(c.row.stack)}<span aria-hidden="true">↓</span></a>${num}
+    <div class="c-acts">
       ${acts}
     </div>${c.clips ? `\n    ${clips(c, root, esc)}` : ''}
   </div>
   <div class="c-frag vt-${c.slug}">${frag}</div>
 </header>
 <section class="c-intro wrap" aria-label="Коротко о проекте">
-  ${c.task ? `<p class="c-lead" data-reveal>${esc(c.lead)}</p>` : '<span></span>'}
+  <div class="c-context">
+    <p class="c-lead">${esc(c.lead)}</p>
+    <div class="c-implementation" id="implementation">
+      <h2>${esc(c.engineering.label)}</h2>
+      <p>${esc(c.engineering.value)}</p>
+    </div>
+  </div>
   <dl class="c-meta" data-reveal>${c.meta.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
 </section>
 ${renderScope(c.scope, esc)}
@@ -299,8 +306,8 @@ function renderSection(key, parts, body) {
     image: SITE + 'assets/og/' + section.image + '.png', jsonld: JSON.stringify(meta),
     nav: fill(parts.nav,{root}).replace('href="../'+key+'/"', 'href="../'+key+'/" aria-current="page"'),
     footer: fill(parts.footer,{root}),
-    styles:section.styles.map(n=>`<link rel="stylesheet" href="../assets/css/${n}.css?v=${n === 'catalog' ? 4 : 2}">`).join('\n'),
-    modules:section.scripts.map(n=>`<script type="module" src="../assets/js/${n}.js${n === 'catalog' ? '?v=2' : ''}"></script>`).join('\n')
+    styles:section.styles.map(n=>`<link rel="stylesheet" href="../assets/css/${n}.css?v=${n === 'catalog' ? 5 : 2}">`).join('\n'),
+    modules:section.scripts.map(n=>`<script type="module" src="../assets/js/${n}.js${n === 'catalog' ? '?v=3' : ''}"></script>`).join('\n')
   });
 }
 
@@ -309,6 +316,37 @@ export function inject(html, name, chunk) {
   const re = new RegExp(`(<!--#${name}-->)[\\s\\S]*?(<!--\\/#${name}-->)`);
   if (!re.test(html)) throw new Error(`нет маркеров <!--#${name}--> в index.html`);
   return html.replace(re, `$1\n${chunk.trimEnd()}\n$2`);
+}
+
+function reelSelection(cases) {
+  const chapters = [
+    ['support','Подбор в каталоге','sparks'],
+    ['pricing','Проверка цен','inventory'],
+    ['booking','Подписки','englishgamematters'],
+    ['contract','UX-аудит','ux-audit'],
+    ['search','SEO','visibility']
+  ];
+  const nav = chapters.map(([key,label]) =>
+    `<button type="button" aria-controls="example-${key}" data-topic="${key}">${label}</button>`).join('\n      ');
+  const articles = chapters.map(([key,,slug]) => {
+    const {row,recent,clips:[clip]}=cases.find(c=>c.slug===slug);
+    return `<article class="reel-story" id="example-${key}" aria-labelledby="heading-${key}">
+      <a class="reel-stage" id="${key}" href="../assets/video/${clip.name}.mp4" data-film="${esc(clip.title)}" data-explain="${esc(clip.description)}" aria-label="Смотреть видео. ${esc(row.t)}, ${clip.seconds} с">
+        <img src="../assets/video/${clip.name}.webp" width="1280" height="720" loading="lazy" alt="">
+        <span><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 2 14 8 3 14Z"/></svg> Смотреть · ${clip.seconds} с</span>
+      </a>
+      <div>
+        <div class="project-tools">${esc(row.stack)}</div>
+        <h3 id="heading-${key}">${esc(row.t)}</h3>
+        <p>${esc(recent.summary)}</p>
+        <a class="reel-case" href="../cases/${slug}/">Смотреть кейс <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>`;
+  }).join('\n    ');
+  return `<div class="example-choices" role="group" aria-label="Выбрать задачу" hidden>
+      ${nav}
+    </div>
+    ${articles}`;
 }
 
 export function build({ write = true, cases = loadCases() } = {}) {
@@ -325,7 +363,7 @@ export function build({ write = true, cases = loadCases() } = {}) {
 
   out['index.html'] = home;
   out['cases/index.html'] = renderSection('cases', parts, catalog(cases,index,esc));
-  out['demo/index.html'] = renderSection('demo', parts, fill(read('partials/demo.html'), {studio:studio('../')}));
+  out['demo/index.html'] = renderSection('demo', parts, fill(read('partials/demo.html'), {studio:studio('../'),reels:reelSelection(cases)}));
   // Use the same cover for the focused service as for the linked case in the catalog.
   let firstCover;
   const offers = read('partials/services.html').replace(/<a href="\.\.\/cases\/([\w-]+)\/"/g, (link, slug) => {

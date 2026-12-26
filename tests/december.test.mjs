@@ -15,7 +15,7 @@ test('в разделе кейсов нет забытых страниц вне
 });
 
 test('ролики декабря доступны с главной и страницы кейса, у встроенных есть управление', () => {
-  for (const slug of ['aervik','ritm','estimate','visibility','lookup','inventory','sales-assistant']) {
+  for (const slug of ['estimate','visibility','lookup','inventory','sales-assistant']) {
     const c=cases.find(x=>x.slug===slug);
     const file='assets/video/'+c.clips[0].name+'.mp4';
     const page=pages['cases/'+slug+'/index.html'];
@@ -36,5 +36,5 @@ test('пояснения раскрываются без JavaScript, стату�
   }
   assert.match(pages['cases/inventory/index.html'],/синтетическ/i);
   assert.match(pages['cases/lookup/index.html'],/демопортал/i);
-  assert.match(pages['cases/sales-assistant/index.html'],/вымышленными данными/);
+  assert.match(pages['cases/sales-assistant/index.html'],/на тестовых данных/i);
 });

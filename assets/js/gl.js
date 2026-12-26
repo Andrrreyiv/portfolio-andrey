@@ -58,6 +58,16 @@ void main(){
   float tk = clamp((uFocus - d) / .65, 0., 1.);
   tk = tk * tk * (3. - 2. * tk);
   p = mix(p, fp, tk);
+  // При смене рисунка точки разворачиваются по общей спирали вокруг центра эскиза.
+  // В неподвижном состоянии координаты точно совпадают с исходными контурами.
+  float changing = sin(3.141593 * t) * step(.5,abs(uFrom-uTo)) * (1.-tk);
+  float fan = max(changing, max(sin(tf*3.141593)*tk, sin(tk*3.141593)));
+  vec2 pivot = uAnchor[0].xy + vec2(0., uShiftAB);
+  vec2 rel = p - pivot;
+  float turn = fan * (.52 + aR.z*.56);
+  p = pivot + mat2(cos(turn),sin(turn),-sin(turn),cos(turn)) * rel * (1.+fan*(aR.x-.42)*.32);
+  float gleam = pow(max(0.,cos(rel.x*4.+rel.y*2.-uTime*1.35)),18.);
+
   // дыхание на месте; пыль дрейфует заметнее (в знаке фокуса — нет)
   float dust = ((uFrom == 1. ? 1. - t : 0.) + (uTo == 1. ? t : 0.)) * (1. - tk);
   float tt = uTime * .35;
@@ -79,12 +89,13 @@ void main(){
     paper = max(paper, onPaper(uZone[k], p));
   }
   gl_Position = vec4(p.x / uAspect, p.y, 0., 1.);
-  gl_PointSize = uSize * uDpr * (.55 + aR.y * .9) * (1. + f * .5) * mix(1., 1.15, paper);
+  gl_PointSize = uSize * uDpr * (.55 + aR.y * .9) * (1. + f * .5 + gleam * .28 + fan * .18) * mix(1., 1.15, paper);
   vA = mix(mix(uAlpha[int(uFrom + .5)], uAlpha[int(uTo + .5)], t), uAlpha[9], tk) * (.45 + .55 * aR.z) * (1. + f * .9 + w)
      * mix(1., uPaperK, paper);
   vec3 ca = mix(uColA, uPaperA, paper), cb = mix(uColB, uPaperB, paper);
   // угли акцента: на чёрном 14 % точек, на бумаге 20 % — печать в две краски
   vC = mix(mix(ca, cb, step(mix(.86, .8, paper), aR.x)), cb, min(1., f * 1.4 + w));
+  vC = mix(vC, cb, min(.84, .64*gleam + .55*fan));
   vP = paper;
 }`;
 
@@ -213,8 +224,6 @@ function drawQR(ctx) {
 const silhouettes = {
   "basket": "M4 13H21L25 26H94L82 63H33L36 72H83V80H30L15 21H4ZM31 34L36 55H45L42 34ZM49 34L51 55H61L63 34ZM70 34L68 55H76L83 34ZM32 90a7 7 0 1 0 14 0a7 7 0 1 0-14 0M68 90a7 7 0 1 0 14 0a7 7 0 1 0-14 0",
   "book": "M6 17Q26 10 46 23V84Q27 70 6 79ZM54 23Q74 10 94 17V79Q73 70 54 84ZM14 28Q26 25 39 33V40Q26 32 14 35ZM14 45Q26 42 39 50V57Q26 49 14 52ZM61 33Q74 25 86 28V35Q74 32 61 40ZM61 50Q74 42 86 45V52Q74 49 61 57Z",
-  "freight": "M6 57L50 44L94 57L83 76Q72 81 62 75Q50 68 38 75Q28 81 17 76ZM17 47V29H31V15H44V6H56V15H69V29H83V47L50 38ZM38 21V29H46V21ZM54 21V29H62V21ZM6 81Q20 90 36 82Q50 76 64 82Q80 90 94 81V89Q79 97 64 90Q50 84 36 90Q21 97 6 89Z",
-  "pool": "M5 53L40 29Q44 26 48 30L64 47Q55 53 45 47Q33 41 23 48L9 60ZM36 28L23 14L30 7L55 7L55 17L39 17L45 23ZM63 30A13 13 0 1 0 89 30A13 13 0 1 0 63 30M5 64Q16 72 26 64T48 64T71 64T95 64V74Q83 66 71 74T48 74T26 74T5 74ZM5 82Q16 90 26 82T48 82T71 82T95 82V92Q83 84 71 92T48 92T26 92T5 92Z",
   "people": "M29 27A14 14 0 1 0 57 27A14 14 0 1 0 29 27M7 79Q8 47 43 47Q54 47 61 51Q45 57 46 79ZM49 72A20 20 0 1 0 89 72A20 20 0 1 0 49 72M57 72A12 12 0 1 0 81 72A12 12 0 1 0 57 72M88 83L98 93L92 99L82 89Z",
   "spool": "M26 10H72C103 10 103 83 72 83H43C63 67 63 23 26 10ZM65 19Q86 46 65 74H72Q94 46 72 19ZM56 47A25 37 0 1 1 6 47A25 37 0 1 1 56 47M45 47A14 24 0 1 1 17 47A14 24 0 1 1 45 47M37 47A6 12 0 1 1 25 47A6 12 0 1 1 37 47M28 87H95V94H28Z",
   "carton": "M7 26L26 17L68 38L50 47ZM34 13L50 5L93 26L76 34ZM7 33L46 53V96L7 75ZM15 61L29 69V75L15 68ZM54 53L70 45V62L81 56V39L93 33V75L54 96Z",
@@ -400,6 +409,7 @@ export async function createGL(canvas, { count, layout }) {
     gl.uniform3fv(U.uZone, zbuf);
     gl.uniform1i(U.uZoneN, n);
   }
+  let held=false, clock=0;
   function frame(now) {
     state.raf = requestAnimationFrame(frame);
     // затухания — по времени, а не по кадрам: на экране 144 Гц они иначе шли в 2,4 раза быстрее, чем на 60 Гц
@@ -408,7 +418,8 @@ export async function createGL(canvas, { count, layout }) {
     const ease = 1 - (1 - .08) ** k;
     state.mx += (state.tx - state.mx) * ease;
     state.my += (state.ty - state.my) * ease;
-    gl.uniform1f(U.uTime, (now - state.t0) / 1000);
+    if (!held) clock+=k/60;
+    gl.uniform1f(U.uTime, clock);
     gl.uniform1f(U.uFrom, state.from);
     gl.uniform1f(U.uTo, state.to);
     gl.uniform1f(U.uMix, state.mix);
@@ -493,6 +504,7 @@ export async function createGL(canvas, { count, layout }) {
     shift(v, ab = 0) { state.shift = v; state.shiftAB = ab; },
     /** «Индекс работ»: 1 — облако собирается в знак работы, 0 — возвращается к фазе прокрутки. */
     focus(v) { state.focusT = v; },
+    hold(value){held=value},
     glyph,
     /** Место знака в координатах холста: x, y (−1…1 по высоте) и полуразмер z — для слотов 9 и 10. */
     place(x, y, z) { pinned[9] = pinned[10] = [x, y, z]; if (L) putAnchors(); },

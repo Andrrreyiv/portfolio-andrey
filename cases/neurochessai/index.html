@@ -22,8 +22,8 @@
 <link rel="preload" href="../../assets/fonts/playfair.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/onest.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../assets/css/tokens.css?v=4">
-<link rel="stylesheet" href="../../assets/css/base.css?v=2">
-<link rel="stylesheet" href="../../assets/css/chat.css?v=4"><link rel="stylesheet" href="../../assets/css/case.css?v=4">
+<link rel="stylesheet" href="../../assets/css/base.css?v=3">
+<link rel="stylesheet" href="../../assets/css/chat.css?v=4"><link rel="stylesheet" href="../../assets/css/case.css?v=5">
 <link rel="stylesheet" href="../../assets/css/viewer.css?v=4">
 
 <script>
@@ -31,7 +31,7 @@
 try{if(localStorage.getItem('theme')==='light')d.dataset.theme='light';}catch(e){}
 setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
 </script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"NeuroChessAI. Бот и веб-сервис для разбора партий","description":"Telegram-бот и веб-кабинет для разбора партии. Проверка шахматной записи, исправление спорных ходов и комментарии с переходом на доску.","url":"https://andrrreyiv.github.io/portfolio-andrey/cases/neurochessai/","image":"https://andrrreyiv.github.io/portfolio-andrey/assets/og/neurochessai.png","inLanguage":"ru","dateModified":"2026-12-26","creator":{"@type":"Person","@id":"https://andrrreyiv.github.io/portfolio-andrey/#person","name":"Андрей Брыкун"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"NeuroChessAI. Бот и веб-сервис для разбора партий","description":"Telegram-бот и веб-кабинет для разбора партии. Проверка шахматной записи, исправление спорных ходов и комментарии с переходом на доску.","url":"https://andrrreyiv.github.io/portfolio-andrey/cases/neurochessai/","image":"https://andrrreyiv.github.io/portfolio-andrey/assets/og/neurochessai.png","inLanguage":"ru","dateModified":"2026-12-27","creator":{"@type":"Person","@id":"https://andrrreyiv.github.io/portfolio-andrey/#person","name":"Андрей Брыкун"}}</script>
 </head>
 <body class="case-body">
 <a class="skip" href="#main">К содержанию</a>
@@ -63,10 +63,11 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
   <div class="c-hero-txt">
     <a class="c-back mono" href="../../cases/"><span aria-hidden="true">←</span> Все работы</a>
     <p class="c-kicker mono">NeuroChessAI · 2026</p>
-    <h1 class="c-title" data-split>Шахматный <em>тренер по фото</em></h1>
-    <p class="c-task" data-reveal>Разработал Telegram-бота и веб-кабинет. Бот читает рукописный бланк по фото и уточняет спорные ходы у игрока. В кабинете из комментария можно перейти к позиции на доске.</p>
-    <p class="c-num" data-reveal><span class="c-num-v" data-odo>352 <span class="ar">→</span> 652</span><span class="c-num-k">полухода без ошибок в начале партий. Суммарный результат на 13 бланках</span></p>
-    <div class="c-acts" data-reveal>
+    <h1 class="c-title">Шахматный <em>тренер по фото</em></h1>
+    <p class="c-task">Разработал Telegram-бота и веб-кабинет. Бот читает рукописный бланк по фото и уточняет спорные ходы у игрока. В кабинете из комментария можно перейти к позиции на доске.</p>
+    <a class="work-tools" href="#implementation">Telegram · Python · Stockfish<span aria-hidden="true">↓</span></a>
+    <p class="c-num"><span class="c-num-v" data-odo>352 <span class="ar">→</span> 652</span><span class="c-num-k">полухода без ошибок в начале партий. Суммарный результат на 13 бланках</span></p>
+    <div class="c-acts">
       <a class="btn btn-accent" data-magnet href="https://andrrreyiv.github.io/neurochessai-demo/" target="_blank" rel="noopener">Открыть веб-демо <span class="arr ne" aria-hidden="true">↗</span></a>
     </div>
     <div class="watch"><a href="../../assets/video/neurochessai.mp4" data-film="С бланка на доску" data-explain="Реконструкция работы бота на открытой партии Морфи. Бот читает бланк, просит уточнить ход и показывает разбор жертвы ферзя." aria-label="Смотреть видео. С бланка на доску, 14 с">
@@ -93,7 +94,13 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
   </figure></div>
 </header>
 <section class="c-intro wrap" aria-label="Коротко о проекте">
-  <p class="c-lead" data-reveal>Одна неверно прочитанная буква в рукописном бланке может изменить весь остаток партии. Поэтому я разделил распознавание, проверку и разбор. Сначала игрок подтверждает спорные места, затем получает объяснения с учётом своего уровня.</p>
+  <div class="c-context">
+    <p class="c-lead">Одна неверно прочитанная буква в рукописном бланке может изменить весь остаток партии. Поэтому я разделил распознавание, проверку и разбор. Сначала игрок подтверждает спорные места, затем получает объяснения с учётом своего уровня.</p>
+    <div class="c-implementation" id="implementation">
+      <h2>От фотографии до позиции на доске</h2>
+      <p>В Telegram-боте на aiogram игрок уточняет только спорные ходы. Библиотека python-chess проверяет, возможен ли ход в этой позиции. После проверки партию можно разобрать со Stockfish и вернуться к ошибке в веб-кабинете.</p>
+    </div>
+  </div>
   <dl class="c-meta" data-reveal><div><dt>Клиент</dt><dd>частный заказ, без названия по договорённости</dd></div><div><dt>Год</dt><dd>2026</dd></div><div><dt>Роль</dt><dd>Бот, распознавание, подключение шахматных движков, веб-кабинет и отдельный демонстрационный сайт</dd></div><div><dt>Стек</dt><dd>Python 3.11, aiogram 3, PostgreSQL, Docker, python-chess, Stockfish, Maia-2</dd></div></dl>
 </section>
 <section class="scope wrap" aria-labelledby="scope-h">
@@ -355,8 +362,8 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
 <script defer src="../../assets/vendor/ScrollTrigger.min.js"></script>
 <script defer src="../../assets/vendor/SplitText.min.js"></script>
 <script defer src="../../assets/vendor/lenis.min.js"></script>
-<script type="module" src="../../assets/js/case.js?v=4"></script>
-<script type="module" src="../../assets/js/viewer.js?v=4"></script>
+<script type="module" src="../../assets/js/case.js?v=5"></script>
+<script type="module" src="../../assets/js/viewer.js?v=5"></script>
 
 </body>
 </html>

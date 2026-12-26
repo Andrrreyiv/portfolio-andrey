@@ -22,8 +22,8 @@
 <link rel="preload" href="../../assets/fonts/playfair.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/onest.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../assets/css/tokens.css?v=4">
-<link rel="stylesheet" href="../../assets/css/base.css?v=2">
-<link rel="stylesheet" href="../../assets/css/case.css?v=4">
+<link rel="stylesheet" href="../../assets/css/base.css?v=3">
+<link rel="stylesheet" href="../../assets/css/case.css?v=5">
 <link rel="stylesheet" href="../../assets/css/viewer.css?v=4">
 <link rel="stylesheet" href="../../assets/css/story.css?v=4">
 <script>
@@ -31,7 +31,7 @@
 try{if(localStorage.getItem('theme')==='light')d.dataset.theme='light';}catch(e){}
 setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
 </script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"Сверка сметы с прайсом и подготовка предложения","description":"Разработал демонстратор для оптовых продаж. Он сверяет позиции по коду, названию, единице и остатку, отмечает исключения и собирает черновик коммерческого предложения.","url":"https://andrrreyiv.github.io/portfolio-andrey/cases/estimate/","image":"https://andrrreyiv.github.io/portfolio-andrey/assets/og/estimate.png","inLanguage":"ru","dateModified":"2026-12-26","creator":{"@type":"Person","@id":"https://andrrreyiv.github.io/portfolio-andrey/#person","name":"Андрей Брыкун"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"Сверка сметы с прайсом и подготовка предложения","description":"Разработал демонстратор для оптовых продаж. Он сверяет позиции по коду, названию, единице и остатку, отмечает исключения и собирает черновик коммерческого предложения.","url":"https://andrrreyiv.github.io/portfolio-andrey/cases/estimate/","image":"https://andrrreyiv.github.io/portfolio-andrey/assets/og/estimate.png","inLanguage":"ru","dateModified":"2026-12-27","creator":{"@type":"Person","@id":"https://andrrreyiv.github.io/portfolio-andrey/#person","name":"Андрей Брыкун"}}</script>
 </head>
 <body class="case-body">
 <a class="skip" href="#main">К содержанию</a>
@@ -63,9 +63,10 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
   <div class="c-hero-txt">
     <a class="c-back mono" href="../../cases/"><span aria-hidden="true">←</span> Все работы</a>
     <p class="c-kicker mono">Демо для отдела продаж · 2026</p>
-    <h1 class="c-title" data-split>Из сметы <em>в предложение</em></h1>
-    <p class="c-task" data-reveal>Написал программу для сверки сметы с прайсом поставщика. В прототипе менеджер видит, где расходятся единицы измерения или не хватает товара, и может проверить эти строки.</p>
-    <div class="c-acts" data-reveal>
+    <h1 class="c-title">Из сметы <em>в предложение</em></h1>
+    <p class="c-task">Написал программу для сверки сметы с прайсом поставщика. В прототипе менеджер видит, где расходятся единицы измерения или не хватает товара, и может проверить эти строки.</p>
+    <a class="work-tools" href="#implementation">JavaScript · Excel · PDF<span aria-hidden="true">↓</span></a>
+    <div class="c-acts">
       <a class="btn btn-accent" data-magnet href="https://t.me/Guru_Blockchain" target="_blank" rel="noopener">Обсудить похожую задачу <span class="arr ne" aria-hidden="true">↗</span></a>
     </div>
     <div class="watch"><a href="../../assets/video/estimate.mp4" data-film="Проверка отрезка" data-explain="Учебный пример. Менеджер проверяет возможность поставки кабеля одним отрезком до подтверждения заказа." aria-label="Смотреть видео. Проверка отрезка, 14 с">
@@ -79,7 +80,13 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
   </figure></div>
 </header>
 <section class="c-intro wrap" aria-label="Коротко о проекте">
-  <p class="c-lead" data-reveal>В заявке нужен цельный кабель длиной 600 метров. Число 920 в колонке «Остаток» выглядит убедительно, но этот запас может лежать на нескольких бухтах. Одного сравнения чисел здесь мало.</p>
+  <div class="c-context">
+    <p class="c-lead">Для заказов кабеля важна длина каждого отрезка. Суммарный остаток на нескольких бухтах может покрывать весь заказ, но подходящей бухты при этом может не быть. В прототипе я выделил такие строки для проверки менеджером.</p>
+    <div class="c-implementation" id="implementation">
+      <h2>Сверка до отправки предложения</h2>
+      <p>На JavaScript я реализовал сверку позиций, единиц измерения и количества. Спорные позиции можно найти по номеру строки исходной сметы. Менеджер выгружает таблицу в Excel для правок или сохраняет предложение в PDF.</p>
+    </div>
+  </div>
   <dl class="c-meta" data-reveal><div><dt>Формат</dt><dd>Интерактивный прототип на учебных данных</dd></div><div><dt>Моя роль</dt><dd>Правила сверки, интерфейс менеджера, импорт и выгрузка документов</dd></div><div><dt>Инструменты</dt><dd>JavaScript · Excel · PDF</dd></div></dl>
 </section>
 <section class="scope wrap" aria-labelledby="scope-h">
@@ -136,8 +143,8 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
 </section>
 <nav class="c-next" aria-label="Следующий кейс">
   <a class="wrap c-next-in" href="../visibility/">
-    <span class="mono">Следующий кейс · SEO и ответы нейросетей</span>
-    <h2 class="c-next-title">Видимость эксперта в поиске и ответах нейросетей</h2>
+    <span class="mono">Следующий кейс · Поиск и ответы нейросетей</span>
+    <h2 class="c-next-title">SEO-продвижение сайта эксперта на Tilda и проверка ответов нейросетей</h2>
     <span class="c-next-arr" aria-hidden="true">→</span>
     <span class="shot c-next-shot is-center"><img src="../../assets/img/visibility-800.webp" srcset="../../assets/img/visibility-800.webp 800w, ../../assets/img/visibility-1600.webp 1600w" sizes="(min-width:1320px) 1224px, 92vw" width="1600" height="900" alt="" loading="lazy" decoding="async"></span>
   </a>
@@ -161,8 +168,8 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
 <script defer src="../../assets/vendor/ScrollTrigger.min.js"></script>
 <script defer src="../../assets/vendor/SplitText.min.js"></script>
 <script defer src="../../assets/vendor/lenis.min.js"></script>
-<script type="module" src="../../assets/js/case.js?v=4"></script>
-<script type="module" src="../../assets/js/viewer.js?v=4"></script>
+<script type="module" src="../../assets/js/case.js?v=5"></script>
+<script type="module" src="../../assets/js/viewer.js?v=5"></script>
 
 </body>
 </html>

@@ -22,8 +22,8 @@
 <link rel="preload" href="../../assets/fonts/playfair.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/onest.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../assets/css/tokens.css?v=4">
-<link rel="stylesheet" href="../../assets/css/base.css?v=2">
-<link rel="stylesheet" href="../../assets/css/case.css?v=4">
+<link rel="stylesheet" href="../../assets/css/base.css?v=3">
+<link rel="stylesheet" href="../../assets/css/case.css?v=5">
 <link rel="stylesheet" href="../../assets/css/viewer.css?v=4">
 <link rel="stylesheet" href="../../assets/css/studio.css?v=4">
 <script>
@@ -31,7 +31,7 @@
 try{if(localStorage.getItem('theme')==='light')d.dataset.theme='light';}catch(e){}
 setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
 </script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"Стенариум. Визуализатор стеновых панелей для Tilda","description":"Визуализатор 68 покрытий из шести серий. Покупатель комбинирует отделку трёх зон и может передать свой вариант менеджеру по ссылке.","url":"https://andrrreyiv.github.io/portfolio-andrey/cases/stenarium/","image":"https://andrrreyiv.github.io/portfolio-andrey/assets/og/stenarium.png","inLanguage":"ru","dateModified":"2026-12-26","creator":{"@type":"Person","@id":"https://andrrreyiv.github.io/portfolio-andrey/#person","name":"Андрей Брыкун"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"Стенариум. Визуализатор стеновых панелей для Tilda","description":"Визуализатор 68 покрытий из шести серий. Покупатель комбинирует отделку трёх зон и может передать свой вариант менеджеру по ссылке.","url":"https://andrrreyiv.github.io/portfolio-andrey/cases/stenarium/","image":"https://andrrreyiv.github.io/portfolio-andrey/assets/og/stenarium.png","inLanguage":"ru","dateModified":"2026-12-27","creator":{"@type":"Person","@id":"https://andrrreyiv.github.io/portfolio-andrey/#person","name":"Андрей Брыкун"}}</script>
 </head>
 <body class="case-body">
 <a class="skip" href="#main">К содержанию</a>
@@ -63,10 +63,11 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
   <div class="c-hero-txt">
     <a class="c-back mono" href="../../cases/"><span aria-hidden="true">←</span> Все работы</a>
     <p class="c-kicker mono">Интерактивный каталог · 2026</p>
-    <h1 class="c-title" data-split>Стенариум. <em>Примерка панелей</em></h1>
-    <p class="c-task" data-reveal>Создал для сайта на Tilda виртуальную комнату. Покупатель меняет отделку трёх участков стены и отправляет выбранное сочетание менеджеру картинкой или ссылкой.</p>
-    <p class="c-num" data-reveal><span class="c-num-v" data-odo>68</span><span class="c-num-k">позиций каталога в примерке</span></p>
-    <div class="c-acts" data-reveal>
+    <h1 class="c-title">Стенариум. <em>Примерка панелей</em></h1>
+    <p class="c-task">Создал для сайта на Tilda виртуальную комнату. Покупатель меняет отделку трёх участков стены и отправляет выбранное сочетание менеджеру картинкой или ссылкой.</p>
+    <a class="work-tools" href="#implementation">Tilda · JavaScript · Python<span aria-hidden="true">↓</span></a>
+    <p class="c-num"><span class="c-num-v" data-odo>68</span><span class="c-num-k">позиций каталога в примерке</span></p>
+    <div class="c-acts">
       <a class="btn btn-accent" data-magnet href="https://stenarium.ru/visualizer" target="_blank" rel="noopener">Открыть визуализатор <span class="arr ne" aria-hidden="true">↗</span></a>
     </div>
     <div class="watch"><a href="../../assets/video/viz.mp4" data-film="Примерка панелей" data-explain="Подбор отделки стен по каталогу на примере одной комнаты." aria-label="Смотреть видео. Примерка панелей, 13 с">
@@ -80,7 +81,13 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
   </figure></div>
 </header>
 <section class="c-intro wrap" aria-label="Коротко о проекте">
-  <p class="c-lead" data-reveal>По фотографии образца трудно понять, как фактура будет выглядеть рядом с мебелью и соседней панелью. Я собрал одну сцену с постоянным светом, чтобы материалы можно было сравнить в одинаковых условиях.</p>
+  <div class="c-context">
+    <p class="c-lead">По фотографии образца трудно понять, как фактура будет выглядеть рядом с мебелью и соседней панелью. Я собрал одну сцену с постоянным светом, чтобы материалы можно было сравнить в одинаковых условиях.</p>
+    <div class="c-implementation" id="implementation">
+      <h2>Образцы в интерьере</h2>
+      <p>В Python я подготовил текстуры для одной комнаты с одинаковым освещением. На странице Tilda код на JavaScript меняет отделку трёх зон и сохраняет выбор в ссылке. Покупатель и менеджер обсуждают один и тот же вариант.</p>
+    </div>
+  </div>
   <dl class="c-meta" data-reveal><div><dt>Клиент</dt><dd>Стенариум, стеновые панели</dd></div><div><dt>Год</dt><dd>2026</dd></div><div><dt>Роль</dt><dd>Сцена, подготовка текстур, программирование визуализатора, подключение к Tilda и Метрике</dd></div><div><dt>Стек</dt><dd>Vanilla JS, Python для текстур, Tilda</dd></div></dl>
 </section>
 <section class="scope wrap" aria-labelledby="scope-h">
@@ -165,8 +172,8 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
 <script defer src="../../assets/vendor/ScrollTrigger.min.js"></script>
 <script defer src="../../assets/vendor/SplitText.min.js"></script>
 <script defer src="../../assets/vendor/lenis.min.js"></script>
-<script type="module" src="../../assets/js/case.js?v=4"></script>
-<script type="module" src="../../assets/js/viewer.js?v=4"></script>
+<script type="module" src="../../assets/js/case.js?v=5"></script>
+<script type="module" src="../../assets/js/viewer.js?v=5"></script>
 <script type="module" src="../../assets/js/studio.js?v=4"></script>
 </body>
 </html>

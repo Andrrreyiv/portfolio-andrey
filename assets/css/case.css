@@ -120,7 +120,7 @@
 
 /* паспорт проекта под первым экраном */
 .c-intro{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px clamp(32px,6vw,96px);align-items:start;
-  padding:clamp(48px,6vw,88px) var(--gut) clamp(56px,8vw,112px);border-top:1px solid var(--line)}
+  padding:clamp(32px,4vw,60px) var(--gut) clamp(40px,5vw,76px);border-top:1px solid var(--line)}
 .c-lead{font-size:clamp(18px,1.5vw,22px);line-height:1.55;color:var(--fg-2)}
 .c-meta div{display:grid;grid-template-columns:102px minmax(0,1fr);gap:16px;padding:16px 0;border-top:1px solid var(--line)}
 .c-meta div:last-child{border-bottom:1px solid var(--line)}
@@ -379,4 +379,34 @@
  .case-body .c-hero .c-frag{margin-block:8px 18px}
  .case-body .c-title{font-size:clamp(34px,9.8vw,60px)}
  .case-body .c-back{justify-self:start}
+}
+
+/* Первый экран остаётся читаемым до инициализации эффектов. */
+.js .case-body .c-title{visibility:visible}
+.case-body .c-title{overflow-wrap:anywhere;line-height:1.09}
+.case-body .c-title em{color:var(--accent)}
+.case-body .c-hero{min-height:0;padding-block:8px clamp(34px,4vw,60px)}
+.case-body .c-hero-txt{row-gap:clamp(10px,1.45vh,16px)}
+.case-body .c-hero .work-tools{display:inline-flex;align-items:center;justify-content:space-between;gap:14px;
+ font-size:clamp(15px,1.15vw,18px);font-weight:550;line-height:1.45;color:var(--fg);min-height:44px;
+ padding-block:8px;max-width:100%;border-block:1px solid var(--line);text-wrap:pretty}
+.work-tools span{font-size:20px;line-height:1;color:var(--accent)}
+.case-body a.work-tools:hover{color:var(--accent)}
+.c-context{min-width:0}
+.c-implementation{position:relative;margin-top:clamp(22px,2.4vw,36px);padding-top:24px;scroll-margin-top:114px}
+.c-implementation:before{content:"";position:absolute;inset:0 auto auto 0;height:2px;width:100%;
+ transform-origin:left;transform:scaleX(var(--progress,1));background:linear-gradient(to right,var(--accent) 12%,var(--line) 12%)}
+.c-implementation h2{font:600 clamp(24px,2.1vw,36px)/1.22 var(--f-text);letter-spacing:-.04em;text-wrap:balance}
+.c-implementation p{margin-top:12px;font-size:clamp(17px,1.3vw,20px);line-height:1.57;color:var(--fg-2)}
+@media(max-width:900px){
+ .case-body .c-hero{padding-block:0 40px;row-gap:12px}
+ .case-body .c-hero .work-tools{justify-self:start}
+}
+@media(min-width:901px){
+ .case-body .c-title{font-size:clamp(38px,min(4.05vw,7.4vh),74px)}
+ .case-body .c-hero .c-frag{max-height:min(760px,max(530px,42vw))}
+}
+@media(prefers-reduced-motion:no-preference){
+ .work-tools span{transition:transform .28s var(--e-out)}
+ .work-tools:is(:focus-visible,:hover) span{transform:translateY(3px)}
 }

@@ -100,7 +100,7 @@ function stage() {
   const h = $('#gl').clientHeight || innerHeight;
   const x = (2 * box.left + box.width - innerWidth) / h;
   const y = 1 - (2 * (box.top + scrollY) + box.height) / h;
-  return [x, y, Math.min(box.width * .94, box.height * 1.18) / h];
+  return [x, y, Math.min(box.width * .90, box.height * 1.18) / h];
 }
 
 function layout(aspect) {
@@ -121,12 +121,12 @@ async function startGLAfter() {
   let api;
   if (!reduce && !navigator.connection?.saveData && cores >= 4) {
     try {
-      const { createGL } = await import('./gl.js?v=2');
+      const { createGL } = await import('./gl.js?v=3');
       const count = innerWidth<768 ? 3600 : cores>=8 ? 11000 : 7500;
       api = await createGL(canvas,{count, layout});
     } catch (e) { console.warn('2D mode',e); }
   }
-  const { mountParticles } = await import('./particles.js');
+  const { mountParticles } = await import('./particles.js?v=3');
   const sync = () => {
     root.classList.toggle('gl-on',!!api && !pref.matches);
     if (!api || pref.matches) {
@@ -164,6 +164,9 @@ function signature(api, fallback, pref) {
   const active = () => $('.hero').classList.contains('classic');
   function schedule() {
     clearTimeout(timer);
+    const hold=stopped || pref.matches || navigator.connection?.saveData || !near || document.hidden;
+    box.parentElement.classList.toggle('at-rest',!!hold);
+    api?.hold(!!hold);
     pause.hidden=pref.matches || !!navigator.connection?.saveData;
     pause.setAttribute('aria-pressed',String(stopped));
     pause.setAttribute('aria-label',stopped ? 'Продолжить смену эскизов' : 'Остановить смену эскизов');
@@ -181,6 +184,14 @@ function signature(api, fallback, pref) {
     }
     api?.focus(pos ? 1 : 0);
     fallback.dataset.shape=key;
+    const ring=$('.orbit-print');
+    if(ring.dataset.art!==key && !pref.matches && !navigator.connection?.saveData){
+      const ribs=$('.orbit-ribs',ring);
+      ribs.getAnimations().forEach(a=>a.cancel());
+      ribs.animate([{transform:'rotate(-14deg) scale(.93)'},{transform:'rotate(0) scale(1)'}],
+        {duration:1050,easing:'cubic-bezier(.19,1,.22,1)'});
+    }
+    ring.dataset.art=key;
     link.textContent=title;
     link.href=href;
     schedule();

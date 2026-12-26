@@ -22,8 +22,8 @@
 <link rel="preload" href="../../assets/fonts/playfair.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/onest.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../assets/css/tokens.css?v=4">
-<link rel="stylesheet" href="../../assets/css/base.css?v=2">
-<link rel="stylesheet" href="../../assets/css/case.css?v=4">
+<link rel="stylesheet" href="../../assets/css/base.css?v=3">
+<link rel="stylesheet" href="../../assets/css/case.css?v=5">
 <link rel="stylesheet" href="../../assets/css/viewer.css?v=4">
 <link rel="stylesheet" href="../../assets/css/studio.css?v=4">
 <script>
@@ -31,7 +31,7 @@
 try{if(localStorage.getItem('theme')==='light')d.dataset.theme='light';}catch(e){}
 setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
 </script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"Шахматный архив. Три программы для Windows","description":"Три приложения для Windows. Оператор оцифровывает шахматные бланки, проверяет имена игроков по спискам FIDE и готовит ответ на письмо.","url":"https://andrrreyiv.github.io/portfolio-andrey/cases/chess-tools/","image":"https://andrrreyiv.github.io/portfolio-andrey/assets/og/chess-tools.png","inLanguage":"ru","dateModified":"2026-12-26","creator":{"@type":"Person","@id":"https://andrrreyiv.github.io/portfolio-andrey/#person","name":"Андрей Брыкун"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"Шахматный архив. Три программы для Windows","description":"Три приложения для Windows. Оператор оцифровывает шахматные бланки, проверяет имена игроков по спискам FIDE и готовит ответ на письмо.","url":"https://andrrreyiv.github.io/portfolio-andrey/cases/chess-tools/","image":"https://andrrreyiv.github.io/portfolio-andrey/assets/og/chess-tools.png","inLanguage":"ru","dateModified":"2026-12-27","creator":{"@type":"Person","@id":"https://andrrreyiv.github.io/portfolio-andrey/#person","name":"Андрей Брыкун"}}</script>
 </head>
 <body class="case-body">
 <a class="skip" href="#main">К содержанию</a>
@@ -63,9 +63,10 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
   <div class="c-hero-txt">
     <a class="c-back mono" href="../../cases/"><span aria-hidden="true">←</span> Все работы</a>
     <p class="c-kicker mono">Автоматизация работы с архивом · 2026</p>
-    <h1 class="c-title" data-split>Шахматный <em>архив на Windows</em></h1>
-    <p class="c-task" data-reveal>Написал три самостоятельные программы для сотрудников архива. Одна помогает перенести рукописную партию на доску, вторая сверяет имена игроков, третья собирает ответ на запрос по почте.</p>
-    <div class="c-acts" data-reveal>
+    <h1 class="c-title">Шахматный <em>архив на Windows</em></h1>
+    <p class="c-task">Написал три самостоятельные программы для сотрудников архива. Одна помогает перенести рукописную партию на доску, вторая сверяет имена игроков, третья собирает ответ на запрос по почте.</p>
+    <a class="work-tools" href="#implementation">Windows · OCR · PGN<span aria-hidden="true">↓</span></a>
+    <div class="c-acts">
       <a class="btn btn-accent" data-magnet href="https://t.me/Guru_Blockchain" target="_blank" rel="noopener">Обсудить похожую задачу <span class="arr ne" aria-hidden="true">↗</span></a>
     </div>
     <div class="watch"><a href="../../assets/video/chess-tools.mp4" data-film="Проверка хода на доске" data-explain="Демонстрация на открытой партии. Проверяю спорный ход по записи и разыгрываю матовую комбинацию на доске." aria-label="Смотреть видео. Проверка хода на доске, 13 с">
@@ -100,7 +101,13 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
   </div><p>Реконструкция на партии Пола Морфи, Париж, 1858 год.</p></div></div>
 </header>
 <section class="c-intro wrap" aria-label="Коротко о проекте">
-  <p class="c-lead" data-reveal>У одного шахматиста в архиве может быть несколько вариантов фамилии. По одному написанию найдутся не все партии, а при автоматической замене можно перепутать однофамильцев. Поэтому спорные совпадения программа показывает оператору.</p>
+  <div class="c-context">
+    <p class="c-lead">У одного шахматиста в архиве может быть несколько вариантов фамилии. По одному написанию найдутся не все партии, а при автоматической замене можно перепутать однофамильцев. Поэтому спорные совпадения программа показывает оператору.</p>
+    <div class="c-implementation" id="implementation">
+      <h2>От бланка до ответа игроку</h2>
+      <p>Распознавание текста помогает перенести ходы на доску. Для поиска по архиву программа сверяет имена со списками FIDE. Перед отправкой оператор может проверить, что к письму прикреплены партии нужного игрока в формате PGN.</p>
+    </div>
+  </div>
   <dl class="c-meta" data-reveal><div><dt>Платформа</dt><dd>Windows</dd></div><div><dt>Моя работа</dt><dd>Три программы для оператора, от распознавания записи до подготовки почтового ответа</dd></div><div><dt>Форматы и сервисы</dt><dd>PGN, Postbox, Яндекс Диск</dd></div><div><dt>Демонстрация</dt><dd>Открытая партия и учебное письмо без персональных данных</dd></div></dl>
 </section>
 <section class="scope wrap" aria-labelledby="scope-h">
@@ -190,8 +197,8 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
 <script defer src="../../assets/vendor/ScrollTrigger.min.js"></script>
 <script defer src="../../assets/vendor/SplitText.min.js"></script>
 <script defer src="../../assets/vendor/lenis.min.js"></script>
-<script type="module" src="../../assets/js/case.js?v=4"></script>
-<script type="module" src="../../assets/js/viewer.js?v=4"></script>
+<script type="module" src="../../assets/js/case.js?v=5"></script>
+<script type="module" src="../../assets/js/viewer.js?v=5"></script>
 <script type="module" src="../../assets/js/studio.js?v=4"></script>
 </body>
 </html>

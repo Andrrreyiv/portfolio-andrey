@@ -22,8 +22,8 @@
 <link rel="preload" href="../../assets/fonts/playfair.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/onest.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../assets/css/tokens.css?v=4">
-<link rel="stylesheet" href="../../assets/css/base.css?v=2">
-<link rel="stylesheet" href="../../assets/css/case.css?v=4">
+<link rel="stylesheet" href="../../assets/css/base.css?v=3">
+<link rel="stylesheet" href="../../assets/css/case.css?v=5">
 <link rel="stylesheet" href="../../assets/css/viewer.css?v=4">
 
 <script>
@@ -31,7 +31,7 @@
 try{if(localStorage.getItem('theme')==='light')d.dataset.theme='light';}catch(e){}
 setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
 </script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"ТД «Спаркс». AI-подбор оборудования и заявки в amoCRM","description":"Ассистент на сайте производителя ищет привод по маркировке или параметрам, предлагает замену для проверки инженером и передаёт диалог в amoCRM.","url":"https://andrrreyiv.github.io/portfolio-andrey/cases/sparks/","image":"https://andrrreyiv.github.io/portfolio-andrey/assets/og/sparks.png","inLanguage":"ru","dateModified":"2026-12-26","creator":{"@type":"Person","@id":"https://andrrreyiv.github.io/portfolio-andrey/#person","name":"Андрей Брыкун"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"ТД «Спаркс». AI-подбор оборудования и заявки в amoCRM","description":"Ассистент на сайте производителя ищет привод по маркировке или параметрам, предлагает замену для проверки инженером и передаёт диалог в amoCRM.","url":"https://andrrreyiv.github.io/portfolio-andrey/cases/sparks/","image":"https://andrrreyiv.github.io/portfolio-andrey/assets/og/sparks.png","inLanguage":"ru","dateModified":"2026-12-27","creator":{"@type":"Person","@id":"https://andrrreyiv.github.io/portfolio-andrey/#person","name":"Андрей Брыкун"}}</script>
 </head>
 <body class="case-body">
 <a class="skip" href="#main">К содержанию</a>
@@ -63,10 +63,11 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
   <div class="c-hero-txt">
     <a class="c-back mono" href="../../cases/"><span aria-hidden="true">←</span> Все работы</a>
     <p class="c-kicker mono">Промышленное оборудование · 2026</p>
-    <h1 class="c-title" data-split>Подбор привода <em>для «Спаркса»</em></h1>
-    <p class="c-task" data-reveal>Разработал ассистента для сайта производителя приводов. Он ищет модель в каталоге и предлагает замену для проверки инженером. Менеджер получает параметры и переписку в amoCRM.</p>
-    <p class="c-num" data-reveal><span class="c-num-v" data-odo>228 724</span><span class="c-num-k">позиции в каталоге подбора</span></p>
-    <div class="c-acts" data-reveal>
+    <h1 class="c-title">Подбор привода <em>для «Спаркса»</em></h1>
+    <p class="c-task">Разработал ассистента для сайта производителя приводов. Он ищет модель в каталоге и предлагает замену для проверки инженером. Менеджер получает параметры и переписку в amoCRM.</p>
+    <a class="work-tools" href="#implementation">YandexGPT · MariaDB · amoCRM<span aria-hidden="true">↓</span></a>
+    <p class="c-num"><span class="c-num-v" data-odo>228 724</span><span class="c-num-k">позиции в каталоге подбора</span></p>
+    <div class="c-acts">
       <a class="btn btn-accent" data-magnet href="https://sparks.su/" target="_blank" rel="noopener">Открыть sparks.su <span class="arr ne" aria-hidden="true">↗</span></a>
     </div>
     <div class="watch"><a href="../../assets/video/drive-pick.mp4" data-film="Подбор привода" data-explain="Локальная демонстрация подбора мотор-редуктора на 1,5 кВт и 140 об/мин. Ответы подготовлены для показа, заявка не отправляется." aria-label="Смотреть видео. Подбор привода, 15 с">
@@ -80,7 +81,13 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
   </figure></div>
 </header>
 <section class="c-intro wrap" aria-label="Коротко о проекте">
-  <p class="c-lead" data-reveal>Одни покупатели знают точную маркировку. Другие могут назвать только мощность или прислать обозначение старого привода. Я спроектировал разные пути подбора и связал их с одной базой оборудования.</p>
+  <div class="c-context">
+    <p class="c-lead">Одни покупатели знают точную маркировку. Другие могут назвать только мощность или прислать обозначение старого привода. Я спроектировал разные пути подбора и связал их с одной базой оборудования.</p>
+    <div class="c-implementation" id="implementation">
+      <h2>Подбор по каталогу производителя</h2>
+      <p>YandexGPT помогает уточнить запрос, а код на PHP ищет подходящие позиции в MariaDB. Вместе с заявкой в amoCRM передаются исходная маркировка и параметры. Инженер видит, по каким условиям подбирали замену.</p>
+    </div>
+  </div>
   <dl class="c-meta" data-reveal><div><dt>Клиент</dt><dd>ТД «Спаркс», производитель приводной техники</dd></div><div><dt>Год</dt><dd>2026</dd></div><div><dt>Роль</dt><dd>Два этапа разработки. Виджет, сервер подбора, таблицы соответствий и интеграция с amoCRM</dd></div><div><dt>Стек</dt><dd>JavaScript, PHP, MariaDB, YandexGPT, amoCRM</dd></div></dl>
 </section>
 <section class="scope wrap" aria-labelledby="scope-h">
@@ -187,8 +194,8 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
 <script defer src="../../assets/vendor/ScrollTrigger.min.js"></script>
 <script defer src="../../assets/vendor/SplitText.min.js"></script>
 <script defer src="../../assets/vendor/lenis.min.js"></script>
-<script type="module" src="../../assets/js/case.js?v=4"></script>
-<script type="module" src="../../assets/js/viewer.js?v=4"></script>
+<script type="module" src="../../assets/js/case.js?v=5"></script>
+<script type="module" src="../../assets/js/viewer.js?v=5"></script>
 
 </body>
 </html>

@@ -1,4 +1,4 @@
-import { sampleShape } from './gl.js?v=2';
+import { sampleShape } from './gl.js?v=3';
 
 // A small 2D projection of the same drawings used by the full-screen WebGL scene.
 // No animation loop when settled. A new selection starts at the current coordinates.

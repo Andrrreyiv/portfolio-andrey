@@ -22,8 +22,8 @@
 <link rel="preload" href="../../assets/fonts/playfair.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/onest.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../assets/css/tokens.css?v=4">
-<link rel="stylesheet" href="../../assets/css/base.css?v=2">
-<link rel="stylesheet" href="../../assets/css/case.css?v=4">
+<link rel="stylesheet" href="../../assets/css/base.css?v=3">
+<link rel="stylesheet" href="../../assets/css/case.css?v=5">
 <link rel="stylesheet" href="../../assets/css/viewer.css?v=4">
 <link rel="stylesheet" href="../../assets/css/audit.css?v=4">
 <script>
@@ -31,7 +31,7 @@
 try{if(localStorage.getItem('theme')==='light')d.dataset.theme='light';}catch(e){}
 setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
 </script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"UX-аудит сайта медцентра и план исправлений","description":"Проверка записи на приём, поиска врача и цен на телефоне и компьютере. Приоритеты для разработчиков, план на четыре недели и 18 проверок для приёмки.","url":"https://andrrreyiv.github.io/portfolio-andrey/cases/ux-audit/","image":"https://andrrreyiv.github.io/portfolio-andrey/assets/og/ux-audit.png","inLanguage":"ru","dateModified":"2026-12-26","creator":{"@type":"Person","@id":"https://andrrreyiv.github.io/portfolio-andrey/#person","name":"Андрей Брыкун"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"UX-аудит сайта медцентра и план исправлений","description":"Проверка записи на приём, поиска врача и цен на телефоне и компьютере. Приоритеты для разработчиков, план на четыре недели и 18 проверок для приёмки.","url":"https://andrrreyiv.github.io/portfolio-andrey/cases/ux-audit/","image":"https://andrrreyiv.github.io/portfolio-andrey/assets/og/ux-audit.png","inLanguage":"ru","dateModified":"2026-12-27","creator":{"@type":"Person","@id":"https://andrrreyiv.github.io/portfolio-andrey/#person","name":"Андрей Брыкун"}}</script>
 </head>
 <body class="case-body">
 <a class="skip" href="#main">К содержанию</a>
@@ -63,10 +63,11 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
   <div class="c-hero-txt">
     <a class="c-back mono" href="../../cases/"><span aria-hidden="true">←</span> Все работы</a>
     <p class="c-kicker mono">Аудит доступности · 2026</p>
-    <h1 class="c-title" data-split>Как пациент <em>находит врача</em></h1>
-    <p class="c-task" data-reveal>Проверил, как пациент ищет врача и выбирает время приёма на телефоне и компьютере. Составил план исправлений на четыре недели и 18 проверок для приёмки работы подрядчика.</p>
-    <p class="c-num" data-reveal><span class="c-num-v" data-odo>51</span><span class="c-num-k">проблема в отчёте. У каждой есть приоритет, рекомендация и способ проверки</span></p>
-    <div class="c-acts" data-reveal>
+    <h1 class="c-title">Как пациент <em>находит врача</em></h1>
+    <p class="c-task">Проверил, как пациент ищет врача и выбирает время приёма на телефоне и компьютере. Составил план исправлений на четыре недели и 18 проверок для приёмки работы подрядчика.</p>
+    <a class="work-tools" href="#implementation">UX-аудит · WCAG 2.2<span aria-hidden="true">↓</span></a>
+    <p class="c-num"><span class="c-num-v" data-odo>51</span><span class="c-num-k">проблема в отчёте. У каждой есть приоритет, рекомендация и способ проверки</span></p>
+    <div class="c-acts">
       <a class="btn btn-accent" data-magnet href="https://t.me/Guru_Blockchain" target="_blank" rel="noopener">Обсудить похожую задачу <span class="arr ne" aria-hidden="true">↗</span></a>
     </div>
     <div class="watch"><a href="../../assets/video/ux-audit.mp4" data-film="Запись в доступной версии" data-explain="Реконструкция проблемы. При переключении версии сайта исчезает виджет записи. В конце показана рекомендация для команды." aria-label="Смотреть видео. Запись в доступной версии, 16 с">
@@ -111,7 +112,13 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
 </figure></div>
 </header>
 <section class="c-intro wrap" aria-label="Коротко о проекте">
-  <p class="c-lead" data-reveal>На обычной странице я открыл форму записи и дошёл до выбора времени. В версии для слабовидящих форма исчезла. Я сравнил код обеих страниц, предложил два способа вернуть запись и описал проверку для команды.</p>
+  <div class="c-context">
+    <p class="c-lead">На обычной странице я открыл форму записи и дошёл до выбора времени. В версии для слабовидящих форма исчезла. Я сравнил код обеих страниц, предложил два способа вернуть запись и описал проверку для команды.</p>
+    <div class="c-implementation" id="implementation">
+      <h2>Как клиника примет исправления</h2>
+      <p>Я сравнил разметку форм в двух версиях сайта и проверил доступность по критериям WCAG 2.2. Для подрядчика описал, где прерывается запись и как это воспроизвести. Администратор клиники может повторить путь пациента после исправлений.</p>
+    </div>
+  </div>
   <dl class="c-meta" data-reveal><div><dt>Клиент</dt><dd>Медицинский центр. Название и адрес сайта скрыты по договорённости.</dd></div><div><dt>Проверка</dt><dd>Компьютер и смартфон, навигация с клавиатуры, доступность по WCAG 2.2</dd></div><div><dt>Результат</dt><dd>Отчёт с примерами, приоритетами и критериями проверки правок</dd></div></dl>
 </section>
 <section class="scope wrap" aria-labelledby="scope-h">
@@ -189,8 +196,8 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
 <script defer src="../../assets/vendor/ScrollTrigger.min.js"></script>
 <script defer src="../../assets/vendor/SplitText.min.js"></script>
 <script defer src="../../assets/vendor/lenis.min.js"></script>
-<script type="module" src="../../assets/js/case.js?v=4"></script>
-<script type="module" src="../../assets/js/viewer.js?v=4"></script>
+<script type="module" src="../../assets/js/case.js?v=5"></script>
+<script type="module" src="../../assets/js/viewer.js?v=5"></script>
 <script type="module" src="../../assets/js/audit.js?v=4"></script>
 </body>
 </html>

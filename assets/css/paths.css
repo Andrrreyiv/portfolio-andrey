@@ -226,3 +226,70 @@
   .landing .latest-heading h3{font-size:clamp(22px,1.92vw,28px)}
   .landing .latest-story p{margin-top:6px;font-size:17px}
 }
+
+/* Линии вокруг монограммы следуют за сменой эскизов. */
+.orbit-print{position:absolute;max-width:none;inset:-7% -9%;width:118%;height:114%;overflow:visible;pointer-events:none;z-index:-1}
+.orbit-ribs{transform-origin:center}
+.orbit-signal{stroke-dashoffset:-358}
+.landing .signature-stage{background:radial-gradient(closest-side,color-mix(in srgb,var(--accent) 10%,transparent),transparent)}
+.landing .hero.classic .signature-stage .signature:not([hidden]){gap:9px}
+.landing .signature a{display:flex;align-items:center;justify-content:center;min-height:44px}
+.landing .signature a:focus-visible,.case-picker label:focus-within{outline:2px solid var(--accent);outline-offset:3px}
+.landing .latest-heading h3{line-height:1.22}
+.landing .latest-story .project-tools{margin:8px 0 0}
+.landing .latest-all{display:flex}
+@media(min-width:761px){
+ .landing .pick{transition:background .22s var(--e-out),color .22s var(--e-out)}
+ .landing .pick:not([aria-selected=true]):hover{background:var(--bg-2)}
+ .landing .is-interactive .latest-window{top:clamp(74px,9.5vh,102px)}
+ .landing .latest-heading{margin-top:12px}
+ .landing .latest-heading :is(span,b){min-height:0}
+}
+@media(max-width:800px),(max-aspect-ratio:9/10){
+ .landing .hero.classic .signature-stage .signature:not([hidden]){gap:5px}
+ .orbit-print{inset:-4% -4%;width:108%;height:108%}
+}
+@media(prefers-reduced-motion:no-preference){
+ .signature-stage .orbit-signal{animation:trace-orbit 14s linear infinite}
+ .signature-stage.at-rest .orbit-signal{animation-play-state:paused}
+ @keyframes trace-orbit{from{stroke-dashoffset:-358}to{stroke-dashoffset:-1358}}
+ .landing .is-interactive .latest-story:not([hidden]) .project-tools{animation:page-in .52s var(--e-out) .05s backwards}
+ .landing .pick .pick-arrow{animation:pick-in .36s var(--e-out)}
+ @keyframes pick-in{from{opacity:0;transform:translateX(-12px)}}
+}
+
+@media (max-width:500px) and (min-height:755px){
+ .landing .hero.classic .signature-stage{min-height:230px}
+ .landing .hero.classic .signature-stage .signature:not([hidden]){top:calc(100% + 10px)}
+}
+@media (prefers-reduced-motion:no-preference){
+ .latest-link:focus .latest-shot,.catalog-link:focus .catalog-cover{view-transition-name:shot}
+}
+
+.reel-story:not([hidden]){display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:center;
+ gap:clamp(24px,4vw,70px);margin-top:clamp(28px,3vw,48px)}
+.reel-story[hidden]{display:none}
+.reel-stage{display:block;position:relative;overflow:hidden;border-radius:var(--r);background:var(--night);scroll-margin-top:118px}
+.reel-stage img{width:100%;height:auto;aspect-ratio:16/9;object-fit:contain}
+.reel-stage span{display:inline-flex;align-items:center;gap:8px;position:absolute;inset:auto 16px 16px auto;
+ color:var(--bone);background:var(--night);font-size:15px;font-weight:550;min-height:44px;
+ padding:10px 18px;border:1px solid var(--bone-muted);border-radius:var(--r-pill)}
+.reel-stage svg{color:var(--ember)}
+.reel-stage:is(:hover,:focus-visible) span{background:var(--accent);color:var(--on-accent)}
+.reel-stage:is(:hover,:focus-visible) svg{color:inherit}
+.reel-story .project-tools{margin:0}
+.reel-story h3{margin:12px 0;font:600 clamp(28px,3.2vw,52px)/1.13 var(--f-text);letter-spacing:-.05em}
+.reel-story p{font-size:clamp(16px,1.3vw,20px);line-height:1.55;color:var(--fg-2)}
+.reel-case{display:inline-flex;align-items:center;min-height:44px;gap:10px;color:var(--accent);font-weight:550;margin-top:12px}
+.reel-case:hover{text-decoration:underline;text-underline-offset:5px}
+@media(max-width:760px){.reel-story:not([hidden]){grid-template-columns:minmax(0,1fr)}
+ .reel-stage span{inset:auto 8px 8px auto;padding:8px 12px}}
+@media(prefers-reduced-motion:no-preference){
+ .reel-story:not([hidden]) .reel-stage{animation:open-reel .58s var(--e-out) both}
+ .reel-story:not([hidden])>div{animation:page-in .4s var(--e-out) .06s backwards}
+ @keyframes open-reel{from{clip-path:inset(5% 10% 5% 0 round var(--r))}to{clip-path:inset(0 round var(--r))}}
+}
+
+.demo-page .solutions .sec-head h2{font:600 clamp(38px,5.6vw,82px)/1.1 var(--f-text);letter-spacing:-.055em}
+.demo-page .solutions .sec-head h2 em{font:inherit;color:var(--accent)}
+.demo-page .solutions .sec-head p{max-width:48ch;line-height:1.55}

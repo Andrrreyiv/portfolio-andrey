@@ -22,8 +22,8 @@
 <link rel="preload" href="../../assets/fonts/playfair.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/onest.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../assets/css/tokens.css?v=4">
-<link rel="stylesheet" href="../../assets/css/base.css?v=2">
-<link rel="stylesheet" href="../../assets/css/case.css?v=4">
+<link rel="stylesheet" href="../../assets/css/base.css?v=3">
+<link rel="stylesheet" href="../../assets/css/case.css?v=5">
 <link rel="stylesheet" href="../../assets/css/viewer.css?v=4">
 <link rel="stylesheet" href="../../assets/css/story.css?v=4">
 <script>
@@ -31,7 +31,7 @@
 try{if(localStorage.getItem('theme')==='light')d.dataset.theme='light';}catch(e){}
 setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
 </script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"Gglass Academy. Перенос лендинга школы","description":"Перенос сайта из Lovable на хостинг школы, адаптация под телефон и разработка серверной обработки заявок с резервным сохранением.","url":"https://andrrreyiv.github.io/portfolio-andrey/cases/gglass/","image":"https://andrrreyiv.github.io/portfolio-andrey/assets/og/gglass.png","inLanguage":"ru","dateModified":"2026-12-26","creator":{"@type":"Person","@id":"https://andrrreyiv.github.io/portfolio-andrey/#person","name":"Андрей Брыкун"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"Gglass Academy. Перенос лендинга школы","description":"Перенос сайта из Lovable на хостинг школы, адаптация под телефон и разработка серверной обработки заявок с резервным сохранением.","url":"https://andrrreyiv.github.io/portfolio-andrey/cases/gglass/","image":"https://andrrreyiv.github.io/portfolio-andrey/assets/og/gglass.png","inLanguage":"ru","dateModified":"2026-12-27","creator":{"@type":"Person","@id":"https://andrrreyiv.github.io/portfolio-andrey/#person","name":"Андрей Брыкун"}}</script>
 </head>
 <body class="case-body">
 <a class="skip" href="#main">К содержанию</a>
@@ -63,9 +63,10 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
   <div class="c-hero-txt">
     <a class="c-back mono" href="../../cases/"><span aria-hidden="true">←</span> Все работы</a>
     <p class="c-kicker mono">Сайт образовательного курса · 2026</p>
-    <h1 class="c-title" data-split>Лендинг <em>Gglass Academy</em></h1>
-    <p class="c-task" data-reveal>Перенёс готовый лендинг из Lovable на хостинг школы. Доработал мобильную версию и написал обработчик формы. Он сохраняет заявку на сервере и передаёт её почтовой службе.</p>
-    <div class="c-acts" data-reveal>
+    <h1 class="c-title">Лендинг <em>Gglass Academy</em></h1>
+    <p class="c-task">Перенёс готовый лендинг из Lovable на хостинг школы. Доработал мобильную версию и написал обработчик формы. Он сохраняет заявку на сервере и передаёт её почтовой службе.</p>
+    <a class="work-tools" href="#implementation">HTML · JavaScript · PHP<span aria-hidden="true">↓</span></a>
+    <div class="c-acts">
       <a class="btn btn-accent" data-magnet href="https://andrrreyiv.github.io/gglass-academy/" target="_blank" rel="noopener">Посмотреть лендинг <span class="arr ne" aria-hidden="true">↗</span></a>
     </div>
     <div class="watch"><a href="../../assets/video/gglass.mp4" data-film="Программа курса и вопросы" data-explain="Запись демонстрационного лендинга. Открываю программу пяти дней обучения и ответы на вопросы об опыте и практике." aria-label="Смотреть видео. Программа курса и вопросы, 15 с">
@@ -79,7 +80,13 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
   </figure></div>
 </header>
 <section class="c-intro wrap" aria-label="Коротко о проекте">
-  <p class="c-lead" data-reveal>Школе было важно сохранить оформление курса и контролировать приём заявок. Теперь у школы остаётся запись об обращении, даже если письмо задержится. На сервере я проверил, что тестовая заявка появилась в журнале.</p>
+  <div class="c-context">
+    <p class="c-lead">Школе было важно сохранить оформление курса и контролировать приём заявок. Теперь у школы остаётся запись об обращении, даже если письмо задержится. На сервере я проверил, что тестовая заявка появилась в журнале.</p>
+    <div class="c-implementation" id="implementation">
+      <h2>Копия обращения на сервере</h2>
+      <p>После переноса из Lovable я связал форму с обработчиком на PHP. Он записывает обращение на сервере и передаёт письмо почтовой службе. Сохранение проверил отдельно. В журнале появилась запись тестовой заявки.</p>
+    </div>
+  </div>
   <dl class="c-meta" data-reveal><div><dt>Проект</dt><dd>Gglass Academy</dd></div><div><dt>Роль</dt><dd>Перенос готовой страницы, мобильная вёрстка и разработка серверной части</dd></div><div><dt>Стек</dt><dd>HTML, CSS, JavaScript, PHP</dd></div></dl>
 </section>
 <section class="scope wrap" aria-labelledby="scope-h">
@@ -147,8 +154,8 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
 <script defer src="../../assets/vendor/ScrollTrigger.min.js"></script>
 <script defer src="../../assets/vendor/SplitText.min.js"></script>
 <script defer src="../../assets/vendor/lenis.min.js"></script>
-<script type="module" src="../../assets/js/case.js?v=4"></script>
-<script type="module" src="../../assets/js/viewer.js?v=4"></script>
+<script type="module" src="../../assets/js/case.js?v=5"></script>
+<script type="module" src="../../assets/js/viewer.js?v=5"></script>
 
 </body>
 </html>

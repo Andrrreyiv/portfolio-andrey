@@ -19,6 +19,22 @@ export function catalog(cases, index, esc) {
     `<button type="button" id="${key}" data-filter="${key}" aria-controls="catalog-list" aria-pressed="${key === 'all'}">${title}</button>`
   ).join('\n      ');
 
+  // Платформы ищем только по данным об инструментах конкретной работы.
+  const technologies = [
+    ['wordpress','WordPress'],['tilda','Tilda'],['woocommerce','WooCommerce'],['amocrm','amoCRM'],
+    ['bitrix24','Битрикс24'],['seo','SEO'],['metrica','Яндекс Метрика'],['telegram','Telegram'],
+    ['android','Android'],['python','Python'],['js','JavaScript'],['php','PHP'],['node','Node.js'],
+    ['postgres','PostgreSQL'],['yandexgpt','YandexGPT']
+  ];
+  const bySlug = new Map(cases.map(c=>{
+    const tools = [c.row.stack, ...c.meta.filter(([key])=>['Стек','Инструменты'].includes(key)).map(([,value])=>value)];
+    const tags = technologies.filter(([,label])=>tools.some(t=>t.includes(label))).map(([id])=>'tech-'+id);
+    return [c.row, tags];
+  }));
+  const options = technologies.map(([id,label])=>{
+    const count = [...bySlug.values()].filter(tags=>tags.includes('tech-'+id)).length;
+    return count ? `<option value="tech-${id}">${label} (${count})</option>` : '';
+  }).join('');
   const entries = [
     ...cases.map(({ slug, cover, row, clips }) => ({ href: `./${slug}/`, cover, row, film: clips?.[0] })),
     ...index.items.map(row => ({ href: `../${row.href}`, cover: row.shot, row, photo: true })),
@@ -38,7 +54,7 @@ export function catalog(cases, index, esc) {
       : '';
     const icon = photo ? 'M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6' : 'M5 19 19 5M6 5h13v13';
     const fit = h > w ? ' is-tall' : w / h > 1.8 ? ' is-wide' : '';
-    return `<li data-category="${category}" data-glyph="${esc(row.glyph || 'ab')}">
+    return `<li data-category="${category}" data-tech="${(bySlug.get(row) || []).join(' ')}" data-glyph="${esc(row.glyph || 'ab')}">
         <a class="catalog-link${photo ? ' ix-a' : ''}" href="${esc(href)}">
           <div class="catalog-cover${fit}${cover.center ? ' is-center' : ''}">
             <img${viewer} src="${esc(src(widths[0]))}" srcset="${esc(srcset)}"
@@ -47,7 +63,8 @@ export function catalog(cases, index, esc) {
           </div>
           <h2>${esc(row.t)}<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="${icon}"/></svg></h2>
           <p>${esc(did)}</p>
-        </a>${film ? `
+        </a>
+        <div class="project-tools">${esc(row.stack)}</div>${film ? `
         <a class="catalog-film" href="../assets/video/${esc(film.name)}.mp4" data-film="${esc(film.title)}"
            data-project="${esc(row.t)}" data-explain="${esc(film.description)}"
            aria-label="Смотреть видео. ${esc(row.t)}, ${film.seconds} с">
@@ -58,7 +75,17 @@ export function catalog(cases, index, esc) {
   }).join('\n      ');
   return `<section class="catalog wrap" data-catalog aria-labelledby="catalog-title">
     <div class="catalog-head">
-      <h1 id="catalog-title">Проекты</h1>
+      <h1 id="catalog-title">Кейсы</h1>
+      <div class="catalog-tools" hidden>
+        <label class="technology">
+          <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></svg>
+          <select aria-label="Выбрать проекты по технологии" aria-controls="catalog-list">
+            <option value="all">Все технологии</option>${options}
+          </select>
+          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m3 6 5 5 5-5"/></svg>
+        </label>
+        <span role="status" aria-atomic="true"></span>
+      </div>
       <canvas class="catalog-art" aria-hidden="true" data-shape="ab" width="230" height="125" hidden></canvas>
     </div>
     <div class="catalog-filters" role="group" aria-label="Фильтр по задаче" hidden>

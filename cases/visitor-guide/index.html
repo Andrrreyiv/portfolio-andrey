@@ -22,8 +22,8 @@
 <link rel="preload" href="../../assets/fonts/playfair.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/onest.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../assets/css/tokens.css?v=4">
-<link rel="stylesheet" href="../../assets/css/base.css?v=2">
-<link rel="stylesheet" href="../../assets/css/case.css?v=4">
+<link rel="stylesheet" href="../../assets/css/base.css?v=3">
+<link rel="stylesheet" href="../../assets/css/case.css?v=5">
 <link rel="stylesheet" href="../../assets/css/viewer.css?v=4">
 <link rel="stylesheet" href="../../assets/css/story.css?v=4">
 <script>
@@ -31,7 +31,7 @@
 try{if(localStorage.getItem('theme')==='light')d.dataset.theme='light';}catch(e){}
 setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
 </script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"Дом Гарри. Сайт с подбором праздника и расчётом цены","description":"Новая главная и пять разделов. Подбор программы, расчёт стоимости праздника и квеста, выбор билетов и интерактивное меню кофейни.","url":"https://andrrreyiv.github.io/portfolio-andrey/cases/visitor-guide/","image":"https://andrrreyiv.github.io/portfolio-andrey/assets/og/visitor-guide.png","inLanguage":"ru","dateModified":"2026-12-26","creator":{"@type":"Person","@id":"https://andrrreyiv.github.io/portfolio-andrey/#person","name":"Андрей Брыкун"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"Дом Гарри. Сайт с подбором праздника и расчётом цены","description":"Новая главная и пять разделов. Подбор программы, расчёт стоимости праздника и квеста, выбор билетов и интерактивное меню кофейни.","url":"https://andrrreyiv.github.io/portfolio-andrey/cases/visitor-guide/","image":"https://andrrreyiv.github.io/portfolio-andrey/assets/og/visitor-guide.png","inLanguage":"ru","dateModified":"2026-12-27","creator":{"@type":"Person","@id":"https://andrrreyiv.github.io/portfolio-andrey/#person","name":"Андрей Брыкун"}}</script>
 </head>
 <body class="case-body">
 <a class="skip" href="#main">К содержанию</a>
@@ -63,9 +63,10 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
   <div class="c-hero-txt">
     <a class="c-back mono" href="../../cases/"><span aria-hidden="true">←</span> Все работы</a>
     <p class="c-kicker mono">Дизайн и разработка сайта · 2026</p>
-    <h1 class="c-title" data-split>Дом Гарри. <em>Сайт для гостей</em></h1>
-    <p class="c-task" data-reveal>Написал тексты и сверстал главную и пять разделов. Семья может с телефона сравнить площадки и программы, рассчитать стоимость праздника и перенести выбор в форму.</p>
-    <div class="c-acts" data-reveal>
+    <h1 class="c-title">Дом Гарри. <em>Сайт для гостей</em></h1>
+    <p class="c-task">Написал тексты и сверстал главную и пять разделов. Семья может с телефона сравнить площадки и программы, рассчитать стоимость праздника и перенести выбор в форму.</p>
+    <a class="work-tools" href="#implementation">HTML · CSS · JavaScript<span aria-hidden="true">↓</span></a>
+    <div class="c-acts">
       <a class="btn btn-accent" data-magnet href="../../dom-garri-studio/" target="_blank" rel="noopener">Открыть главную <span class="arr ne" aria-hidden="true">↗</span></a>
       <a class="chip" href="../../dom-garri-five/event/" target="_blank" rel="noopener">Выбрать праздник <span aria-hidden="true">↗</span></a>
     </div>
@@ -83,7 +84,13 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
   </figure></div>
 </header>
 <section class="c-intro wrap" aria-label="Коротко о проекте">
-  <p class="c-lead" data-reveal>У каждой площадки свои фотографии, программы, тарифы и адрес. Я перестроил материалы вокруг вопросов гостя. Куда пойти с ребёнком? Сколько стоит праздник для всей группы? Как добраться именно до этой площадки?</p>
+  <div class="c-context">
+    <p class="c-lead">У каждой площадки свои фотографии, программы, тарифы и адрес. Я перестроил материалы вокруг вопросов гостя. Куда пойти с ребёнком? Сколько стоит праздник для всей группы? Как добраться именно до этой площадки?</p>
+    <div class="c-implementation" id="implementation">
+      <h2>Расчёт для всей группы</h2>
+      <p>На JavaScript я связал выбор площадки и программы с числом гостей и тарифом. При переходе в форму расчёт сохраняется. Родителям не приходится заново вводить детали праздника с телефона.</p>
+    </div>
+  </div>
   <dl class="c-meta" data-reveal><div><dt>Формат</dt><dd>Адаптивный сайт и тестовая главная на Tilda</dd></div><div><dt>Роль</dt><dd>Структура, тексты, дизайн, вёрстка и мобильные сценарии</dd></div><div><dt>Результат</dt><dd>Главная и пять разделов с общей навигацией</dd></div></dl>
 </section>
 <section class="scope wrap" aria-labelledby="scope-h">
@@ -187,8 +194,8 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
 <script defer src="../../assets/vendor/ScrollTrigger.min.js"></script>
 <script defer src="../../assets/vendor/SplitText.min.js"></script>
 <script defer src="../../assets/vendor/lenis.min.js"></script>
-<script type="module" src="../../assets/js/case.js?v=4"></script>
-<script type="module" src="../../assets/js/viewer.js?v=4"></script>
+<script type="module" src="../../assets/js/case.js?v=5"></script>
+<script type="module" src="../../assets/js/viewer.js?v=5"></script>
 
 </body>
 </html>

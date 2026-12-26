@@ -1,4 +1,4 @@
-import { mountParticles } from './particles.js';
+import { mountParticles } from './particles.js?v=3';
 
 // Без модуля все работы и прямые ссылки доступны, фильтры скрыты.
 const catalog = document.querySelector('[data-catalog]');
@@ -11,6 +11,9 @@ if (catalog) {
   const canvas = catalog.querySelector('.catalog-art');
   const symbols = { sites: 'browser', builders: 'jersey', ai: 'chat', automation:'spool', apps: 'knight', audit: 'loupe', editing: 'net' };
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const tools=catalog.querySelector('.catalog-tools');
+  const selectTech=tools.querySelector('select');
+  const status=tools.querySelector('[role=status]');
   let active;
   let hovered;
   let focused;
@@ -19,31 +22,37 @@ if (catalog) {
     canvas.dataset.shape = work?.dataset.glyph || symbols[active] || 'ab';
   }
 
-  function reveal(el) {
+  function reveal(el,index=0) {
     if (motion.matches || !el.animate) return;
+    el.getAnimations().forEach(a=>a.cancel());
     el.animate([
-      { opacity: .35, transform: 'translateY(14px)' },
+      { opacity:.6, transform:'translateY(24px) scale(.98)' },
       { opacity: 1, transform: 'translateY(0)' },
-    ], { duration: 480, easing: 'cubic-bezier(.23,1,.32,1)' });
+    ], { duration: 580, delay:index*48, fill:'backwards', easing: 'cubic-bezier(.23,1,.32,1)' });
   }
 
   function applyFilter() {
     const key = location.hash.slice(1);
-    const next = buttons.find(button => button.dataset.filter === key)?.dataset.filter || 'all';
+    const tech = [...selectTech.options].some(o=>o.value===key && key!=='all');
+    const next = tech ? key : buttons.find(button => button.dataset.filter === key)?.dataset.filter || 'all';
+    selectTech.value=tech ? next : 'all';
     if (next === active) return;
     for (const button of buttons) {
       button.setAttribute('aria-pressed', String(button.dataset.filter === next));
     }
     for (const work of works) {
-      work.hidden = next !== 'all' && work.dataset.category !== next;
+      work.hidden = tech ? !work.dataset.tech.split(' ').includes(next) : next !== 'all' && work.dataset.category !== next;
     }
     reset.hidden = next === 'all';
     if (reset.hidden) buttons[0].removeAttribute('title');
     else buttons[0].title = 'Показать все работы';
-    list.classList.toggle('is-trio', works.filter(work => !work.hidden).length === 3);
+    const visible=works.filter(work => !work.hidden);
+    status.textContent='Показано '+visible.length+' из '+works.length;
+    list.classList.toggle('is-trio',visible.length===3);
+    list.classList.toggle('is-single',visible.length===1);
     if (active) {
       list.getAnimations?.().forEach(animation => animation.cancel());
-      reveal(list);
+      visible.slice(0,4).forEach((el,i)=>reveal(el,i));
       window.ScrollTrigger?.refresh();
     }
     active = next;
@@ -86,8 +95,11 @@ if (catalog) {
       showSymbol();
     });
   }
+  addEventListener('pageshow',applyFilter);
   addEventListener('popstate', applyFilter);
   addEventListener('hashchange', applyFilter);
+  tools.hidden=false;
+  selectTech.addEventListener('change',()=>select(selectTech.value));
   filters.hidden = false;
   applyFilter();
   canvas.hidden = false;

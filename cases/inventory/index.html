@@ -22,8 +22,8 @@
 <link rel="preload" href="../../assets/fonts/playfair.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/onest.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../assets/css/tokens.css?v=4">
-<link rel="stylesheet" href="../../assets/css/base.css?v=2">
-<link rel="stylesheet" href="../../assets/css/case.css?v=4">
+<link rel="stylesheet" href="../../assets/css/base.css?v=3">
+<link rel="stylesheet" href="../../assets/css/case.css?v=5">
 <link rel="stylesheet" href="../../assets/css/viewer.css?v=4">
 <link rel="stylesheet" href="../../assets/css/story.css?v=4">
 <script>
@@ -31,7 +31,7 @@
 try{if(localStorage.getItem('theme')==='light')d.dataset.theme='light';}catch(e){}
 setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
 </script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"WooCommerce. Проверка нового прайса до импорта","description":"Сделал проверку CSV по идентификаторам и артикулам. На учебном файле из 300 строк инструмент выделил 149 изменений и одну спорную позицию для ручной проверки.","url":"https://andrrreyiv.github.io/portfolio-andrey/cases/inventory/","image":"https://andrrreyiv.github.io/portfolio-andrey/assets/og/inventory.png","inLanguage":"ru","dateModified":"2026-12-26","creator":{"@type":"Person","@id":"https://andrrreyiv.github.io/portfolio-andrey/#person","name":"Андрей Брыкун"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"WooCommerce. Проверка нового прайса до импорта","description":"Сделал проверку CSV по идентификаторам и артикулам. На учебном файле из 300 строк инструмент выделил 149 изменений и одну спорную позицию для ручной проверки.","url":"https://andrrreyiv.github.io/portfolio-andrey/cases/inventory/","image":"https://andrrreyiv.github.io/portfolio-andrey/assets/og/inventory.png","inLanguage":"ru","dateModified":"2026-12-27","creator":{"@type":"Person","@id":"https://andrrreyiv.github.io/portfolio-andrey/#person","name":"Андрей Брыкун"}}</script>
 </head>
 <body class="case-body">
 <a class="skip" href="#main">К содержанию</a>
@@ -63,9 +63,10 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
   <div class="c-hero-txt">
     <a class="c-back mono" href="../../cases/"><span aria-hidden="true">←</span> Все работы</a>
     <p class="c-kicker mono">Инструмент проверки импорта · 2026</p>
-    <h1 class="c-title" data-split>Что изменит <em>новый прайс?</em></h1>
-    <p class="c-task" data-reveal>Разработал программу, которая сравнивает новый прайс с выгрузкой WooCommerce. Продавец заранее видит изменения по каждой колонке и спорные строки. Цены в магазине при сверке не меняются.</p>
-    <div class="c-acts" data-reveal>
+    <h1 class="c-title">Что изменит <em>новый прайс?</em></h1>
+    <p class="c-task">Разработал программу, которая сравнивает новый прайс с выгрузкой WooCommerce. Продавец заранее видит изменения по каждой колонке и спорные строки. Цены в магазине при сверке не меняются.</p>
+    <a class="work-tools" href="#implementation">Python · WooCommerce · CSV<span aria-hidden="true">↓</span></a>
+    <div class="c-acts">
       <a class="btn btn-accent" data-magnet href="https://t.me/Guru_Blockchain" target="_blank" rel="noopener">Обсудить похожую задачу <span class="arr ne" aria-hidden="true">↗</span></a>
     </div>
     <div class="watch"><a href="../../assets/video/inventory.mp4" data-film="Разбор прайса" data-explain="Синтетический прогон на 300 строках. Числа описывают сверку файла. Цены в действующем магазине не менялись." aria-label="Смотреть видео. Разбор прайса, 14 с">
@@ -79,7 +80,13 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
   </figure></div>
 </header>
 <section class="c-intro wrap" aria-label="Коротко о проекте">
-  <p class="c-lead" data-reveal>У одного товара бывают разные размеры и цвета. Если сравнивать строки только по названию, цену одного размера легко присвоить другому. Поэтому программа сначала сверяет идентификатор и артикул, а затем сравнивает значения.</p>
+  <div class="c-context">
+    <p class="c-lead">У одного товара бывают разные размеры и цвета. Если сравнивать строки только по названию, цену одного размера легко присвоить другому. Поэтому программа сначала сверяет идентификатор и артикул, а затем сравнивает значения.</p>
+    <div class="c-implementation" id="implementation">
+      <h2>Проверка цен до импорта</h2>
+      <p>Программа на Python читает выгрузку WooCommerce в формате CSV и сравнивает варианты одного товара по идентификатору и артикулу. Продавец может проверить изменения по колонкам до импорта. При самой сверке данные в магазине остаются прежними.</p>
+    </div>
+  </div>
   <dl class="c-meta" data-reveal><div><dt>Формат</dt><dd>Локальный инструмент, испытание на синтетических данных</dd></div><div><dt>Моя роль</dt><dd>Правила сравнения, обработка вариаций, отчёт и тесты</dd></div><div><dt>Инструменты</dt><dd>Python · WooCommerce · CSV</dd></div></dl>
 </section>
 <section class="scope wrap" aria-labelledby="scope-h">
@@ -166,8 +173,8 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
 <script defer src="../../assets/vendor/ScrollTrigger.min.js"></script>
 <script defer src="../../assets/vendor/SplitText.min.js"></script>
 <script defer src="../../assets/vendor/lenis.min.js"></script>
-<script type="module" src="../../assets/js/case.js?v=4"></script>
-<script type="module" src="../../assets/js/viewer.js?v=4"></script>
+<script type="module" src="../../assets/js/case.js?v=5"></script>
+<script type="module" src="../../assets/js/viewer.js?v=5"></script>
 
 </body>
 </html>

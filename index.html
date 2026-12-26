@@ -46,13 +46,13 @@
 <link rel="preload" href="assets/fonts/playfair-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/onest.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/tokens.css?v=4">
-<link rel="stylesheet" href="assets/css/base.css?v=2">
+<link rel="stylesheet" href="assets/css/base.css?v=3">
 <link rel="stylesheet" href="assets/css/home.css?v=2">
 <link rel="stylesheet" href="assets/css/studio.css?v=2">
 <link rel="stylesheet" href="assets/css/viewer.css?v=4">
 <link rel="stylesheet" href="assets/css/showcase.css?v=4">
 <link rel="stylesheet" href="assets/css/recent.css?v=5">
-<link rel="stylesheet" href="assets/css/paths.css?v=4">
+<link rel="stylesheet" href="assets/css/paths.css?v=5">
 <script>
 /* Блокирующий и крошечный нарочно: тема и класс .js должны стоять на <html> до первой
    отрисовки, иначе светлая тема мигнёт тёмной, а без JS блоки остались бы скрытыми. */
@@ -108,7 +108,7 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
   <div class="wrap hero-in">
     <h1 class="hero-title" id="hero-h" data-split>Сайты и AI <br><em>для бизнеса</em></h1>
     <div class="hero-foot">
-      <p class="hero-lead" data-reveal>Создаю сайты, приложения и&nbsp;AI-ассистентов. Помогаю продавать подписки, рассчитывать стоимость заказа онлайн и&nbsp;передавать заявки в&nbsp;CRM.</p>
+      <p class="hero-lead" data-reveal>Разрабатываю сайты и&nbsp;приложения. Подключаю оплату подписок, создаю конструкторы товаров и&nbsp;AI&#8209;ассистентов, которые передают заказы в&nbsp;CRM.</p>
       <div class="hero-cta" data-reveal>
         <a href="#about" class="btn btn-accent" data-magnet>Смотреть кейсы<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 5l14 14m0-14v14H5"/></svg></a>
         <a href="demo/#kit" class="btn btn-line try-kit"><svg viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><path d="M4 3a1 1 0 0 1 1.5-.86l10 6a1 1 0 0 1 0 1.72l-10 6A1 1 0 0 1 4 15Z"/></svg>Собрать форму</a>
@@ -206,6 +206,47 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
     </div>
   </div>
   <div class="signature-stage">
+      <svg class="orbit-print" viewBox="-340 -270 680 540" aria-hidden="true" fill="none">
+        <defs>
+          <linearGradient id="orbit-ink" x1="0" x2="1" y1="0" y2="1">
+            <stop stop-color="var(--fg)" stop-opacity=".04"/>
+            <stop offset=".31" stop-color="var(--accent)" stop-opacity=".68"/>
+            <stop offset=".6" stop-color="var(--fg)" stop-opacity=".09"/>
+            <stop offset=".91" stop-color="var(--accent)" stop-opacity=".74"/>
+          </linearGradient>
+          <radialGradient id="orbit-fade"><stop offset=".5" stop-color="white" stop-opacity="0"/>
+            <stop offset=".82" stop-color="white" stop-opacity=".94"/></radialGradient>
+          <mask id="orbit-mask"><rect x="-340" y="-265" width="680" height="530" fill="url(#orbit-fade)"/></mask>
+        </defs>
+        <g mask="url(#orbit-mask)">
+          <g class="orbit-ribs" stroke="url(#orbit-ink)" stroke-width=".92">
+            <ellipse rx="329" ry="100" transform="rotate(-33.0)"/>
+            <ellipse rx="325" ry="107" transform="rotate(-29.9)"/>
+            <ellipse rx="321" ry="114" transform="rotate(-26.8)"/>
+            <ellipse rx="317" ry="121" transform="rotate(-23.7)"/>
+            <ellipse rx="313" ry="128" transform="rotate(-20.6)"/>
+            <ellipse rx="309" ry="135" transform="rotate(-17.5)"/>
+            <ellipse rx="305" ry="142" transform="rotate(-14.4)"/>
+            <ellipse rx="301" ry="149" transform="rotate(-11.3)"/>
+            <ellipse rx="297" ry="156" transform="rotate(-8.2)"/>
+            <ellipse rx="293" ry="163" transform="rotate(-5.1)"/>
+            <ellipse rx="289" ry="170" transform="rotate(-2.0)"/>
+            <ellipse rx="285" ry="177" transform="rotate(1.1)"/>
+            <ellipse rx="281" ry="184" transform="rotate(4.2)"/>
+            <ellipse rx="277" ry="191" transform="rotate(7.3)"/>
+            <ellipse rx="273" ry="198" transform="rotate(10.4)"/>
+            <ellipse rx="269" ry="205" transform="rotate(13.5)"/>
+            <ellipse rx="265" ry="212" transform="rotate(16.6)"/>
+            <ellipse rx="261" ry="219" transform="rotate(19.7)"/>
+            <ellipse rx="257" ry="226" transform="rotate(22.8)"/>
+          </g>
+          <g class="orbit-signal" stroke="var(--accent)" stroke-linecap="round">
+            <ellipse rx="330" ry="104" transform="rotate(-33)" pathLength="1000" stroke-dasharray="65 935" stroke-width="1.6"/>
+            <ellipse rx="330" ry="104" transform="rotate(-33)" pathLength="1000" stroke-dasharray=".1 999.9" stroke-width="8"/>
+            <ellipse rx="265" ry="212" transform="rotate(16.6)" pathLength="1000" stroke-dasharray=".1 499.9" stroke-width="5"/>
+          </g>
+        </g>
+      </svg>
     <div class="hero-mark" aria-hidden="true">АБ</div>
     <canvas class="signature-fallback" data-shape="ab" aria-hidden="true"></canvas>
     <div class="signature" role="group" aria-label="Проекты в точках" hidden>
@@ -245,11 +286,11 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
     <div class="latest" data-recent>
       <div class="latest-head">
         <h2 id="latest-h">Кейсы</h2>
-        <a class="latest-all" href="cases/">Все работы (21) <span aria-hidden="true">↗</span></a>
+        <a class="latest-all" href="cases/">Все работы (19) <span aria-hidden="true">↗</span></a>
       </div>
       <div class="case-picker" hidden>
         <button type="button" aria-label="Предыдущий кейс" data-change="-1">←</button>
-        <label><select aria-label="Выбрать кейс"><option value="englishgamematters">Game Matters</option><option value="jetron">Jetron</option><option value="sparks">ТД «Спаркс»</option><option value="sales-assistant">AI-ассистент продаж</option><option value="andrianov">Агентство Андрианова</option><option value="neurochessai">NeuroChessAI</option><option value="visitor-guide">Дом Гарри</option><option value="stenarium">Стенариум</option><option value="field-report">Отчёт за смену</option><option value="aervik">Aervik Logistics</option><option value="chess-tools">Шахматный архив</option><option value="ux-audit">UX-аудит медцентра</option><option value="lookup">Контакты в Битрикс24</option><option value="estimate">Сверка сметы</option><option value="visibility">Эксперт в поиске</option><option value="sheymarket">Швеймаркет</option><option value="gglass">Gglass Academy</option><option value="inventory">Прайс WooCommerce</option><option value="analytics">Яндекс Метрика</option><option value="ritm">Ритм 7:15</option><option value="editorial">Статья для Википедии</option></select><span aria-hidden="true"></span><svg aria-hidden="true" viewBox="0 0 16 16" width="17" height="17"><path fill="none" stroke="currentColor" stroke-width="1.8" d="m3 6 5 5 5-5"/></svg></label>
+        <label><select aria-label="Выбрать кейс"><option value="englishgamematters">Game Matters</option><option value="jetron">Jetron</option><option value="sparks">ТД «Спаркс»</option><option value="sales-assistant">AI-ассистент продаж</option><option value="andrianov">Агентство Андрианова</option><option value="neurochessai">NeuroChessAI</option><option value="visitor-guide">Дом Гарри</option><option value="stenarium">Стенариум</option><option value="field-report">Отчёт за смену</option><option value="chess-tools">Шахматный архив</option><option value="ux-audit">UX-аудит медцентра</option><option value="lookup">Контакты в Битрикс24</option><option value="estimate">Сверка сметы</option><option value="visibility">SEO для эксперта</option><option value="sheymarket">Швеймаркет</option><option value="gglass">Gglass Academy</option><option value="inventory">Прайс WooCommerce</option><option value="analytics">Яндекс Метрика</option><option value="editorial">Статья для Википедии</option></select><span aria-hidden="true"></span><svg aria-hidden="true" viewBox="0 0 16 16" width="17" height="17"><path fill="none" stroke="currentColor" stroke-width="1.8" d="m3 6 5 5 5-5"/></svg></label>
         <button type="button" aria-label="Следующий кейс" data-change="1">→</button>
       </div>
       <div class="latest-body">
@@ -268,7 +309,7 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
       </a>
       <a class="pick" href="cases/sales-assistant/" id="pick-sales-assistant" aria-controls="story-sales-assistant" data-glyph="sales">
         <img class="pick-cover" width="72" height="50" loading="lazy" decoding="async" alt="" src="assets/img/assistant-cover-800.webp">
-        <span class="pick-label">AI-ассистент продаж<small>amoCRM</small></span><span class="pick-arrow" aria-hidden="true">→</span>
+        <span class="pick-label">AI-ассистент продаж<small>Пилот · amoCRM</small></span><span class="pick-arrow" aria-hidden="true">→</span>
       </a>
       <a class="pick" href="cases/andrianov/" id="pick-andrianov" aria-controls="story-andrianov" data-glyph="browser">
         <img class="pick-cover" width="72" height="50" loading="lazy" decoding="async" alt="" src="assets/img/andr-home-800.webp">
@@ -290,10 +331,6 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
         <img class="pick-cover" width="72" height="50" loading="lazy" decoding="async" alt="" src="assets/img/report-800.webp">
         <span class="pick-label">Отчёт за смену<small>Android</small></span><span class="pick-arrow" aria-hidden="true">→</span>
       </a>
-      <a class="pick" href="cases/aervik/" id="pick-aervik" aria-controls="story-aervik" data-glyph="freight">
-        <img class="pick-cover" width="72" height="50" loading="lazy" decoding="async" alt="" src="assets/img/aervik-800.webp">
-        <span class="pick-label">Aervik Logistics<small>Webflow</small></span><span class="pick-arrow" aria-hidden="true">→</span>
-      </a>
       <a class="pick" href="cases/chess-tools/" id="pick-chess-tools" aria-controls="story-chess-tools" data-glyph="rook">
         <img class="pick-cover" width="72" height="50" loading="lazy" decoding="async" alt="" src="assets/img/chess-tools-800.webp">
         <span class="pick-label">Шахматный архив<small>Windows</small></span><span class="pick-arrow" aria-hidden="true">→</span>
@@ -304,15 +341,15 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
       </a>
       <a class="pick" href="cases/lookup/" id="pick-lookup" aria-controls="story-lookup" data-glyph="people">
         <img class="pick-cover" width="72" height="50" loading="lazy" decoding="async" alt="" src="assets/img/lookup-800.webp">
-        <span class="pick-label">Контакты в Битрикс24<small>CRM</small></span><span class="pick-arrow" aria-hidden="true">→</span>
+        <span class="pick-label">Контакты в Битрикс24<small>Прототип CRM</small></span><span class="pick-arrow" aria-hidden="true">→</span>
       </a>
       <a class="pick" href="cases/estimate/" id="pick-estimate" aria-controls="story-estimate" data-glyph="spool">
         <img class="pick-cover" width="72" height="50" loading="lazy" decoding="async" alt="" src="assets/img/estimate-800.webp">
-        <span class="pick-label">Сверка сметы<small>Автоматизация</small></span><span class="pick-arrow" aria-hidden="true">→</span>
+        <span class="pick-label">Сверка сметы<small>Прототип</small></span><span class="pick-arrow" aria-hidden="true">→</span>
       </a>
       <a class="pick" href="cases/visibility/" id="pick-visibility" aria-controls="story-visibility" data-glyph="citation">
         <img class="pick-cover" width="72" height="50" loading="lazy" decoding="async" alt="" src="assets/img/visibility-800.webp">
-        <span class="pick-label">Эксперт в поиске<small>SEO и GEO</small></span><span class="pick-arrow" aria-hidden="true">→</span>
+        <span class="pick-label">SEO для эксперта<small>SEO и GEO</small></span><span class="pick-arrow" aria-hidden="true">→</span>
       </a>
       <a class="pick" href="cases/sheymarket/" id="pick-sheymarket" aria-controls="story-sheymarket" data-glyph="thread">
         <img class="pick-cover" width="72" height="50" loading="lazy" decoding="async" alt="" src="assets/img/sheymarket-800.webp">
@@ -329,10 +366,6 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
       <a class="pick" href="cases/analytics/" id="pick-analytics" aria-controls="story-analytics" data-glyph="basket">
         <img class="pick-cover" width="72" height="50" loading="lazy" decoding="async" alt="" src="assets/img/analytics-film-800.webp">
         <span class="pick-label">Яндекс Метрика<small>Веб-аналитика</small></span><span class="pick-arrow" aria-hidden="true">→</span>
-      </a>
-      <a class="pick" href="cases/ritm/" id="pick-ritm" aria-controls="story-ritm" data-glyph="pool">
-        <img class="pick-cover" width="72" height="50" loading="lazy" decoding="async" alt="" src="assets/img/ritm-800.webp">
-        <span class="pick-label">Ритм 7:15<small>Tilda</small></span><span class="pick-arrow" aria-hidden="true">→</span>
       </a>
       <a class="pick" href="cases/editorial/" id="pick-editorial" aria-controls="story-editorial" data-glyph="book">
         <img class="pick-cover" width="72" height="50" loading="lazy" decoding="async" alt="" src="assets/img/editorial-film-800.webp">
@@ -357,7 +390,8 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
           </div></div>
           <div class="latest-heading"><h3>От подписки до урока по QR-коду</h3><span>Смотреть кейс <b aria-hidden="true">↗</b></span></div>
         </a>
-        <p>С нуля разработал сервис подписок и связал две платёжные системы с кабинетом учителя. После оплаты учитель открывает игру и приглашает весь класс по одному QR-коду.</p>
+        <p>С нуля разработал сервис подписок и связал две платёжные системы с кабинетом учителя. В контрольном замере каталог открылся за 2,4 секунды вместо 8,7.</p>
+        <div class="project-tools">Tilda · Node.js · PostgreSQL</div>
         <div class="watch"><a href="assets/video/game-matters.mp4" data-film="Как проходит урок" data-explain="Иллюстрация урока Sketch Relay. Один ученик описывает картинку по-английски, второй рисует по описанию. Класс сравнивает рисунок с оригиналом." aria-label="Смотреть видео. Как проходит урок, 12 с">
         <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 2.8c0-1 .9-1.6 1.8-1.1L14 7c.8.5.8 1.5 0 2l-9.2 5.3c-.9.5-1.8-.1-1.8-1.1Z"/></svg>
         Видео <span>12 с</span>
@@ -369,6 +403,7 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
           <div class="latest-heading"><h3>Три конструктора для одного магазина</h3><span>Смотреть кейс <b aria-hidden="true">↗</b></span></div>
         </a>
         <p>Встроил в WooCommerce конструкторы формы, футболок и постеров. Покупатель сразу видит макет и цену. Менеджер получает макет и параметры печати вместе с заказом.</p>
+        <div class="project-tools">WordPress · WooCommerce · Fabric.js</div>
         <div class="watch"><a href="assets/video/jetron.mp4" data-film="Конструктор формы" data-explain="Выбор модели и расцветки, ввод фамилии и номера игрока." aria-label="Смотреть видео. Конструктор формы, 12 с">
         <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 2.8c0-1 .9-1.6 1.8-1.1L14 7c.8.5.8 1.5 0 2l-9.2 5.3c-.9.5-1.8-.1-1.8-1.1Z"/></svg>
         Видео <span>12 с</span>
@@ -380,6 +415,7 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
           <div class="latest-heading"><h3>Подбор по маркировке и поиск замены</h3><span>Смотреть кейс <b aria-hidden="true">↗</b></span></div>
         </a>
         <p>Спроектировал диалог и написал поиск по 228 724 позициям. Ассистент уточняет параметры привода, предлагает варианты для проверки инженером и передаёт заявку в amoCRM.</p>
+        <div class="project-tools">YandexGPT · MariaDB · amoCRM</div>
         <div class="watch"><a href="assets/video/drive-pick.mp4" data-film="Подбор привода" data-explain="Локальная демонстрация подбора мотор-редуктора на 1,5 кВт и 140 об/мин. Ответы подготовлены для показа, заявка не отправляется." aria-label="Смотреть видео. Подбор привода, 15 с">
         <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 2.8c0-1 .9-1.6 1.8-1.1L14 7c.8.5.8 1.5 0 2l-9.2 5.3c-.9.5-1.8-.1-1.8-1.1Z"/></svg>
         Видео <span>15 с</span>
@@ -390,8 +426,9 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
           <div class="latest-shot"><img src="assets/img/assistant-cover-800.webp" srcset="assets/img/assistant-cover-800.webp 800w, assets/img/assistant-cover-1600.webp 1600w" sizes="(min-width: 1200px) 705px, (min-width: 900px) 56vw, 94vw" width="1600" height="686" alt="Карточка заказа с обезличенными данными и чат на телефоне" loading="lazy" decoding="async"></div>
           <div class="latest-heading"><h3>Как ассистент отличает вопрос от заказа</h3><span>Смотреть кейс <b aria-hidden="true">↗</b></span></div>
         </a>
-        <p>Для пилотного проекта магазина связал Instagram с amoCRM. Покупатель меняет заказ в переписке, ассистент пересчитывает сумму. В видео показан вымышленный диалог.</p>
-        <div class="watch"><a href="assets/video/assistant.mp4" data-film="Диалог и передача заказа" data-explain="Реконструкция с вымышленными данными. Покупатель выбирает упаковку без доплаты и уточняет срок доставки. Ассистент передаёт вопрос менеджеру." aria-label="Смотреть видео. Диалог и передача заказа, 16 с">
+        <p>Связал Instagram с amoCRM. В пилотной версии ассистент пересчитывает заказ при смене товара. Если покупатель задаёт вопрос о доставке, менеджер получает заказ и суть вопроса в одной карточке.</p>
+        <div class="project-tools">Python · FastAPI · amoCRM</div>
+        <div class="watch"><a href="assets/video/assistant.mp4" data-film="Диалог и передача заказа" data-explain="Демонстрация на тестовых данных. Ассистент учитывает выбор упаковки и передаёт вопрос о сроке доставки менеджеру." aria-label="Смотреть видео. Диалог и передача заказа, 16 с">
         <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 2.8c0-1 .9-1.6 1.8-1.1L14 7c.8.5.8 1.5 0 2l-9.2 5.3c-.9.5-1.8-.1-1.8-1.1Z"/></svg>
         Видео <span>16 с</span>
       </a></div>
@@ -402,6 +439,7 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
           <div class="latest-heading"><h3>Запуск сайта и продвижение агентства</h3><span>Смотреть кейс <b aria-hidden="true">↗</b></span></div>
         </a>
         <p>Запустил сайт агентства на WordPress по макету из Figma. Добавил видеотеку и ссылки на оригиналы отзывов. Проверил 70 страниц и сравнил ответы трёх нейросетей об агентстве.</p>
+        <div class="project-tools">WordPress · PHP · SEO</div>
         <div class="watch"><a href="assets/video/andrianov.mp4" data-film="Сайт агентства" data-explain="Навигация по направлениям работы, кейсам и публикациям агентства." aria-label="Смотреть видео. Сайт агентства, 10 с">
         <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 2.8c0-1 .9-1.6 1.8-1.1L14 7c.8.5.8 1.5 0 2l-9.2 5.3c-.9.5-1.8-.1-1.8-1.1Z"/></svg>
         Видео <span>10 с</span>
@@ -413,6 +451,7 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
           <div class="latest-heading"><h3>Шахматная партия с фотографии</h3><span>Смотреть кейс <b aria-hidden="true">↗</b></span></div>
         </a>
         <p>Написал Telegram-бота для распознавания партий по фото бланка. Игрок уточняет спорные ходы и открывает позицию на доске из комментария в веб-кабинете.</p>
+        <div class="project-tools">Telegram · Python · Stockfish</div>
         <div class="watch"><a href="assets/video/neurochessai.mp4" data-film="С бланка на доску" data-explain="Реконструкция работы бота на открытой партии Морфи. Бот читает бланк, просит уточнить ход и показывает разбор жертвы ферзя." aria-label="Смотреть видео. С бланка на доску, 14 с">
         <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 2.8c0-1 .9-1.6 1.8-1.1L14 7c.8.5.8 1.5 0 2l-9.2 5.3c-.9.5-1.8-.1-1.8-1.1Z"/></svg>
         Видео <span>14 с</span>
@@ -424,6 +463,7 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
           <div class="latest-heading"><h3>Шесть страниц для семейного визита</h3><span>Смотреть кейс <b aria-hidden="true">↗</b></span></div>
         </a>
         <p>Собрал сайт с расчётом стоимости праздника. Семья выбирает площадку, программу и число гостей. Сайт сам переносит программу и итоговую сумму в форму.</p>
+        <div class="project-tools">HTML · CSS · JavaScript</div>
         <div class="watch"><a href="assets/video/visit-event.mp4" data-film="Расчёт праздника" data-explain="Как меняется стоимость праздника при выборе числа детей, программы и площадки." aria-label="Смотреть видео. Расчёт праздника, 13 с">
         <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 2.8c0-1 .9-1.6 1.8-1.1L14 7c.8.5.8 1.5 0 2l-9.2 5.3c-.9.5-1.8-.1-1.8-1.1Z"/></svg>
         Видео <span>13 с</span>
@@ -435,6 +475,7 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
           <div class="latest-heading"><h3>Как будут смотреться панели в комнате</h3><span>Смотреть кейс <b aria-hidden="true">↗</b></span></div>
         </a>
         <p>Собрал визуализатор для Tilda. Покупатель сочетает 68 покрытий в трёх зонах комнаты, сравнивает варианты и отправляет выбранную отделку менеджеру по ссылке.</p>
+        <div class="project-tools">Tilda · JavaScript · Python</div>
         <div class="watch"><a href="assets/video/viz.mp4" data-film="Примерка панелей" data-explain="Подбор отделки стен по каталогу на примере одной комнаты." aria-label="Смотреть видео. Примерка панелей, 13 с">
         <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 2.8c0-1 .9-1.6 1.8-1.1L14 7c.8.5.8 1.5 0 2l-9.2 5.3c-.9.5-1.8-.1-1.8-1.1Z"/></svg>
         Видео <span>13 с</span>
@@ -446,18 +487,8 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
           <div class="latest-heading"><h3>Отчёт с объекта без ручной сборки писем</h3><span>Смотреть кейс <b aria-hidden="true">↗</b></span></div>
         </a>
         <p>Переделал веб-форму заказчика в приложение для Android. Прораб отмечает часы и прикладывает фото. На стенде сервер распределил 100 МБ снимков по девяти письмам.</p>
+        <div class="project-tools">Android · Java · PHP</div>
         <div class="watch"><a href="assets/video/field-report.mp4" data-film="Отчёт перед отправкой" data-explain="Реконструкция на учебных данных. Прораб вводит часы двух сотрудников и сверяет недоработку и переработку перед отправкой отчёта." aria-label="Смотреть видео. Отчёт перед отправкой, 16 с">
-        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 2.8c0-1 .9-1.6 1.8-1.1L14 7c.8.5.8 1.5 0 2l-9.2 5.3c-.9.5-1.8-.1-1.8-1.1Z"/></svg>
-        Видео <span>16 с</span>
-      </a></div>
-      </article>
-      <article class="latest-story" id="story-aervik" aria-labelledby="pick-aervik">
-        <a class="latest-link" href="cases/aervik/">
-          <div class="latest-shot"><img src="assets/img/aervik-800.webp" srcset="assets/img/aervik-800.webp 800w, assets/img/aervik-1600.webp 1600w" sizes="(min-width: 1200px) 705px, (min-width: 900px) 56vw, 94vw" width="1600" height="900" alt="Сайт Aervik с картой офисов грузоперевозчика и поиском по городу" loading="lazy" decoding="async"></div>
-          <div class="latest-heading"><h3>Как найти офис, который займётся перевозкой</h3><span>Смотреть кейс <b aria-hidden="true">↗</b></span></div>
-        </a>
-        <p>На Webflow сделал демосайт вымышленной сети. Отправитель находит офис по городу, сверяет местное время и копирует готовый текст запроса на перевозку.</p>
-        <div class="watch"><a href="assets/video/aervik.mp4" data-film="Запрос на перевозку" data-explain="Запись демосайта. Выбор офиса, заполнение формы и предварительный просмотр запроса без отправки." aria-label="Смотреть видео. Запрос на перевозку, 16 с">
         <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 2.8c0-1 .9-1.6 1.8-1.1L14 7c.8.5.8 1.5 0 2l-9.2 5.3c-.9.5-1.8-.1-1.8-1.1Z"/></svg>
         Видео <span>16 с</span>
       </a></div>
@@ -468,6 +499,7 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
           <div class="latest-heading"><h3>Три программы для шахматного архива</h3><span>Смотреть кейс <b aria-hidden="true">↗</b></span></div>
         </a>
         <p>Написал три программы для Windows. Оператор архива оцифровывает бланки, сверяет имена по спискам FIDE и отвечает игрокам, прикладывая к письмам нужные партии.</p>
+        <div class="project-tools">Windows · OCR · PGN</div>
         <div class="watch"><a href="assets/video/chess-tools.mp4" data-film="Проверка хода на доске" data-explain="Демонстрация на открытой партии. Проверяю спорный ход по записи и разыгрываю матовую комбинацию на доске." aria-label="Смотреть видео. Проверка хода на доске, 13 с">
         <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 2.8c0-1 .9-1.6 1.8-1.1L14 7c.8.5.8 1.5 0 2l-9.2 5.3c-.9.5-1.8-.1-1.8-1.1Z"/></svg>
         Видео <span>13 с</span>
@@ -479,6 +511,7 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
           <div class="latest-heading"><h3>Где пациент теряет возможность записаться</h3><span>Смотреть кейс <b aria-hidden="true">↗</b></span></div>
         </a>
         <p>Выяснил, почему в версии сайта для слабовидящих пропала запись к врачу. Для медцентра составил план правок на четыре недели и 18 проверок для приёмки.</p>
+        <div class="project-tools">UX-аудит · WCAG 2.2</div>
         <div class="watch"><a href="assets/video/ux-audit.mp4" data-film="Запись в доступной версии" data-explain="Реконструкция проблемы. При переключении версии сайта исчезает виджет записи. В конце показана рекомендация для команды." aria-label="Смотреть видео. Запись в доступной версии, 16 с">
         <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 2.8c0-1 .9-1.6 1.8-1.1L14 7c.8.5.8 1.5 0 2l-9.2 5.3c-.9.5-1.8-.1-1.8-1.1Z"/></svg>
         Видео <span>16 с</span>
@@ -490,7 +523,8 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
           <div class="latest-heading"><h3>Как заметить повторное обращение до создания сделки</h3><span>Смотреть кейс <b aria-hidden="true">↗</b></span></div>
         </a>
         <p>На демопортале настроил проверку по телефону. До сохранения сделки менеджер может узнать, кто уже ведёт клиента. Договоры коллеги остаются закрытыми.</p>
-        <div class="watch"><a href="assets/video/lookup.mp4" data-film="Проверка контакта" data-explain="Реконструкция на вымышленных данных. Менеджер видит совпадение, а доступ к документам коллеги остаётся закрытым." aria-label="Смотреть видео. Проверка контакта, 14 с">
+        <div class="project-tools">Битрикс24 · REST API · JavaScript</div>
+        <div class="watch"><a href="assets/video/lookup.mp4" data-film="Проверка контакта" data-explain="Проверка на тестовых данных. Менеджер видит совпадение по телефону, а документы коллеги остаются закрытыми." aria-label="Смотреть видео. Проверка контакта, 14 с">
         <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 2.8c0-1 .9-1.6 1.8-1.1L14 7c.8.5.8 1.5 0 2l-9.2 5.3c-.9.5-1.8-.1-1.8-1.1Z"/></svg>
         Видео <span>14 с</span>
       </a></div>
@@ -501,6 +535,7 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
           <div class="latest-heading"><h3>Где автоматический расчёт должен остановиться</h3><span>Смотреть кейс <b aria-hidden="true">↗</b></span></div>
         </a>
         <p>Создал прототип для оптовых продаж. Программа сверяет смету с прайсом и готовит черновик предложения. Если данных о запасах мало, просит менеджера проверить позицию.</p>
+        <div class="project-tools">JavaScript · Excel · PDF</div>
         <div class="watch"><a href="assets/video/estimate.mp4" data-film="Проверка отрезка" data-explain="Учебный пример. Менеджер проверяет возможность поставки кабеля одним отрезком до подтверждения заказа." aria-label="Смотреть видео. Проверка отрезка, 14 с">
         <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 2.8c0-1 .9-1.6 1.8-1.1L14 7c.8.5.8 1.5 0 2l-9.2 5.3c-.9.5-1.8-.1-1.8-1.1Z"/></svg>
         Видео <span>14 с</span>
@@ -509,10 +544,11 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
       <article class="latest-story" id="story-visibility" aria-labelledby="pick-visibility">
         <a class="latest-link" href="cases/visibility/">
           <div class="latest-shot"><img src="assets/img/visibility-800.webp" srcset="assets/img/visibility-800.webp 800w, assets/img/visibility-1600.webp 1600w" sizes="(min-width: 1200px) 705px, (min-width: 900px) 56vw, 94vw" width="1600" height="900" alt="Иллюстрация двух типов источников в ответе поисковика, профиль автора и список его публикаций" loading="lazy" decoding="async"></div>
-          <div class="latest-heading"><h3>Как отличить ссылку на площадку от рекомендации эксперта</h3><span>Смотреть кейс <b aria-hidden="true">↗</b></span></div>
+          <div class="latest-heading"><h3>Как найти специалиста, не зная его имени</h3><span>Смотреть кейс <b aria-hidden="true">↗</b></span></div>
         </a>
-        <p>Собрал на сайте статьи эксперта и дважды проверил, как его находят через поиск и нейросети. В отчёте отдельно отметил упоминания по имени и ссылки на работы автора.</p>
-        <div class="watch"><a href="assets/video/visibility.mp4" data-film="Проверка источника" data-explain="Иллюстрация метода без данных специалиста. Один запрос, два замера и отдельная проверка упоминания автора." aria-label="Смотреть видео. Проверка источника, 14 с">
+        <p>Провёл SEO-продвижение сайта на Tilda. Сравнил два замера по одним и тем же запросам в поиске и нейросетях. Показал эксперту, где читатели видят его статьи и какие страницы услуг стоит дополнить.</p>
+        <div class="project-tools">SEO · Tilda · Яндекс Метрика</div>
+        <div class="watch"><a href="assets/video/visibility.mp4" data-film="Два замера в поиске" data-explain="На примере одного запроса показываю, как проверял ссылки на профиль эксперта и его статьи. Данные клиента скрыты." aria-label="Смотреть видео. Два замера в поиске, 14 с">
         <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 2.8c0-1 .9-1.6 1.8-1.1L14 7c.8.5.8 1.5 0 2l-9.2 5.3c-.9.5-1.8-.1-1.8-1.1Z"/></svg>
         Видео <span>14 с</span>
       </a></div>
@@ -523,7 +559,8 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
           <div class="latest-heading"><h3>Пошив одежды и оптовые закупки</h3><span>Смотреть кейс <b aria-hidden="true">↗</b></span></div>
         </a>
         <p>Для швейного производства собрал лендинг с фотокаталогом. С первого экрана можно перейти к пошиву или фурнитуре. Для запроса расчёта хватит имени и телефона.</p>
-        <div class="watch"><a href="assets/video/sheymarket.mp4" data-film="Пошив и фурнитура" data-explain="Запись демосайта. Перехожу в фотокаталог одежды, смотрю этапы пошива и ассортимент фурнитуры." aria-label="Смотреть видео. Пошив и фурнитура, 16 с">
+        <div class="project-tools">HTML · JavaScript · Google Apps Script</div>
+        <div class="watch"><a href="assets/video/sheymarket.mp4" data-film="Пошив и фурнитура" data-explain="Демонстрационная копия лендинга. Показываю фотокаталог, этапы пошива партии и раздел с фурнитурой." aria-label="Смотреть видео. Пошив и фурнитура, 16 с">
         <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 2.8c0-1 .9-1.6 1.8-1.1L14 7c.8.5.8 1.5 0 2l-9.2 5.3c-.9.5-1.8-.1-1.8-1.1Z"/></svg>
         Видео <span>16 с</span>
       </a></div>
@@ -534,6 +571,7 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
           <div class="latest-heading"><h3>Лендинг на хостинге школы</h3><span>Смотреть кейс <b aria-hidden="true">↗</b></span></div>
         </a>
         <p>Перенёс готовый лендинг из Lovable на хостинг школы и адаптировал его для телефона. Заявки сохраняются на сервере, даже если письмо задержится.</p>
+        <div class="project-tools">HTML · JavaScript · PHP</div>
         <div class="watch"><a href="assets/video/gglass.mp4" data-film="Программа курса и вопросы" data-explain="Запись демонстрационного лендинга. Открываю программу пяти дней обучения и ответы на вопросы об опыте и практике." aria-label="Смотреть видео. Программа курса и вопросы, 15 с">
         <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 2.8c0-1 .9-1.6 1.8-1.1L14 7c.8.5.8 1.5 0 2l-9.2 5.3c-.9.5-1.8-.1-1.8-1.1Z"/></svg>
         Видео <span>15 с</span>
@@ -545,6 +583,7 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
           <div class="latest-heading"><h3>Как проверить партию обновлений до записи в магазин</h3><span>Смотреть кейс <b aria-hidden="true">↗</b></span></div>
         </a>
         <p>Написал программу для сверки прайса с выгрузкой магазина. В учебном файле из 300 строк она нашла 149 изменений и одну спорную позицию. Проверка не меняет цены на сайте.</p>
+        <div class="project-tools">Python · WooCommerce · CSV</div>
         <div class="watch"><a href="assets/video/inventory.mp4" data-film="Разбор прайса" data-explain="Синтетический прогон на 300 строках. Числа описывают сверку файла. Цены в действующем магазине не менялись." aria-label="Смотреть видео. Разбор прайса, 14 с">
         <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 2.8c0-1 .9-1.6 1.8-1.1L14 7c.8.5.8 1.5 0 2l-9.2 5.3c-.9.5-1.8-.1-1.8-1.1Z"/></svg>
         Видео <span>14 с</span>
@@ -556,20 +595,10 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
           <div class="latest-heading"><h3>Какие действия считать покупкой</h3><span>Смотреть кейс <b aria-hidden="true">↗</b></span></div>
         </a>
         <p>Проверил цели интернет-магазина в Яндекс Метрике. Показал, как в отчёте отделить покупки от переходов к оформлению заказа.</p>
+        <div class="project-tools">Яндекс Метрика · Ecommerce</div>
         <div class="watch"><a href="assets/video/analytics.mp4" data-film="Три этапа покупки" data-explain="Анимация по материалам аудита. Каждому действию на пути к заказу соответствует своя цель." aria-label="Смотреть видео. Три этапа покупки, 14 с">
         <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 2.8c0-1 .9-1.6 1.8-1.1L14 7c.8.5.8 1.5 0 2l-9.2 5.3c-.9.5-1.8-.1-1.8-1.1Z"/></svg>
         Видео <span>14 с</span>
-      </a></div>
-      </article>
-      <article class="latest-story" id="story-ritm" aria-labelledby="pick-ritm">
-        <a class="latest-link" href="cases/ritm/">
-          <div class="latest-shot"><img src="assets/img/ritm-800.webp" srcset="assets/img/ritm-800.webp 800w, assets/img/ritm-1600.webp 1600w" sizes="(min-width: 1200px) 705px, (min-width: 900px) 56vw, 94vw" width="1600" height="900" alt="Первый экран лендинга фитнес-клуба «Ритм 7:15» на Tilda" loading="lazy" decoding="async"></div>
-          <div class="latest-heading"><h3>Как спланировать первый визит в клуб</h3><span>Смотреть кейс <b aria-hidden="true">↗</b></span></div>
-        </a>
-        <p>Придумал фитнес-клуб для учебного проекта и собрал лендинг на Tilda. Новичок видит, когда можно прийти без записи. Расписание меняется в редакторе страницы.</p>
-        <div class="watch"><a href="assets/video/ritm.mp4" data-film="Выбор тренировки" data-explain="Фрагменты опубликованной учебной страницы клуба. Форматы занятий, бассейн и расписание в будни." aria-label="Смотреть видео. Выбор тренировки, 13 с">
-        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 2.8c0-1 .9-1.6 1.8-1.1L14 7c.8.5.8 1.5 0 2l-9.2 5.3c-.9.5-1.8-.1-1.8-1.1Z"/></svg>
-        Видео <span>13 с</span>
       </a></div>
       </article>
       <article class="latest-story" id="story-editorial" aria-labelledby="pick-editorial">
@@ -578,6 +607,7 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
           <div class="latest-heading"><h3>Как проверить биографический факт</h3><span>Смотреть кейс <b aria-hidden="true">↗</b></span></div>
         </a>
         <p>Написал биографию для Википедии. Сверил результаты выступлений по прессе и справочникам, указал страницы книг и проверил все 47 сносок после переноса.</p>
+        <div class="project-tools">Википедия · Фактчекинг</div>
         <div class="watch"><a href="assets/video/editorial.mp4" data-film="Проверка сносок" data-explain="Иллюстрация редакторской работы. От сверки факта по публикациям до проверки ссылок после переноса." aria-label="Смотреть видео. Проверка сносок, 14 с">
         <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 2.8c0-1 .9-1.6 1.8-1.1L14 7c.8.5.8 1.5 0 2l-9.2 5.3c-.9.5-1.8-.1-1.8-1.1Z"/></svg>
         Видео <span>14 с</span>
@@ -647,8 +677,8 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
 <script defer src="assets/vendor/ScrollTrigger.min.js"></script>
 <script defer src="assets/vendor/SplitText.min.js"></script>
 <script defer src="assets/vendor/lenis.min.js"></script>
-<script type="module" src="assets/js/recent.js?v=6"></script>
-<script type="module" src="assets/js/home.js?v=6"></script>
-<script type="module" src="assets/js/viewer.js?v=4"></script>
+<script type="module" src="assets/js/recent.js?v=7"></script>
+<script type="module" src="assets/js/home.js?v=7"></script>
+<script type="module" src="assets/js/viewer.js?v=5"></script>
 </body>
 </html>

@@ -1,6 +1,6 @@
 // Снимки внутри кейса. Кадр и его исходное изображение остаются на месте:
 // их появлением по-прежнему управляют core.js и case.js.
-import { moments } from './moments.js';
+import { moments } from './moments.js?v=2';
 import { lenis, reduce } from './core.js';
 
 const photos = [...document.querySelectorAll(
@@ -275,11 +275,14 @@ if (document.querySelector('[data-film]') && window.HTMLDialogElement?.prototype
     film.querySelector('p').textContent = link.dataset.explain;
     fallback.href = link.href;
     fallback.hidden = true;
-    browse.hidden = !link.dataset.project;
+    const entry = link.closest('.reel-story, .latest-story');
+    const project = entry?.querySelector('.reel-case, .latest-link') || link.parentElement.querySelector('.catalog-link');
+    const label = link.dataset.project || entry?.querySelector('h3')?.textContent;
+    browse.hidden = !project || !label;
     if (!browse.hidden) {
-      caseLink.href = link.parentElement.querySelector('.catalog-link').href;
-      caseLink.textContent = link.dataset.project + ' ↗';
-      caseLink.setAttribute('aria-label', 'Открыть кейс «' + link.dataset.project + '»');
+      caseLink.href = project.href;
+      caseLink.textContent = (entry?.matches('.latest-story') ? 'Смотреть кейс' : label) + ' ↗';
+      caseLink.setAttribute('aria-label', 'Открыть кейс «' + label + '»');
       browse.querySelector('.film-paging').hidden = playlist.length < 2;
       browse.querySelector('span').textContent = (position + 1) + ' / ' + playlist.length;
     }

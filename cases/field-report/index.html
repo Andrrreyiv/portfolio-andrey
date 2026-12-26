@@ -22,8 +22,8 @@
 <link rel="preload" href="../../assets/fonts/playfair.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/onest.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../assets/css/tokens.css?v=4">
-<link rel="stylesheet" href="../../assets/css/base.css?v=2">
-<link rel="stylesheet" href="../../assets/css/case.css?v=4">
+<link rel="stylesheet" href="../../assets/css/base.css?v=3">
+<link rel="stylesheet" href="../../assets/css/case.css?v=5">
 <link rel="stylesheet" href="../../assets/css/viewer.css?v=4">
 <link rel="stylesheet" href="../../assets/css/story.css?v=4">
 <script>
@@ -31,7 +31,7 @@
 try{if(localStorage.getItem('theme')==='light')d.dataset.theme='light';}catch(e){}
 setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
 </script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"Android-приложение для отчётов со стройплощадки","description":"Приложение для телефона и планшета с учётом времени, черновиками и почтовым обработчиком. Фотографии распределяются по письмам с учётом лимита.","url":"https://andrrreyiv.github.io/portfolio-andrey/cases/field-report/","image":"https://andrrreyiv.github.io/portfolio-andrey/assets/og/field-report.png","inLanguage":"ru","dateModified":"2026-12-26","creator":{"@type":"Person","@id":"https://andrrreyiv.github.io/portfolio-andrey/#person","name":"Андрей Брыкун"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"Android-приложение для отчётов со стройплощадки","description":"Приложение для телефона и планшета с учётом времени, черновиками и почтовым обработчиком. Фотографии распределяются по письмам с учётом лимита.","url":"https://andrrreyiv.github.io/portfolio-andrey/cases/field-report/","image":"https://andrrreyiv.github.io/portfolio-andrey/assets/og/field-report.png","inLanguage":"ru","dateModified":"2026-12-27","creator":{"@type":"Person","@id":"https://andrrreyiv.github.io/portfolio-andrey/#person","name":"Андрей Брыкун"}}</script>
 </head>
 <body class="case-body">
 <a class="skip" href="#main">К содержанию</a>
@@ -63,10 +63,11 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
   <div class="c-hero-txt">
     <a class="c-back mono" href="../../cases/"><span aria-hidden="true">←</span> Все работы</a>
     <p class="c-kicker mono">Мобильная разработка · 2026</p>
-    <h1 class="c-title" data-split>Отчёт за смену <em>на Android</em></h1>
-    <p class="c-task" data-reveal>Разработал Android-приложение для прораба и сервер для отправки отчётов. Приложение считает часы по каждому сотруднику, а сервер делит снимки за смену на несколько писем.</p>
-    <p class="c-num" data-reveal><span class="c-num-v" data-odo>100 МБ</span><span class="c-num-k">фотографий в девяти частях отчёта. Нагрузочный тест почтового обработчика</span></p>
-    <div class="c-acts" data-reveal>
+    <h1 class="c-title">Отчёт за смену <em>на Android</em></h1>
+    <p class="c-task">Разработал Android-приложение для прораба и сервер для отправки отчётов. Приложение считает часы по каждому сотруднику, а сервер делит снимки за смену на несколько писем.</p>
+    <a class="work-tools" href="#implementation">Android · Java · PHP<span aria-hidden="true">↓</span></a>
+    <p class="c-num"><span class="c-num-v" data-odo>100 МБ</span><span class="c-num-k">фотографий в девяти частях отчёта. Нагрузочный тест почтового обработчика</span></p>
+    <div class="c-acts">
       <a class="btn btn-accent" data-magnet href="https://t.me/Guru_Blockchain" target="_blank" rel="noopener">Обсудить похожую задачу <span class="arr ne" aria-hidden="true">↗</span></a>
     </div>
     <div class="watch"><a href="../../assets/video/field-report.mp4" data-film="Отчёт перед отправкой" data-explain="Реконструкция на учебных данных. Прораб вводит часы двух сотрудников и сверяет недоработку и переработку перед отправкой отчёта." aria-label="Смотреть видео. Отчёт перед отправкой, 16 с">
@@ -80,7 +81,13 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
   </figure></div>
 </header>
 <section class="c-intro wrap" aria-label="Коротко о проекте">
-  <p class="c-lead" data-reveal>У заказчика уже были веб-форма и справочники. На стройплощадке прораб часто прерывается, поэтому я добавил черновики на телефоне. Вечером можно вернуться к записям и отправить отчёт, даже если все фото не помещаются в одно письмо.</p>
+  <div class="c-context">
+    <p class="c-lead">У заказчика уже были веб-форма и справочники. На стройплощадке прораб часто прерывается, поэтому я добавил черновики на телефоне. Вечером можно вернуться к записям и отправить отчёт, даже если все фото не помещаются в одно письмо.</p>
+    <div class="c-implementation" id="implementation">
+      <h2>Отчёт с объекта</h2>
+      <p>В приложении на Java прораб сохраняет записи в течение смены. Сервер на PHP разбивает вложения с учётом ограничения на размер письма. В тестовой сборке можно повторить отправку без повторного заполнения отчёта.</p>
+    </div>
+  </div>
   <dl class="c-meta" data-reveal><div><dt>Платформа</dt><dd>Android, смартфоны и планшеты</dd></div><div><dt>Роль</dt><dd>Проектирование, Android на Java, расчёты и сервер отправки на PHP</dd></div><div><dt>Этап</dt><dd>Тестовая сборка передана на проверку</dd></div></dl>
 </section>
 <section class="scope wrap" aria-labelledby="scope-h">
@@ -151,11 +158,11 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
   </div>
 </section>
 <nav class="c-next" aria-label="Следующий кейс">
-  <a class="wrap c-next-in" href="../aervik/">
-    <span class="mono">Следующий кейс · Демосайт на Webflow</span>
-    <h2 class="c-next-title">Aervik Logistics. Карта офисов и запрос на перевозку</h2>
+  <a class="wrap c-next-in" href="../chess-tools/">
+    <span class="mono">Следующий кейс · Автоматизация работы с архивом</span>
+    <h2 class="c-next-title">Шахматный архив. Три программы для Windows</h2>
     <span class="c-next-arr" aria-hidden="true">→</span>
-    <span class="shot c-next-shot is-center"><img src="../../assets/img/aervik-800.webp" srcset="../../assets/img/aervik-800.webp 800w, ../../assets/img/aervik-1600.webp 1600w" sizes="(min-width:1320px) 1224px, 92vw" width="1600" height="900" alt="" loading="lazy" decoding="async"></span>
+    <span class="shot c-next-shot is-center"><img src="../../assets/img/chess-tools-800.webp" srcset="../../assets/img/chess-tools-800.webp 800w, ../../assets/img/chess-tools-1440.webp 1440w" sizes="(min-width:1320px) 1224px, 92vw" width="1440" height="1080" alt="" loading="lazy" decoding="async"></span>
   </a>
 </nav>
 </main>
@@ -177,8 +184,8 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
 <script defer src="../../assets/vendor/ScrollTrigger.min.js"></script>
 <script defer src="../../assets/vendor/SplitText.min.js"></script>
 <script defer src="../../assets/vendor/lenis.min.js"></script>
-<script type="module" src="../../assets/js/case.js?v=4"></script>
-<script type="module" src="../../assets/js/viewer.js?v=4"></script>
+<script type="module" src="../../assets/js/case.js?v=5"></script>
+<script type="module" src="../../assets/js/viewer.js?v=5"></script>
 
 </body>
 </html>

@@ -46,13 +46,13 @@
 <link rel="preload" href="assets/fonts/playfair-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/onest.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/tokens.css?v=4">
-<link rel="stylesheet" href="assets/css/base.css?v=2">
+<link rel="stylesheet" href="assets/css/base.css?v=3">
 <link rel="stylesheet" href="assets/css/home.css?v=2">
 <link rel="stylesheet" href="assets/css/studio.css?v=2">
 <link rel="stylesheet" href="assets/css/viewer.css?v=4">
 <link rel="stylesheet" href="assets/css/showcase.css?v=4">
 <link rel="stylesheet" href="assets/css/recent.css?v=5">
-<link rel="stylesheet" href="assets/css/paths.css?v=4">
+<link rel="stylesheet" href="assets/css/paths.css?v=5">
 <script>
 /* Блокирующий и крошечный нарочно: тема и класс .js должны стоять на <html> до первой
    отрисовки, иначе светлая тема мигнёт тёмной, а без JS блоки остались бы скрытыми. */
@@ -88,7 +88,7 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
   <div class="wrap hero-in">
     <h1 class="hero-title" id="hero-h" data-split>Сайты и AI <br><em>для бизнеса</em></h1>
     <div class="hero-foot">
-      <p class="hero-lead" data-reveal>Создаю сайты, приложения и&nbsp;AI-ассистентов. Помогаю продавать подписки, рассчитывать стоимость заказа онлайн и&nbsp;передавать заявки в&nbsp;CRM.</p>
+      <p class="hero-lead" data-reveal>Разрабатываю сайты и&nbsp;приложения. Подключаю оплату подписок, создаю конструкторы товаров и&nbsp;AI&#8209;ассистентов, которые передают заказы в&nbsp;CRM.</p>
       <div class="hero-cta" data-reveal>
         <a href="#about" class="btn btn-accent" data-magnet>Смотреть кейсы<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 5l14 14m0-14v14H5"/></svg></a>
         <a href="demo/#kit" class="btn btn-line try-kit"><svg viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><path d="M4 3a1 1 0 0 1 1.5-.86l10 6a1 1 0 0 1 0 1.72l-10 6A1 1 0 0 1 4 15Z"/></svg>Собрать форму</a>
@@ -186,6 +186,47 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
     </div>
   </div>
   <div class="signature-stage">
+      <svg class="orbit-print" viewBox="-340 -270 680 540" aria-hidden="true" fill="none">
+        <defs>
+          <linearGradient id="orbit-ink" x1="0" x2="1" y1="0" y2="1">
+            <stop stop-color="var(--fg)" stop-opacity=".04"/>
+            <stop offset=".31" stop-color="var(--accent)" stop-opacity=".68"/>
+            <stop offset=".6" stop-color="var(--fg)" stop-opacity=".09"/>
+            <stop offset=".91" stop-color="var(--accent)" stop-opacity=".74"/>
+          </linearGradient>
+          <radialGradient id="orbit-fade"><stop offset=".5" stop-color="white" stop-opacity="0"/>
+            <stop offset=".82" stop-color="white" stop-opacity=".94"/></radialGradient>
+          <mask id="orbit-mask"><rect x="-340" y="-265" width="680" height="530" fill="url(#orbit-fade)"/></mask>
+        </defs>
+        <g mask="url(#orbit-mask)">
+          <g class="orbit-ribs" stroke="url(#orbit-ink)" stroke-width=".92">
+            <ellipse rx="329" ry="100" transform="rotate(-33.0)"/>
+            <ellipse rx="325" ry="107" transform="rotate(-29.9)"/>
+            <ellipse rx="321" ry="114" transform="rotate(-26.8)"/>
+            <ellipse rx="317" ry="121" transform="rotate(-23.7)"/>
+            <ellipse rx="313" ry="128" transform="rotate(-20.6)"/>
+            <ellipse rx="309" ry="135" transform="rotate(-17.5)"/>
+            <ellipse rx="305" ry="142" transform="rotate(-14.4)"/>
+            <ellipse rx="301" ry="149" transform="rotate(-11.3)"/>
+            <ellipse rx="297" ry="156" transform="rotate(-8.2)"/>
+            <ellipse rx="293" ry="163" transform="rotate(-5.1)"/>
+            <ellipse rx="289" ry="170" transform="rotate(-2.0)"/>
+            <ellipse rx="285" ry="177" transform="rotate(1.1)"/>
+            <ellipse rx="281" ry="184" transform="rotate(4.2)"/>
+            <ellipse rx="277" ry="191" transform="rotate(7.3)"/>
+            <ellipse rx="273" ry="198" transform="rotate(10.4)"/>
+            <ellipse rx="269" ry="205" transform="rotate(13.5)"/>
+            <ellipse rx="265" ry="212" transform="rotate(16.6)"/>
+            <ellipse rx="261" ry="219" transform="rotate(19.7)"/>
+            <ellipse rx="257" ry="226" transform="rotate(22.8)"/>
+          </g>
+          <g class="orbit-signal" stroke="var(--accent)" stroke-linecap="round">
+            <ellipse rx="330" ry="104" transform="rotate(-33)" pathLength="1000" stroke-dasharray="65 935" stroke-width="1.6"/>
+            <ellipse rx="330" ry="104" transform="rotate(-33)" pathLength="1000" stroke-dasharray=".1 999.9" stroke-width="8"/>
+            <ellipse rx="265" ry="212" transform="rotate(16.6)" pathLength="1000" stroke-dasharray=".1 499.9" stroke-width="5"/>
+          </g>
+        </g>
+      </svg>
     <div class="hero-mark" aria-hidden="true">АБ</div>
     <canvas class="signature-fallback" data-shape="ab" aria-hidden="true"></canvas>
     <div class="signature" role="group" aria-label="Проекты в точках" hidden>
@@ -255,8 +296,8 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
 <script defer src="assets/vendor/ScrollTrigger.min.js"></script>
 <script defer src="assets/vendor/SplitText.min.js"></script>
 <script defer src="assets/vendor/lenis.min.js"></script>
-<script type="module" src="assets/js/recent.js?v=6"></script>
-<script type="module" src="assets/js/home.js?v=6"></script>
-<script type="module" src="assets/js/viewer.js?v=4"></script>
+<script type="module" src="assets/js/recent.js?v=7"></script>
+<script type="module" src="assets/js/home.js?v=7"></script>
+<script type="module" src="assets/js/viewer.js?v=5"></script>
 </body>
 </html>

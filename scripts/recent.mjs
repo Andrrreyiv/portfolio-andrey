@@ -14,13 +14,14 @@ export function recentWork(cases, index, image, esc) {
             <div class="lesson-device"><img src="assets/img/egm-speaker-390.webp" width="390" height="800" alt="На телефоне ученика задание для объяснения напарнику" loading="lazy" decoding="async"></div>
           </div>`
     : image(cover,'','(min-width: 1200px) 705px, (min-width: 900px) 56vw, 94vw');
-  const stories = featured.map(({slug,cover,recent:r,clips:films}) => `
+  const stories = featured.map(({slug,cover,row,recent:r,clips:films}) => `
       <article class="latest-story" id="story-${slug}" aria-labelledby="pick-${slug}">
         <a class="latest-link" href="cases/${slug}/">
           <div class="latest-shot">${preview(slug,cover)}</div>
           <div class="latest-heading"><h3>${esc(r.title)}</h3><span>Смотреть кейс <b aria-hidden="true">↗</b></span></div>
         </a>
-        <p>${esc(r.summary)}</p>${films ? `\n        ${clips({clips:films}, '', esc, true)}` : ''}
+        <p>${esc(r.summary)}</p>
+        <div class="project-tools">${esc(row.stack)}</div>${films ? `\n        ${clips({clips:films}, '', esc, true)}` : ''}
       </article>`).join('');
   return `    <div class="latest" data-recent>
       <div class="latest-head">
