@@ -109,7 +109,7 @@
 .inner .page-intro h1{font:600 clamp(60px,8.5vw,140px)/1.08 var(--f-text);letter-spacing:-.065em}
 .inner .page-intro p{margin-top:22px}
 .inner :is(.playground,.offer){padding-block:clamp(112px,9vw,156px) clamp(48px,5vw,92px)}
-.inner :is(#solutions,#process,#faq){padding-block:clamp(56px,6vw,104px);scroll-margin-top:44px}
+.inner .solutions,.inner .process,.inner .faq-sec{padding:clamp(56px,6vw,104px) 0;scroll-margin-top:44px}
 .inner #process{padding-top:32px}
 .inner .sec-head{margin-bottom:clamp(24px,3.8vw,64px)}
 .offer{display:grid;grid-template-columns:4fr 6fr;gap:8%;align-items:start}

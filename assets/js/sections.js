@@ -39,9 +39,10 @@ function preview(box) {
   const update = () => {
     const link = $('.offer-row[open] [data-cover]');
     box.hidden = !link || !desktop.matches;
-    if (box.hidden || img.src.endsWith(link.dataset.cover.slice(2))) return;
-    img.src = link.dataset.cover;
+    if (box.hidden) return;
     $('figcaption',box).textContent = link.textContent.replace('↗','').trim();
+    if (img.getAttribute('src') === link.dataset.cover) return;
+    img.src = link.dataset.cover;
     if (!reduce) box.animate?.([{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:380,easing:'ease-out'});
   };
   desktop.addEventListener('change',update);

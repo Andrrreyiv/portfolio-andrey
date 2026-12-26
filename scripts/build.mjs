@@ -312,11 +312,15 @@ export function build({ write = true, cases = loadCases() } = {}) {
   out['cases/index.html'] = renderSection('cases', parts, catalog(cases,index,esc));
   out['demo/index.html'] = renderSection('demo', parts, fill(read('partials/demo.html'), {studio:studio('../')}));
   // Use the same cover for the focused service as for the linked case in the catalog.
+  let firstCover;
   const offers = read('partials/services.html').replace(/<a href="\.\.\/cases\/([\w-]+)\/"/g, (link, slug) => {
     const {cover} = cases.find(c=>c.slug === slug);
-    return link + ' data-cover="../assets/img/' + esc(cover.img) + '-' + cover.widths[0] + '.webp"';
+    const src = '../assets/img/' + esc(cover.img) + '-' + cover.widths[0] + '.webp';
+    firstCover ??= src;
+    return link + ' data-cover="' + src + '"';
   });
-  out['services/index.html'] = renderSection('services', parts, offers);
+  if (!firstCover) throw new Error('В услугах не найдена обложка первого кейса');
+  out['services/index.html'] = renderSection('services', parts, fill(offers, {firstCover}));
   const last = cases.map((c) => c.updated).sort().pop();
   out['sitemap.xml'] = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

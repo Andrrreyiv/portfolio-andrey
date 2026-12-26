@@ -60,3 +60,17 @@ test('все карточки для публикации размером 1200 
     }
   }
 });
+
+test('обложка открытой услуги доступна до запуска скриптов', () => {
+  const html = pages['services/index.html'];
+  const preview = html.match(/<figure class="offer-preview"[^>]*>\s*<img src="([^"]+)"/);
+  const target = html.match(/<details class="offer-row"[^>]* open>[\s\S]*?data-cover="([^"]+)"/);
+  assert.ok(preview && target);
+  assert.equal(preview[1],target[1]);
+  assert.ok(existsSync(join(ROOT, 'services', preview[1])));
+});
+
+test('каждая демонстрация начинается с заголовка второго уровня', () => {
+  const headings = [...demo.matchAll(/<div class="sample-description"[^>]*>\s*<(h\d)>/g)];
+  assert.deepEqual(headings.map(m => m[1]), ['h2', 'h2', 'h2']);
+});
