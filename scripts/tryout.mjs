@@ -43,7 +43,7 @@ export function renderTryout(c, esc) {
   const { family, title, prompt, result, html } = demo;
   return `<section class="tryout wrap" id="example" tabindex="-1" aria-labelledby="try-title" data-module="${family}">
   <div class="try-info">
-    <p class="try-kicker">${pointer}Интерактивный пример</p>
+    <p class="try-kicker">${pointer}${esc(c.row.t)} · Пример</p>
     <h2 id="try-title">${esc(title)}</h2>
     <p class="try-prompt">${esc(prompt)}</p>
   </div>
@@ -53,9 +53,12 @@ export function renderTryout(c, esc) {
       <strong>${esc(result[0])}</strong>
       <p>${esc(result[1])}</p>
     </div>
-    <button class="try-reset" type="button" hidden>
+    <div class="try-controls">
+      <button class="try-reset" type="button" hidden>
       <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4v6h6M3.3 10a9 9 0 1 1 1 7"/></svg>Сначала
-    </button>
+      </button>
+      <a href="#recordings">К видео <span aria-hidden="true">↑</span></a>
+    </div>
     <p class="try-fallback" hidden>Пример не загрузился. <a href="${esc('../../assets/video/'+c.clips[0].name+'.mp4')}">Посмотреть видео</a></p>
     <noscript>Для управления примером включите JavaScript. Запись проекта доступна в начале страницы.</noscript>
   </div>

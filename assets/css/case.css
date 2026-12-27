@@ -399,7 +399,7 @@
  .case-body .c-hero .work-tools{justify-self:start}
 }
 @media(min-width:901px){
- .case-body .c-title{font-size:clamp(38px,min(4.05vw,7.4vh),74px)}
+ .case-body .c-title{font-size:clamp(40px,min(4.05vw,7.4vh),76px)}
  .case-body .c-hero .c-frag{max-height:min(760px,max(530px,42vw))}
 }
 @media(prefers-reduced-motion:no-preference){
@@ -415,3 +415,6 @@
 .case-body .c-frag:has(.study-wrap){height:auto;min-height:0;max-height:none;container-type:inline-size}
 .case-body .study-wrap{height:auto;scroll-margin-top:90px}
 .case-body #handoff{scroll-margin-top:90px}
+
+/* Keep page text behind the fixed navigation out of the reading area. */
+.case-body .nav:not(.open){background:var(--bg)}

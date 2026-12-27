@@ -24,12 +24,12 @@
 <link rel="preload" href="../../assets/fonts/onest.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../assets/css/tokens.css?v=12">
 <link rel="stylesheet" href="../../assets/css/base.css?v=13">
-<link rel="stylesheet" href="../../assets/css/case.css?v=13">
+<link rel="stylesheet" href="../../assets/css/case.css?v=14">
 <link rel="stylesheet" href="../../assets/css/viewer.css?v=13">
 <link rel="stylesheet" href="../../assets/css/outcomes.css?v=12">
 <link rel="stylesheet" href="../../assets/css/handoff.css?v=12">
-<link rel="stylesheet" href="../../assets/css/tryout.css?v=12">
-<link rel="stylesheet" href="../../assets/css/play-engagement.css?v=12">
+<link rel="stylesheet" href="../../assets/css/tryout.css?v=14">
+<link rel="stylesheet" href="../../assets/css/play-engagement.css?v=14">
 <script>
 (function(){var d=document.documentElement;d.classList.add('js');
 try{if(localStorage.getItem('theme')==='light')d.dataset.theme='light';}catch(e){}
@@ -76,7 +76,7 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
       <div class="try-other"><a class="btn btn-accent" href="#handoff">Проверить передачу заказа <span aria-hidden="true">↓</span></a></div>
       <a class="try-link" href="#example"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M7 7l14 6-6 2-2 6z"/><path d="M8 1v2M1 8h2m0-5 1.5 1.5m7-1 1-1m-9 9-1 1"/></svg>Изменить заказ<span aria-hidden="true">↓</span></a>
     </div>
-    <div class="watch"><a href="../../assets/video/show-sales-assistant.mp4" data-film="Защита контактов" data-explain="Покупателю нужны два изделия к пятнице. В тестовой форме показываю, как модуль сохраняет детали заказа и скрывает контакты. Отправка в amoCRM и языковую модель отключена." data-source="Модуль Python · Тестовая форма" aria-label="Смотреть видео. Защита контактов, Модуль Python · Тестовая форма, 16 с">
+    <div class="watch" id="recordings" tabindex="-1"><a href="../../assets/video/show-sales-assistant.mp4" data-film="Защита контактов" data-explain="Покупателю нужны два изделия к пятнице. В тестовой форме показываю, как модуль сохраняет детали заказа и скрывает контакты. Отправка в amoCRM и языковую модель отключена." data-source="Модуль Python · Тестовая форма" aria-label="Смотреть видео. Защита контактов, Модуль Python · Тестовая форма, 16 с">
         <span aria-hidden="true" class="watch-thumb"><img width="96" height="54" src="../../assets/video/show-sales-assistant.webp" alt=""><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 2.8c0-1 .9-1.6 1.8-1.1L14 7c.8.5.8 1.5 0 2l-9.2 5.3c-.9.5-1.8-.1-1.8-1.1Z"/></svg></span>
         <b class="watch-detail">Защита контактов<small>Модуль Python · Тестовая форма</small></b> <span>16 с</span>
       </a></div>
@@ -108,16 +108,17 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
 </header>
 <section class="tryout wrap" id="example" tabindex="-1" aria-labelledby="try-title" data-module="engagement">
   <div class="try-info">
-    <p class="try-kicker"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M7 7l14 6-6 2-2 6z"/><path d="M8 1v2M1 8h2m0-5 1.5 1.5m7-1 1-1m-9 9-1 1"/></svg>Интерактивный пример</p>
-    <h2 id="try-title">Когда меняется сумма?</h2>
-    <p class="try-prompt">Попросите показать упаковку, согласитесь на доплату, затем передумайте. Сверьте сумму после каждой реплики. Цены в примере условные.</p>
+    <p class="try-kicker"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M7 7l14 6-6 2-2 6z"/><path d="M8 1v2M1 8h2m0-5 1.5 1.5m7-1 1-1m-9 9-1 1"/></svg>AI-ассистент продаж · Пример</p>
+    <h2 id="try-title">Когда «да» меняет сумму?</h2>
+    <p class="try-prompt">Сначала попросите показать коробку, затем добавьте её к заказу. Проверьте сумму после каждого «да». Цены условные.</p>
   </div>
   <div class="try-scene" tabindex="-1" data-scene="sales-assistant" inert><div class="ep ep-shop">
       <div class="ep-bill">
         <div class="ep-sub">Учебный заказ</div>
         <div class="ep-line">Два изделия <span>100 ₽</span></div>
-        <div class="ep-line ep-extra">Упаковка <span>0 ₽</span></div>
+        <div class="ep-line ep-extra"><span>Без упаковки</span><span>0 ₽</span></div>
         <div class="ep-total">Итого <strong>100 ₽</strong></div>
+        <div class="ep-change">Доплату ещё не согласовали</div>
       </div>
       <div class="ep-offer">
         <svg aria-hidden="true" viewBox="0 0 64 64">
@@ -130,12 +131,15 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
     </div></div>
   <div class="try-end">
     <div class="try-feedback" role="status" aria-atomic="true">
-      <strong>Упаковка пока не в заказе</strong>
-      <p>Ассистент учитывает, на какой вопрос ответил покупатель. Согласие посмотреть вариант ещё не означает согласия на доплату.</p>
+      <strong>Ассистент ждёт ответа</strong>
+      <p>Он предложит коробку и назовёт цену. Доплата появится только после отдельного согласия покупателя.</p>
     </div>
-    <button class="try-reset" type="button" hidden>
+    <div class="try-controls">
+      <button class="try-reset" type="button" hidden>
       <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4v6h6M3.3 10a9 9 0 1 1 1 7"/></svg>Сначала
-    </button>
+      </button>
+      <a href="#recordings">К видео <span aria-hidden="true">↑</span></a>
+    </div>
     <p class="try-fallback" hidden>Пример не загрузился. <a href="../../assets/video/show-sales-assistant.mp4">Посмотреть видео</a></p>
     <noscript>Для управления примером включите JavaScript. Запись проекта доступна в начале страницы.</noscript>
   </div>
@@ -291,7 +295,7 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
 <script type="module" src="../../assets/js/viewer.js?v=16"></script>
 <script type="module" src="../../assets/js/outcomes.js?v=4"></script>
 <script type="module" src="../../assets/js/handoff.js?v=4"></script>
-<script type="module" src="../../assets/js/tryout.js?v=4"></script>
+<script type="module" src="../../assets/js/tryout.js?v=6"></script>
 <script type="module" src="../../assets/js/events.js?v=1"></script>
 <script type="module" src="../../assets/js/draw.js?v=1"></script>
 </body>

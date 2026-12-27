@@ -15,16 +15,25 @@
 .pd-uniform{width:100%;max-height:238px;color:var(--paper-ember);border-radius:var(--r-small);background:linear-gradient(140deg,var(--bone),var(--ember-soft))}
 .pd-kit[data-fabric=violet] .pd-uniform{color:#554292}
 .pd-kit [data-print]{transform-box:fill-box;transform-origin:center}
-.pd-kit input{width:3.2em}
+.pd-player{display:grid;grid-template-columns:minmax(0,1fr) 4.25em;gap:12px}
+.pd-player .pd-field{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;font-size:14px}
+.pd-kit input{width:100%;text-transform:uppercase}
+.pd-kit .pd-row .pd-group{flex:1}
+.pd-run{border-top:1px dashed var(--line-2);padding-top:10px;display:grid;gap:6px;overflow-wrap:anywhere}
+.pd-run strong{font-size:clamp(14px,3.8cqw,18px);font-weight:550}
+.pd-run b{white-space:nowrap;color:var(--accent);font-size:clamp(17px,4.6cqw,25px)}
+.pd-run [data-kit-spec]{font:500 14px/1.5 var(--f-mono);white-space:pre-line}
 .pd-kit [data-kit-color]::before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--paper-ember);border:1px solid currentColor;margin-right:6px}
 .pd-kit [data-kit-color=violet]::before{background:#554292}
 @container(max-width:325px){
-  .pd-kit .pd-row{display:grid;grid-template-columns:1fr}
   .pd-kit [data-kit-color]{font-size:14px;padding-inline:3px}
 }
 
-.pd-room{grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
-.pd-room button{padding:0;border:0;display:grid;align-content:start;min-width:0}
+.pd-walls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.pd-walls button{padding:0;border:0;display:grid;align-content:start;min-width:0}
+.pd-walls button:disabled{opacity:1;text-decoration:none}
+.pd-walls button:disabled .pd-swap{display:none}
+.pd-room [data-room-diff]{white-space:pre-line;line-height:1.55;border-top:1px solid var(--line-2);padding-top:10px}
 .pd-pane{display:block;position:relative;overflow:hidden}
 .pd-pane svg{width:100%;overflow:hidden}
 .pd-pane .pd-inlay{position:absolute;inset:0}
@@ -47,12 +56,14 @@
 .pd-candles i{height:36px;width:13px;border-radius:var(--r-tip) var(--r-tip) 0 0;position:relative;background:linear-gradient(-35deg,var(--bone) 35%,var(--ember) 36% 50%,var(--bone) 51% 65%,var(--ember) 66%)}
 .pd-candles i:nth-child(3n){height:43px}
 .pd-candles i:nth-child(3n+1){height:31px}
-.pd-candles i:nth-child(n+11){background:var(--metal)}
+.pd-candles .pd-extra{background:var(--ember)}
 .pd-candles i::before{content:"";position:absolute;left:15%;bottom:calc(100% + 5px);width:70%;height:13px;border-radius:90% 0 65% 45%;
   background:var(--bone);transform:rotate(-20deg);box-shadow:0 0 11px var(--ember)}
 .pd-candles:has(i:nth-child(24):not([hidden])){gap:1px}
 .pd-candles:has(i:nth-child(24):not([hidden])) i::before{box-shadow:none}
 .pd-event strong{font-size:22px;min-width:2em;text-align:center}
+.pd-event [data-event-day]{font-size:14px;padding:10px 3px}
+.pd-event [data-event-day] b{display:block;font-size:clamp(15px,4.8cqw,22px);font-weight:600;white-space:nowrap;margin-top:4px}
 
 .pd-shelf{display:grid;align-items:center;grid-template-columns:44px minmax(0,1fr) 44px;gap:8px}
 .pd-shelf button{font-size:23px;border-radius:50%;padding:0}
@@ -65,6 +76,9 @@
 .pd-stack img:nth-child(2){justify-self:center;z-index:1;box-shadow:0 6px 16px rgba(7,22,51,.16)}
 .pd-sample strong{font-size:clamp(16px,4.4cqw,22px);line-height:1.3;font-weight:550;text-wrap:balance}
 .pd-sample small{font:500 13px/1.3 var(--f-mono);color:var(--fg-2)}
+.pd-draft{border-top:1px solid var(--line-2);padding-top:10px}
+.pd-draft button{color:var(--accent);font-size:14px;padding-inline:10px}
+.pd-draft p{font:450 16px/1.45 var(--f-text);margin:8px 0 0;user-select:text}
 @container(max-width:390px){.pd-stack img{width:72%}.pd-sample strong{min-height:2.6em;display:grid;align-items:center}}
 
 @media(prefers-reduced-motion:no-preference){
@@ -72,4 +86,14 @@
   .pd-swap{transition:transform .54s var(--e-out)}
   .pd-uniform{transition:color var(--t-ui) var(--e-out)}
   .pd button{transition:color var(--t-ui),background-color var(--t-ui),border-color var(--t-ui)}
+}
+
+@media(max-width:640px){
+  .try-scene[data-scene=jetron]{padding:0}
+  .pd-kit .pd-uniform{max-height:154px}
+  .pd-sew{gap:10px}
+  .pd-sew .pd-stack img{height:132px}
+  .pd-sew .pd-sample strong{min-height:0}
+  .pd-sew .pd-sample{gap:6px}
+  .pd-draft p{line-height:1.4;margin-top:4px}
 }

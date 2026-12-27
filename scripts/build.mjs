@@ -305,8 +305,8 @@ export function renderCase(c, all, parts) {
   if (family) features.push('tryout', 'play-' + family);
   if (c.fragment.type === 'study' || c.blocks.some(b => ['compare', 'mail', 'study'].includes(b.type))) features.push('studio');
   return fill(parts.tpl, {
-    styles: features.map(name => `<link rel="stylesheet" href="${root}assets/css/${name}.css?v=${name === 'visit' || name === 'audit' ? 13 : 12}">`).join('\n'),
-    modules: features.filter(name => name !== 'story' && !name.startsWith('play-')).map(name => `<script type="module" src="${root}assets/js/${name}.js?v=${name === 'visit' || name === 'audit' ? 5 : 4}"></script>`).join('\n'),
+    styles: features.map(name => `<link rel="stylesheet" href="${root}assets/css/${name}.css?v=${name === 'visit' ? 13 : ['audit','examples','tryout'].includes(name) || name.startsWith('play-') ? 14 : 12}">`).join('\n'),
+    modules: features.filter(name => name !== 'story' && !name.startsWith('play-')).map(name => `<script type="module" src="${root}assets/js/${name}.js?v=${name === 'visit' ? 5 : ['audit','examples','tryout'].includes(name) ? 6 : 4}"></script>`).join('\n'),
     root, url, fragmentStyle,
     indexing: c.unlisted ? '<meta name="robots" content="noindex,follow">' : '',
     pageTitle: esc(`${c.title} | Андрей Брыкун`),

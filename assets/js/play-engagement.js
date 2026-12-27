@@ -24,16 +24,17 @@ export function init(root, report, motion) {
     const complete = key === 'after';
     scene.classList.toggle('ep-complete', complete);
     find('.ep-score strong').textContent = complete ? '20' : '12';
-    find('.ep-note').textContent = complete ? '8 новых описаний · 12 обновлённых' : '8 страниц без описания';
+    find('.ep-note').textContent = complete ? '✓ 8 новых описаний · 12 обновлённых' : '8 страниц без описания для поиска';
     scene.querySelectorAll('.ep-pages svg:nth-child(n+13)').forEach((el, i) => reveal(el, i * 36));
     reveal(find('.ep-score strong'));
-    if (complete) report('Все 20 описаний на месте', 'Написал восемь недостающих описаний и обновил ещё двенадцать. Теперь для каждой из 20 страниц у поисковика есть текст, который он может показать в выдаче.');
-    else report('Пропуски на 8 страницах', '15 октября у 12 из 20 выбранных страниц было описание для поиска. Пунктиром отмечены пропуски.');
+    if (complete) report('Все 20 страниц получили описания', 'Галочки отмечают восемь новых текстов. Ещё двенадцать я переписал. Поисковик сам выбирает, какой фрагмент показать под ссылкой.');
+    else report('У 8 страниц нет описания', 'Из 70 проверенных страниц я выбрал 20 для повторной проверки. На восьми из них поле описания было пустым.');
   }
 
   function drives() {
     const kind = find('.ep-options [aria-pressed="true"]').dataset.ep;
-    const limit = minimum[kind][Number(pressed(action('many')))];
+    const many = pressed(action('many'));
+    const limit = minimum[kind][Number(many)];
     const threshold = limit.toFixed(2).replace('.', ',');
     find('.ep-limit strong').textContent = threshold;
     find('.ep-plot').style.setProperty('--ep-cut', limit / 3.5);
@@ -46,10 +47,16 @@ export function init(root, report, motion) {
       mark.setAttribute('aria-label', match ? 'Для проверки' : 'Ниже порога');
       if (match) matches.push(row.firstElementChild.textContent);
     });
-    find('.ep-count').textContent = 'Для проверки инженером · ' + matches.length + ' из 4';
+    const machine = { smooth: 'насоса', moderate: 'смесителя', heavy: 'пресса' }[kind];
+    const starts = many ? 'от 100 до 200' : 'меньше 10';
+    find('.ep-count strong').textContent = matches.length;
+    find('.ep-brief p').textContent = 'Нужен привод для ' + machine + ' на 1,5 кВт и 140 об/мин. Работаем 8 часов в день, ' + starts + ' пусков в час.';
+    find('.ep-brief p:last-child').textContent = 'Проверьте совместимость ' +
+      (matches.length === 1 ? 'модели ' : 'моделей ') + matches.join(', ') + '.';
     reveal(find('.ep-count'));
-    report('Запас от ' + threshold, 'По таблице подбора ' + (matches.length === 1 ? 'проходит ' : 'проходят ') + matches.length + ' из 4. Инженеру остаётся проверить совместимость. ' +
-      (matches.length === 1 ? 'Артикул ' : 'Артикулы ') + matches.join(', ') + '.');
+    report('Для ' + machine + (matches.length === 1 ? ' осталась 1 модель' : ' осталось ' + matches.length + ' модели') + ' из 4',
+      (many ? 'При частых пусках нужен больший запас.' : 'Чем выше нагрузка, тем больше нужен запас.') +
+      ' Черта показывает минимум ' + threshold + '. Инженеру останется проверить совместимость.');
   }
 
   function school(key) {
@@ -58,7 +65,6 @@ export function init(root, report, motion) {
     const record = find('#ep-record');
     const log = find('.ep-log p');
     const stages = scene.querySelectorAll('.ep-route strong');
-    if (key === 'fail') failure.setAttribute('aria-pressed', String(!pressed(failure)));
     const failed = pressed(failure);
     if (key === 'journal' || key === 'close') {
       record.hidden = key === 'close';
@@ -70,25 +76,26 @@ export function init(root, report, motion) {
     }
     const saved = key === 'simulate' || scene.classList.contains('ep-saved');
     if (!saved) {
-      report(failed ? 'Письмо не дойдёт' : 'Почта работает', 'Запустите проверку, чтобы увидеть порядок обработки заявки на сервере.');
+      report(failed ? 'Письмо не дойдёт' : 'Почта работает', 'Оставьте учебную заявку. Сравните, что получит школа в журнале и по почте.');
       return;
     }
     scene.classList.add('ep-saved');
     scene.classList.toggle('ep-failed', failed);
-    const labels = ['Готово', 'Записано', failed ? 'Сбой' : 'Принято'];
+    const labels = ['Принята', 'Сохранено', failed ? 'Сбой' : 'Принято'];
     stages.forEach((stage, i) => {
       stage.textContent = labels[i];
       if (key === 'simulate' || i === 2) reveal(stage.parentElement, key === 'simulate' ? i * 180 : 0);
     });
-    log.textContent = 'Заявка на курс · 1 запись';
+    log.textContent = '1 заявка · Контакт сохранён';
     if (key === 'simulate') {
       edit(main, 'journal', 'Открыть запись');
       main.setAttribute('aria-controls', 'ep-record');
       main.setAttribute('aria-expanded', 'false');
       reveal(log, 180);
     }
-    report(failed ? 'Письмо не дошло' : 'Почта приняла письмо', 'Заявка уже есть в журнале. ' +
-      (failed ? 'Школа может найти контакт ученика, даже если уведомления нет.' : 'Уведомление дублирует данные, которые сохранил сервер.'));
+    report(failed ? 'Письмо не дошло, заявка сохранена' : 'Почта приняла письмо',
+      failed ? 'Школа может позвонить ученику по номеру из журнала. Переключите режим почты и сравните записи.' :
+        'В журнале осталась одна заявка. Письмо дублирует её данные.');
   }
 
   function shop(key) {
@@ -96,8 +103,12 @@ export function init(root, report, motion) {
     const preview = key === 'show';
     const amount = 100 + (added ? 10 : 0);
     const [main, second] = scene.querySelectorAll('.ep-answers button');
-    find('.ep-extra span').textContent = added ? '10 ₽' : '0 ₽';
+    find('.ep-extra span').textContent = added ? 'Подарочная коробка' : 'Без упаковки';
+    find('.ep-extra span:last-child').textContent = added ? '10 ₽' : '0 ₽';
     find('.ep-total strong').textContent = amount + ' ₽';
+    const change = added ? '+10 ₽' : key === 'remove' ? '−10 ₽' : 'без доплаты';
+    find('.ep-change').textContent = '«' + action(key).textContent + '» · ' + change;
+    reveal(find('.ep-change'));
     scene.classList.toggle('ep-paid', added);
     find('.ep-offer p').textContent = preview ? 'Подарочная коробка стоит 10 ₽. Добавить к заказу?' :
       added ? 'Добавил коробку за 10 ₽. Хотите изменить заказ?' : 'Оставил два изделия без упаковки.';

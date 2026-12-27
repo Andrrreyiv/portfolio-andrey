@@ -1,8 +1,8 @@
 const loaders = {
-  products: () => import('./play-products.js?v=1'),
-  operations: () => import('./play-operations.js?v=1'),
-  engagement: () => import('./play-engagement.js?v=1'),
-  studio: () => import('./play-studio.js?v=1')
+  products: () => import('./play-products.js?v=2'),
+  operations: () => import('./play-operations.js?v=2'),
+  engagement: () => import('./play-engagement.js?v=2'),
+  studio: () => import('./play-studio.js?v=2')
 };
 
 // Reveal the relevant part once. Never delay input or hide a control.

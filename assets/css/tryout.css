@@ -44,3 +44,20 @@
   .c-acts .try-link:is(:hover,:focus-visible){background:var(--accent-2)}
   .try-link span{margin-left:auto}
 }
+
+.try-controls{display:flex;align-items:center;gap:12px;margin:6px 0 0 -8px;flex-wrap:wrap}
+.try-controls a{display:inline-flex;align-items:center;gap:7px;min-height:44px;font:550 15px/1.4 var(--f-text);color:var(--accent);padding:8px 12px;border-radius:var(--r-control)}
+.try-controls a:is(:hover,:focus-visible){background:var(--bg-2)}
+.try-controls .try-reset{margin:0}
+#recordings{scroll-margin-top:94px}
+.try-kicker svg{flex:none}
+@media(max-width:899px){
+  .tryout{gap:14px;padding-block:20px;scroll-margin-top:68px}
+  .try-kicker{margin-bottom:6px;font-size:14px;gap:6px}
+  .try-kicker svg{width:18px;height:18px}
+  .tryout h2{font-size:clamp(25px,7vw,34px);line-height:1.13}
+  .tryout .try-prompt{font-size:16px;line-height:1.4;margin-top:8px}
+  .try-scene{padding:14px}
+  .try-feedback p{line-height:1.43;margin-top:4px}
+  .try-controls{margin-top:2px}
+}

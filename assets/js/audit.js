@@ -34,6 +34,12 @@ function initAudit(demo) {
   function show(step, focus, back = false) {
     stopMotion();
     sheet.dataset.step = step;
+    demo.querySelector('[data-guide]').textContent = {
+      start:'Предложил вернуть запись в версию для слабовидящих. Попробуйте выбрать врача и время без звонка.',
+      doctor:'Крупные кнопки доступны с клавиатуры. Выберите специальность, чтобы увидеть свободное время.',
+      time:'У каждого врача своё расписание. Выберите время или вернитесь к списку специалистов.',
+      result:'Пациент дошёл до выбора времени без звонка. В плане приёмки я указал, как проверить этот путь с клавиатуры.'
+    }[step];
     for (const page of pages) page.hidden = page.dataset.page !== step;
     const page = pages.find(node => !node.hidden);
     focus?.focus();
@@ -85,7 +91,7 @@ function initAudit(demo) {
   sheet.querySelectorAll('[data-back="start"], [data-restart]').forEach(button => {
     button.addEventListener('click', () => show('start', book, true));
   });
-  demo.querySelector('[data-guide]').textContent = 'Выберите врача и время в макете. С клавиатуры используйте Tab и Enter.';
+  show('start');
   book.disabled = false;
 }
 

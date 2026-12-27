@@ -58,7 +58,7 @@ export function recentWork(cases, index, image, esc) {
 export function clips(c, root, esc, first = false) {
   if (!c.clips?.length) return '';
   const videos = first ? c.clips.slice(0, 1) : c.clips;
-  return `<div class="watch">${videos.map((clip,i) => {
+  return `<div class="watch"${first ? '' : ' id="recordings" tabindex="-1"'}>${videos.map((clip,i) => {
     const title = esc(clip.title);
     const poster = !first && i===0;
     return `<a href="${root}assets/video/${clip.name}.mp4" data-film="${title}" data-explain="${esc(clip.description)}"${clip.source ? ' data-source="'+esc(clip.source)+'"' : ''} aria-label="Смотреть видео. ${title}${clip.source ? ', '+esc(clip.source) : ''}, ${clip.seconds} с">

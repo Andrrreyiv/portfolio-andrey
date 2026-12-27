@@ -71,3 +71,45 @@
     transform-box:fill-box;transform-origin:center;animation:sp-confirm .38s var(--e-out)}
   @keyframes sp-confirm{from{opacity:.3;transform:scale(.75)}60%{transform:scale(1.1)}}
 }
+
+.sp-service,.sp-turn,.sp-modes{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.sp-service{padding-top:8px;margin-top:8px;border-top:1px solid var(--line-2);font-size:15px}
+.sp-service b,.sp-turn b{color:var(--accent)}
+.sp-pass button[data-off]{width:100%;margin-top:8px}
+.sp-go{margin-top:12px}
+.sp-pass[data-step="2"] .sp-stub i{background:var(--bone)}
+.sp-ticket .sp-face{padding-block:14px}
+.sp-ticket .sp-face small{max-width:22ch;min-height:1.4em}
+.sp-modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:10px}
+.sp-modes button,.sp-turn button{font-size:15px;min-height:44px;padding:8px}
+.sp-post .sp-route{max-height:122px;margin-block:6px}
+.sp-post .sp-row{padding-block:8px}
+.sp-post[data-step="1"] [data-count]{color:var(--accent)}
+.sp-turn{margin-top:10px;justify-content:space-between}
+.sp-turn b{font:550 clamp(13px,3cqi,16px)/1.4 var(--f-mono)}
+.sp-turn button{min-width:42%;color:var(--accent)}
+.sp-turn button[disabled]{color:var(--fg-2);background:transparent;cursor:default;box-shadow:none}
+.sp-chess .sp-board{max-width:300px}
+.sp-board[data-step] .sp-choice,.sp-board[data-step] .sp-fork{visibility:hidden}
+.sp-board[data-to=e7][data-step] .sp-king{transform:translate(40px,0)}
+.sp-board[data-to=e7][data-step=reply] .sp-fork{visibility:visible}
+.sp-board[data-to=e7][data-step=reply] .sp-right{display:none}
+.sp-board[data-to=e7][data-step=end] .sp-knight{transform:translate(-40px,-120px)}
+.sp-board[data-to=e7][data-step=end] .sp-queen{opacity:0}
+.sp-board[data-to=f4][data-step=end] .sp-queen{transform:translate(200px,120px)}
+@container(max-width:385px){
+  .sp-pass .sp-face small{min-height:2.8em}
+  .sp-pass .sp-face{padding-block:10px}
+  .sp-turn{display:grid;grid-template-columns:minmax(0,1fr) auto}
+  .sp-turn button,.sp-modes button{font-size:14px;padding:9px}
+  .sp-board{max-height:270px}
+  .sp-pass .sp-go{font-size:15px}
+  .sp-post .sp-top strong{font-size:20px}
+  .sp-post .sp-top span{font-size:13px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .sp-king,.sp-queen{transition:transform .4s var(--e-out)}
+ .sp-board[data-to=e7][data-step=end] .sp-queen{transition:opacity .15s ease .21s}
+ .sp-pass[data-step="2"] .sp-stub i{transition-delay:0s}
+ .sp-post[data-step="2"] [data-flag]{animation:sp-confirm .38s var(--e-out)}
+}

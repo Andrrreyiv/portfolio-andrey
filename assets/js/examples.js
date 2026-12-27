@@ -24,11 +24,11 @@ function visibility(stage) {
   const person = stage.querySelector('.ref-person');
   const reports = [
     [
-      ['Ссылка ведёт на площадку','Выберите статью или профиль. Посмотрите, когда читатель сможет найти самого специалиста.'],
+      ['Ссылка ведёт в каталог','Здесь читателю придётся искать специалиста. Выберите другой источник и проверьте, как меняется путь к автору.'],
       ['Имя есть, прямой ссылки нет','Читателю придётся искать специалиста в каталоге. В отчёте я отмечаю упоминание отдельно от перехода к автору.']
     ],
     [
-      ['Статья ведёт к автору','Если на странице есть подпись и ссылка на профиль, читатель сможет оценить опыт эксперта, даже когда в ответе нет имени.'],
+      ['Статья ведёт к автору','Я связал статью с профилем автора. Даже без имени в ответе читатель может перейти к услугам из публикации.'],
       ['Можно проверить авторство','Читатель видит имя и может открыть статью. Я сверяю подпись на странице с тем, кого назвал ответ.']
     ],
     [
@@ -42,6 +42,8 @@ function visibility(stage) {
     stage.dataset.named = String(mentioned);
     buttons.forEach((b,i) => b.setAttribute('aria-pressed',String(i===source)));
     person.setAttribute('aria-checked',String(mentioned));
+    stage.querySelector('[data-mention]').textContent = mentioned ? 'Есть' : 'Нет';
+    stage.querySelector('[data-profile]').textContent = ['Через поиск','Из статьи','Напрямую'][source];
     showResult(stage,...reports[source][Number(mentioned)]);
   }
   buttons.forEach((b,i)=>b.addEventListener('click',()=>{
@@ -68,10 +70,10 @@ function analytics(stage) {
       'До формы не дошли','Виден только интерес к товару. Стоит проверить, легко ли найти кнопку оформления.'],
     leftForm:[2,'Вернуться к форме','form','Начать заново','cart',
       'Форму закрыли','Цель начала оформления уже сработала. Если считать её продажей, в отчёте появится лишняя покупка.'],
-    sent:[3,'Отключить событие','lost','Начать заново','cart',
-      'Покупка учтена','Учебный магазин передал покупку. Отключите событие и посмотрите, что увидит аналитик при том же заказе.'],
-    lost:[2,'Вернуть событие','sent','Начать заново','cart',
-      'Заказ есть, события нет','В отчёте это похоже на уход из формы. Сверка контрольного заказа со счётчиком помогает выявить такой сбой.']
+    sent:[3,'Смоделировать сбой','lost','Начать заново','cart',
+      'Покупка учтена','Магазин и счётчик показывают одну покупку. Смоделируйте сбой передачи, сохранив сам заказ.'],
+    lost:[2,'Восстановить учёт','sent','Начать заново','cart',
+      'Заказ есть, события нет','Магазин принял заказ, но Метрика его не видит. Сначала стоит проверить передачу данных, иначе можно ошибочно переделать форму заказа.']
   };
   function render(key) {
     const [n,label,next,other,alternate,headline,description]=states[key];
@@ -85,6 +87,11 @@ function analytics(stage) {
       li.classList.toggle('is-lost',i===2 && key==='lost');
       li.lastElementChild.textContent=i<n ? ' учтено' : ' нет события';
     });
+    const shop = stage.querySelector('[data-shop]');
+    const meter = stage.querySelector('[data-metrika]');
+    shop.textContent = key==='sent' || key==='lost' ? '1' : '0';
+    meter.textContent = key==='sent' ? '1' : '0';
+    if (!stage.hidden) lift(meter,0,4);
     showResult(stage,headline,description);
   }
   for(const button of [main,alt]) button.addEventListener('click',()=>render(button.dataset.to));
@@ -103,6 +110,7 @@ function editorial(stage) {
   const choices = [...controls.querySelectorAll('button')];
   let step;
   function select(index) {
+    delete stage.dataset.mismatch;
     step=index;
     lines.forEach((item,i)=>item.classList.toggle('is-current',i===index));
     count.textContent=index+' / 2';
@@ -116,11 +124,12 @@ function editorial(stage) {
     locate.textContent='Найти сноску 1';
     lines.forEach(line=>line.classList.remove('is-linked'));
     stage.dataset.complete='false';
-    showResult(stage,'Кто участвовал?','Заметка и справочник подтверждают разные факты. Найдите публикацию, где упомянут участник.');
+    showResult(stage,'Кто участвовал?','Найдите источник для выделенной строки. Имя и результат подтверждаются разными публикациями.');
   }
   for(const [index,button] of choices.entries()) button.addEventListener('click',()=>{
     if (step>=2) return;
     if (index!==1-step) {
+      stage.dataset.mismatch = 'true';
       if (step===0) showResult(stage,'Сверьте имя участника','В этом примере справочник содержит только итог. В какой публикации можно проверить, кто выступал?');
       else showResult(stage,'Участие уже подтверждено','Заметка сообщает об участии, но не приводит итог. Подберите отдельное подтверждение результата.');
       lift(lines[step],-6,0);
@@ -129,7 +138,7 @@ function editorial(stage) {
     const note = document.createElement('span');
     const mark = lines[step].querySelector('sup');
     mark.textContent=String(step+1);
-    note.textContent=(step+1)+'. '+button.textContent;
+    note.textContent=(step+1)+'. '+button.firstChild.textContent;
     foot.append(note);
     lift(mark,0,9);
     lift(note,-9,0);
@@ -140,7 +149,7 @@ function editorial(stage) {
       stage.dataset.complete='true';
       controls.hidden=true;
       review.hidden=false;
-      showResult(stage,'Оба факта можно проверить','У каждого утверждения есть свой источник. Так я сверил все 47 сносок после переноса статьи.');
+      showResult(stage,'Оба факта можно проверить','При переносе статьи я проверил 47 сносок. Нажмите «Найти сноску» и проследите связь каждой строки с источником.');
       locate.focus({preventScroll:true});
     }
   });

@@ -241,3 +241,14 @@
   .ux-states input:checked + label { border-bottom: 4px solid Highlight; }
   .ux-sheet button:not(:focus-visible), .ux-call { outline: 1px solid CanvasText; }
 }
+
+.ux-notes .ux-progress{grid-area:1/1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px;text-align:center;color:var(--fg-2);font:520 14px/1.4 var(--f-text)}
+.ux-notes .ux-progress span{padding-bottom:8px;border-bottom:3px solid var(--line-2)}
+.ux-notes p{grid-area:2/1;text-wrap:pretty}
+#ux-found:checked ~ .ux-notes .ux-progress{display:none}
+.ux-states:has([data-step=doctor]) .ux-progress span:first-child,
+.ux-states:has([data-step=time]) .ux-progress span:nth-child(-n+2),
+.ux-states:has([data-step=result]) .ux-progress span{color:var(--accent);border-color:currentColor}
+@media(prefers-reduced-motion:no-preference){
+ .ux-progress span{transition:border-color .25s ease,color .25s ease}
+}

@@ -24,13 +24,13 @@
 <link rel="preload" href="../../assets/fonts/onest.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../assets/css/tokens.css?v=12">
 <link rel="stylesheet" href="../../assets/css/base.css?v=13">
-<link rel="stylesheet" href="../../assets/css/case.css?v=13">
+<link rel="stylesheet" href="../../assets/css/case.css?v=14">
 <link rel="stylesheet" href="../../assets/css/viewer.css?v=13">
 <link rel="stylesheet" href="../../assets/css/outcomes.css?v=12">
 <link rel="stylesheet" href="../../assets/css/visit.css?v=13">
 <link rel="stylesheet" href="../../assets/css/story.css?v=12">
-<link rel="stylesheet" href="../../assets/css/tryout.css?v=12">
-<link rel="stylesheet" href="../../assets/css/play-products.css?v=12">
+<link rel="stylesheet" href="../../assets/css/tryout.css?v=14">
+<link rel="stylesheet" href="../../assets/css/play-products.css?v=14">
 <script>
 (function(){var d=document.documentElement;d.classList.add('js');
 try{if(localStorage.getItem('theme')==='light')d.dataset.theme='light';}catch(e){}
@@ -77,7 +77,7 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
       <div class="try-other"><a class="btn btn-accent" data-magnet href="https://jetronsport.ru/" target="_blank" rel="noopener">Сайт jetronsport.ru <span class="arr ne" aria-hidden="true">↗</span></a></div>
       <a class="try-link" href="#example"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M7 7l14 6-6 2-2 6z"/><path d="M8 1v2M1 8h2m0-5 1.5 1.5m7-1 1-1m-9 9-1 1"/></svg>Собрать комплект<span aria-hidden="true">↓</span></a>
     </div>
-    <div class="watch"><a href="../../assets/video/jetron-order.mp4" data-film="От расцветки до размера" data-explain="На примере комплекта с номером 27 видно, как меняются макет и сумма заказа. В конце покупатель сверяет размер. Показана локальная версия конструктора." aria-label="Смотреть видео. От расцветки до размера, 16 с">
+    <div class="watch" id="recordings" tabindex="-1"><a href="../../assets/video/jetron-order.mp4" data-film="От расцветки до размера" data-explain="На примере комплекта с номером 27 видно, как меняются макет и сумма заказа. В конце покупатель сверяет размер. Показана локальная версия конструктора." aria-label="Смотреть видео. От расцветки до размера, 16 с">
         <span aria-hidden="true" class="watch-thumb"><img width="96" height="54" src="../../assets/video/jetron-order.webp" alt=""><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 2.8c0-1 .9-1.6 1.8-1.1L14 7c.8.5.8 1.5 0 2l-9.2 5.3c-.9.5-1.8-.1-1.8-1.1Z"/></svg></span>
         От расцветки до размера <span>16 с</span>
       </a><a href="../../assets/video/tshirt.mp4" data-film="Макет футболки" data-explain="На трёх футболках показываю, как цвет ткани и выбранный принт сочетаются в готовом макете." aria-label="Смотреть видео. Макет футболки, 12 с">
@@ -92,11 +92,11 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
 </header>
 <section class="tryout wrap" id="example" tabindex="-1" aria-labelledby="try-title" data-module="products">
   <div class="try-info">
-    <p class="try-kicker"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M7 7l14 6-6 2-2 6z"/><path d="M8 1v2M1 8h2m0-5 1.5 1.5m7-1 1-1m-9 9-1 1"/></svg>Интерактивный пример</p>
-    <h2 id="try-title">Один номер на весь комплект</h2>
-    <p class="try-prompt">Введите номер игрока, выберите размер и смените цвет. Остатки в примере условные.</p>
+    <p class="try-kicker"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M7 7l14 6-6 2-2 6z"/><path d="M8 1v2M1 8h2m0-5 1.5 1.5m7-1 1-1m-9 9-1 1"/></svg>Jetron · Пример</p>
+    <h2 id="try-title">Что уйдёт в печать?</h2>
+    <p class="try-prompt">Смените надпись и номер. Цена из примера заказа, остатки условные.</p>
   </div>
-  <div class="try-scene" tabindex="-1" data-scene="jetron" inert><div class="pd pd-kit" data-fabric="blue">
+  <div class="try-scene" tabindex="-1" data-scene="jetron" inert><div class="pd pd-kit" data-fabric="blue" data-price="1280" data-print-fee="600">
   <svg class="pd-uniform" viewBox="0 0 490 275" aria-hidden="true">
     <defs>
       <linearGradient id="pd-fold" x2="100%" y2="10%">
@@ -118,33 +118,44 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
     <path d="M63 31Q80 52 77 109M237 31Q220 52 223 109M70 239Q150 253 230 239M307 118Q387 126 467 118M296 226l80 9M478 226l-80 9" stroke="#badfff" stroke-width="4" fill="none"/>
     <path d="M69 30Q95 45 77 130L75 216Q107 78 69 30M231 30Q205 45 223 130L225 216Q193 78 231 30M311 105l14 3-13 128-17-2M463 105l-14 3 13 128 17-2" fill="#071633" opacity=".42"/>
     <g fill="#fff" text-anchor="middle" font-weight="700">
-      <text x="150" y="85" font-size="24" letter-spacing="2">JETRON</text>
+      <text x="150" y="85" font-size="24" letter-spacing="1" data-kit-label>JETRON</text>
       <text x="150" y="183" font-size="106" data-print>27</text>
       <text x="430" y="210" font-size="37" data-print>27</text>
     </g>
     <use href="#pd-pair" fill="url(#pd-fold)"/>
     <path d="M375 121q-17 6-7 12t19-12q10 18 19 12t-8-12m-11 0-7 27m7-27 4 22" stroke="#fff" stroke-width="2.4" fill="none"/>
   </svg>
-  <div class="pd-row">
+  <div class="pd-player">
+    <label class="pd-field">Надпись <input type="text" maxlength="12" value="JETRON" data-kit-name autocomplete="off" spellcheck="false"></label>
     <label class="pd-field">Номер <input type="text" inputmode="numeric" maxlength="2" value="27" data-kit-number autocomplete="off"></label>
-    <div class="pd-group" role="group" aria-label="Размер">
-      <button type="button" data-kit-size="S" aria-pressed="false">S</button><button type="button" data-kit-size="M" aria-pressed="true">M</button><button type="button" data-kit-size="L" aria-pressed="false">L</button>
-    </div>
   </div>
   <div class="pd-group" role="group" aria-label="Расцветка формы">
     <button type="button" data-kit-color="blue" aria-pressed="true">Синяя</button>
     <button type="button" data-kit-color="violet" aria-pressed="false">Фиолетовая</button>
   </div>
-  <span class="pd-note" data-kit-info>В примере доступны S, M и L</span>
+  <div class="pd-row">
+    <span>Размер</span>
+    <div class="pd-group" role="group" aria-label="Размер">
+      <button type="button" data-kit-size="S" aria-pressed="false">S</button><button type="button" data-kit-size="M" aria-pressed="true">M</button><button type="button" data-kit-size="L" aria-pressed="false">L</button>
+    </div>
+  </div>
+  <div class="pd-run">
+    <div class="pd-row"><strong data-kit-info>В печать · Синяя · M</strong><b data-kit-total>1 880 ₽</b></div>
+    <span data-kit-spec>Спина · JETRON 27<br>Шорты · 27</span>
+    <span class="pd-note" data-kit-bill>Форма 1 280 ₽ + печать 600 ₽</span>
+  </div>
 </div></div>
   <div class="try-end">
     <div class="try-feedback" role="status" aria-atomic="true">
-      <strong>Синяя форма · № 27 · M</strong>
-      <p>Номер на спине и шортах совпадает. Покупатель может проверить комплект до оформления заказа.</p>
+      <strong>Один номер на весь комплект</strong>
+      <p>Номер на шортах входит в стоимость печати. Вместе с заказом магазин получает макет и параметры нанесения.</p>
     </div>
-    <button class="try-reset" type="button" hidden>
+    <div class="try-controls">
+      <button class="try-reset" type="button" hidden>
       <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4v6h6M3.3 10a9 9 0 1 1 1 7"/></svg>Сначала
-    </button>
+      </button>
+      <a href="#recordings">К видео <span aria-hidden="true">↑</span></a>
+    </div>
     <p class="try-fallback" hidden>Пример не загрузился. <a href="../../assets/video/jetron-order.mp4">Посмотреть видео</a></p>
     <noscript>Для управления примером включите JavaScript. Запись проекта доступна в начале страницы.</noscript>
   </div>
@@ -383,7 +394,7 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
 <script type="module" src="../../assets/js/viewer.js?v=16"></script>
 <script type="module" src="../../assets/js/outcomes.js?v=4"></script>
 <script type="module" src="../../assets/js/visit.js?v=5"></script>
-<script type="module" src="../../assets/js/tryout.js?v=4"></script>
+<script type="module" src="../../assets/js/tryout.js?v=6"></script>
 <script type="module" src="../../assets/js/events.js?v=1"></script>
 <script type="module" src="../../assets/js/draw.js?v=1"></script>
 </body>

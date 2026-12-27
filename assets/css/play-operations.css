@@ -11,8 +11,8 @@
 @media (hover:hover){.op button:enabled:hover{border-color:var(--accent);background:var(--bg);color:var(--accent)}.op button[aria-pressed=true]:hover{background:var(--accent-2);color:var(--on-accent)}}
 
 /* Сверка. Высота таблицы постоянна при фильтрации. */
-.op-sheet{min-height:190px;background:var(--bg);border-radius:var(--r-control);overflow:hidden}
-.op-row{display:grid;grid-template-columns:1.25fr 1fr 1fr 1.45fr;align-items:center;text-align:center;padding:9px clamp(8px,3cqi,20px);min-height:50px;border-bottom:1px solid var(--line);font-size:clamp(12px,3.1cqw,16px)}
+.op-sheet{min-height:172px;background:var(--bg);border-radius:var(--r-control);overflow:hidden}
+.op-row{display:grid;grid-template-columns:1.25fr 1fr 1fr 1.45fr;align-items:center;text-align:center;padding:5px clamp(8px,3cqi,20px);min-height:44px;border-bottom:1px solid var(--line);font-size:clamp(12px,3.1cqw,16px)}
 .op-row span:first-child{text-align:left}
 .op-row span:last-child{text-align:right}
 .op-row b{font:500 .92em var(--f-mono)}
@@ -27,6 +27,10 @@
 .op-guard[aria-pressed=true] i:before{transform:translateX(18px)}
 .op-caption{color:var(--fg-2)}
 .op-caption b{margin-left:4px;color:var(--fg)}
+.op-preview b{display:block;font-weight:550}
+.op-preview strong{font-size:clamp(18px,6cqw,30px);letter-spacing:-.03em;white-space:nowrap;color:var(--fg-2)}
+.op-preview [data-op-price]{display:inline-block;color:var(--accent)}
+.op-caption,.op-audit{border-top:1px solid var(--line-2);padding-top:10px}
 
 /* Масштабная линейка для непрерывного отрезка кабеля. */
 .op-rule{width:calc(100% * 600 / 920);position:relative;margin:0 0 -8px;text-align:center}
@@ -38,6 +42,9 @@
 .op-cable[data-fit] span:first-child{flex:0 0 var(--op-length);background-color:var(--accent);color:var(--on-accent)}
 .op-cable[data-fit=false] span:first-child{background-color:var(--bad);color:var(--bg)}
 .op-cable[data-fit] span+span{border-left:4px solid var(--bg-2)}
+.op-check{color:var(--fg-2)}
+.op-check strong{display:block;color:var(--accent);font-weight:600}
+.op-check[data-fit=false] strong{color:var(--bad)}
 .op-slip{padding:clamp(12px,4cqw,24px);display:grid;gap:14px;background:var(--bone);color:var(--night);border-radius:var(--r-tip);box-shadow:var(--shadow);font-size:clamp(13px,3.3cqw,16px)}
 .op-slip .op-meta{color:var(--scoresheet-ink)}
 .op-slip b{white-space:nowrap;font-weight:600}
@@ -56,7 +63,10 @@
 .op-track{grid-column:1/-1;position:relative;background:var(--line);height:10px;border-radius:var(--r-tip)}
 .op-track i{display:block;height:100%;border-radius:var(--r-tip);background:var(--accent);transform-origin:left}
 .op-track:after{content:"";position:absolute;left:66.6667%;top:-4px;bottom:-4px;width:2px;background:var(--fg);box-shadow:0 0 0 1px var(--bg-2)}
-.op-metrics{border-top:1px solid var(--line-2);padding-top:14px;color:var(--fg-2);font-size:clamp(13px,3.5cqw,16px)}
+.op-letter{background:var(--surface);padding:clamp(12px,3.6cqw,20px);border-radius:var(--r-small)}
+.op-letter strong{display:flex;align-items:center;gap:6px;font-weight:600}
+.op-letter svg,.op-audit strong{color:var(--accent)}
+.op-metrics{border-block:1px solid var(--line-2);padding-block:8px;margin-block:10px;color:var(--fg-2);font-size:clamp(13px,3.5cqw,16px)}
 .op-metrics b{display:block;font-size:clamp(21px,6cqw,32px);font-weight:550;letter-spacing:-.04em;color:var(--fg)}
 .op-metrics span:first-child b{color:var(--accent)}
 
@@ -68,6 +78,8 @@
 .op-next,.op-access{color:var(--fg-2)}
 .op-access{min-height:2.7em;text-align:center}
 .op-denied{color:var(--bad);font-weight:600}
+.op-docs .op-denied{border-color:currentColor;background:color-mix(in srgb,var(--bad) 8%,transparent)}
+.op-audit strong{white-space:nowrap;font-size:clamp(18px,5.2cqw,25px)}
 @container (max-width:365px){
   .op-toggle,.op-docs{gap:6px}
   .op-toggle button,.op-docs button{padding-inline:5px}

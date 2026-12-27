@@ -19,8 +19,8 @@ function sources() {
     const d = `M0 108C52 108 44 ${y} 100 ${y}`;
     return `<g class="ref-arm" data-arm="${i}"><path d="${d}" pathLength="1"/><circle cx="97" cy="${y}" r="3" fill="currentColor"/></g>`;
   }).join('');
-  return `${heading('M16 10a6 6 0 1 1-12 0 6 6 0 1 1 12 0m-2 4 6 6','SEO · Пример проверки')}
-    <h2>Куда ведёт ссылка?</h2>
+  return `${heading('M16 10a6 6 0 1 1-12 0 6 6 0 1 1 12 0m-2 4 6 6','SEO эксперта · Пример')}
+    <h2>Найдут ли эксперта?</h2>
     <div class="ref-map">
       <div class="ref-response" aria-hidden="true">
         <b>Ответ ИИ</b>
@@ -36,8 +36,9 @@ function sources() {
       </div>
     </div>
     <button type="button" class="ref-person" role="switch" aria-checked="false">
-      <i aria-hidden="true"></i>В ответе есть имя эксперта
+      <i aria-hidden="true"></i>В ответе назван эксперт
     </button>
+    <div class="ref-verdict" aria-hidden="true"><span>Имя в ответе<b data-mention>Нет</b></span><span>Путь к профилю<b data-profile>Через поиск</b></span></div>
     ${feedback}`;
 }
 
@@ -72,13 +73,14 @@ function parcel() {
 }
 function checkout() {
   return `${heading('M3 4h3l3 11h10l2-8H7M11 20a1 1 0 1 1-2 0 1 1 0 0 1 2 0m9 0a1 1 0 1 1-2 0 1 1 0 0 1 2 0','Учебный заказ · Без отправки')}
-    <h2>Что увидит счётчик?</h2>
+    <h2>Покупка попала в Метрику?</h2>
     <div class="order-scene">
       ${parcel()}
       <ol aria-label="События в учебном отчёте">
         ${['Корзина','Оформление','Покупка'].map(label=>`<li><i aria-hidden="true">${check}</i>${label}<span class="trial-sr"></span></li>`).join('')}
       </ol>
     </div>
+    <div class="order-ledger" aria-hidden="true"><span>Заказы в магазине <b data-shop>0</b></span><span>Покупки в Метрике <b data-metrika>0</b></span></div>
     <div class="order-actions">
       <button type="button" class="trial-next" data-order="main"><span>Открыть форму</span>${arrow}</button>
       <button type="button" data-order="other">Уйти без покупки</button>
@@ -88,16 +90,16 @@ function checkout() {
 
 function citations() {
   return `${heading('M12 6c-3-2-6-2-10-2v15c4 0 7 0 10 2 3-2 6-2 10-2V4c-4 0-7 0-10 2v15','Редактура · Учебный пример')}
-    <h2>Подберите сноски</h2>
+    <h2>Чем подтвердить факт?</h2>
     <div class="cite-paper">
       <div class="cite-meta"><b>Проверка фактов</b><span data-count>0 / 2</span></div>
-      <div class="cite-line" data-item="0">Участие в выступлении<sup>?</sup></div>
-      <div class="cite-line" data-item="1">Результат выступления<sup>?</sup></div>
+      <div class="cite-line" data-item="0">Кто выступал<sup>?</sup></div>
+      <div class="cite-line" data-item="1">Каков итог выступления<sup>?</sup></div>
       <div class="cite-foot"></div>
     </div>
     <div class="cite-controls" role="group" aria-label="Выберите подтверждение выделенного факта">
-      <button type="button" data-source-id="1">Справочник с итогами</button>
-      <button type="button" data-source-id="2">Заметка об участии</button>
+      <button type="button" data-source-id="1">Справочник<small>Места и баллы без имён</small></button>
+      <button type="button" data-source-id="2">Заметка в прессе<small>Список участников</small></button>
     </div>
     <div class="cite-review" hidden>
       <button type="button" class="cite-locate">Найти сноску 1</button>

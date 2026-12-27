@@ -24,12 +24,12 @@
 <link rel="preload" href="../../assets/fonts/onest.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../assets/css/tokens.css?v=12">
 <link rel="stylesheet" href="../../assets/css/base.css?v=13">
-<link rel="stylesheet" href="../../assets/css/case.css?v=13">
+<link rel="stylesheet" href="../../assets/css/case.css?v=14">
 <link rel="stylesheet" href="../../assets/css/viewer.css?v=13">
 <link rel="stylesheet" href="../../assets/css/outcomes.css?v=12">
 <link rel="stylesheet" href="../../assets/css/proof.css?v=12">
-<link rel="stylesheet" href="../../assets/css/tryout.css?v=12">
-<link rel="stylesheet" href="../../assets/css/play-operations.css?v=12">
+<link rel="stylesheet" href="../../assets/css/tryout.css?v=14">
+<link rel="stylesheet" href="../../assets/css/play-operations.css?v=14">
 <script>
 (function(){var d=document.documentElement;d.classList.add('js');
 try{if(localStorage.getItem('theme')==='light')d.dataset.theme='light';}catch(e){}
@@ -76,7 +76,7 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
       <div class="try-other"><a class="btn btn-accent" data-magnet href="https://t.me/Guru_Blockchain" target="_blank" rel="noopener">Обсудить похожую задачу <span class="arr ne" aria-hidden="true">↗</span></a></div>
       <a class="try-link" href="#example"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M7 7l14 6-6 2-2 6z"/><path d="M8 1v2M1 8h2m0-5 1.5 1.5m7-1 1-1m-9 9-1 1"/></svg>Пересчитать часы<span aria-hidden="true">↓</span></a>
     </div>
-    <div class="watch"><a href="../../assets/video/show-field-report.mp4" data-film="Часы за смену" data-explain="Открываю в Chrome форму из тестовой сборки Android. Меняю время одного из трёх сотрудников и сверяю итог по бригаде. В ролике использую учебные записи без отправки писем." data-source="Форма Android в Chrome" aria-label="Смотреть видео. Часы за смену, Форма Android в Chrome, 15 с">
+    <div class="watch" id="recordings" tabindex="-1"><a href="../../assets/video/show-field-report.mp4" data-film="Часы за смену" data-explain="Открываю в Chrome форму из тестовой сборки Android. Меняю время одного из трёх сотрудников и сверяю итог по бригаде. В ролике использую учебные записи без отправки писем." data-source="Форма Android в Chrome" aria-label="Смотреть видео. Часы за смену, Форма Android в Chrome, 15 с">
         <span aria-hidden="true" class="watch-thumb"><img width="96" height="54" src="../../assets/video/show-field-report.webp" alt=""><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 2.8c0-1 .9-1.6 1.8-1.1L14 7c.8.5.8 1.5 0 2l-9.2 5.3c-.9.5-1.8-.1-1.8-1.1Z"/></svg></span>
         <b class="watch-detail">Часы за смену<small>Форма Android в Chrome</small></b> <span>15 с</span>
       </a></div>
@@ -113,9 +113,9 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
 </header>
 <section class="tryout wrap" id="example" tabindex="-1" aria-labelledby="try-title" data-module="operations">
   <div class="try-info">
-    <p class="try-kicker"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M7 7l14 6-6 2-2 6z"/><path d="M8 1v2M1 8h2m0-5 1.5 1.5m7-1 1-1m-9 9-1 1"/></svg>Интерактивный пример</p>
+    <p class="try-kicker"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M7 7l14 6-6 2-2 6z"/><path d="M8 1v2M1 8h2m0-5 1.5 1.5m7-1 1-1m-9 9-1 1"/></svg>Отчёт за смену · Пример</p>
     <h2 id="try-title">Все отработали смену?</h2>
-    <p class="try-prompt">Прибавьте третьему сотруднику полчаса. Сверьте общий итог с нормой бригады и проверьте отклонения у каждого.</p>
+    <p class="try-prompt">Добавьте третьему сотруднику полчаса. Проверьте, какие отклонения увидит офис при общем итоге 24 ч.</p>
   </div>
   <div class="try-scene" tabindex="-1" data-scene="field-report" inert><div class="op op-time">
     <div class="op-pair"><strong>Учебная смена</strong><span>Норма 8 ч</span></div>
@@ -144,16 +144,23 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
       </div>
       <div class="op-track" aria-hidden="true"><i style="transform:scaleX(0.7916666666666666)"></i></div>
     </div>
-    <div class="op-metrics"><span>Отработано<b>23,5 ч</b></span><span>Недоработка<b>2 ч</b></span><span>Переработка<b>1,5 ч</b></span></div>
+    <div class="op-letter">
+      <div class="op-pair"><strong><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg> Письмо в офис</strong><span class="op-meta">Черновик</span></div>
+      <div class="op-metrics"><span>За смену<b>23,5 ч</b></span><span>Недоработка<b>2 ч</b></span><span>Переработка<b>1,5 ч</b></span></div>
+      <div data-op-deviations>№ 1 −2 ч · № 3 +1,5 ч</div>
+    </div>
   </div></div>
   <div class="try-end">
     <div class="try-feedback" role="status" aria-atomic="true">
       <strong>До нормы не хватает 30 минут</strong>
-      <p>Первый сотрудник ушёл на два часа раньше, третий задержался на полтора. Общая сумма скрывает оба отклонения.</p>
+      <p>Первый сотрудник отработал на два часа меньше нормы, третий на полтора больше. Один итог скрыл бы оба отклонения.</p>
     </div>
-    <button class="try-reset" type="button" hidden>
+    <div class="try-controls">
+      <button class="try-reset" type="button" hidden>
       <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4v6h6M3.3 10a9 9 0 1 1 1 7"/></svg>Сначала
-    </button>
+      </button>
+      <a href="#recordings">К видео <span aria-hidden="true">↑</span></a>
+    </div>
     <p class="try-fallback" hidden>Пример не загрузился. <a href="../../assets/video/show-field-report.mp4">Посмотреть видео</a></p>
     <noscript>Для управления примером включите JavaScript. Запись проекта доступна в начале страницы.</noscript>
   </div>
@@ -292,7 +299,7 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
 <script type="module" src="../../assets/js/viewer.js?v=16"></script>
 <script type="module" src="../../assets/js/outcomes.js?v=4"></script>
 <script type="module" src="../../assets/js/proof.js?v=4"></script>
-<script type="module" src="../../assets/js/tryout.js?v=4"></script>
+<script type="module" src="../../assets/js/tryout.js?v=6"></script>
 <script type="module" src="../../assets/js/events.js?v=1"></script>
 <script type="module" src="../../assets/js/draw.js?v=1"></script>
 </body>

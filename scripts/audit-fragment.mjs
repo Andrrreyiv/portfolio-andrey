@@ -23,7 +23,7 @@ export function auditFragment(c, root) {
     <legend class="ux-sr">Доступность записи для слабовидящих</legend>
     <div class="ux-states">
       <input class="ux-sr" type="radio" name="ux-state" id="ux-found" aria-describedby="ux-found-note">
-      <label for="ux-found">При проверке</label>
+      <label for="ux-found">Как было</label>
       <input class="ux-sr" type="radio" name="ux-state" id="ux-plan" aria-describedby="ux-plan-note" checked>
       <label for="ux-plan">Рекомендация</label>
       <div class="ux-sheet" data-step="start">
@@ -71,7 +71,7 @@ export function auditFragment(c, root) {
                 Время выбрано
               </p>
               <p class="ux-title" id="ux-summary"></p>
-              <p id="ux-end-note">Вы выбрали время в версии для слабовидящих. Запись не создана.</p>
+              <p id="ux-end-note">Это макет. Запись не создана.</p>
             </div>
             <div class="ux-actions">
               <button type="button" data-edit>Изменить время</button>
@@ -81,8 +81,9 @@ export function auditFragment(c, root) {
         </div>
       </div>
       <div class="ux-notes">
-        <p id="ux-found-note">Пациент мог позвонить в клинику. Виджета онлайн-записи в этой версии сайта не было.</p>
-        <p id="ux-plan-note">Предложил подключить ту же форму записи в обеих версиях. <span data-guide>Пациент сможет выбрать врача и время без звонка.</span></p>
+        <div class="ux-progress" aria-hidden="true"><span>Врач</span><span>Время</span><span>Итог</span></div>
+        <p id="ux-found-note">В версии для слабовидящих форма исчезала. Оставался только звонок. Переключитесь на «Рекомендацию», чтобы пройти путь без звонка.</p>
+        <p id="ux-plan-note"><span data-guide>Предложил подключить форму в обеих версиях, чтобы пациент мог выбрать время без звонка.</span></p>
       </div>
     </div>
   </fieldset>

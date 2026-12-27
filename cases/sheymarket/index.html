@@ -24,12 +24,12 @@
 <link rel="preload" href="../../assets/fonts/onest.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../assets/css/tokens.css?v=12">
 <link rel="stylesheet" href="../../assets/css/base.css?v=13">
-<link rel="stylesheet" href="../../assets/css/case.css?v=13">
+<link rel="stylesheet" href="../../assets/css/case.css?v=14">
 <link rel="stylesheet" href="../../assets/css/viewer.css?v=13">
 <link rel="stylesheet" href="../../assets/css/outcomes.css?v=12">
 <link rel="stylesheet" href="../../assets/css/story.css?v=12">
-<link rel="stylesheet" href="../../assets/css/tryout.css?v=12">
-<link rel="stylesheet" href="../../assets/css/play-products.css?v=12">
+<link rel="stylesheet" href="../../assets/css/tryout.css?v=14">
+<link rel="stylesheet" href="../../assets/css/play-products.css?v=14">
 <script>
 (function(){var d=document.documentElement;d.classList.add('js');
 try{if(localStorage.getItem('theme')==='light')d.dataset.theme='light';}catch(e){}
@@ -75,7 +75,7 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
       <div class="try-other"><a class="btn btn-accent" data-magnet href="https://andrrreyiv.github.io/sheymarket-landing/" target="_blank" rel="noopener">Посмотреть лендинг <span class="arr ne" aria-hidden="true">↗</span></a></div>
       <a class="try-link" href="#example"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M7 7l14 6-6 2-2 6z"/><path d="M8 1v2M1 8h2m0-5 1.5 1.5m7-1 1-1m-9 9-1 1"/></svg>Подобрать образец<span aria-hidden="true">↓</span></a>
     </div>
-    <div class="watch"><a href="../../assets/video/screen-sheymarket.mp4" data-film="Пошив и фурнитура" data-explain="Запись лендинга фабрики. Перехожу от короткой заявки к фотокаталогу одежды, этапам пошива и разделу оптовой фурнитуры." aria-label="Смотреть видео. Пошив и фурнитура, 15 с">
+    <div class="watch" id="recordings" tabindex="-1"><a href="../../assets/video/screen-sheymarket.mp4" data-film="Пошив и фурнитура" data-explain="Запись лендинга фабрики. Перехожу от короткой заявки к фотокаталогу одежды, этапам пошива и разделу оптовой фурнитуры." aria-label="Смотреть видео. Пошив и фурнитура, 15 с">
         <span aria-hidden="true" class="watch-thumb"><img width="96" height="54" src="../../assets/video/screen-sheymarket.webp" alt=""><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 2.8c0-1 .9-1.6 1.8-1.1L14 7c.8.5.8 1.5 0 2l-9.2 5.3c-.9.5-1.8-.1-1.8-1.1Z"/></svg></span>
         Пошив и фурнитура <span>15 с</span>
       </a></div>
@@ -87,9 +87,9 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
 </header>
 <section class="tryout wrap" id="example" tabindex="-1" aria-labelledby="try-title" data-module="products">
   <div class="try-info">
-    <p class="try-kicker"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M7 7l14 6-6 2-2 6z"/><path d="M8 1v2M1 8h2m0-5 1.5 1.5m7-1 1-1m-9 9-1 1"/></svg>Интерактивный пример</p>
-    <h2 id="try-title">От образца к расчёту партии</h2>
-    <p class="try-prompt">Переключайтесь между пошивом и фурнитурой. Укажите образец и объём партии. Сайт покажет, что указать в запросе на расчёт. Отправки нет.</p>
+    <p class="try-kicker"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M7 7l14 6-6 2-2 6z"/><path d="M8 1v2M1 8h2m0-5 1.5 1.5m7-1 1-1m-9 9-1 1"/></svg>Швеймаркет · Пример</p>
+    <h2 id="try-title">Запрос на расчёт</h2>
+    <p class="try-prompt">Выберите образец и объём партии. Черновик останется у вас.</p>
   </div>
   <div class="try-scene" tabindex="-1" data-scene="sheymarket" inert><div class="pd pd-sew">
   <div class="pd-group" role="group" aria-label="Направление">
@@ -110,15 +110,22 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
   </div>
   <label class="pd-field"><span data-sew-count>Партия, шт.</span><input type="text" maxlength="6" inputmode="numeric" autocomplete="off" data-sew-qty value="100"></label>
   <button type="button" data-sew-brief>Составить запрос</button>
+  <div class="pd-draft" hidden>
+    <div class="pd-row"><strong>Черновик</strong><button type="button" data-sew-copy>Скопировать</button></div>
+    <p data-sew-text tabindex="0"></p>
+  </div>
 </div></div>
   <div class="try-end">
     <div class="try-feedback" role="status" aria-atomic="true">
       <strong>Пошив одежды</strong>
       <p>В фотокаталоге покупатель находит похожую модель, а в запросе указывает, сколько изделий нужно сшить.</p>
     </div>
-    <button class="try-reset" type="button" hidden>
+    <div class="try-controls">
+      <button class="try-reset" type="button" hidden>
       <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4v6h6M3.3 10a9 9 0 1 1 1 7"/></svg>Сначала
-    </button>
+      </button>
+      <a href="#recordings">К видео <span aria-hidden="true">↑</span></a>
+    </div>
     <p class="try-fallback" hidden>Пример не загрузился. <a href="../../assets/video/screen-sheymarket.mp4">Посмотреть видео</a></p>
     <noscript>Для управления примером включите JavaScript. Запись проекта доступна в начале страницы.</noscript>
   </div>
@@ -226,7 +233,7 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
 <script type="module" src="../../assets/js/case.js?v=6"></script>
 <script type="module" src="../../assets/js/viewer.js?v=16"></script>
 <script type="module" src="../../assets/js/outcomes.js?v=4"></script>
-<script type="module" src="../../assets/js/tryout.js?v=4"></script>
+<script type="module" src="../../assets/js/tryout.js?v=6"></script>
 <script type="module" src="../../assets/js/events.js?v=1"></script>
 <script type="module" src="../../assets/js/draw.js?v=1"></script>
 </body>
