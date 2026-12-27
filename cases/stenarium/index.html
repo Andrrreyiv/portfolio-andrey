@@ -27,6 +27,8 @@
 <link rel="stylesheet" href="../../assets/css/case.css?v=12">
 <link rel="stylesheet" href="../../assets/css/viewer.css?v=12">
 <link rel="stylesheet" href="../../assets/css/outcomes.css?v=12">
+<link rel="stylesheet" href="../../assets/css/visit.css?v=13">
+<link rel="stylesheet" href="../../assets/css/story.css?v=12">
 <link rel="stylesheet" href="../../assets/css/studio.css?v=12">
 <script>
 (function(){var d=document.documentElement;d.classList.add('js');
@@ -34,6 +36,7 @@ try{if(localStorage.getItem('theme')==='light')d.dataset.theme='light';}catch(e)
 setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
 </script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"Стенариум. Визуализатор стеновых панелей для Tilda","description":"Визуализатор 68 покрытий для сайта на Tilda. Покупатель сочетает панели из шести серий и может передать свой выбор менеджеру ссылкой или картинкой.","url":"https://andrrreyiv.github.io/portfolio-andrey/cases/stenarium/","image":"https://andrrreyiv.github.io/portfolio-andrey/assets/og/stenarium.png","inLanguage":"ru","dateModified":"2026-12-27","creator":{"@type":"Person","@id":"https://andrrreyiv.github.io/portfolio-andrey/#person","name":"Андрей Брыкун"}}</script>
+<link rel="stylesheet" href="../../assets/css/draw.css?v=1">
 </head>
 <body class="case-body">
 <a class="skip" href="#main">К содержанию</a>
@@ -72,14 +75,14 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
     <div class="c-acts">
       <a class="btn btn-accent" data-magnet href="https://stenarium.ru/visualizer" target="_blank" rel="noopener">Открыть визуализатор <span class="arr ne" aria-hidden="true">↗</span></a>
     </div>
-    <div class="watch"><a href="../../assets/video/viz.mp4" data-film="Примерка панелей" data-explain="Подбор отделки стен по каталогу на примере одной комнаты." aria-label="Смотреть видео. Примерка панелей, 13 с">
+    <div class="watch"><a href="../../assets/video/viz.mp4" data-film="Три зоны и готовый интерьер" data-explain="По очереди меняю дерево, мрамор и камень, затем сохраняю картинку. В финале открывается получившееся изображение без элементов управления." aria-label="Смотреть видео. Три зоны и готовый интерьер, 18 с">
         <span aria-hidden="true" class="watch-thumb"><img width="96" height="54" src="../../assets/video/viz.webp" alt=""><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 2.8c0-1 .9-1.6 1.8-1.1L14 7c.8.5.8 1.5 0 2l-9.2 5.3c-.9.5-1.8-.1-1.8-1.1Z"/></svg></span>
-        Примерка панелей <span>13 с</span>
+        Три зоны и готовый интерьер <span>18 с</span>
       </a></div>
   </div>
-  <div class="c-frag vt-stenarium"><figure class="frag frag--video" data-frag="video" style="--ar:2.0601">
-    <div class="frag-stage has-below"><div class="frag-win shot"><div class="frag-bar" aria-hidden="true"><i></i><i></i><i></i><span>stenarium.ru</span></div><video class="loop" muted loop playsinline preload="none" poster="../../assets/video/viz.webp" width="960" height="466" aria-label="Примерка дерева, камня и мрамора на трёх участках стены" controls><source src="../../assets/video/viz.webm" type="video/webm"><source src="../../assets/video/viz.mp4" type="video/mp4"></video></div><div class="frag-sub frag-sub--below"><img src="../../assets/img/stenarium-800.webp" width="800" height="385" alt="Пример другой отделки в визуализаторе" loading="lazy" decoding="async"></div></div>
-    <figcaption class="frag-cap mono">Отделка каждой зоны меняется по клику</figcaption>
+  <div class="c-frag vt-stenarium"><figure class="frag frag--video frag--story" data-frag="video" style="--ar:1.7778">
+    <div class="frag-stage"><div class="frag-win shot"><div class="frag-bar" aria-hidden="true"><i></i><i></i><i></i><span>stenarium.ru</span></div><video class="loop" muted loop playsinline preload="none" poster="../../assets/video/viz.webp" width="1280" height="720" aria-label="Визуализатор с тремя покрытиями в интерьере и образцами камня из каталога" controls><source src="../../assets/video/viz.webm" type="video/webm"><source src="../../assets/video/viz.mp4" type="video/mp4"></video></div></div>
+    <figcaption class="frag-cap mono">От выбора покрытия для каждой стены до сохранения JPG<a class="visit-open visit-jump" href="#screens">Сравнить экраны <span aria-hidden="true">↓</span></a></figcaption>
   </figure></div>
 </header>
 <section class="oc wrap" aria-labelledby="oc-heading">
@@ -140,7 +143,59 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
   </div>
   <dl class="c-meta" data-reveal><div><dt>Клиент</dt><dd>Стенариум, стеновые панели</dd></div><div><dt>Год</dt><dd>2026</dd></div><div><dt>Роль</dt><dd>Сцена, подготовка текстур, программирование визуализатора, подключение к Tilda и Метрике</dd></div><div><dt>Стек</dt><dd>Vanilla JS, Python для текстур, Tilda</dd></div></dl>
 </section>
-<section class="scope wrap" aria-labelledby="scope-h">
+<div class="c-band tone-paper">
+<section class="c-block c-block--wide visit-showcase wrap" id="screens">
+  <h2 class="c-h">Как примерить три покрытия</h2>
+  <div class="visit-tabs" aria-label="Этапы работы" hidden><button id="tab-1" type="button" aria-controls="visit-1">Дерево</button><button id="tab-2" type="button" aria-controls="visit-2">Мрамор</button><button id="tab-3" type="button" aria-controls="visit-3">Камень</button>
+  </div>
+  <article id="visit-1" class="visit-scene">
+    <div class="visit-media">
+      <a href="../../assets/img/st-flow-1-desk.webp" class="visit-screen" aria-label="Увеличить снимок. Венге слева от дивана и каталог деревянных покрытий">
+        <img src="../../assets/img/st-flow-1-desk.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Венге слева от дивана и каталог деревянных покрытий">
+      </a>
+      <a href="../../assets/img/st-flow-1-phone.webp" class="visit-mobile" aria-label="Увеличить мобильный экран. Выбор древесины для левой стены под видом комнаты">
+        <img src="../../assets/img/st-flow-1-phone.webp" width="540" height="1168" loading="lazy" decoding="async" alt="Выбор древесины для левой стены под видом комнаты">
+      </a>
+      <span class="visit-hint" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6m-3-3v6"/></svg> Нажмите на снимок, чтобы увеличить</span>
+    </div>
+    <div class="visit-detail">
+      <h3>Увидеть фактуру рядом с мебелью</h3>
+      <p>Вместо отдельного образца покупатель видит панель во всю высоту стены. Я подготовил текстуры для одной сцены с постоянным светом. Здесь слева выбран венге, две соседние зоны остаются прежними.</p>
+    </div>
+  </article><article id="visit-2" class="visit-scene">
+    <div class="visit-media">
+      <a href="../../assets/img/st-flow-2-desk.webp" class="visit-screen" aria-label="Увеличить снимок. В центре выбран Black Statuario, слева сохранено дерево">
+        <img src="../../assets/img/st-flow-2-desk.webp" width="1280" height="720" loading="lazy" decoding="async" alt="В центре выбран Black Statuario, слева сохранено дерево">
+      </a>
+      <a href="../../assets/img/st-flow-2-phone.webp" class="visit-mobile" aria-label="Увеличить мобильный экран. Выбор гибкого мрамора для центральной зоны">
+        <img src="../../assets/img/st-flow-2-phone.webp" width="540" height="1168" loading="lazy" decoding="async" alt="Выбор гибкого мрамора для центральной зоны">
+      </a>
+      <span class="visit-hint" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6m-3-3v6"/></svg> Нажмите на снимок, чтобы увеличить</span>
+    </div>
+    <div class="visit-detail">
+      <h3>Проверить сочетание двух материалов</h3>
+      <p>Разделил стену на три независимые зоны. В центре можно примерить чёрный мрамор с белыми прожилками и сразу увидеть, как он сочетается с деревом. На телефоне комната остаётся над образцами.</p>
+    </div>
+  </article><article id="visit-3" class="visit-scene">
+    <div class="visit-media">
+      <a href="../../assets/img/st-flow-3-desk.webp" class="visit-screen" aria-label="Увеличить снимок. Готовая композиция из дерева, мрамора и камня">
+        <img src="../../assets/img/st-flow-3-desk.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Готовая композиция из дерева, мрамора и камня">
+      </a>
+      <a href="../../assets/img/st-flow-3-phone.webp" class="visit-mobile" aria-label="Увеличить мобильный экран. Вкладка правой зоны с выбранным травертином и кнопкой сохранения">
+        <img src="../../assets/img/st-flow-3-phone.webp" width="540" height="1168" loading="lazy" decoding="async" alt="Вкладка правой зоны с выбранным травертином и кнопкой сохранения">
+      </a>
+      <span class="visit-hint" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6m-3-3v6"/></svg> Нажмите на снимок, чтобы увеличить</span>
+    </div>
+    <div class="visit-detail">
+      <h3>Согласовать вариант с менеджером</h3>
+      <p>Справа добавляю травертин. Для обсуждения с семьёй можно сохранить интерьер в JPG. Для заказа удобнее ссылка. Я записываю в неё выбор всех трёх покрытий, и менеджер открывает ту же комнату.</p>
+      <a class="visit-open" href="https://stenarium.ru/visualizer" target="_blank" rel="noopener">Примерить панели <span aria-hidden="true">↗</span></a>
+    </div>
+  </article>
+  <dialog class="visit-zoom" aria-label="Увеличенный снимок" data-lenis-prevent>
+    <form method="dialog"><button class="chip" autofocus>Закрыть <span aria-hidden="true">×</span></button></form>
+  </dialog>
+</section></div><section class="scope wrap" aria-labelledby="scope-h">
   <h2 id="scope-h">Что я <em>сделал</em></h2>
   <ul class="scope-flow">
     <li>
@@ -188,7 +243,7 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
   <h2 class="c-h">Как магазин обновляет коллекции</h2>
   <div class="c-body"><p data-reveal>Встроил визуализатор в Tilda отдельным модулем. Составил для магазина инструкцию, как подготовить новый образец и заменить материалы в каталоге, не меняя остальную страницу.</p><p data-reveal>Для анализа поведения покупателей подключил пять целей Яндекс Метрики.</p></div>
 </section>
-<section class="c-cta wrap" aria-labelledby="cta-h">
+<section class="c-cta wrap" data-sketch="wall" aria-labelledby="cta-h">
   <h2 id="cta-h" class="c-cta-h">Хотите показать товар в интерьере?</h2>
   <p class="case-tip">Пришлите два образца, которые трудно сравнить по фото. Предложу, как показать разницу на вашем сайте.</p>
   <div class="case-contact">
@@ -201,7 +256,7 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
     <span class="mono">Следующий кейс · Интернет-магазин</span>
     <h2 class="c-next-title">Jetron. Три конструктора для интернет-магазина</h2>
     <span class="c-next-arr" aria-hidden="true">→</span>
-    <span class="shot c-next-shot"><img src="../../assets/img/jetron-form-800.webp" srcset="../../assets/img/jetron-form-800.webp 800w, ../../assets/img/jetron-form-1280.webp 1280w" sizes="(min-width:1320px) 1224px, 92vw" width="1280" height="820" alt="" loading="lazy" decoding="async"></span>
+    <span class="shot c-next-shot"><img src="../../assets/img/jt-focus-800.webp" srcset="../../assets/img/jt-focus-800.webp 800w, ../../assets/img/jt-focus-1280.webp 1280w" sizes="(min-width:1320px) 1224px, 92vw" width="1280" height="720" alt="" loading="lazy" decoding="async"></span>
   </a>
 </nav>
 </main>
@@ -224,9 +279,11 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
 <script defer src="../../assets/vendor/SplitText.min.js"></script>
 <script defer src="../../assets/vendor/lenis.min.js"></script>
 <script type="module" src="../../assets/js/case.js?v=5"></script>
-<script type="module" src="../../assets/js/viewer.js?v=12"></script>
+<script type="module" src="../../assets/js/viewer.js?v=13"></script>
 <script type="module" src="../../assets/js/outcomes.js?v=4"></script>
+<script type="module" src="../../assets/js/visit.js?v=5"></script>
 <script type="module" src="../../assets/js/studio.js?v=4"></script>
 <script type="module" src="../../assets/js/events.js?v=1"></script>
+<script type="module" src="../../assets/js/draw.js?v=1"></script>
 </body>
 </html>

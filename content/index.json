@@ -16,12 +16,12 @@
     "englishgamematters",
     "visitor-guide",
     "stenarium",
+    "chess-tools",
     "neurochessai",
     "field-report",
     "sales-assistant",
     "visibility",
     "ux-audit",
-    "chess-tools",
     "sheymarket",
     "gglass",
     "estimate",
@@ -63,6 +63,7 @@
       "works": [
         "sparks",
         "sales-assistant",
+        "chess-tools",
         "lookup",
         "neurochessai"
       ]
@@ -78,9 +79,9 @@
       "id": "automation",
       "label": "Приложения и автоматизация",
       "works": [
+        "chess-tools",
         "field-report",
         "neurochessai",
-        "chess-tools",
         "estimate",
         "inventory",
         "sparks",

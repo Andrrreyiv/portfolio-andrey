@@ -74,6 +74,8 @@ const sec = (b, cls, inner) => `
 </section>`;
 
 const blocks = {
+  study: b => sec(b, ' case-study', `<div>${head(b)}<div class="c-body">${b.paras.map(p=>`<p>${esc(p)}</p>`).join('')}</div></div>${fragments.study()}`),
+  registry: (b, root, entry) => `<div id="${esc(b.id)}">${outcome(entry)}</div>`,
   choice: b => sec(b, ' case-choice', `${head(b)}
   <div class="choice-list">
     <p>Выберите ответ, чтобы разобрать решение.</p>
@@ -83,15 +85,17 @@ const blocks = {
     </details>`).join('')}
   </div>`),
   venues: (b, root) => sec(b, ' c-block--wide visit-showcase', `${head(b)}
-  <div class="visit-tabs" aria-label="Раздел сайта" hidden>${b.items.map(({key,label}) =>
+  <div class="visit-tabs" aria-label="${b.series ? 'Этапы работы' : 'Раздел сайта'}" hidden>${b.items.map(({key,label}) =>
     `<button id="tab-${key}" type="button" aria-controls="visit-${key}">${esc(label)}</button>`).join('')}
   </div>
   ${b.items.map(({key,title,text,alt,phoneAlt,cta,href}) => {
-    const file = root + 'assets/img/visit-' + key;
+    const file = root + 'assets/img/' + (b.series ? b.series + '-flow-' : 'visit-') + key;
+    const wide = file + (b.series ? '-desk.webp' : '-1280.webp');
+    const src = b.series ? `src="${wide}"` : `src="${file}-800.webp" srcset="${file}-800.webp 800w, ${wide} 1280w" sizes="(max-width: 960px) 71vw, 48vw"`;
     return `<article id="visit-${key}" class="visit-scene">
     <div class="visit-media">
-      <a href="${file}-1280.webp" class="visit-screen" aria-label="Увеличить снимок. ${esc(alt)}">
-        <img src="${file}-800.webp" srcset="${file}-800.webp 800w, ${file}-1280.webp 1280w" sizes="(max-width: 960px) 71vw, 48vw" width="1280" height="720" loading="lazy" decoding="async" alt="${esc(alt)}">
+      <a href="${wide}" class="visit-screen" aria-label="Увеличить снимок. ${esc(alt)}">
+        <img ${src} width="1280" height="720" loading="lazy" decoding="async" alt="${esc(alt)}">
       </a>
       <a href="${file}-phone.webp" class="visit-mobile" aria-label="Увеличить мобильный экран. ${esc(phoneAlt)}">
         <img src="${file}-phone.webp" width="540" height="1168" loading="lazy" decoding="async" alt="${esc(phoneAlt)}">
@@ -101,8 +105,7 @@ const blocks = {
     <div class="visit-detail">
       <h3>${esc(title)}</h3>
       <p>${esc(text)}</p>
-      ${ext(href,cta,'visit-open')}
-    </div>
+${href ? '      ' + ext(href,cta,'visit-open') + '\n' : ''}    </div>
   </article>`;
   }).join('')}
   <dialog class="visit-zoom" aria-label="Увеличенный снимок" data-lenis-prevent>
@@ -181,7 +184,7 @@ const blocks = {
 };
 // цифры и отмеченные блоки — на бежевой полосе во всю ширину: главы идут вперемежку (tokens.css, «Тона секций»)
 const isBand = (b) => b.type === 'metrics' || b.band === true;
-const renderBlock = (b, root) => (isBand(b) ? `<div class="c-band tone-paper">${blocks[b.type](b, root)}</div>` : blocks[b.type](b, root));
+const renderBlock = (b, root, entry) => (isBand(b) ? `<div class="c-band tone-paper">${blocks[b.type](b, root, entry)}</div>` : blocks[b.type](b, root, entry));
 
 /* ── проверка контента до сборки: падаем громко, а не собираем полуправду ── */
 const NDA_OK = /1-SE|ГОСТ 7\.32|\b2026\b/g;
@@ -225,6 +228,7 @@ export function renderMain(c, all, root) {
   const acts = links || `<a class="btn btn-accent" data-magnet href="${TG}" target="_blank" rel="noopener">Обсудить похожую задачу <span class="arr ne" aria-hidden="true">↗</span></a>`;
   const num = c.hero ? `
     <p class="c-num"><span class="c-num-v" data-odo>${figure(c.hero.v)}</span><span class="c-num-k">${esc(c.hero.k)}</span></p>` : '';
+  const inlineCheck = c.blocks.some(block=>block.type==='registry');
   const frag = fragments[c.fragment.type](c.fragment, c, root, { esc, video, img });
   return `<main id="main" class="case-main">
 <header class="c-hero wrap">
@@ -240,7 +244,7 @@ export function renderMain(c, all, root) {
   </div>
   <div class="c-frag vt-${c.slug}">${frag}</div>
 </header>
-${outcome(c)}
+${inlineCheck ? '' : outcome(c)}
 <section class="c-intro wrap" aria-label="Коротко о проекте">
   <div class="c-context">
     <p class="c-lead">${esc(c.lead)}</p>
@@ -251,9 +255,9 @@ ${outcome(c)}
   </div>
   <dl class="c-meta" data-reveal>${c.meta.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
 </section>
-${c.blocks.filter(b => b.type === 'venues').map(b => renderBlock(b, root)).join('')}${renderScope(c.scope, esc)}
-${c.blocks.filter(b => b.type !== 'venues').map((b) => renderBlock(b, root)).join('\n')}
-<section class="c-cta wrap" aria-labelledby="cta-h">
+${c.blocks.filter(b => b.type === 'venues').map(b => renderBlock(b, root)).join('')}${renderScope(c.scope, esc, c.scenes, root)}
+${c.blocks.filter(b => b.type !== 'venues').map((b) => renderBlock(b, root, c)).join('\n')}
+<section class="c-cta wrap" data-sketch="${esc(c.row.glyph)}" aria-labelledby="cta-h">
   <h2 id="cta-h" class="c-cta-h">${esc(c.cta)}</h2>
 ${c.tip ? '  <p class="case-tip">'+esc(c.tip)+'</p>' : ''}
   <div class="case-contact">
@@ -288,10 +292,10 @@ export function renderCase(c, all, parts) {
   if (c.fragment.controls) features.push('story');
   if (c.blocks.some(b => b.type === 'handoff')) features.push('handoff');
   if (c.fragment.type === 'audit') features.push('audit');
-  if (c.fragment.type === 'study' || c.blocks.some(b => ['compare', 'mail'].includes(b.type))) features.push('studio');
+  if (c.fragment.type === 'study' || c.blocks.some(b => ['compare', 'mail', 'study'].includes(b.type))) features.push('studio');
   return fill(parts.tpl, {
-    styles: features.map(name => `<link rel="stylesheet" href="${root}assets/css/${name}.css?v=12">`).join('\n'),
-    modules: features.filter(name => name !== 'story').map(name => `<script type="module" src="${root}assets/js/${name}.js?v=4"></script>`).join('\n'),
+    styles: features.map(name => `<link rel="stylesheet" href="${root}assets/css/${name}.css?v=${name === 'visit' ? 13 : 12}">`).join('\n'),
+    modules: features.filter(name => name !== 'story').map(name => `<script type="module" src="${root}assets/js/${name}.js?v=${name === 'visit' ? 5 : 4}"></script>`).join('\n'),
     root, url, fragmentStyle,
     indexing: c.unlisted ? '<meta name="robots" content="noindex,follow">' : '',
     pageTitle: esc(`${c.title} | Андрей Брыкун`),

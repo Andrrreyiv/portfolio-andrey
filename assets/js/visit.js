@@ -8,6 +8,7 @@ for (const gallery of document.querySelectorAll('.visit-showcase')) {
     buttons.forEach((button, i) => {
       button.tabIndex = i === index ? 0 : -1;
       button.setAttribute('aria-selected', String(i === index));
+      if(i===index && screens[i].hidden) for(const img of screens[i].querySelectorAll('img')) img.loading='eager';
       screens[i].hidden = i !== index;
     });
   }
@@ -30,15 +31,52 @@ for (const gallery of document.querySelectorAll('.visit-showcase')) {
   tabs.hidden = false;
   if (!zoom?.showModal) continue;
   const picture = new Image();
+  const pane = document.createElement('div');
+  pane.className = 'visit-viewport';
+  pane.setAttribute('role','region');
+  pane.setAttribute('aria-label','Просмотр снимка');
+  const scale = document.createElement('button');
+  scale.className = 'chip';
+  scale.type = 'button';
+  scale.textContent = 'Крупнее +';
+  zoom.querySelector('form').prepend(scale);
+  zoom.append(pane);
+  function magnify(event) {
+    if (!picture.naturalWidth) return;
+    const rect = picture.getBoundingClientRect();
+    const x = event.target===picture ? (event.clientX - rect.x)/rect.width : .5;
+    const y = event.target===picture ? (event.clientY - rect.y)/rect.height : .5;
+    const large = pane.classList.toggle('is-large');
+    pane.tabIndex = large ? 0 : -1;
+    scale.textContent = large ? 'Вписать' : 'Крупнее +';
+    if (large) {
+      // Keep the detail being inspected in view, even on a narrow phone.
+      picture.style.width = Math.max(rect.width*2, picture.naturalWidth*.9)+'px';
+      pane.scrollLeft = x * picture.clientWidth - pane.clientWidth/2;
+      pane.scrollTop = y * picture.clientHeight - pane.clientHeight/2;
+    } else {
+      picture.style.removeProperty('width');
+      pane.scrollTo(0,0);
+    }
+  }
+  scale.addEventListener('click',magnify);
+  picture.addEventListener('click',magnify);
+  zoom.addEventListener('close',()=>{
+    pane.classList.remove('is-large');
+    pane.tabIndex = -1;
+    scale.textContent = 'Крупнее +';
+    picture.style.removeProperty('width');
+    picture.remove();
+  });
   for (const link of gallery.querySelectorAll('.visit-media a')) {
     link.addEventListener('click', e => {
       if (e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
       e.preventDefault();
       picture.alt = link.firstElementChild.alt;
       picture.src = link.href;
-      zoom.append(picture);
+      pane.append(picture);
       zoom.showModal();
     });
   }
-  zoom.addEventListener('click', e => { if (e.target === zoom) zoom.close(); });
+  zoom.addEventListener('click', e => { if (e.target === zoom || e.target === pane) zoom.close(); });
 }

@@ -1,6 +1,6 @@
 // Снимки внутри кейса. Кадр и его исходное изображение остаются на месте:
 // их появлением по-прежнему управляют core.js и case.js.
-import { moments } from './moments.js?v=12';
+import { moments } from './moments.js?v=13';
 import { lenis, reduce } from './core.js';
 
 const photos = [...document.querySelectorAll(

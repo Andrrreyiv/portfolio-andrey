@@ -7,11 +7,11 @@ function board() {
   const pieces = svg.match(/<defs>.*?<\/defs>/s)[0] + svg.match(/<use [^>]+\/>/g).join('');
   return `<svg class="study-board" aria-hidden="true" viewBox="15 15 360 360" xmlns:xlink="http://www.w3.org/1999/xlink">
     <defs><pattern id="squares" x="15" y="15" width="90" height="90" patternUnits="userSpaceOnUse">
-      <path fill="#f3e7d0" d="M0 0h90v90H0z"/><path fill="#81a18b" d="M0 45h45v45H0zM45 0h45v45H45z"/>
+      <path fill="#edf5ff" d="M0 0h90v90H0z"/><path fill="#77a3da" d="M0 45h45v45H0zM45 0h45v45H45z"/>
     </pattern></defs>
     <path fill="url(#squares)" d="M15 15h360v360H15z"/>
-    <g fill="#efa438"><rect x="60" y="240" width="45" height="45"/><rect x="60" y="15" width="45" height="45"/></g>
-    <path d="M82.5 242V57m-7 8 7-9 7 9" stroke="#a34516" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" class="study-path"/>
+    <g fill="#5bcbff"><rect x="60" y="240" width="45" height="45"/><rect x="60" y="15" width="45" height="45"/></g>
+    <path d="M82.5 242V57m-7 8 7-9 7 9" stroke="#123a91" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" class="study-path"/>
     ${pieces.replaceAll('id="','id="study-').replaceAll('href="#','href="#study-').replace('<use href="#study-white-queen"', '<use class="study-queen" href="#study-white-queen"')}
   </svg>`;
 }
@@ -72,7 +72,7 @@ function kit(root) {
 export function studio(root = '') {
   const works = [
     ['Интерьер', 'Стенариум', 'Одна комната, две отделки', 'Потяните границу между снимками. Диван и свет останутся на месте, а отделка стен изменится.', 'stenarium', compare(root)],
-    ['Шахматы', 'Программа для Windows', 'Какой ход записал игрок?', 'Распознавание пропустило цифру в записи хода. Подтвердите ход на доске и проверьте, как изменится бланк.', 'chess-tools', study()],
+    ['Шахматы', 'KvetkaOCR для Windows', 'Какой ход записал игрок?', 'Распознавание пропустило цифру в записи хода. Подтвердите ход на доске и проверьте, как изменится бланк.', 'chess-tools', study()],
     ['Форма', 'Jetron', 'Цвета вашей команды', 'Переключите цвет и сравните форму с двух сторон. В полном конструкторе можно выбрать шрифт, добавить имя и номер.', 'jetron', kit(root)]
   ];
   return `<div class="studio" id="demo" data-choice>

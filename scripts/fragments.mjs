@@ -24,7 +24,7 @@ export function videoFrag(f, c, root, { esc, video }) {
   const sub = s ? `<div class="frag-sub frag-sub--${s.pos}"><img src="${root}assets/img/${s.img}-${s.w}.webp" width="${s.w}" height="${s.h}" alt="${esc(s.alt)}" loading="lazy" decoding="async"></div>` : '';
   return `<figure class="frag frag--video${f.controls ? ' frag--story' : ''}${f.h > f.w ? ' frag--tall' : ''}" data-frag="video" style="--ar:${(f.w / f.h).toFixed(4)}">
     <div class="frag-stage${s ? ` has-${s.pos}` : ''}"><div class="frag-win shot"><div class="frag-bar" aria-hidden="true"><i></i><i></i><i></i><span>${esc(label)}</span></div>${video(f, root)}</div>${sub}</div>
-    <figcaption class="frag-cap mono">${esc(f.caption)}${gallery ? `<a class="visit-open visit-jump" href="#${esc(gallery.id)}">Смотреть страницы крупнее <span aria-hidden="true">↓</span></a>` : ''}</figcaption>
+    <figcaption class="frag-cap mono">${esc(f.caption)}${gallery ? `<a class="visit-open visit-jump" href="#${esc(gallery.id)}">${gallery.series ? 'Сравнить экраны' : 'Смотреть страницы крупнее'} <span aria-hidden="true">↓</span></a>` : ''}</figcaption>
   </figure>`;
 }
 
@@ -61,6 +61,7 @@ function pseudoQr(n = 25) {
 }
 
 export function roomFrag(f, c, root, { esc }) {
+  const gallery = c.blocks.find(block => block.type === "venues");
   const players = ['Alex', 'Sam', 'Mia', 'Leo', 'Zoe', 'Max'];
   return `<figure class="frag frag--room" data-frag="room">
     <div class="rm" lang="en" role="img" aria-label="Лобби игровой комнаты Sketch Relay: ученики вошли по QR-коду, счётчик — 6 из 30, учитель может запускать игру">
@@ -77,7 +78,7 @@ export function roomFrag(f, c, root, { esc }) {
       </div>
       <div class="rm-phone"><div class="rm-phone-in"><span class="rm-ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><b>You’re in!</b><span>Waiting for the teacher…</span></div></div>
     </div>
-    <figcaption class="frag-cap mono">${esc(f.caption)}</figcaption>
+    <figcaption class="frag-cap mono">${esc(f.caption)}${gallery ? `<a class="visit-open visit-jump" href="#${esc(gallery.id)}">Экраны урока <span aria-hidden="true">↓</span></a>` : ''}</figcaption>
   </figure>`;
 }
 

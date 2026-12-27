@@ -16,17 +16,19 @@ const marks = {
   "clock": "M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0 M12 7v5l4 2"
 };
 
-export function renderScope(items, esc) {
+export function renderScope(items, esc, scenes, root) {
   return `<section class="scope wrap" aria-labelledby="scope-h">
   <h2 id="scope-h">Что я <em>сделал</em></h2>
-  <ul class="scope-flow">${items.map(([mark,title,body]) => {
+  <ul class="scope-flow">${items.map(([mark,title,body], index) => {
+    const [image, target, label] = scenes?.[index] || [];
     if (!marks[mark] || !title || !body) throw new Error('Проверьте описание работ: ' + title);
     return `
     <li>
       <span class="scope-symbol" aria-hidden="true">
         <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="${marks[mark]}"/></svg>
       </span>
-      <h3>${esc(title)}</h3>
+${image ? `      <a class="module-art" href="#${esc(target)}"><img src="${root}assets/img/${esc(image)}.webp" width="605" height="610" alt="" loading="lazy"><span>${esc(label)} <b aria-hidden="true">↓</b></span></a>
+` : ''}      <h3>${esc(title)}</h3>
       <p>${esc(body)}</p>
     </li>`;
   }).join('')}

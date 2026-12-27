@@ -46,3 +46,30 @@ html:has(.visit-zoom[open]){overflow:hidden}
   .visit-open:hover span{transform:translate(3px,-3px)}
   @keyframes visit-rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 }
+
+.visit-zoom form{gap:10px;justify-content:center}
+.visit-zoom form button{padding:10px 16px}
+.visit-viewport{width:calc(100vw - 24px);max-height:calc(100dvh - 94px);overflow:auto;overscroll-behavior:contain}
+.visit-viewport img{cursor:zoom-in}
+.visit-viewport.is-large img{max-width:none;max-height:none;cursor:zoom-out;animation:none}
+.visit-viewport:focus-visible{outline:2px solid var(--sea);outline-offset:3px}
+.visit-tabs button:focus-visible{outline-offset:1px}
+@media(max-width:600px){
+  .visit-tabs:not([hidden]):has(:nth-child(4):last-child){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .visit-tabs:not([hidden]):has(:nth-child(3):last-child){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+  .visit-tabs:has(:nth-child(3):last-child) button{padding-inline:6px}
+}
+@media(max-width:348px){
+  .visit-tabs:has(:nth-child(3):last-child) button{font-size:13px}
+}
+/* Let the full recording and caption share the available height. */
+.frag--story .frag-stage{justify-self:center;margin:0}
+.frag--story .frag-cap{width:100%;justify-self:center}
+@media(min-width:1101px){
+ .c-frag .frag--story .frag-stage{width:min(100%,calc((100cqh - 158px)*var(--ar)))}
+ .c-frag .frag--story .frag-cap{max-width:min(100%,max(38ch,calc((100cqh - 158px)*var(--ar))))}
+}
+@media(max-width:1100px){
+ .case-body .c-hero .c-frag:has(.frag--story){max-height:none}
+ .c-frag .frag--story .frag-stage{width:min(100%,calc(76svh*var(--ar)))}
+}

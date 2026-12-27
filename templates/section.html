@@ -30,6 +30,7 @@ try{if(localStorage.getItem('theme')==='light')d.dataset.theme='light';}catch(e)
 setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
 </script>
 <script type="application/ld+json">{{jsonld}}</script>
+<link rel="stylesheet" href="../assets/css/draw.css?v=1">
 </head>
 <body class="{{classes}}">
 <a class="skip" href="#main">К содержанию</a>
@@ -50,7 +51,8 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
 <script defer src="../assets/vendor/lenis.min.js"></script>
 <script type="module" src="../assets/js/sections.js?v=3"></script>
 {{modules}}
-<script type="module" src="../assets/js/viewer.js?v=12"></script>
+<script type="module" src="../assets/js/viewer.js?v=13"></script>
 <script type="module" src="../assets/js/events.js?v=1"></script>
+<script type="module" src="../assets/js/draw.js?v=1"></script>
 </body>
 </html>

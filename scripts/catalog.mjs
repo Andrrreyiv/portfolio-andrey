@@ -23,7 +23,7 @@ export function catalog(cases, index, esc) {
   const technologies = [
     ['wordpress','WordPress'],['tilda','Tilda'],['woocommerce','WooCommerce'],['amocrm','amoCRM'],
     ['bitrix24','Битрикс24'],['seo','SEO'],['metrica','Яндекс Метрика'],['telegram','Telegram'],
-    ['android','Android'],['python','Python'],['js','JavaScript'],['php','PHP'],['node','Node.js'],
+    ['android','Android'],['windows','Windows'],['python','Python'],['opencv','OpenCV'],['sqlite','SQLite'],['js','JavaScript'],['php','PHP'],['node','Node.js'],
     ['postgres','PostgreSQL'],['yandexgpt','YandexGPT']
   ];
   const bySlug = new Map(cases.map(c=>{

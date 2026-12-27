@@ -34,6 +34,7 @@ try{if(localStorage.getItem('theme')==='light')d.dataset.theme='light';}catch(e)
 setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
 </script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"Android-приложение для отчётов со стройплощадки","description":"Приложение для телефона и планшета с учётом времени, черновиками и почтовым обработчиком. Фотографии распределяются по письмам с учётом лимита.","url":"https://andrrreyiv.github.io/portfolio-andrey/cases/field-report/","image":"https://andrrreyiv.github.io/portfolio-andrey/assets/og/field-report.png","inLanguage":"ru","dateModified":"2026-12-27","creator":{"@type":"Person","@id":"https://andrrreyiv.github.io/portfolio-andrey/#person","name":"Андрей Брыкун"}}</script>
+<link rel="stylesheet" href="../../assets/css/draw.css?v=1">
 </head>
 <body class="case-body">
 <a class="skip" href="#main">К содержанию</a>
@@ -164,7 +165,7 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
   <h2 class="c-h">Как я проверил отправку 100 снимков</h2>
   <div class="c-body"><p data-reveal>Провёл две разные проверки. В первой собрал отчёт из пяти писем, разобрал почту и сверил вложения в двух категориях. Во второй дал обработчику 100 тестовых снимков общим объёмом 100 МБ. На двух версиях PHP он распределил их по девяти письмам.</p><p data-reveal>Отдельно проверил, что после обновления приложения сохраняются черновики и отчёты, ожидающие подтверждения. На узком экране проверил крупный шрифт и длинные названия работ.</p></div>
 </section>
-<section class="c-cta wrap" aria-labelledby="cta-h">
+<section class="c-cta wrap" data-sketch="mail" aria-labelledby="cta-h">
   <h2 id="cta-h" class="c-cta-h">Нужно перенести рабочую форму в приложение?</h2>
   <p class="case-tip">Пришлите пустой бланк отчёта. Отметьте, что сотрудники записывают на месте и что потом вводят повторно.</p>
   <div class="case-contact">
@@ -200,8 +201,9 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
 <script defer src="../../assets/vendor/SplitText.min.js"></script>
 <script defer src="../../assets/vendor/lenis.min.js"></script>
 <script type="module" src="../../assets/js/case.js?v=5"></script>
-<script type="module" src="../../assets/js/viewer.js?v=12"></script>
+<script type="module" src="../../assets/js/viewer.js?v=13"></script>
 <script type="module" src="../../assets/js/outcomes.js?v=4"></script>
 <script type="module" src="../../assets/js/events.js?v=1"></script>
+<script type="module" src="../../assets/js/draw.js?v=1"></script>
 </body>
 </html>
