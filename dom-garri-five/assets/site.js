@@ -61,8 +61,9 @@ all('[data-film]').forEach(a=>a.addEventListener('click',e=>{
  e.preventDefault();
  const run=++playback;
  film.showModal();playerNote('Загружаем видео…');
- video.poster=$('.mg-scene img').currentSrc||$('.mg-scene img').src;
- video.src=a.href;
+ const still=a.querySelector('img')||a.closest('figure')?.querySelector('img')||$('.mg-scene img');
+ video.poster=still.currentSrc||still.src;
+ video.setAttribute('playsinline','');video.src=a.href;
  awaiting=setTimeout(()=>{if(run===playback)playerNote('Загрузка затянулась. Откройте видео в отдельной вкладке.')},10000);
  video.play().catch(e=>{if(run===playback)playerNote(e.name==='NotAllowedError'?'Нажмите кнопку воспроизведения.':'Не удалось запустить видео. Откройте видео в отдельной вкладке.')});
 }));
@@ -246,16 +247,18 @@ if(page==='kvest'){
      ? 'В сумму уже входит доплата за дополнительных игроков ('+extraPlayers+' × '+rub(800)+').'
      : 'В цену входят до '+d.base+' игроков. Каждый следующий участник стоит '+rub(800)+'.';
    let min=$('.w-min',el);if(!min){min=document.createElement('span');min.className='w-min';$('summary',el).append(min);}
-   min.textContent='от '+rub(+sums[0]+Math.max(n-d.base,0)*800);
+   const slot=+$('#r8-slot').value;
+   min.textContent=rub(+sums[slot]+Math.max(n-d.base,0)*800);
+   all('.mg-cost b',el).forEach((b,i)=>[b,b.previousElementSibling].forEach(t=>t.classList.toggle('r8-hot',i===slot)));
    all('.mg-cost b',el).forEach((b,i)=>b.textContent=rub(+sums[i]+Math.max(n-d.base,0)*800));
    return !el.hidden;
   });
   const active=matches.find(x=>x.open)||matches[0];
   list.forEach(x=>x.open=x===active);
   const endings=['игр','игра','игры','игры','игры','игр'];
-  $('#mg-results').textContent=active?matches.length+' '+endings[matches.length]+' · Цена за команду · До 60 минут':(n>10?'Для такой команды проверьте игры на Динамо или программу для класса.':'Измените площадку или проверьте число игроков. Возрастное ограничение действует для каждого.');
+  $('#mg-results').textContent=active?matches.length+' '+endings[matches.length]+' · Цена за команду · До 60 минут':($('#mg-age').value==='0'?'Все игры начинаются с 6 лет. Для младших гостей можно выбрать прогулку по музею со взрослым.':n>10?'Для такой команды проверьте игры на Динамо или программу для класса.':'Измените площадку или проверьте число игроков. Возрастное ограничение действует для каждого.');
   $('.mg-quests').classList.toggle('v-empty',!active);
-  $('[data-recover]').hidden=!!active||where==='all';
+  $('[data-recover]').hidden=!!active||where==='all'||$('#mg-age').value==='0';$('#r8-young').hidden=$('#mg-age').value!=='0';
   if(active)reveal(active);
   else {
    all('.mg-quests>.mg-sheet>.mg-more,.mg-faq>.mg-more').forEach(a=>a.href=where==='all'?root.dataset.event+'#mg-pick':partyRoute(where));
@@ -264,7 +267,7 @@ if(page==='kvest'){
  }
  on('[data-where]',b=>{where=b.dataset.where;filter()});
  on('[data-recover]',()=>{where='all';filter();$('[data-where=all]').focus({preventScroll:true})});
- $('#mg-age').onchange=filter;counter(filter);filter();
+ $('#r8-slot').onchange=filter; $('#mg-age').onchange=filter;counter(filter);filter();
  list.forEach(el=>el.addEventListener('toggle',()=>{
   if(el.open&&!el.hidden){list.forEach(x=>{if(x!==el)x.open=false;});reveal(el);}
  }));
@@ -787,23 +790,6 @@ if(page==='cafe'){
     if (lens) zoom(false);
     if (request) request.dataset.request = 'Мастер-класс «'+items[i].querySelector('h3').textContent+'»';
   }));
-  root.querySelectorAll('[data-vn-preview]').forEach(button => {
-    const ticket = root.querySelector('#'+button.getAttribute('aria-controls'));
-    const [option,day] = ticket.querySelectorAll('select');
-    const render = () => {
-      ticket.querySelector('output').textContent = option.selectedOptions[0].dataset[day.value];
-    };
-    ticket.addEventListener('change',render);
-    button.addEventListener('click',() => {
-      ticket.hidden = !ticket.hidden;
-      button.setAttribute('aria-expanded',String(!ticket.hidden));
-      button.textContent = ticket.hidden ? 'Посмотреть цену' : 'Скрыть расчёт';
-      if (!ticket.hidden) {
-        render();
-        ticket.scrollIntoView({block:'nearest'});
-      }
-    });
-  });
 })();
 
 ;(()=>{
@@ -859,11 +845,6 @@ if(page==='cafe'){
  root.querySelectorAll('#mg-pick [data-request]').forEach(button => {
    button.addEventListener('click', () => {
      if (!request.closest('dialog[open]')) return;
-     const ticket = button.closest('details')?.querySelector('.vn-ticket:not([hidden])');
-     if (ticket) {
-       const options = [...ticket.querySelectorAll('select')].map(field => field.selectedOptions[0].textContent.trim());
-       request.textContent += ' '+options.join(' · ')+'. За гостя '+ticket.querySelector('output').textContent.trim()+'.';
-     }
      const game = button.closest('[data-game]');
      if (game) {
        const age = root.querySelector('#mg-age');
@@ -1023,6 +1004,67 @@ function draw(c,box,scene,t){
    if(n<0||n>1)continue;
    const a=fn(n),b=fn(n+.008);
    broom(a,Math.atan2(b[1]-a[1],b[0]-a[0]),(.82+.53*sin(n*PI))*min(1,w/470))
+  }
+ }
+
+ // A final gesture tied to the photograph. Reuses the capped scene loop.
+ if(t>2.42){
+  if(scene==='event'){
+   // Foil curls fall either side of the cake, below the faces.
+   for(let j=0;j<21;j++){
+    const u=(t-2.85-hash(j+6)*.86)/2.75;
+    if(u<0||u>1)continue;
+    const spin=j+u*12,side=j%2?1:-1,z=sin(PI*u);
+    const a=plus(p(.60,.50),side*(50+hash(j+3)*87+48*u)+17*sin(spin*.55),-33+114*u*u-64*sin(PI*u));
+    const dx=4*cos(spin),dy=5*sin(spin*.76);
+    line([plus(a,-dx,-dy),plus(a,dy*.4,-dx*.5),plus(a,dx,dy)],j%3===0?pink:gold,z*.88,1.3+hash(j));
+   }
+  }else if(scene==='kvest'){
+   // A miniature key turns in the dial, then the teeth fold into a beam.
+   const u=progress(3.65,2.25),a=sin(PI*u);
+   if(a>0){
+    const center=plus(p(.523,.762),0,-38),ang=-1.05+ease(u)*1.6;
+    const at=(x,y)=>plus(center,x*cos(ang)-y*sin(ang),x*sin(ang)+y*cos(ang));
+    const key=[[-13,0],[44,0],[44,11],[39,11],[39,5],[34,5],[34,11],[30,11],[30,0]];
+    const ring=at(-22,0);
+    arc(ring,9,gold,a);arc(ring,6,pearl,a*.7);line(key.map(d=>at(...d)),gold,a,2.1);
+    star(at(44,0),7,pearl,a,ang);glow(center,24,ice,.55*a);
+   }
+  }else if(scene==='slytherin'||scene==='bubbles'){
+   const center=scene==='slytherin'?p(.42,.84):p(.482,.61);
+   for(let j=0;j<4;j++){
+    const f=progress(2.62+j*.51,1.64);
+    if(f>0&&f<1){
+     const r=7+ease(f)*62;
+     arc(center,r,j%2?ice:jade,.68*sin(f*PI),0,tau,.21,-.06);
+     const a=f*tau+j;
+     glow(plus(center,r*cos(a),r*.21*sin(a)),7,jade,.85*sin(f*PI));
+    }
+   }
+  }else if(scene==='cafe'||scene==='tea'){
+   const origin=scene==='cafe'?p(.431,.73):p(.473,.69),f=(t-3.18)/2.17;
+   if(f>0&&f<1.38){
+    for(let i of [-1,1]){
+     const fn=u=>plus(origin,i*24*Math.pow(sin(PI*u),3)+sin(u*6+t)*3,-62+1.48*(13*cos(PI*u)+5*cos(2*PI*u)-2*cos(3*PI*u)+cos(4*PI*u))-10*f);
+     line(path(fn,max(0,f-.74),min(1,f)),pearl,.53*clamp((1.38-f)*2.1),1.25);
+     if(f<1)glow(fn(f),7,amber,.76);
+    }
+   }
+  }else if(scene==='museum'||scene==='books'){
+   const ramp=scene==='museum';
+   for(let j=0;j<3;j++){
+    const f=progress(2.72+j*.42,2.33);
+    if(f<=0||f>=1)continue;
+    const a=lin(ramp?p(.34,.78):p(.29,.64),ramp?p(.88,.31):p(.74,.26),ease(f));
+    const mid=plus(a,-12*j,16*j-23*sin(PI*f)),angle=.46*sin(2*t+j)-.38;
+    const at=(x,y)=>plus(mid,x*cos(angle)-y*sin(angle),x*sin(angle)+y*cos(angle));
+    const tip=5*sin(9*t+j),fade=sin(PI*f);
+    for(let side of [-1,1]){
+      const corner=at(13*side,tip);
+      line([at(0,0),at(side*6,-3),corner,at(13*side,tip-12),at(6*side,-15),at(0,-12),at(0,0)],gold,fade*.9,1.25);
+      glow(corner,7,gold,fade*.64);
+    }
+   }
   }
  }
 
@@ -1228,4 +1270,275 @@ function direct(el,isAlbum){
 }
 direct(app.querySelector('.mg-hero .mg-scene'),false);
 direct(app.querySelector('.mg-frame'),true);
+})();
+
+;
+;(() => {
+  'use strict';
+  const root = document.getElementById('mg5');
+  if (root?.dataset.page !== 'event') return;
+  const q = selector => root.querySelector(selector);
+  const bill = q('.f8-bill');
+  if (!bill || bill.dataset.ready) return;
+  const fees = JSON.parse(q('#mg-fees').textContent);
+  const selected = key => q('[data-' + key + '][aria-pressed="true"]')?.dataset[key];
+  const format = new Intl.NumberFormat('ru-RU');
+  const rub = amount => format.format(amount) + ' ₽';
+  const days = q('.f8-days');
+  const change = q('.f8-alternative');
+  const summary = q('.mg-recap');
+  const caption = q('.f8-caption');
+  const maths = q('.f8-math');
+  const seal = q('.f8-seal');
+  const count = q('#mg-count');
+  const guide = q('.f8-guide');
+  const birthdayGuide = guide?.textContent;
+  const numberOf = (n, one, few, many) => n + ' ' + (n%100 >= 11 && n%100 <= 14 ? many : n%10 === 1 ? one : n%10 >= 2 && n%10 <= 4 ? few : many);
+  const children = n => numberOf(n, 'ребёнок', 'ребёнка', 'детей');
+  let action = null;
+  let previous = '';
+  let stamp;
+  function paint() {
+    const grad = selected('occasion') === 'graduation';
+    const place = selected('spot');
+    const day = selected('day');
+    const n = Number(count.value);
+    const list = fees[place];
+    if (!list || !n || !count.validity.valid) return;
+    if (guide) guide.textContent = grad ? 'Выпускные проходят до 30 июня 2027 года. Считайте всех гостей, включая сопровождающих.' : birthdayGuide;
+    const item = list.find(x => x.id === selected('pkg'));
+    bill.hidden = false;
+    days.hidden = true;
+    change.hidden = true;
+    action = null;
+    caption.textContent = grad ? numberOf(n, 'участник', 'участника', 'участников') : children(n);
+    const alternative = (label, target) => {
+      if (!target || target.disabled) return;
+      change.textContent = label;
+      change.hidden = false;
+      action = target;
+    };
+    if (!item) {
+      // R7 requires a deliberate new selection when the mini package is unavailable.
+      const next = q('.mg-choice:not([hidden]):not(:disabled)');
+      maths.textContent = 'Для вашей компании есть другие варианты.';
+      if (next) alternative('Выбрать «' + next.querySelector('strong').textContent + '» · ' + next.querySelector('b').textContent, next);
+    } else if (grad) {
+      if (n > item.base) {
+        maths.textContent = 'В базовую цену входит до ' + item.base + ' человек. Для вашей группы нужен отдельный расчёт.';
+        const eligible = Object.entries(fees).find(([key, rows]) => key !== place && rows.some(x => x.occasion === 'graduation' && n <= x.base));
+        if (eligible) {
+          const venue = q('[data-spot="' + eligible[0] + '"]');
+          alternative('Вся группа входит в цену · ' + venue.querySelector('small').textContent, venue);
+        }
+      } else {
+        maths.textContent = 'Цена за всю группу, до ' + item.base + ' человек вместе с сопровождающими.';
+      }
+    } else {
+      const extra = Math.max(0, n - item.base);
+      const add = extra * (item.extra || 0);
+      if (item.weekend != null) {
+        days.hidden = false;
+        days.querySelectorAll('button').forEach(button => {
+          const key = button.dataset.f8Day;
+          button.setAttribute('aria-pressed', String(day === key));
+          button.querySelector('b').textContent = (item.from || add ? 'от ' : '') + rub(item[key] + add);
+        });
+      }
+      maths.textContent = add ? 'Пакет на ' + item.base + ' детей стоит ' + (item.from ? 'от ' : '') + rub(item[day]) + '. Доплата за остальных ' + extra + ' × ' + rub(item.extra) + ' = ' + rub(add) + '.' :
+        'В цену входит до ' + item.base + ' детей.';
+      const title = summary.querySelector('b');
+      if (title && item.id === 'leviosa-plus') title.textContent = title.textContent.replace('Левиоса +', 'Левиоса +');
+      if (item.id.startsWith('leviosa')) maths.textContent += ' Взрослые бесплатно. Их число согласуйте с менеджером.';
+      if (item.id === 'mini') {
+        const other = list.find(x => x.occasion === 'birthday' && x.weekend != null);
+        if (other) alternative('В выходные «' + other.title + '» · ' + rub(other.weekend), q('[data-pkg="' + other.id + '"]:not([hidden])'));
+      }
+    }
+    const key = [place, day, n, item?.id, grad].join('.');
+    if (previous && previous !== key && !root.classList.contains('mg-still') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      stamp?.cancel();
+      stamp = seal.animate?.([{transform:'rotate(-24deg) scale(1.34)',opacity:.2},{transform:'rotate(-10deg) scale(.93)',offset:.62},{transform:'rotate(-12deg) scale(1)',opacity:1}], {duration:410,easing:'ease-out'});
+    }
+    previous = key;
+  }
+  // Delegate changes to R7 so its summary, prices, dialog and venue routing agree.
+  days.addEventListener('click', event => {
+    const key = event.target.closest('button')?.dataset.f8Day;
+    if (key && key !== selected('day')) q('[data-day="' + key + '"]').click();
+  });
+  change.addEventListener('click', () => {
+    if (!action) return;
+    const weekend = selected('pkg') === 'mini';
+    action.click();
+    if (weekend) q('[data-day="weekend"]').click();
+    summary.tabIndex = -1;
+    summary.focus({preventScroll:true});
+  });
+  q('.f8-letter [data-request]').addEventListener('click', () => {
+    const request = q('#mg-request[open] .mg-summary');
+    const item = fees[selected('spot')]?.find(x => x.id === selected('pkg'));
+    if (!request || !item) return;
+    if (item.id === 'mini' && !request.textContent.includes('до 18:00')) {
+      request.textContent += ' В будний день, кроме праздников, с окончанием до 18:00.';
+    } else if (item.minutes) {
+      request.textContent += ' Продолжительность ' + item.minutes / 60 + ' ч.';
+    }
+  });
+  new MutationObserver(paint).observe(summary, {childList:true});
+  bill.dataset.ready = '1';
+  paint();
+})();
+
+;
+/* R8. All prices are read from the adjacent tariff table. No network or storage. */
+;(()=>{
+ const app=document.getElementById('mg5');
+ if(!app||app.dataset.atlas8)return;
+ app.dataset.atlas8=1;
+ const page=app.dataset.page,q=(s,r=app)=>r.querySelector(s),all=(s,r=app)=>[...r.querySelectorAll(s)];
+ const rub=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'\u00a0')+'\u00a0₽';
+ const motion=()=>!app.classList.contains('mg-still')&&!matchMedia('(prefers-reduced-motion:reduce)').matches;
+ const lift=(el)=>{if(el&&motion())el.animate([{opacity:.55,transform:'translateY(5px)'},{opacity:1,transform:'translateY(0px)'}],{duration:280,easing:'ease-out'})};
+ const ink={
+ event:'M15 66h70v7H15zM21 66V42h58v24M21 46q7 13 14 0q7 13 15 0q7 13 15 0q7 13 14 0M23 60h54M32 41V26h5v15m10 0V22h6v19m10 0V26h5v15M34 22Q27 19 35 12Q41 21 34 22M50 18Q44 16 50 7Q56 16 50 18M66 22Q60 20 66 12Q73 20 66 22M41 74l-7 9h32l-7-9',
+ museum:'M10 73h80v4H10zm6-4h68M24 68V35h-5l31-18l31 18h-5v33M28 66V38h44v28M32 66v-4h9v-4h9v-4h9v-4h9V38M35 35l15-10l15 10zM51 18V6l12 4l-10 3M14 66V29l-4-1l7-16l7 16h-5v38M81 66V28h-5l7-16l7 16h-4v38M35 48v-3a4 4 0 018 0v3Z',
+ slytherin:'M39 21h22v6H39zM43 28v13C11 55 27 84 50 84S89 55 57 41V28M32 58q9-6 18 0t18 0C71 81 29 84 32 58ZM38 62q0 7 6 10M47 48v-4M23 47l-7-15l7-14l7 14ZM70 33l6-12l6 12l-6 12ZM45 13a4 4 0 1 1-8 0a4 4 0 1 1 8 0M59 8a3 3 0 1 1-6 0a3 3 0 1 1 6 0',
+ cafe:'M14 70q36 8 72 0q-10 12-36 12T14 70M24 43q21-8 48 0q0 28-24 28T24 43q25 8 48 0M72 46q22-7 10 10q-5 5-13 4M23 47l8 3m35 0l6-3M31 53q3 10 10 12M36 34C50 26 24 22 40 14M49 32C65 23 37 17 56 5M61 35C75 27 51 24 67 15',
+ kvest:'M47 27a17 17 0 1 1-12-12a17 17 0 0 1 12 12M39 27a9 9 0 1 1-18 0a9 9 0 1 1 18 0M45 37l40 39l-6 6l-7-7l-6 6l-8-7l6-6l-5-5l-5 5l-7-7l5-5l-13-13M80 27l-6 3l-2 8l-3-8l-6-3l6-3l3-9l2 9ZM23 65l9 9l-9 9l-9-9Z'
+ };
+ function mark(){
+   const d=document.createElement('span');d.className='r8-mark';d.setAttribute('aria-hidden','true');
+   d.innerHTML='<svg viewBox="0 0 100 90" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="'+ink[page]+'"/></svg>';
+   return d;
+ }
+ const gallery=q('.mg-gallery'),deco=q('.mg-title .mg-deco',gallery);
+ deco?.replaceChildren(mark());
+ const intro=q('#mg-pick .mg-title .mg-deco');
+ intro?.replaceChildren(mark());
+ const callout=q('#mg-request .mg-summary');
+ all('.r8-bill').forEach(box=>{
+  const details=box.closest('details'),museum=page==='museum',i=Number(box.dataset.bill);
+  const family=museum&&i===0, tour=!museum&&i===0;
+  const rows=all('tbody tr',details).map(tr=>({name:q('th',tr).textContent,day:all('td',tr).map(td=>Number(td.textContent.replace(/\D/g,'')))}));
+  const options=family?[]:rows;
+  const several=options.length>1;
+  const title=family?'Билеты для семьи':tour?'Экскурсия для семьи':'Стоимость визита';
+  const step=(title,num)=>'<div class="r8-step"><span>'+title+'</span><button type="button" aria-label="'+title+', уменьшить">−</button><output>'+num+'</output><button type="button" aria-label="'+title+', увеличить">+</button></div>';
+  box.innerHTML='<button class="r8-calc" type="button" aria-expanded="false" aria-controls="r8-t'+i+'">'+title+'</button><div class="r8-paper" id="r8-t'+i+'" hidden><div class="r8-sw"><button type="button" aria-pressed="true">Будни</button><button type="button" aria-pressed="false">Выходные</button></div>'+
+    (several?'<label>Вариант<select>'+options.map(r=>'<option>'+r.name+'</option>').join('')+'</select></label>':'')+
+    step(family?'Взрослые':tour?'Участники':'Гости',1)+(family||tour?step(family?'Детские билеты':'Сопровождающие',1):'')+
+    '<div class="r8-sum" aria-live="polite"><span></span><output></output></div><p></p></div>';
+  const opener=q('.r8-calc',box),paper=q('.r8-paper',box),steps=all('.r8-step',box),days=all('.r8-sw button',box),choice=q('select',box);
+  const stamp=mark();q('.r8-sum',box).append(stamp);
+  let day=0;
+  function calc(){
+    const idx=choice?.selectedIndex||0,extra=tour&&idx===0;
+    if(tour)steps[1].hidden=!extra;
+    const units=steps.map(s=>s.hidden?0:+q('output',s).textContent);
+    const [a,b=0]=units,rate=rows[idx].day[day],supp=family?rows[1].day[day]:extra?500:0;
+    const sum=a*rate+b*supp;
+    const note=(tour&&!extra?'В расчёте только участники. Уточните тариф сопровождающего для программы с занятием. ':tour&&a>=5?'От пяти участников уточните групповой тариф. ':family&&b?'До 14 лет нужен взрослый с билетом. ':'');
+    q('.r8-sum span',box).textContent=(a?a+' × '+rub(rate):'')+(b?' + '+b+' × '+rub(supp):'');
+    q('.r8-sum output',box).textContent=rub(sum);
+    q('p',box).textContent=note;
+    const members=family?'Взрослых: '+a+', детских билетов: '+b:tour?'Участников: '+a+(extra?', сопровождающих: '+b:''):'Гостей: '+a;
+    box.dataset.selection=days[day].textContent+'. '+(several?rows[idx].name+'. ':'')+members+'. Расчёт '+rub(sum)+'.'+(tour&&!extra?' Сколько стоит сопровождение?':'');
+    days.forEach((b,j)=>b.setAttribute('aria-pressed',String(day===j)));
+    steps.forEach((s,j)=>{
+     const btns=all('button',s);
+     btns[0].disabled=units[j]<=(j===0?1:0);
+     btns[1].disabled=units[j]>=99;
+    });
+    lift(q('.r8-sum output',box));
+    if(motion())stamp.animate([{opacity:0,transform:'scale(1.35) rotate(-23deg)'},{opacity:1,transform:'scale(1) rotate(-8deg)'}],{duration:380,easing:'ease-out'});
+  }
+  opener.onclick=()=>{
+   paper.hidden=!paper.hidden;opener.setAttribute('aria-expanded',String(!paper.hidden));
+   if(!paper.hidden){calc();lift(paper)}
+   opener.textContent=title;
+  };
+  steps.forEach(s=>all('button',s).forEach((b,j)=>b.onclick=()=>{
+   const count=q('output',s);count.textContent=Number(count.textContent)+(j?1:-1);calc();
+  }));
+  days.forEach((b,j)=>b.onclick=()=>{day=j;calc()});
+  if(choice)choice.onchange=calc;
+ });
+ if(page==='cafe'){
+  const input=q('#r8-query'),groups=all('.tm-group'),status=q('#r8-hits'),initial=status.textContent;
+  const normal=str=>str.toLowerCase().replace(/ё/g,'е').replace(/\s+/g,' ').trim();
+  const original=groups.map(g=>q('details',g).open);
+  function search(){
+   const keyword=normal(input.value);
+   let count=0;
+   groups.forEach((g,i)=>{
+    const detail=q('details',g),cat=normal(q('summary',g).textContent);
+    let shown=0;
+    all('li',g).forEach(row=>{
+     const text=normal([cat,...all('strong,span',row).map(x=>x.textContent)].join(' '));
+     row.hidden=!!keyword&&!keyword.split(' ').every(w=>text.includes(w));
+     if(!row.hidden)shown++;
+    });
+    count+=shown;g.hidden=!shown;detail.open=!!keyword?shown>0:original[i];
+   });
+   status.textContent=!keyword?initial:count?'Найдено позиций: '+count+'. Состав уточните у бариста.':'Совпадений нет. Попробуйте другое слово или сбросьте поиск.';
+   all('.r8-hints button').forEach(b=>b.setAttribute('aria-pressed',String(!!keyword&&keyword===normal(b.textContent))));
+  }
+  input.addEventListener('input',search);
+  function reset(){input.value='';search()}
+  q('[data-clear]').onclick=()=>{reset();input.focus({preventScroll:true})};
+  all('.r8-hints button').forEach(b=>b.onclick=()=>{input.value=b.getAttribute('aria-pressed')==='true'?'':b.textContent;search()});
+  all('.r-see,[data-flavor]').forEach(b=>b.addEventListener('click',()=>{if(input.value)reset()},true));
+  function sweets(){reset();q('#r8-sweet details').open=true}
+  all('[href="#r8-sweet"]').forEach(a=>a.addEventListener('click',sweets));
+  if(location.hash==='#r8-sweet')sweets();
+ }
+ if(callout){
+  const date=q('.r8-date input'),pad=n=>String(n).padStart(2,'0'),today=new Date();
+  date.min=today.getFullYear()+'-'+pad(today.getMonth()+1)+'-'+pad(today.getDate());
+  let memo='';
+  function update(){
+    const v=date.validity.valid&&date.value;
+    callout.textContent=memo+(v?'\nЖелаемая дата '+v.split('-').reverse().join('.')+'. Прошу проверить тариф на эту дату.':'');
+    q('#mg-request [role=status]').textContent=date.validity.valid?'':'Проверьте дату. Она не добавлена в текст.';
+  }
+  all('[data-request]').forEach(b=>b.addEventListener('click',()=>{
+    if(!callout.closest('dialog[open]'))return;
+    const box=b.closest('details')?.querySelector('.r8-bill'),game=b.closest('[data-game]');
+    memo=callout.textContent;
+    if(box?.dataset.selection)memo+=' '+box.dataset.selection;
+    if(game)memo+=' '+q('#r8-slot').selectedOptions[0].textContent+'. За команду '+q('.w-min',game).textContent+'.';
+    update();
+  }));
+  date.addEventListener('input',update);
+ }
+ // Track view changes, including touch and arrow navigation, without a scroll handler.
+ const strip=q('.w-gallery-nav');
+ if(strip){
+  const tiles=all('button',strip);
+  tiles.forEach((b,i)=>b.dataset.seq='0'+(i+1));
+  const turn=()=>{
+   const j=tiles.findIndex(b=>b.getAttribute('aria-pressed')==='true');
+   if(j<0)return;
+   gallery.style.setProperty('--shot',j);
+   const p=q('.mg-slide[aria-hidden="false"] figcaption');
+   if(p&&motion())p.animate([{opacity:.25,translate:'0 10px'},{opacity:1,translate:'0 0'}],{duration:440,easing:'ease-out'});
+  };
+  turn();new MutationObserver(turn).observe(strip,{subtree:true,attributes:true,attributeFilter:['aria-pressed']});
+ }
+ // A single editorial flourish as the section comes into view.
+ if('IntersectionObserver' in window){
+  const io=new IntersectionObserver(entries=>entries.forEach(e=>{
+   if(!e.isIntersecting)return;
+   io.unobserve(e.target);e.target.classList.add('r8-drawn');
+  }),{threshold:.12});
+  all('.mg-title .r8-mark,.r8-rail').forEach(x=>io.observe(x));
+ }
+ const video=q('#mg-film video');
+ if(video){
+  const wrap=video.closest('dialog');
+  video.addEventListener('loadedmetadata',()=>{wrap.style.setProperty('--film-ratio',video.videoWidth+'/'+video.videoHeight);wrap.classList.toggle('r8-wide',video.videoWidth>video.videoHeight)});
+  wrap.addEventListener('close',()=>wrap.classList.remove('r8-wide'));
+ }
+ if(window.parent!==window&&location.protocol==='file:')window.parent.postMessage({atlas8:page},'*');
 })();
