@@ -450,12 +450,50 @@ on('[data-copy]',async()=>{
    slides[last].classList.remove('v-discover');slides[current].classList.add('v-discover');
   }
  });
- // A hand-drawn gilded line traces the frame once as it enters the viewport.
+ // Keep the animated inlay parallel to the responsive gallery outline.
  const ns='http://www.w3.org/2000/svg';
- const trim=document.createElementNS(ns,'svg');trim.setAttribute('class','v-filigree');
- trim.setAttribute('aria-hidden','true');trim.setAttribute('viewBox','0 0 960 540');trim.setAttribute('preserveAspectRatio','none');
- trim.innerHTML='<path pathLength="1" d="M480 9H55Q9 9 9 55V485Q9 531 55 531H480M480 9H905Q951 9 951 55V485Q951 531 905 531H480"/>';
+ const trim=document.createElementNS(ns,'svg'), wire=document.createElementNS(ns,'path');
+ trim.setAttribute('class','v-filigree');
+ trim.setAttribute('aria-hidden','true');
+ wire.setAttribute('pathLength','1');
+ trim.append(wire);
  frame.append(trim);
+ function traceFrame(){
+  const w=frame.clientWidth,h=frame.clientHeight;
+  if(!w||!h)return;
+  const css=getComputedStyle(frame);
+  const gap=Math.min(11,Math.max(7,Math.round(w*.02)));
+  const right=w-gap,bottom=h-gap;
+  function inset(value,size){
+   const radius=parseFloat(value)*(value.endsWith('%')?size/100:1);
+   return radius>0?Math.max(2,radius-gap):0;
+  }
+  function corner(name){
+   const [x,y=x]=css[name].split(' ');
+   return [inset(x,w),inset(y,h)];
+  }
+  const [a,b]=corner('borderTopLeftRadius'), [c,d]=corner('borderTopRightRadius');
+  const [e,f]=corner('borderBottomRightRadius'), [g,j]=corner('borderBottomLeftRadius');
+  const cut=parseFloat(css.getPropertyValue('--gallery-cut'));
+  let path;
+  if(cut){
+   // The two bevels are at 45 degrees. Offset them by the same normal distance.
+   const edge=cut+(Math.SQRT2-1)*gap;
+   path='M'+w/2+' '+gap+' H'+edge+' L'+gap+' '+edge+' V'+bottom+' H'+w/2+
+        ' M'+w/2+' '+gap+' H'+right+' V'+(h-edge)+' L'+(w-edge)+' '+bottom+' H'+w/2;
+  }else{
+   const arc=(rx,ry,dir,x,y)=>rx&&ry?' A'+rx+' '+ry+' 0 0 '+dir+' '+x+' '+y:' L'+x+' '+y;
+   path='M'+w/2+' '+gap+' H'+(gap+a)+arc(a,b,0,gap,gap+b)+
+        ' V'+(bottom-j)+arc(g,j,0,gap+g,bottom)+' H'+w/2+
+        ' M'+w/2+' '+gap+' H'+(right-c)+arc(c,d,1,right,gap+d)+
+        ' V'+(bottom-f)+arc(e,f,1,right-e,bottom)+' H'+w/2;
+  }
+  trim.setAttribute('viewBox','0 0 '+w+' '+h);
+  wire.setAttribute('d',path);
+ }
+ traceFrame();
+ if('ResizeObserver' in window)new ResizeObserver(traceFrame).observe(frame);
+ else window.addEventListener('resize',traceFrame);
  // An engraved star travels along the ribbon as each section is reached.
  many('.mg-section .mg-deco').forEach(el=>{
   const curl=document.createElementNS(ns,'svg');curl.setAttribute('class','v-ink');curl.setAttribute('aria-hidden','true');
