@@ -1933,13 +1933,12 @@
 #mg5 .mg-head .mg-brand img {height:clamp(42px,3.55vw,65px);width:auto;object-fit:contain;flex:none}
 #mg5:is([data-page=museum],[data-page=slytherin]) .mg-brand span {white-space:normal;max-width:9.6em;font-size:.81em}
 #mg5[data-page=slytherin] .mg-brand img {border-radius:50%;background:#dfd3b2;border:1px solid #dfd3b2;filter:brightness(1.24)}
-#mg5[data-page] main>[data-reader]{--xs:0px;--x-note:calc(clamp(16px,1.13vw,20px) + var(--xs));--x-copy:calc(clamp(17px,1.28vw,21px) + var(--xs))}
-#mg5[data-page] main>[data-reader].x-large{--xs:2px}
+#mg5[data-page] main>[data-reader]{--x-note:clamp(16px,1.17vw,20px);--x-copy:clamp(18px,1.32vw,21px)}
 #mg5[data-page] main [data-reader]:not(.mg-hero) :is(p,blockquote,.mg-summary,.mg-rates td,.mg-rates th,.mg-sheet li,.tm-group li>strong,.mg-faq details div,.mg-address span,.vn-booking,.r5-note){font-size:var(--x-copy)!important;line-height:1.52}
 #mg5[data-page] main [data-reader]:not(.mg-hero) :is(small,.f8-guide,.p6-includes,.f8-caption,.mg-recap>span,.mg-choice span,.r8-hints button,.f8-alternative,.mg-fine,.r-unit,.q10-story,.q10-summary,.q10-choose,.mg-links a,.mg-switch button,.mg-table,.mg-rates small,.mg-cost,.vn-booking a,.mg-address,.mg-steps label,.mg-slide p,.r-info,.r8-bill p,.w-context,.tm-group li,.tm-group li span,.tm-group li p){font-size:var(--x-note)!important;line-height:1.42}
-#mg5[data-page] .mg-hero .mg-intro>p{font-size:calc(clamp(21px,1.86vw,37px) + var(--xs))!important;line-height:1.38}
-#mg5[data-page] .mg-hero :is(small,.mg-rim,.mg-rim a,.mg-rim button,.v-pause){font-size:calc(clamp(15px,1.09vw,19px) + var(--xs))!important}
-#mg5 .mg-faq details summary{font-size:calc(clamp(21px,1.65vw,31px) + var(--xs));line-height:1.25}
+#mg5[data-page] .mg-hero .mg-intro>p{font-size:clamp(21px,1.86vw,37px)!important;line-height:1.38}
+#mg5[data-page] .mg-hero :is(small,.mg-rim,.mg-rim a,.mg-rim button,.v-pause){font-size:clamp(15px,1.09vw,19px)!important}
+#mg5 .mg-faq details summary{font-size:clamp(21px,1.65vw,31px);line-height:1.25}
 #mg5 .mg-faq details p{max-width:68ch;color:var(--x-dim)}
 #mg5 .mg-faq details>div{max-width:72ch}
 #mg5[data-page] .r8-rail{flex-wrap:wrap;justify-content:center;gap:0 clamp(15px,2.1vw,38px)}
@@ -1959,7 +1958,7 @@
 #mg5 .x-ink g {opacity:0;transform-origin:center;transform-box:fill-box}
 #mg5 :is(.x-act,.x-group){margin:0;border:0;border-top:var(--x-rule);color:var(--x-paper)}
 #mg5 :is(.x-act,.x-group):last-of-type {border-bottom:var(--x-rule)}
-#mg5 :is(.x-act,.x-group)>summary {display:flex;gap:14px;cursor:pointer;align-items:center;text-align:left;list-style:none;padding:17px 0;font:600 calc(clamp(23px,1.93vw,35px) + var(--xs))/1.12 var(--serif);color:var(--x-paper)}
+#mg5 :is(.x-act,.x-group)>summary {display:flex;gap:14px;cursor:pointer;align-items:center;text-align:left;list-style:none;padding:17px 0;font:600 clamp(23px,1.93vw,35px)/1.12 var(--serif);color:var(--x-paper)}
 #mg5 :is(.x-act,.x-group)>summary::-webkit-details-marker {display:none}
 #mg5 :is(.x-act,.x-group)>summary:after {content:"+";font:400 24px/1 var(--serif);color:var(--gold)}
 #mg5 :is(.x-act,.x-group)[open]>summary:after {content:"−"}
@@ -1989,15 +1988,10 @@
 #mg5 .x-letters>div{display:grid;grid-template-columns:1fr 1fr;gap:7%}
 #mg5 .x-letters figure{position:relative;margin:0;border-block:var(--x-rule);display:flex;flex-direction:column;justify-content:space-between;padding:clamp(25px,3vw,60px) 0}
 #mg5 .x-letters figure:before{content:"";position:absolute;left:50%;top:0;transform:translate(-50%,-50%) rotate(45deg);background:#101622;width:9px;height:9px;border:1px solid var(--gold)}
-#mg5[data-page] main .x-letters[data-reader] blockquote{margin:0 0 27px;padding:0;border:0;font:600 calc(clamp(25px,2.1vw,42px) + var(--xs))/1.19 var(--serif)!important;letter-spacing:-.012em;color:var(--x-paper);text-wrap:pretty}
+#mg5[data-page] main .x-letters[data-reader] blockquote{margin:0 0 27px;padding:0;border:0;font:600 clamp(25px,2.1vw,42px)/1.19 var(--serif)!important;letter-spacing:-.012em;color:var(--x-paper);text-wrap:pretty}
 #mg5 .x-letters figcaption{display:flex;flex-wrap:wrap;align-items:baseline;line-height:1.4;gap:6px 12px;color:var(--x-dim);font-size:var(--x-note)}
 #mg5 .x-letters strong{color:var(--gold)}
 #mg5 .x-letters a{color:var(--x-paper);font-size:var(--x-note);text-decoration:underline;text-decoration-color:var(--control-line);text-underline-offset:5px;margin-left:auto;padding-block:8px}
-#mg5 .x-type{display:flex;align-items:center;position:fixed;z-index:25;left:50%;bottom:max(15px,env(safe-area-inset-bottom));transform:translateX(-50%);color:var(--x-paper);background:#0b1725;border:1px solid var(--control-line);box-shadow:0 5px 16px #0009;padding:5px;gap:3px;max-width:96vw;border-radius:10px}
-#mg5 .x-type button,#mg5 .x-type select{font-size:16px;min-height:44px;padding:8px;white-space:nowrap;min-width:42px}
-#mg5 .x-type button[aria-pressed=true]{background:var(--gold);color:var(--action-ink);border-radius:var(--detail)}
-#mg5 .x-type select{min-width:0;max-width:42vw;border:0;color:#fff;background:#0b1725}
-#mg5 .x-type button:last-child{font-size:23px}
 #mg5 img:is([src*="r11-cup."],[src*="r11-vault."],[src*="r11-study."],[src*="r11-ink."],[src*="r11-library."]){filter:brightness(1.065) contrast(.968) saturate(1.024)}
 #mg5 img[src*="r11-portrait."]{filter:brightness(1.08) contrast(.96) saturate(.96)}
 #mg5 img[src*="r11-greens."]{filter:brightness(1.045) contrast(1.025)}
@@ -2044,9 +2038,9 @@
 
 
 /* Take the reading scale through inherited labels and price rows. */
-#mg5[data-page] #guest-reviews[data-reader] figure blockquote {font-size:calc(clamp(25px,2.1vw,42px) + var(--xs))!important}
+#mg5[data-page] #guest-reviews[data-reader] figure blockquote {font-size:clamp(25px,2.1vw,42px)!important}
 #mg5 .mg-sheet .f8-letter a.x-to-extras{color:var(--gold);text-decoration-color:#ffdf936b;text-align:center;padding:12px 0 2px}
-#mg5 main section[data-reader] :is(.r-offers>div:first-child,.r-offers a,.r-offers span,.nx-hint,.q10-total span,.f8-letter .f8-math,.p6-compare button,.nx-places button,.r-flavors button,.r-see,.vn-tools button,.v-occasions .mg-more,.vn-options button,.r-alt,.mg-venues button[data-spot],.r8-find button,.r-mini span,.mg-choice>b,.mg-rim .mg-film,.fx-replay span){font-size:calc(clamp(15px,1.08vw,20px) + var(--xs))!important;line-height:1.32}
+#mg5 main section[data-reader] :is(.r-offers>div:first-child,.r-offers a,.r-offers span,.nx-hint,.q10-total span,.f8-letter .f8-math,.p6-compare button,.nx-places button,.r-flavors button,.r-see,.vn-tools button,.v-occasions .mg-more,.vn-options button,.r-alt,.mg-venues button[data-spot],.r8-find button,.r-mini span,.mg-choice>b,.mg-rim .mg-film,.fx-replay span){font-size:clamp(15px,1.08vw,20px)!important;line-height:1.32}
 #mg5[data-page] #mg-pick .mg-choice>b,#mg5[data-page] .mg-intro .r-offers a b,#mg5[data-page] .mg-intro .r-offers a strong {font-size:var(--x-note)!important}
 #mg5 .mg-recap .v-picked{color:inherit}
 #mg5 .mg-head .mg-brand img[src$="header-mir.webp"]{filter:brightness(1.23)}
@@ -2082,7 +2076,7 @@
  #mg5:is([data-page=slytherin],[data-page=museum]) .mg-head .mg-brand span {width:8em;font-size:14.5px}
  #mg5[data-page] .r8-rail a{font-size:15px!important}
  #mg5[data-page] .r8-rail{gap:0 10px}
- #mg5 .r-offers a span,#mg5 main section[data-reader] .mg-venues .mg-switch [data-spot],#mg5 main section[data-reader] .r-offers a,#mg5 main section[data-reader] .nx-places button{font-size:calc(14px + var(--xs)*.5)!important}
+ #mg5 .r-offers a span,#mg5 main section[data-reader] .mg-venues .mg-switch [data-spot],#mg5 main section[data-reader] .r-offers a,#mg5 main section[data-reader] .nx-places button{font-size:14px!important}
  #mg5[data-page] .mg-venues .mg-switch [data-spot] span {font-size:15px!important}
  #mg5 .mg-hero .mg-rim .mg-film{gap:6px}
  #mg5 .x-act summary svg{width:24px}
@@ -2090,20 +2084,119 @@
 }
 
 
-#mg5[data-page] #mg-top .mg-rim .mg-film,#mg5[data-page] #mg-pick .r8-find .r8-hints button{font-size:calc(15px + var(--xs))!important}
-#mg5[data-page=event] #mg-pick .mg-venues .mg-switch [data-spot] {font-size:calc(clamp(15px,1.14vw,19px) + var(--xs))!important}
-#mg5[data-page=event] #mg-top .r-offers [data-hero-spot]{font-size:calc(clamp(17px,1.46vw,25px) + var(--xs))!important}
+#mg5[data-page] #mg-top .mg-rim .mg-film,#mg5[data-page] #mg-pick .r8-find .r8-hints button{font-size:15px!important}
+#mg5[data-page=event] #mg-pick .mg-venues .mg-switch [data-spot] {font-size:clamp(15px,1.14vw,19px)!important}
+#mg5[data-page=event] #mg-top .r-offers [data-hero-spot]{font-size:clamp(17px,1.46vw,25px)!important}
 #mg5[data-page] .x-letters a:focus-visible,#mg5[data-page] .x-extra input:focus-visible {outline:2px solid #fff;outline-offset:4px}
 #mg5[data-page] .x-letters figcaption span {color:var(--x-dim)}
 @media(max-width:540px){
  #mg5[data-page] #mg-top .mg-rim .mg-film{gap:7px;line-height:1.26;white-space:normal;flex-shrink:0;max-width:49%}
  #mg5[data-page] #mg-top .mg-rim{flex-wrap:nowrap!important;gap:6px!important}
  #mg5[data-page] #mg-top .mg-rim>a:first-child{min-width:0;text-wrap:balance}
- #mg5 .x-type{max-width:calc(100vw - 12px)}
 }
 @media(max-width:365px){
- #mg5[data-page=event] #mg-pick .mg-venues .mg-switch [data-spot]{font-size:calc(14px + var(--xs)*.5)!important}
- #mg5[data-page=event] #mg-top .r-offers [data-hero-spot]{font-size:calc(15px + var(--xs)*.5)!important}
+ #mg5[data-page=event] #mg-pick .mg-venues .mg-switch [data-spot]{font-size:14px!important}
+ #mg5[data-page=event] #mg-top .r-offers [data-hero-spot]{font-size:15px!important}
  #mg5[data-page=kvest] #mg-pick [data-where]{font-size:16px!important;padding-inline:5px}
 }
 
+/* Reading defaults live in the page. Tabular figures align comparable amounts. */
+#mg5[data-page] main :is(.mg-rates td,.mg-choice>b,.mg-cost,.tm-prices,.q10-total,.r8-sum,.r8-step output,.x-group em,.p6-price,.w-estimate){font-variant-numeric:lining-nums tabular-nums}
+#mg5[data-page] main :is(.mg-faq p,.mg-recap p,.mg-address p,.x-act p,.x-extra p,.mg-rates details p,.q10-story){text-wrap:pretty}
+#mg5[data-page] .mg-intro .mg-cta{font-size:clamp(16px,1.18vw,21px);line-height:1.35}
+#mg5[data-page] .mg-hero .mg-intro>p{line-height:1.38;text-wrap:balance}
+#mg5[data-page] .mg-faq details summary{font-size:clamp(23px,1.8vw,32px);line-height:1.2}
+#mg5[data-page] .mg-rates summary{font-size:clamp(23px,1.85vw,33px);line-height:1.14;text-wrap:pretty}
+#mg5[data-page] .mg-rates summary .mg-cost,#mg5[data-page] .mg-rates summary small{white-space:nowrap;line-height:1.4}
+#mg5[data-page] #mg-pick .r8-paper :is(.r8-step,.r8-sw button,label,select){font-size:var(--x-note);line-height:1.38}
+#mg5[data-page] #mg-pick .r8-paper .r8-step span{overflow-wrap:normal;hyphens:manual}
+#mg5[data-page] #mg-pick .r8-paper .r8-sum{font-size:var(--x-note);line-height:1.46}
+#mg5[data-page] #mg-pick .r8-paper .r8-sum output{font-size:clamp(32px,2.7vw,46px);margin-top:7px}
+#mg5:is([data-page=slytherin],[data-page=museum]) #mg-top .nx-hint{font-size:var(--x-note)!important;line-height:1.42;gap:6px 12px;flex-wrap:wrap}
+#mg5[data-page=event] #mg-top .r-offers a{font-variant-numeric:lining-nums}
+#mg5[data-page=event] #mg-top .r-offers a span{font-size:clamp(15px,1.12vw,20px)!important;line-height:1.4}
+#mg5[data-page=event] #mg-pick .mg-venues [data-spot] :is(span,.p6-price,.w-estimate){font-size:var(--x-note)!important;letter-spacing:normal;line-height:1.4}
+#mg5[data-page=event] #mg-pick .mg-choice strong{font-size:clamp(23px,1.86vw,32px);line-height:1.18}
+#mg5[data-page=event] #mg-pick .mg-choice .p6-includes{line-height:1.42;text-wrap:pretty}
+#mg5[data-page=event] #mg-pick .mg-choice>b{font-size:clamp(17px,1.25vw,22px)!important;white-space:nowrap}
+#mg5[data-page=event] #mg-pick .p6-compare button{line-height:1.35;min-height:48px}
+#mg5[data-page=cafe] #mg-top .r-mini span{font-size:clamp(18px,1.56vw,24px)!important;line-height:1.28}
+#mg5[data-page=cafe] #mg-top .r-free,#mg5[data-page=cafe] #mg-pick :is(.r-result span,.r-flavors button,.r-unit,.r8-find button){font-size:var(--x-note)!important;line-height:1.42}
+#mg5[data-page=cafe] #mg-pick .tm-group li>strong{font-size:var(--x-copy)!important;line-height:1.42}
+#mg5[data-page=cafe] #mg-pick .tm-group li p{font-size:clamp(17px,1.22vw,20px)!important;line-height:1.5}
+#mg5[data-page=cafe] #mg-pick .r8-find .r8-hints button{font-size:16px!important;letter-spacing:normal;line-height:1.35}
+#mg5[data-page=kvest] #mg-top .mg-intro .nx-meta{font-size:clamp(18px,1.46vw,25px)!important;line-height:1.42;letter-spacing:normal;font-variant-numeric:tabular-nums}
+#mg5[data-page=kvest] #mg-pick .q10-filters :is(.mg-row label,.r8-slot,.r-link){font-size:var(--x-note);line-height:1.4}
+#mg5[data-page=kvest] #mg-pick .q10-head :is(.q10-place,.r-level){font-size:clamp(15px,1.12vw,19px);line-height:1.4}
+#mg5[data-page=kvest] #mg-pick .q10-head h3{line-height:1.12}
+#mg5[data-page=kvest] #mg-pick .q10-games .q10-story{font-size:clamp(17px,1.26vw,20px)!important;line-height:1.5}
+@media(max-width:540px){
+ #mg5[data-page=event] #mg-pick .p6-compare{column-gap:8px}
+ #mg5[data-page=event] #mg-pick .p6-compare button em{white-space:nowrap}
+ #mg5[data-page=cafe] #mg-pick .r8-hints{flex-wrap:wrap;gap:0 12px;justify-content:space-between}
+ #mg5[data-page=kvest] #mg-top .mg-intro .nx-scene{text-wrap:pretty}
+ #mg5[data-page] #mg-pick .mg-rates summary{font-size:22px}
+ #mg5[data-page] #mg-pick .mg-rates td,#mg5[data-page] #mg-pick .mg-rates th{font-size:17px!important}
+}
+@media(max-width:365px){
+ #mg5[data-page=event] #mg-pick .mg-venues [data-spot] :is(span,.p6-price,.w-estimate){font-size:15px!important;letter-spacing:-.012em}
+ #mg5[data-page=event] #mg-top .r-offers a span{font-size:14px!important}
+ #mg5[data-page=event] #mg-pick .mg-choice>b{font-size:16px!important}
+ #mg5[data-page=kvest] #mg-pick .q10-filters .mg-row label{font-size:15px}
+ #mg5[data-page] #mg-pick .mg-rates td,#mg5[data-page] #mg-pick .mg-rates th{font-size:16px!important}
+ #mg5[data-page] #mg-pick .r8-paper .r8-step span{font-size:15px}
+ #mg5[data-page] #mg-pick .r8-paper .r8-step{flex-wrap:wrap}
+ #mg5[data-page] #mg-pick .r8-paper .r8-step span{min-width:110px}
+ #mg5[data-page] #mg-pick .mg-rates summary{font-size:21px}
+}
+#mg5[data-page] .r12-range{font:600 16px/1.48 MGManrope,sans-serif;color:var(--gold);margin-block:10px 16px}
+#mg5[data-page] input[aria-invalid=true]{outline:2px solid #ffc06d;outline-offset:-2px}
+#mg5[data-page=kvest] #mg-pick .q10-filters .r-link[hidden],#mg5[data-page=kvest] .q10-games[hidden]{display:none}
+#mg5[data-page=event] .x-order .x-base{line-height:1.55;text-wrap:pretty}
+#mg5[data-page=event] #mg-pick .p6-compare :is(button,button em){font-size:clamp(15px,1.1vw,18px)!important}
+@media (max-width:760px){
+ #mg5[data-page=event] #mg-pick .p6-compare:not([hidden]){display:grid;grid-template-columns:1fr .85fr 1.8fr;align-items:stretch;gap:8px}
+ #mg5[data-page=event] #mg-pick .p6-compare button{padding:7px 0}
+ #mg5[data-page=event] #mg-pick .p6-compare button em{display:block;color:var(--gold);font-weight:550;margin-top:3px}
+ #mg5[data-page=event] #mg-pick .p6-compare button em:before{content:none}
+ #mg5[data-page=event] #mg-top .r-offers [data-hero-spot]{font-size:clamp(17px,4.7vw,21px)!important}
+ #mg5[data-page=event] #mg-pick .mg-choice:not([hidden]) {position:relative;display:grid;grid-template-columns:minmax(0,1fr) max-content;align-items:start;gap:5px 12px;padding-left:28px}
+ #mg5[data-page=event] #mg-pick .mg-choice>span{display:contents}
+ #mg5[data-page=event] #mg-pick .mg-choice>b{grid-column:2;grid-row:1;align-self:center;max-width:none}
+ #mg5[data-page=event] #mg-pick .mg-choice strong{grid-row:1;grid-column:1}
+ #mg5[data-page=event] #mg-pick .mg-choice :is(.p6-includes,small){grid-column:1/-1;margin:0}
+ #mg5[data-page=event] #mg-pick .mg-choice:before{position:absolute;top:21px;left:5px;margin-left:2px}
+}
+@media(max-width:380px){
+ #mg5[data-page=event] #mg-pick .p6-compare:not([hidden]){grid-template-columns:1fr .74fr 1.77fr}
+ #mg5[data-page=cafe] #mg-pick .r8-find .r8-hints{justify-content:center;column-gap:18px}
+}
+
+#mg5[data-page] #mg-pick .mg-rates tr>:not(:first-child){padding-inline-start:clamp(10px,2.4vw,16px);white-space:nowrap}
+#mg5[data-page] #mg-pick .mg-rates th:first-child{text-wrap:balance;hyphens:manual}
+#mg5[data-page] #mg-pick .mg-rates tbody tr+tr{border-top:1px solid var(--line)}
+#mg5[data-page] #mg-pick .r8-paper .r8-step button{min-width:44px;min-height:44px}
+#mg5[data-page=event] #xs-title{font-size:clamp(34px,3.8vw,64px)!important;letter-spacing:-.02em}
+#mg5[data-page=event] #mg-pick .p6-controls .mg-step label,#mg5[data-page=kvest] #r-class .r-class-price label{font-size:16px;line-height:1.35}
+#mg5[data-page=cafe] .sp-sip button{font-size:16px}
+#mg5[data-page=cafe] #r8-query::placeholder{color:#c1c6cb;opacity:1}
+@media(min-width:761px) and (max-width:1060px) {
+ #mg5[data-page] .mg-map .mg-switch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ #mg5[data-page] .mg-map .mg-switch [data-station]{border:1px solid var(--control-line);min-height:46px}
+}
+@media(max-width:390px){
+ #mg5[data-page] #mg-pick .r8-paper .r8-step{gap:4px}
+ #mg5[data-page] #mg-pick .r8-paper .r8-step span{min-width:0;flex:1}
+ #mg5[data-page] #mg-pick .r8-paper .r8-step output{min-width:22px}
+ #mg5[data-page] #mg-pick .r8-paper .r8-step button{padding:0}
+ #mg5[data-page=event] #mg-pick .p6-controls .mg-row{gap:10px}
+ #mg5[data-page=kvest] #mg-top .mg-intro .mg-cta{padding-inline:13px}
+ #mg5[data-page=kvest] #mg-top .mg-intro .r-alt{margin-inline:8px 0;gap:4px}
+}
+@media(max-width:350px){
+ #mg5[data-page] #mg-pick .mg-rates thead th{font-size:15px!important}
+ #mg5[data-page] #mg-pick .mg-rates tr>:not(:first-child){padding-inline-start:10px}
+ #mg5[data-page] #mg-pick .r8-paper .r8-step{display:grid;grid-template-columns:minmax(0,1fr) 44px 24px 44px;gap:3px}
+ #mg5[data-page=kvest] #mg-top .mg-intro .mg-cta{gap:5px;padding-inline:12px}
+ #mg5[data-page=event] #mg-pick .mg-venues [data-spot] :is(.w-estimate,.p6-price){font-size:14.5px!important}
+}

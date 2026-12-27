@@ -175,7 +175,41 @@ frame.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight'].includes(e.ke
 let message='';
 const rub=n=>n.toLocaleString('ru-RU').replace(/\s/g,'\u00a0')+'\u00a0₽';
 const field=$('#mg-count');
+function rangeHint(element,area,caption){
+ const hint=document.createElement('p');
+ hint.className='r12-range';hint.hidden=true;hint.id=element.id+'-hint';
+ hint.setAttribute('role','status');
+ area.after(hint);
+ element.setAttribute('aria-describedby',hint.id);
+ return function(){
+  const valid=!!element.value&&element.validity.valid;
+  hint.hidden=valid;
+  hint.textContent=valid?'':caption;
+  if(valid)element.removeAttribute('aria-invalid');else element.setAttribute('aria-invalid','true');
+  return valid;
+ };
+}
 function counter(refresh){
+ if(page==='kvest'){
+  const group=$('.q10-games'), minus=$('[data-step="-1"]'), plus=$('[data-step="1"]');
+  const valid=rangeHint(field,field.closest('.mg-row'),'Укажите от 2 до 12 игроков. Для класса есть отдельная программа.');
+  const sync=()=>{
+   const ok=valid();
+   group.hidden=!ok;
+   minus.disabled=ok&&+field.value===+field.min;
+   plus.disabled=ok&&+field.value===+field.max;
+   if(ok)refresh();
+  };
+  field.addEventListener('input',sync);
+  field.addEventListener('change',sync);
+  on('[data-step]',b=>{
+   const n=field.valueAsNumber;
+   field.value=!Number.isFinite(n)||n<+field.min?+field.min:n>+field.max?+field.max:Math.round(n)+Number(b.dataset.step);
+   sync();
+  });
+  sync();
+  return;
+ }
  const patch=v=>{field.value=Math.min(+field.max,Math.max(+field.min,Math.round(v||0)));refresh()};
  on('[data-step]',b=>patch(+field.value+Number(b.dataset.step)));
  field.addEventListener('input',()=>{if(field.value&&field.validity.valid)refresh()});
@@ -275,7 +309,10 @@ if(page==='kvest'){
   city(k);all('.mg-quests>.mg-sheet>.mg-more,.mg-faq>.mg-more').forEach(a=>a.href=partyRoute(k));
  }
  function filter(){
-  pressed('where',where);const n=+field.value;
+  pressed('where',where);
+  $('.q10-filters .r-link').hidden=$('#mg-age').value==='0';
+  if(!field.value||!field.validity.valid)return;
+  const n=+field.value;
   const matches=list.filter(el=>{
    const d=el.dataset;
    el.hidden=(where!=='all'&&d.loc!==where)||(+$('#mg-age').value!==99&&+d.age>+$('#mg-age').value)||+d.limit<n;
@@ -638,7 +675,7 @@ function mark(x,y,burst,container){
  if(!pending)pending=requestAnimationFrame(tick);
 }
 function surface(target){
- if(!target.closest('.mg-hero,.mg-frame,.mg-arch,.v-view,.x-still,.vn-photo,.r5-view,.q10-photo')||target.closest('.mg-intro,.mg-rim,figcaption,.mg-head,.x-type,button,a')){
+ if(!target.closest('.mg-hero,.mg-frame,.mg-arch,.v-view,.x-still,.vn-photo,.r5-view,.q10-photo')||target.closest('.mg-intro,.mg-rim,figcaption,.mg-head,button,a')){
   if(pending)reset();
   return null;
  }
@@ -755,12 +792,23 @@ if(page==='cafe'){
  }
  if(k==='kvest'){
   const input=q('#r-kids'),label=q('.r-class-price output'),down=q('[data-pupils="-1"]'),up=q('[data-pupils="1"]');
-  function price(final){
-   let n=input.valueAsNumber;
-   if(!final&&!input.validity.valid)return;
-   if(!final&&!input.value)return;
-   n=Math.max(20,Math.min(30,Math.round(n||20)));
-   input.value=n;
+  const send=q('#r-class [data-request]');
+  const checkKids=rangeHintLocal(input,q('.r-class-price'));
+  function rangeHintLocal(el,area){
+   const hint=document.createElement('p');
+   hint.className='r12-range';hint.hidden=true;hint.id=el.id+'-hint';hint.setAttribute('role','status');
+   area.after(hint);el.setAttribute('aria-describedby',hint.id);
+   return ()=>{
+    const valid=!!el.value&&el.validity.valid;
+    hint.hidden=valid;hint.textContent=valid?'':'Для этого квеста нужно от 20 до 30 участников.';
+    if(valid)el.removeAttribute('aria-invalid');else el.setAttribute('aria-invalid','true');
+    return valid;
+   };
+  }
+  function price(){
+   const n=input.valueAsNumber;
+   send.disabled=!checkKids();
+   if(send.disabled){down.disabled=up.disabled=false;label.textContent='';return;}
    down.disabled=n===20;up.disabled=n===30;
    label.textContent=(17900+(n-20)*800).toLocaleString('ru-RU')+' ₽';
    animate(label,[{transform:'translateY(3px)',opacity:.7},{transform:'translateY(0)',opacity:1}],190);
@@ -768,7 +816,7 @@ if(page==='cafe'){
   input.addEventListener('input',()=>price(false));
   input.addEventListener('blur',()=>price(true));
   input.addEventListener('keydown',e=>{if(e.key==='Enter')price(true)});
-  qa('[data-pupils]').forEach(b=>b.onclick=()=>{input.value=Number(input.value)+Number(b.dataset.pupils);price(true)});
+  qa('[data-pupils]').forEach(b=>b.onclick=()=>{const n=input.valueAsNumber; input.value=!Number.isFinite(n)||n<20?20:n>30?30:Math.round(n)+Number(b.dataset.pupils);price()});
   price(true);
   q('#r-class [data-request]').addEventListener('click',()=>price(true),true);
   const el=q('#mg-results');
@@ -2142,59 +2190,15 @@ direct(app.querySelector('.mg-frame'),true);
   function sync(){
    ask.textContent=submit.disabled?'Выбрать пакет ↑':'Подготовить запрос';
    const label=one('.mg-choice[aria-pressed="true"] strong')?.textContent;
-   const el=one('.x-base'); if(el)el.textContent=label&&!submit.disabled?'Пакет «'+label+'»':'';
+   const el=one('.x-base'); if(el)el.textContent=label&&!submit.disabled?[one('.mg-recap .v-picked')?.textContent,'«'+label+'»',one('.w-context')?.textContent].filter(Boolean).join(' · '):'';
   }
-  new MutationObserver(sync).observe(one('#mg-pick'),{subtree:true,attributes:true,attributeFilter:['disabled','aria-pressed']});
+  new MutationObserver(sync).observe(one('#mg-pick'),{subtree:true,childList:true,attributes:true,attributeFilter:['disabled','aria-pressed']});
   ask.addEventListener('click',()=>{
    if(submit.disabled){scroll(one('#mg-pick'));return;}
    submit.click();
   });
   sync();tally();
  }
- const url=new URL(location.href);
- const sections=list('main > section[data-reader]');
- // Preview is explicit, never random. Unknown values cannot introduce markup.
- const chosen=new Set((url.searchParams.get('large')||'').split(','));
- sections.forEach(e=>e.classList.toggle('x-large',chosen.has(e.id)));
- if(url.searchParams.get('type')!=='compare')return;
- const tool=document.createElement('aside');
- tool.className='x-type';
- tool.setAttribute('aria-label','Проверка кегля');
- tool.innerHTML='<select aria-label="Раздел"></select><button type="button" aria-label="Обычный размер" data-big="0">А</button><button type="button" aria-label="Увеличить на два пикселя" data-big="1">Б +2</button><button type="button" aria-label="Закрыть сравнение">×</button>';
- root.appendChild(tool);
- const sel=tool.querySelector('select');
- sections.forEach(e=>sel.add(new Option(e.dataset.reader,e.id)));
- const active=()=>sections.find(e=>e.id===sel.value)||sections[0];
- function show(el){
-  sel.value=el.id;
-  tool.querySelectorAll('[data-big]').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.big==='1')===el.classList.contains('x-large'))));
- }
- function save(done){
-  const u=new URL(location.href);
-  const a=sections.filter(e=>e.classList.contains('x-large')).map(e=>e.id);
-  if(a.length)u.searchParams.set('large',a.join(','));else u.searchParams.delete('large');
-  if(done)u.searchParams.delete('type');
-  try{history.replaceState(history.state,'',u.href);}catch(e){}
- }
- let explicit=false;
- sel.addEventListener('change',()=>{explicit=true;const el=active();show(el);el.scrollIntoView({block:'start',behavior:'instant'});});
- tool.querySelectorAll('[data-big]').forEach(b=>b.addEventListener('click',()=>{
-  explicit=true;const el=active(),top=el.getBoundingClientRect().top;
-  el.classList.toggle('x-large',b.dataset.big==='1');show(el);save(false);
-  window.scrollBy({top:el.getBoundingClientRect().top-top,behavior:'instant'});
- }));
- let raf=0;
- function track(){
-  if(!raf)raf=requestAnimationFrame(()=>{
-    raf=0;
-    const line=innerHeight*.42;
-    const el=sections.find(e=>{const r=e.getBoundingClientRect();return r.top<=line&&r.bottom>line;});
-    if(!explicit&&el&&document.activeElement!==sel)show(el);
-  });
- }
- window.addEventListener('scroll',track,{passive:true});
- tool.lastElementChild.addEventListener('click',()=>{window.removeEventListener('scroll',track);tool.remove();save(true);});
- show(active());track();
- list('nav a,.mg-brand').forEach(a=>{if(/^\.\.\/(?:cafe|event|kvest|slytherin|museum)\//.test(a.getAttribute('href')||'')){const u=new URL(a.href);u.searchParams.set('type','compare');a.href=u.href;}});
+
 })();
 
