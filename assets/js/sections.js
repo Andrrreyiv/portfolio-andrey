@@ -1,4 +1,4 @@
-import { gsap, ScrollTrigger, reduce, ready, withMotion, splitHeading, batchReveal } from './core.js';
+import { gsap, ScrollTrigger, reduce, ready, withMotion, splitHeading, batchReveal } from './core.js?v=2';
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 

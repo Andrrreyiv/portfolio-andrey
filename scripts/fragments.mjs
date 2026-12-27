@@ -127,7 +127,7 @@ export function chatFrag(f, c, root, { esc }) {
 /* ── ассистент продаж (ревью 25.10: экран продукта, а не схема): телефон с чатом магазина и окно amoCRM,
    где видно, что получила модель — имя и телефон на глазах закрываются метками — и как заполняется карточка ── */
 export function maskFrag(f, c, root, { esc }) {
-  const phone = '+375&nbsp;29&nbsp;000-12-34';
+  const phone = '+375&nbsp;••&nbsp;•••-12-34';
   const tag = (orig, label) => `<span class="tag"><s aria-hidden="true">${orig}</s><b>${label}</b></span>`;
   const fields = [['Количество', '2'], ['Срок', 'к 15 декабря'], ['Доставка', 'Минск'], ['Покупатель', `Ольга, ${phone}`], ['Модель и цвет', 'уточнит менеджер']];
   return `<figure class="frag frag--mask" data-frag="mask">
@@ -143,11 +143,11 @@ export function maskFrag(f, c, root, { esc }) {
         </div>
       </div>
       <div class="as-phone">
-        <div class="as-head"><span class="as-ava" aria-hidden="true">AI</span><p><b>Консультант магазина</b><span>онлайн</span></p></div>
+        <div class="as-head"><span class="as-ava" aria-hidden="true">AI</span><p><b>Консультант магазина</b><span>Пример диалога</span></p></div>
         <ol class="as-feed">
-          <li class="as-m"><span class="sr">Ассистент:</span>Здравствуйте! Я консультант магазина: помогу подобрать изделие и оформить заказ.</li>
+          <li class="as-m"><span class="sr">Ассистент:</span>Здравствуйте! Помогу подобрать изделие и оформить заказ.</li>
           <li class="as-m as-me"><span class="sr">Покупатель:</span>Здравствуйте! Хочу заказать два изделия к 15 декабря. Меня зовут Ольга, телефон ${phone}, доставка в Минск.</li>
-          <li class="as-m"><span class="sr">Ассистент:</span>Спасибо! Записал: два изделия к 15 декабря, доставка в Минск. Модель и цвет уточнит менеджер&nbsp;— передаю ему заказ.</li>
+          <li class="as-m"><span class="sr">Ассистент:</span>Спасибо! Передам заказ на два изделия к 15 декабря, доставка в Минск. Модель и цвет уточнит менеджер.</li>
         </ol>
           <div class="as-home" aria-hidden="true"></div>
       </div>
@@ -159,7 +159,10 @@ export function maskFrag(f, c, root, { esc }) {
 import { auditFragment } from './audit-fragment.mjs';
 import { study } from './studio.mjs';
 
+import { proof } from './proof.mjs';
+
 export const fragments = {
+  proof,
   video: videoFrag, room: roomFrag, chat: chatFrag, mask: maskFrag,
   landing: (f, c, root, { esc, img }) => `<figure class="folio-shot land-shot">
     <a href="${esc(c.links[0].href)}" target="_blank" rel="noopener">${img(c.cover,root,'(min-width:1100px) 55vw,92vw',true)}</a>
@@ -172,5 +175,5 @@ export const fragments = {
     <figcaption class="mono">${esc(f.caption)}</figcaption>
   </figure>`,
   audit: (_f, c, root) => auditFragment(c, root),
-  study: () => `<div class="study-wrap">${study()}<p>Реконструкция на партии Пола Морфи, Париж, 1858 год.</p></div>`,
+  study: () => `<div class="study-wrap" id="position" tabindex="-1">${study()}<p>Пример проверки хода на открытой партии Морфи. Париж, 1858 год.</p></div>`,
 };

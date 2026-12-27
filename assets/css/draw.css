@@ -95,10 +95,11 @@
  .module-art:is(:hover,:focus-visible) b{transform:translateY(4px)}
 }
 
-/* Match the 600×600 scene at (640,60) in a 1280×720 film. */
-.episode{position:relative;overflow:hidden;aspect-ratio:1}
-.scope-flow .module-art .episode img{aspect-ratio:1;transform:none}
-.episode video{position:absolute;max-width:none;left:-106.6667%;top:-10%;width:213.3333%;height:120%;object-fit:fill;pointer-events:none}
+/* Show the entire interface in each chapter preview. */
+.episode{position:relative;overflow:hidden;aspect-ratio:16/9}
+.scope-flow .module-art .episode img{aspect-ratio:16/9;transform:none;width:100%;height:auto}
+.episode video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.module-art[data-start] span{position:static;background:var(--night);color:var(--bone);min-height:44px;padding:12px 16px}
 .module-art[data-start] span{gap:9px;justify-content:flex-start}
 .module-art[data-start] svg{color:var(--glint);flex:none}
 .module-art time{margin-left:auto;font-size:.88em;font-variant-numeric:tabular-nums;color:var(--bone-muted)}

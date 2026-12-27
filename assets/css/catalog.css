@@ -218,3 +218,22 @@
 @media(min-width:1024px){
  .catalog-list.is-default [data-work="field-report"] .catalog-cover{aspect-ratio:16/9}
 }
+
+/* Direction and technology can be combined or cleared together. */
+.catalog-summary{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.catalog-summary button{min-height:44px;color:var(--accent);font:550 15px/1.5 var(--f-text)}
+.catalog-summary button:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:.2em}
+.catalog-empty{max-width:48ch;margin-top:32px;text-wrap:pretty;font-size:clamp(18px,2vw,24px);line-height:1.5}
+.catalog-empty:not([hidden]) ~ .catalog-return{justify-content:flex-start;margin-top:12px}
+.catalog-list .project-tools{display:block;text-wrap:balance}
+.catalog-list .project-tools strong{white-space:nowrap}
+@media(min-width:1120px){
+  .catalog-list .project-tools::before{display:inline-block;margin-right:10px}
+}
+@media(max-width:699px){
+  .catalog-summary{justify-content:space-between}
+}
+@media(min-width:900px){
+  .catalog-head{padding-inline-end:calc(clamp(144px,18vw,230px) + 10px)}
+  .catalog-summary{display:grid;justify-items:start;gap:0}
+}

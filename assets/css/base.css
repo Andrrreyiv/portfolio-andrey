@@ -158,6 +158,10 @@ section{position:relative;padding-block:clamp(88px,11vw,150px)}
 .foot-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px}
 .foot-links{display:flex;flex-wrap:wrap;gap:24px;font-size:14px;color:var(--fg-2)}
 .foot-links a:hover{color:var(--fg)}
+@media (max-width:900px),(pointer:coarse){
+  .foot-links{row-gap:4px}
+  .page-other{min-width:44px}
+}
 .foot .copy{font-size:13px;color:var(--fg-3)}
 
 /* ── появление: стартовые состояния только при живом JS (класс .js ставится в <head>),
@@ -262,3 +266,5 @@ html:not(.js) :is(.theme-btn,.menu-btn){display:none}
 .catalog .work-selection{margin-top:16px}
 .landing #about .latest-head{margin-bottom:12px}
 .landing .work-selection{margin-bottom:clamp(23px,2.4vw,36px)}
+
+.foot-links a{display:inline-flex;align-items:center;min-height:44px;min-width:44px}

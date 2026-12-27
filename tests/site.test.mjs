@@ -63,9 +63,11 @@ test('меню, логотип, контакты и подвал ведут к �
     const footer = html.match(/<footer\b[\s\S]+?<\/footer>/)[0];
     const items = ['cases/', 'demo/', 'services/', 'services/#process', 'services/#faq'];
     assert.deepEqual(links(menu), items.map(item => root + item), p);
-    for (const hash of ['#top', '#contact']) {
-      assert.ok(links(header).includes(root + hash) && links(footer).includes(root + hash), p + ' ' + hash);
-    }
+    const isCase = /^cases\/[^/]+\/index\.html$/.test(p);
+    assert.ok(links(header).includes(root + '#top'), p + ' #top');
+    assert.ok(links(header).includes(isCase ? '#contact' : root + '#contact'), p + ' #contact');
+    if (isCase) assert.match(html, /<section\b(?=[^>]*\bid="contact")(?=[^>]*\btabindex="-1")[^>]*>/, p);
+    for (const hash of ['#top', '#contact']) assert.ok(links(footer).includes(root + hash), p + ' ' + hash);
     for (const section of ['cases/', 'demo/', 'services/']) {
       assert.ok(links(footer).includes(root + section), p + ' ' + section);
       if (p === section + 'index.html') {

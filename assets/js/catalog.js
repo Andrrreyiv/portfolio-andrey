@@ -21,14 +21,13 @@ if (catalog) {
   task.setAttribute('aria-controls','catalog-list');
   task.className='catalog-task';
   task.replaceChildren(...buttons.map(b=>new Option(b.dataset.filter==='all'?'Все направления':b.textContent.trim(),b.dataset.filter)));
-  task.addEventListener('change',()=>select(task.value));
   tools.prepend(task);
   let active;
   let hovered;
   let focused;
 
   function showSymbol(work = focused || hovered) {
-    canvas.dataset.shape = work?.dataset.glyph || symbols[active] || 'ab';
+    canvas.dataset.shape = work?.dataset.glyph || symbols[active?.direction] || 'ab';
   }
 
   function reveal(el,index=0) {
@@ -40,60 +39,90 @@ if (catalog) {
     ], { duration: 580, delay:index*48, fill:'backwards', easing: 'cubic-bezier(.23,1,.32,1)' });
   }
 
-  function applyFilter() {
-    const hash = location.hash.slice(1);
-    const key = hash === 'apps' ? 'automation' : hash;
-    const tech = [...selectTech.options].some(o=>o.value===key && key!=='all');
-    const next = tech ? key : buttons.find(button => button.dataset.filter === key)?.dataset.filter || 'all';
-    selectTech.value=tech ? next : 'all';
-    task.value=tech?'all':next;
-    if (next === active) return;
-    for (const button of buttons) {
-      button.setAttribute('aria-pressed', String(button.dataset.filter === next));
-    }
-    const selected = buttons.find(button => button.dataset.filter === next);
-    const visible = tech ? works.filter(work => work.dataset.tech.split(' ').includes(next))
-      : next === 'all' ? works : selected.dataset.order.split(' ').map(slug => bySlug.get(slug));
-    // Keep the focus order and the visual order identical, also on browser Back.
-    const order = new Set(visible);
-    for (const el of original) el.hidden = next !== 'all' && !order.has(el);
-    if (next === 'all') list.replaceChildren(...original);
-    else list.replaceChildren(...visible, ...original.filter(el=>!order.has(el)));
-    list.classList.toggle('is-default', next === 'all');
-    reset.hidden = next === 'all';
-    if (reset.hidden) buttons[0].removeAttribute('title');
-    else buttons[0].title = 'Сбросить фильтр';
+  // A single selection keeps its old URL. Pairs use #automation+tech-python.
+  const technologies = new Set([...selectTech.options].map(option => option.value));
+  const summary = document.createElement('div');
+  summary.className = 'catalog-summary';
+  const clear = document.createElement('button');
+  clear.type = 'button';
+  clear.textContent = 'Сбросить';
+  clear.setAttribute('aria-label', 'Сбросить оба фильтра');
+  clear.setAttribute('aria-controls', list.id);
+  tools.append(summary);
+  summary.append(status, clear);
+  const empty = document.createElement('p');
+  empty.className = 'catalog-empty';
+  empty.textContent = 'В этом направлении нет проектов с выбранной технологией. Измените один из фильтров или сбросьте оба.';
+  list.before(empty);
+  const resetButton = reset.querySelector('button');
+  resetButton.firstChild.textContent = 'Сбросить фильтры ';
 
-    status.textContent='Показано '+visible.length+' из '+works.length;
-    list.classList.toggle('is-trio',visible.length===3);
-    list.classList.toggle('is-single',visible.length===1);
+  function applyFilter() {
+    const keys = location.hash.slice(1).split('+').map(k => k === 'apps' ? 'automation' : k);
+    const selected = buttons.find(b => keys.includes(b.dataset.filter)) || buttons[0];
+    const direction = selected.dataset.filter;
+    const tech = keys.find(k => technologies.has(k)) || 'all';
+    task.value = direction;
+    selectTech.value = tech;
+    if (active?.direction === direction && active.tech === tech) return;
+    for (const button of buttons) {
+      button.setAttribute('aria-pressed', String(button === selected));
+    }
+
+    const all = direction === 'all' && tech === 'all';
+    const group = direction === 'all' ? works : selected.dataset.order.split(' ').map(slug => bySlug.get(slug));
+    const visible = tech === 'all' ? group : group.filter(work => work.dataset.tech.split(' ').includes(tech));
+    const order = new Set(visible);
+    // Reordering a focused result would otherwise drop focus on browser Back.
+    const current = document.activeElement;
+    const hadFocus = list.contains(current);
+    for (const el of original) el.hidden = !all && !order.has(el);
+    if (all) list.replaceChildren(...original);
+    else list.replaceChildren(...visible, ...original.filter(el => !order.has(el)));
+    list.classList.toggle('is-default', all);
+    list.classList.toggle('is-trio', visible.length === 3);
+    list.classList.toggle('is-single', visible.length === 1);
+    reset.hidden = clear.hidden = all;
+    empty.hidden = visible.length > 0;
+    status.textContent = all ? 'В подборке ' + works.length + ' проектов'
+      : visible.length ? 'Показано ' + visible.length + ' из ' + works.length : 'Совпадений нет';
+
     if (active) {
       list.getAnimations?.().forEach(animation => animation.cancel());
-      visible.slice(0,4).forEach((el,i)=>reveal(el,i));
+      visible.slice(0,4).forEach((el,i) => reveal(el,i));
     }
-    window.ScrollTrigger?.refresh();
-    active = next;
+    active = { direction, tech };
     hovered = focused = null;
     showSymbol();
+    if (hadFocus && !current.closest('[hidden]')) current.focus({ preventScroll: true });
+    else if (hadFocus || (all && (current === clear || current === resetButton))) focusFilters();
+    window.ScrollTrigger?.refresh();
   }
 
-  function select(key) {
-    if (key === active) return;
+  function select(direction, tech) {
+    if (active.direction === direction && active.tech === tech) return;
     const url = new URL(location.href);
-    url.hash = key === 'all' ? '' : key;
+    url.hash = [direction, tech].filter(k => k !== 'all').join('+');
     history.pushState(history.state, '', url);
     applyFilter();
   }
 
-  for (const button of buttons) {
-    button.addEventListener('click', () => select(button.dataset.filter));
+  function focusFilters() {
+    (task.clientWidth ? task : buttons[0]).focus({ preventScroll: true });
   }
-  reset.querySelector('button').addEventListener('click', () => {
-    select('all');
-    const first = task.clientWidth ? task : buttons[0];
-    first.focus({ preventScroll: true });
-    catalog.scrollIntoView({ block: 'start' });
-  });
+  for (const button of buttons) {
+    button.addEventListener('click', () => select(button.dataset.filter, selectTech.value));
+  }
+  for (const control of [task, selectTech]) {
+    control.addEventListener('change', () => select(task.value, selectTech.value));
+  }
+  for (const button of [clear, resetButton]) {
+    button.addEventListener('click', () => {
+      select('all', 'all');
+      focusFilters();
+      if (button === resetButton) catalog.scrollIntoView({ block: 'start' });
+    });
+  }
   for (const work of works) {
     work.addEventListener('pointerenter', event => {
       if (event.pointerType === 'touch') return;
@@ -117,7 +146,6 @@ if (catalog) {
   addEventListener('popstate', applyFilter);
   addEventListener('hashchange', applyFilter);
   tools.hidden=false;
-  selectTech.addEventListener('change',()=>select(selectTech.value));
   filters.hidden = false;
   applyFilter();
   canvas.hidden = false;

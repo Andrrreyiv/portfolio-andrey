@@ -280,3 +280,6 @@
 
 .offer-examples{display:flex;flex-wrap:wrap;gap:0 22px;margin-top:8px}
 .offer-examples a{margin-top:0;gap:6px;line-height:1.4}
+
+.playground .page-intro h1{flex-shrink:0;padding-right:.15em}
+.page-other{min-height:44px}

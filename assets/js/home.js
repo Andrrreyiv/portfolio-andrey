@@ -1,6 +1,6 @@
 // Сценарий главной страницы.
 import { kineticType } from './kinetic-type.mjs';
-import { gsap, ScrollTrigger, SplitText, reduce, lenis, withMotion, ready, splitHeading, batchReveal, loopVideos } from './core.js';
+import { gsap, ScrollTrigger, SplitText, reduce, lenis, withMotion, ready, splitHeading, batchReveal, loopVideos } from './core.js?v=2';
 
 const root = document.documentElement;
 const $ = (s, el = document) => el.querySelector(s);

@@ -47,7 +47,7 @@ export function video({ name, w, h, alt, controls = true }, root, cls = '') {
   const mp4 = `<source src="${base}.mp4" type="video/mp4">`;
   const webm = `<source src="${base}.webm" type="video/webm">`;
   return `<video class="loop${cls ? ' ' + cls : ''}" muted loop playsinline preload="none" poster="${base}.webp" width="${w}" height="${h}" aria-label="${esc(alt)}"${controls ? ' controls' : ''}>`
-    + (name.startsWith('story-') ? mp4 + webm : webm + mp4) + '</video>';
+    + (name.startsWith('screen-') ? mp4 + webm : webm + mp4) + '</video>';
 }
 
 /** Схема diagram-design прямо в разметку: без пролога и комментариев, id с префиксом файла, role="img" и подпись. */
@@ -227,9 +227,11 @@ export function renderMain(c, all, root) {
     ? `<a class="btn btn-accent" data-magnet href="${esc(l.href)}" target="_blank" rel="noopener">${esc(l.label)} <span class="arr ne" aria-hidden="true">↗</span></a>`
     : ext(l.href, l.label, 'chip'))).join('\n      ');
   // у закрытых работ (бот у заказчика, NDA) основное действие — обсудить похожую задачу
-  const acts = links || `<a class="btn btn-accent" data-magnet href="${TG}" target="_blank" rel="noopener">Обсудить похожую задачу <span class="arr ne" aria-hidden="true">↗</span></a>`;
+  const samples = { 'sales-assistant':['handoff','Проверить передачу заказа'], 'chess-tools':['registry','Сверить игрока в архиве'] };
+  const sample = samples[c.slug];
+  const acts = sample ? '<a class="btn btn-accent" href="#'+sample[0]+'">'+sample[1]+' <span aria-hidden="true">↓</span></a>' : links || `<a class="btn btn-accent" data-magnet href="${TG}" target="_blank" rel="noopener">Обсудить похожую задачу <span class="arr ne" aria-hidden="true">↗</span></a>`;
   const num = c.hero ? `
-    <p class="c-num"><span class="c-num-v" data-odo>${figure(c.hero.v)}</span><span class="c-num-k">${esc(c.hero.k)}</span></p>` : '';
+    <p class="c-num"><span class="c-num-v">${figure(c.hero.v)}</span><span class="c-num-k">${esc(c.hero.k)}</span></p>` : '';
   const inlineCheck = c.blocks.some(block=>block.type==='registry');
   const frag = fragments[c.fragment.type](c.fragment, c, root, { esc, video, img });
   return `<main id="main" class="case-main">
@@ -242,7 +244,7 @@ export function renderMain(c, all, root) {
     <a class="work-tools" href="#implementation">${esc(c.row.stack)}<span aria-hidden="true">↓</span></a>${num}
     <div class="c-acts">
       ${acts}
-    </div>${c.clips ? `\n    ${clips(c, root, esc)}` : ''}
+    </div>${c.clips?.length ? `\n    ${clips(c, root, esc)}` : ''}
   </div>
   <div class="c-frag vt-${c.slug}">${frag}</div>
 </header>
@@ -259,7 +261,7 @@ ${inlineCheck ? '' : outcome(c)}
 </section>
 ${c.blocks.filter(b => b.type === 'venues').map(b => renderBlock(b, root)).join('')}${renderScope(c.scope, esc, c.scenes, root, c.clips?.[0])}
 ${c.blocks.filter(b => b.type !== 'venues').map((b) => renderBlock(b, root, c)).join('\n')}
-<section class="c-cta wrap" data-sketch="${esc(c.row.glyph)}" aria-labelledby="cta-h">
+<section class="c-cta wrap" id="contact" tabindex="-1" data-sketch="${esc(c.row.glyph)}" aria-labelledby="cta-h">
   <h2 id="cta-h" class="c-cta-h">${esc(c.cta)}</h2>
 ${c.tip ? '  <p class="case-tip">'+esc(c.tip)+'</p>' : ''}
   <div class="case-contact">
@@ -291,8 +293,9 @@ export function renderCase(c, all, parts) {
     ? '<link rel="stylesheet" href="' + root + 'assets/css/' + c.fragment.type + '.css?v=12">'
     : '';
   if (c.blocks.some(b => b.type === 'venues')) features.push('visit');
-  if (c.fragment.controls) features.push('story');
+  if (c.fragment.controls || c.blocks.some(b => b.type === 'choice')) features.push('story');
   if (c.blocks.some(b => b.type === 'handoff')) features.push('handoff');
+  if (c.fragment.type === 'proof') features.push('proof');
   if (c.fragment.type === 'audit') features.push('audit');
   if (c.fragment.type === 'study' || c.blocks.some(b => ['compare', 'mail', 'study'].includes(b.type))) features.push('studio');
   return fill(parts.tpl, {
@@ -304,7 +307,7 @@ export function renderCase(c, all, parts) {
     description: esc(c.description),
     ogImage: `${SITE}assets/og/${c.slug}.png`,
     jsonld: JSON.stringify(jsonld).replace(/</g, '\\u003c'),
-    nav: fill(parts.nav, { root }).replace('href="' + root + 'cases/"', 'href="' + root + 'cases/" aria-current="location"'),
+    nav: fill(parts.nav, { root }).replace('href="' + root + '#contact"', 'href="#contact"').replace('href="' + root + 'cases/"', 'href="' + root + 'cases/" aria-current="location"'),
     footer: fill(parts.footer, { root }),
     main: renderMain(c, all, root),
   });
@@ -343,8 +346,8 @@ function renderSection(key, parts, body) {
     image: SITE + 'assets/og/' + section.image + '.png', jsonld: JSON.stringify(meta),
     nav: fill(parts.nav,{root}).replace('href="../'+key+'/"', 'href="../'+key+'/" aria-current="page"'),
     footer: fill(parts.footer,{root}),
-    styles:section.styles.map(n=>`<link rel="stylesheet" href="../assets/css/${n}.css?v=${n === 'catalog' ? 13 : 12}">`).join('\n'),
-    modules:section.scripts.map(n=>`<script type="module" src="../assets/js/${n}.js${n === 'catalog' ? '?v=12' : ''}"></script>`).join('\n')
+    styles:section.styles.map(n=>`<link rel="stylesheet" href="../assets/css/${n}.css?v=${n === 'catalog' ? 14 : 12}">`).join('\n'),
+    modules:section.scripts.map(n=>`<script type="module" src="../assets/js/${n}.js${n === 'catalog' ? '?v=14' : ''}"></script>`).join('\n')
   });
 }
 
@@ -358,10 +361,10 @@ export function inject(html, name, chunk) {
 function reelSelection(cases) {
   const chapters = [
     ['support','Подбор в каталоге','sparks'],
-    ['pricing','Проверка цен','inventory'],
+    ['pricing','Сверка сметы','estimate'],
     ['booking','Подписки','englishgamematters'],
-    ['contract','UX-аудит','ux-audit'],
-    ['search','SEO','visibility']
+    ['contract','Пошив на заказ','sheymarket'],
+    ['search','Курс школы','gglass']
   ];
   const nav = chapters.map(([key,label]) =>
     `<button type="button" aria-controls="example-${key}" data-topic="${key}">${label}</button>`).join('\n      ');

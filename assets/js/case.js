@@ -1,7 +1,7 @@
 // Сценарий страницы кейса: заголовок по словам, управляемый фрагмент с действием продукта,
-// цифра-табло перекатывается по разрядам, схемы и шаги дорисовываются прокруткой.
+// показатели видны сразу, схемы и шаги дорисовываются прокруткой.
 // Разметку сборка отдаёт в финальном состоянии: без JS и при reduced-motion всё видно сразу.
-import { gsap, ScrollTrigger, withMotion, ready, batchReveal, countUp, loopVideos } from './core.js';
+import { gsap, ScrollTrigger, withMotion, ready, batchReveal, loopVideos } from './core.js?v=2';
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -13,7 +13,7 @@ ready(() => {
 
 function animateCase() {
   // These decorative fragments rearrange text nodes. Restore them along with GSAP's styles.
-  const snapshots = $$('.c-num-v, .c-frag .rm-n')
+  const snapshots = $$('.c-frag .rm-n')
     .map(el => [el, el.cloneNode(true)]);
   // С первого кадра читаются и задача, и способы связи.
   gsap.from('.c-title', {y: 10, duration: .58, ease: 'power3.out'});
@@ -34,8 +34,11 @@ function animateCase() {
   }
   shots();   // до batchReveal: кадры работ выходят своим языком, а не общим проявлением
   batchReveal('main [data-reveal]:not(.c-hero [data-reveal])');
-  countUp('.c-metrics dt');
-  odometer($('.c-num-v'));
+  for (const el of $$('.c-metrics dt')) {
+    gsap.from(el, {y:9, duration:.55, ease:'power2.out', scrollTrigger:{trigger:el, start:'top 94%', once:true}});
+  }
+  const metric = $('.c-num-v');
+  if (metric) gsap.from(metric, {y:12, duration:.7, ease:'expo.out'});
   const frag = $('.c-frag [data-frag]');
   const play = frag && players[frag.dataset.frag]?.(frag);
   let release;
@@ -132,45 +135,6 @@ function shots() {
   });
 }
 
-/* ── цифра-табло: каждая цифра — барабан 0…9 0…9, крутится на полный круг и встаёт на свою ──
-   Читалке остаётся исходный текст, барабаны скрыты от неё. */
-function odometer(el) {
-  if (!el) return;
-  const text = el.textContent;
-  const vis = el.cloneNode(true);
-  const walk = document.createTreeWalker(vis, NodeFilter.SHOW_TEXT);
-  const nodes = [];
-  while (walk.nextNode()) nodes.push(walk.currentNode);
-  const cols = [];
-  for (const node of nodes) {
-    if (!/\d/.test(node.data)) continue;
-    const frag = document.createDocumentFragment();
-    for (const ch of node.data) {
-      if (!/\d/.test(ch)) { frag.append(ch); continue; }
-      const d = document.createElement('span');
-      d.className = 'odo';
-      const reel = document.createElement('span');
-      reel.innerHTML = '0123456789'.repeat(2).split('').map((x) => `<span>${x}</span>`).join('');
-      d.append(reel);
-      frag.append(d);
-      cols.push([reel, +ch]);
-    }
-    node.replaceWith(frag);
-  }
-  if (!cols.length) return;
-  const sr = document.createElement('span');
-  sr.className = 'sr';
-  sr.textContent = text;
-  const box = document.createElement('span');
-  box.setAttribute('aria-hidden', 'true');
-  box.append(...vis.childNodes);
-  el.replaceChildren(sr, box);
-  // правый разряд крутится дольше — табло «доезжает» справа налево, как механическое
-  cols.forEach(([reel, d], i) => gsap.fromTo(reel, { yPercent: 0 }, {
-    yPercent: -(10 + d) * 5, duration: 1.5 + (i / cols.length) * 0.9, ease: 'expo.out', delay: 0.5,
-  }));
-}
-
 /* ── живые фрагменты: каждый возвращает остановленный таймлайн, стартует по появлению ── */
 const players = {
   // старые кейсы: видео играет само (loopVideos), а второй предмет той же работы въезжает к окну
@@ -242,16 +206,16 @@ const players = {
     const dds = $$('.as-crm dd', fig), hand = $('.as-hand', fig), phone = $('.as-phone', fig);
     const tl = gsap.timeline({ paused: true, defaults: { ease: 'expo.out' } });
     gsap.set(plates, { clipPath: 'inset(0 100% 0 0 round 5px)' });
-    gsap.set(msgs.slice(1), { autoAlpha: 0, y: 18 });
-    tl.from(phone, { autoAlpha: 0, y: 50, duration: 1 })
-      .to(msgs[1], { autoAlpha: 1, y: 0, duration: 0.7 }, '-=0.3')
-      .from(crm, { autoAlpha: 0, x: -30, duration: 1 }, '-=0.2')
+    gsap.set(msgs.slice(2), { autoAlpha: 0, y: 18 });
+    tl.from(phone, { y: 12, duration: .6 })
+      .from(msgs[1], { y: 9, duration: .45 }, '-=0.3')
+      .from(crm, { x: -12, duration: .65 }, '-=0.4')
       .from(prompt, { autoAlpha: 0, y: 12, duration: 0.6 }, '-=0.5');
     plates.forEach((p, i) => tl.to(p, { clipPath: 'inset(0 0% 0 0 round 5px)', duration: 0.55, ease: 'power3.inOut' }, i ? '+=0.2' : '+=0.3'));
     tl.from(dds, { autoAlpha: 0, x: -10, duration: 0.5, stagger: 0.2 }, '+=0.15')
       .to(msgs[2], { autoAlpha: 1, y: 0, duration: 0.7 }, '-=0.3')
       .from(hand, { autoAlpha: 0, x: -12, duration: 0.6 }, '+=0.1')
-      .fromTo($('i', hand), { boxShadow: '0 0 0 0 rgba(30,138,94,.55)' }, { boxShadow: '0 0 0 10px rgba(30,138,94,0)', duration: 1.2, ease: 'power2.out', repeat: 1 }, '-=0.2');
+      .fromTo($('i', hand), { boxShadow: '0 0 0 0 rgba(80,147,245,.5)' }, { boxShadow: '0 0 0 10px rgba(80,147,245,0)', duration: 1.2, ease: 'power2.out', repeat: 1 }, '-=0.2');
     return tl;
   },
 

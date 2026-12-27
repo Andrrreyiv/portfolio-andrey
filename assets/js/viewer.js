@@ -1,7 +1,7 @@
 // Снимки внутри кейса. Кадр и его исходное изображение остаются на месте:
 // их появлением по-прежнему управляют core.js и case.js.
-import { moments } from './moments.js?v=14';
-import { lenis, reduce } from './core.js';
+import { moments } from './moments.js?v=15';
+import { lenis, reduce } from './core.js?v=2';
 
 const photos = [...document.querySelectorAll(
   ':is(.c-gallery, .c-screens, .c-prod, .c-split) .shot > img',
@@ -356,16 +356,17 @@ if (document.querySelector('[data-film]') && window.HTMLDialogElement?.prototype
     steps = [];
     chapters.replaceChildren();
     player.load();
+    // Пока возвращаем фокус, превью главы должно оставаться на паузе.
+    opener.focus({preventScroll:true});
     document.documentElement.classList.remove('viewer-active');
     if (resumeScroll) lenis?.start();
     if (!reduce && !document.hidden) paused.forEach(v => v.play().catch(() => {}));
-    opener.focus({preventScroll:true});
   });
   window.addEventListener('pagehide', () => { if (film.open) film.close(); });
 }
 
-// A single decoder follows the active illustration. Each still is a square
-// crop of the corresponding chapter and stays visible until the seek finishes.
+// A single decoder follows the active preview. Each still is a full
+// frame of the corresponding chapter and stays visible until seeking finishes.
 function previewChapters(links) {
   if (!links.length || !window.IntersectionObserver || navigator.connection?.saveData) return;
   const still = matchMedia('(prefers-reduced-motion: reduce)');
@@ -382,7 +383,7 @@ function previewChapters(links) {
     video.remove();
   }
   function preview(link) {
-    if (active === link || still.matches || document.hidden || document.querySelector('dialog[open]')) return;
+    if (active === link || still.matches || document.hidden || document.documentElement.classList.contains('viewer-active') || document.querySelector('dialog[open]')) return;
     stop();
     active = link;
     const url = link.href.split('#')[0];
@@ -417,6 +418,7 @@ function previewChapters(links) {
     }
   }
   document.addEventListener('click', stop, true);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && active) stop(); });
   document.addEventListener('visibilitychange', stop);
   window.addEventListener('pagehide', stop);
   still.addEventListener('change', stop);

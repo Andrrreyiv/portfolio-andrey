@@ -12,6 +12,7 @@ test('все фильмы разбиты на короткие главы с т�
   assert.deepEqual(Object.keys(moments).sort(), films.map(c => c.name).sort());
   for (const {name,seconds} of films) {
     const steps = moments[name];
+    assert.ok(steps.every(cue=>cue[3]?.length>25), name);
     assert.equal(steps[0][0], 0);
     if (name === 'visit-event') {
       // The walkthrough has one separately seekable chapter per live page.
@@ -54,12 +55,15 @@ test('У всех пяти страниц Дома Гарри есть парн�
   }
 });
 
-test('Иллюстрации открывают проверенные главы и сохраняют исходную демонстрацию', () => {
-  const cases = works.filter(c => c.clips[0].illustrated);
-  assert.equal(cases.length, 12);
+test('Записи интерфейсов открываются на нужной главе без заставок', () => {
+  const cases = works.filter(c => c.clips[0]?.recorded);
+  assert.deepEqual(cases.map(c=>c.slug).sort(), ['estimate','gglass','neurochessai','sheymarket']);
   for (const {slug, scope, clips:[film, original]} of cases) {
     const page = html['cases/'+slug+'/index.html'];
-    assert.ok(original && original.name !== film.name, slug);
+    assert.equal(original,undefined);
+    assert.equal(film.name, 'screen-'+slug);
+    assert.ok(page.includes('poster="../../assets/video/'+film.name+'.webp"'));
+    assert.doesNotMatch(page,/video\/story-/);
     const chapters = moments[film.name];
     assert.equal(chapters.length, scope.length);
     chapters.forEach(([start, , , description], i) => {

@@ -14,12 +14,15 @@ test('в разделе кейсов нет забытых страниц вне
   assert.deepEqual(dirs, cases.map(c=>c.slug).sort());
 });
 
-test('ролики декабря доступны из каталога и страницы кейса, у встроенных есть управление', () => {
+test('Декабрьские проекты показывают запись рабочего прототипа или проверяемый пример', () => {
   for (const slug of ['estimate','visibility','lookup','inventory','sales-assistant']) {
     const c=cases.find(x=>x.slug===slug);
-    const file='assets/video/'+c.clips[0].name+'.mp4';
     const page=pages['cases/'+slug+'/index.html'];
-    assert.ok(pages['cases/index.html'].includes(file) && page.includes(file));
+    assert.ok(pages['cases/index.html'].includes('href="./'+slug+'/"'));
+    if (c.clips.length) {
+      const file='assets/video/'+c.clips[0].name+'.mp4';
+      assert.ok(pages['cases/index.html'].includes(file) && page.includes(file));
+    } else assert.match(page,/id="(?:proof|handoff)"/);
     assert.ok(statSync(join(ROOT,'assets/og/'+slug+'.png')).size>500);
     if(c.fragment.type==='video'){
       assert.match(page, /<video [^>]+ controls>/);
@@ -37,4 +40,13 @@ test('пояснения раскрываются без JavaScript, стату�
   assert.match(pages['cases/inventory/index.html'],/синтетическ/i);
   assert.match(pages['cases/lookup/index.html'],/демопортал/i);
   assert.match(pages['cases/sales-assistant/index.html'],/на тестовых данных/i);
+});
+
+test('CSV показывает все строки повторной сверки в исходном порядке',()=>{
+  const c=cases.find(x=>x.slug==='inventory');
+  assert.equal(c.fragment.rows,'su'.repeat(149)+'sr');
+  const html=pages['cases/inventory/index.html'];
+  assert.equal(html.match(/class="cell-u"/g).length,149);
+  assert.equal(html.match(/class="cell-s"/g).length,150);
+  assert.equal(html.match(/class="cell-r"/g).length,1);
 });

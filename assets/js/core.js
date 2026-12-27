@@ -240,13 +240,15 @@ export function loopVideos(scope = document) {
   // (замер 18.10, сцена Jetron: 15,4 → 7,8 мс на кадр). Где видимых два, они сменяют друг друга по кругу:
   // доиграл круг — пауза, играет соседний, так что и форма, и футболки остаются живыми.
   const area = new Map();
+  const held = new WeakSet();
   let playing = null;
-  const visible = () => [...area].filter(([, a]) => a > 0).sort((x, y) => y[1] - x[1]).map(([v]) => v);
+  const visible = () => [...area].filter(([v, a]) => a > 0 && !held.has(v)).sort((x, y) => y[1] - x[1]).map(([v]) => v);
   const start = (v) => {
-    if (playing && playing !== v) playing.pause();
+    const previous = playing;
     playing = v;
-    if (!v) return;
-    if (v.preload === 'none') { v.preload = 'auto'; v.load(); }
+    if (previous && previous !== v) previous.pause();
+    if (!v || document.hidden || document.querySelector('dialog[open]')) return;
+    // play() сам начнёт загрузку даже при preload="none". load() сбросил бы выбранный источник.
     v.play().catch(() => { /* автозапуск запрещён — остаётся постер */ });
   };
   const io = new IntersectionObserver((entries) => {
@@ -255,9 +257,22 @@ export function loopVideos(scope = document) {
     const vis = visible();
     if (!reduce && !vis.includes(playing)) start(vis[0] || null);
   }, { threshold: [0, 0.25, 0.5, 0.75, 1] });
-  motion.addEventListener('change', () => start(reduce ? null : (visible()[0] || null)));
+  const refresh = () => start(reduce || document.hidden ? null : (visible()[0] || null));
+  motion.addEventListener('change', refresh);
+  document.addEventListener('visibilitychange', refresh);
   vids.forEach((v) => {
     io.observe(v);
+    v.addEventListener('pause', () => {
+      if (playing === v && !document.hidden && !document.querySelector('dialog[open]') && v.paused && !v.ended) {
+        held.add(v);
+        playing = null;
+      }
+    });
+    v.addEventListener('play', () => {
+      held.delete(v);
+      if (playing && playing !== v) playing.pause();
+      playing = v;
+    });
     let last = 0;
     v.addEventListener('timeupdate', () => {
       const wrapped = v.currentTime < last - 0.5;   // loop не шлёт ended: круг узнаём по откату времени

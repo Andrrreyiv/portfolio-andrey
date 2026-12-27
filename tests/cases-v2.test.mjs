@@ -79,9 +79,10 @@ test('схемы: встроенный SVG без внешних шрифтов,
   assert.ok(n >= 6, 'схемы пропали со страниц');
 });
 
-test('бот: переписка подписана как реконструкция на открытой партии, без фото учеников', () => {
+test('бот: показана запись веб-демо на учебной партии без фото учеников', () => {
   const html = out['cases/neurochessai/index.html'];
-  assert.match(html, /Реконструкция интерфейса на партии из открытого доступа/);
+  assert.match(html, /Запись веб-демо[\s\S]*учебная партия/);
+  assert.ok(html.includes('screen-neurochessai.mp4') && !html.includes('story-neurochessai.mp4'));
   assert.doesNotMatch(html, /foto\/|vidframes\/|\.jpe?g"/, 'в кейсе бота не должно быть снимков бланков');
 });
 

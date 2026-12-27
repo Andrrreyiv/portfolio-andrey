@@ -19,11 +19,32 @@ test('общая витрина, каталог и персональные по
 });
 
 test('каждый кейс имеет самостоятельную демонстрацию в каталоге и на своей странице, у шести есть видео на главной', () => {
-  const reels = works.map(c=>c.clips[0].name);
-  assert.equal(new Set(reels).size, works.length);
+  const recorded = works.filter(c => c.clips.length);
+  const reels = recorded.map(c=>c.clips[0].name);
+  assert.equal(recorded.length,10);
+  assert.ok(reels.every(name=>!name.startsWith('story-')));
+  assert.equal(new Set(reels).size, recorded.length);
   assert.deepEqual([...catalog.matchAll(/class="catalog-film" href="\.\.\/assets\/video\/([\w-]+)\.mp4"/g)].map(m=>m[1]),reels);
   assert.doesNotMatch(catalog, /<video\b/);
-  for (const c of works) {
+  for (const c of all.filter(c=>!c.clips.length)) {
+    const html = pages['cases/'+c.slug+'/index.html'];
+    assert.doesNotMatch(html, /data-film=|<video\b/);
+    if (c.slug==='sales-assistant') assert.match(html,/id="handoff"/);
+    else if (c.slug==='chess-tools') {
+      assert.equal(html.match(/class="study" data-study/g)?.length,1);
+      assert.match(html,/class="study-wrap" id="position"/);
+    }
+    else if (c.slug==='ux-audit') assert.match(html,/assets\/js\/audit\.js/);
+    else {
+      assert.equal(c.fragment.type,'proof');
+      assert.equal((html.match(/class="proof-readout"/g)||[]).length,3);
+      for (const [i, [label, title, copy]] of c.fragment.slides.entries()){
+        assert.ok(html.includes('aria-controls="sample-'+i+'"') && html.includes('id="sample-'+i+'"'), c.slug);
+        assert.ok(html.includes(label) && html.includes(title) && html.includes(copy) && copy.length>40,c.slug);
+      }
+    }
+  }
+  for (const c of recorded) {
     const file = 'assets/video/' + c.clips[0].name;
     if (loadIndex().recent.includes(c.slug)) {
     const story = pages['index.html'].split('id="story-'+c.slug+'"')[1].split('</article>')[0];
