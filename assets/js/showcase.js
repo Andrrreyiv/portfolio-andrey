@@ -53,7 +53,7 @@ function fallback(){
   const [red,green,blue]=shades[active].rgb;
   const rows=[red,green,blue].map(c=>[c,.115,.885-c,0,0].join(' '));
   matrix.setAttribute('values',rows.join(' ')+' 0 0 0 1 0');
-  photo.style.filter=active?'url(#kit-color)':'none';
+  photo.style.filter='url(#kit-color)';
   scene.classList.toggle('light-print',shades[active].white);
 }
 function render(dt){
@@ -115,7 +115,7 @@ function sync(){
 async function loadCloth(){
   loading=true;
   try {
-    const {makeCloth}=await import('./cloth.js?v=2');
+    const {makeCloth}=await import('./cloth.js?v=12');
     if(!running()){loading=false;return}
     engine=makeCloth(canvas,photo,print);
     if(engine){resize();sync()}

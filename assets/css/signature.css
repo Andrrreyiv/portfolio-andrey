@@ -1,11 +1,13 @@
 /* Monogram and the plotter strokes follow the same bounds as the particle field. */
 .landing .hero.classic{background:none}
 .landing .hero.classic .signature-stage{
-  --foil-a:#D9FF64;--foil-b:#EFFFF6;--foil-c:#68EFC7;--foil-d:#A2F8BA;
+  --foil-a:#66C4FF;--foil-b:#F6FBFF;--foil-c:#3266FF;--foil-d:#B5DCFF;
+  --foil-deep:#081E68;--foil-shine:.88;
   background:none;
 }
 [data-theme=light] .landing .hero.classic .signature-stage{
-  --foil-a:#046457;--foil-b:#20B094;--foil-c:#084046;--foil-d:#108672;
+  --foil-a:#1247DB;--foil-b:#82CBFF;--foil-c:#102F9D;--foil-d:#337CFF;
+  --foil-shine:.62;
 }
 .landing .signature-stage .orbit-print{
   inset:-2% -5% 4%;width:110%;height:98%;opacity:.94;z-index:-1;
@@ -15,7 +17,9 @@
   transform:perspective(1000px) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg));
   opacity:var(--cover-alpha,1);z-index:1}
 .signature-fallback[data-shape=ab]{opacity:.14}
-.alloy svg{display:block;width:100%;height:100%;overflow:visible}
+.alloy svg{position:relative;display:block;width:100%;height:100%;overflow:visible}
+.alloy .polish{opacity:var(--foil-shine)}
+.alloy .lens-light{opacity:0}
 .orbit-print:not([data-art=ab])[data-art]+.alloy{visibility:hidden;opacity:0}
 .landing .hero.classic .signature-stage .signature:not([hidden]){gap:9px;z-index:2}
 .landing .signature-stage .signature button{border:1px solid var(--line-2);background:transparent}
@@ -44,22 +48,36 @@
   .landing .hero.classic .signature-stage .signature:not([hidden]){top:100%;gap:3px}
 }
 @media(prefers-reduced-motion:no-preference) {
- .alloy{transition:opacity .38s ease,visibility 0s,transform .52s var(--e-out)}
+ .alloy{transition:opacity .46s .08s ease,visibility 0s,scale .72s var(--e-out),transform .42s var(--e-out)}
  .signature-stage .orbit-print{transition:opacity .55s}
  .signature-stage .orbit-print[data-art]:not([data-art=ab]){opacity:.52}
- .alloy svg{animation:stamp-in .87s var(--e-out) both, alloy-float 6.2s ease-in-out infinite}
- .orbit-print:not([data-art=ab])[data-art]+.alloy{transition:opacity .22s ease-in,visibility 0s .22s}
- .polish{animation:reflect 5.6s cubic-bezier(.39,.05,.22,.93) infinite}
+ .alloy svg{animation:stamp-in 1.08s var(--e-out), alloy-float 7.4s 1.08s ease-in-out infinite}
+ .orbit-print:not([data-art=ab])[data-art]+.alloy{scale:.89;
+   transition:opacity .26s ease-in,visibility 0s .26s,scale .35s ease-in}
+ .polish{animation:reflect 5.2s cubic-bezier(.38,.09,.26,.95) infinite}
+ .alloy .horizon{animation:roll-light 7.4s 1.08s ease-in-out infinite}
+ .alloy .lens-light{transition:transform .36s var(--e-out),opacity .24s}
+ .alloy .lens-light.lit{opacity:var(--foil-shine)}
  .spun-motion{transform-origin:50% 50%;animation:unwind 10s ease-in-out infinite alternate}
  .spun-lights{animation:chase 12s linear infinite}
- .signature-stage.at-rest :is(.alloy svg,.polish,.spun-motion,.spun-lights){animation-play-state:paused}
+ .signature-stage.at-rest :is(.alloy svg,.polish,.horizon,.spun-motion,.spun-lights),
+ .orbit-print:not([data-art=ab])[data-art]+.alloy :is(svg,.polish,.horizon){animation-play-state:paused}
  .landing .signature-stage .signature button{transition:background .22s ease,color .22s ease,transform .27s var(--e-out)}
  .landing .signature button:active{transform:scale(.9)}
  .landing .signature a:is(:hover,:focus-visible) span:after{animation:underline .52s var(--e-out)}
- @keyframes stamp-in{from{transform:perspective(720px) rotateY(-27deg) rotateZ(-8deg) scale(.8)}}
- @keyframes alloy-float{0%,100%{translate:0 0;rotate:0deg}50%{translate:0 -1.6%;rotate:1.9deg}}
+ @keyframes stamp-in{from{transform:perspective(920px) rotateX(12deg) rotateY(-42deg) rotateZ(-8deg) scale(.76)}}
+ @keyframes alloy-float{
+   0%,100%{transform:perspective(1100px) rotateX(0) rotateY(0) rotateZ(0)}
+   28%{transform:perspective(1100px) translateY(-2.2%) rotateX(6deg) rotateY(10deg) rotateZ(1.7deg)}
+   72%{transform:perspective(1100px) translateY(.6%) rotateX(-4deg) rotateY(-9deg) rotateZ(-1.3deg)}
+ }
+ @keyframes roll-light{
+   0%,100%{transform:translateY(0)}
+   28%{transform:translateY(-8px)}
+   72%{transform:translateY(10px)}
+ }
  @keyframes unwind{0%{transform:rotate(-8deg) scale(.98,1.02)}100%{transform:rotate(12deg) scale(1.02,.91)}}
- @keyframes reflect{0%,4%{transform:translateX(0)}43%,100%{transform:translateX(182px)}}
+ @keyframes reflect{0%,5%{transform:translateX(0)}57%,100%{transform:translateX(182px)}}
  @keyframes chase{to{stroke-dashoffset:-1000}}
  @keyframes underline{0%{scale:1 1;transform-origin:right}48%{scale:0 1;transform-origin:right}52%{scale:0 1;transform-origin:left}100%{scale:1 1;transform-origin:left}}
 }

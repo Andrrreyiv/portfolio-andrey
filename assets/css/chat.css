@@ -16,7 +16,7 @@
 .tg-m{align-self:flex-start;max-width:88%;padding:9px 12px;border-radius:var(--r-control) var(--r-control) var(--r-control) var(--r-tip);background:var(--chat-received);font-size:14px;line-height:1.42}
 .tg-m p+p{margin-top:6px}
 .tg-me{align-self:flex-end;padding:4px 4px 8px;border-radius:var(--r-control) var(--r-control) var(--r-tip) var(--r-control);background:var(--chat-sent);display:grid;gap:5px}
-.tg-photo{display:block;width:118px;height:150px;overflow:hidden;border-radius:var(--r-control);background:#F4EEE2;color:var(--scoresheet-ink);padding:8px}
+.tg-photo{display:block;width:118px;height:150px;overflow:hidden;border-radius:var(--r-control);background:var(--bone);color:var(--scoresheet-ink);padding:8px}
 .tg-photo .ss{display:block;width:100%;height:auto;transform:rotate(-3deg) scale(1.04);transform-origin:50% 0}
 .tg-cap{font-size:12px;color:var(--chat-ink);padding-inline:6px}
 .tg-answer{align-self:flex-end;background:var(--chat-sent);border-radius:var(--r-control) var(--r-control) var(--r-tip) var(--r-control);font-weight:600}

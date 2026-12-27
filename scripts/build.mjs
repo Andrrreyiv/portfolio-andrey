@@ -82,6 +82,32 @@ const blocks = {
       <p>${esc(reason)}</p>
     </details>`).join('')}
   </div>`),
+  venues: (b, root) => sec(b, ' c-block--wide visit-showcase', `${head(b)}
+  <div class="visit-tabs" aria-label="Раздел сайта" hidden>${b.items.map(({key,label}) =>
+    `<button id="tab-${key}" type="button" aria-controls="visit-${key}">${esc(label)}</button>`).join('')}
+  </div>
+  ${b.items.map(({key,title,text,alt,phoneAlt,cta,href}) => {
+    const file = root + 'assets/img/visit-' + key;
+    return `<article id="visit-${key}" class="visit-scene">
+    <div class="visit-media">
+      <a href="${file}-1280.webp" class="visit-screen" aria-label="Увеличить снимок. ${esc(alt)}">
+        <img src="${file}-800.webp" srcset="${file}-800.webp 800w, ${file}-1280.webp 1280w" sizes="(max-width: 960px) 71vw, 48vw" width="1280" height="720" loading="lazy" decoding="async" alt="${esc(alt)}">
+      </a>
+      <a href="${file}-phone.webp" class="visit-mobile" aria-label="Увеличить мобильный экран. ${esc(phoneAlt)}">
+        <img src="${file}-phone.webp" width="540" height="1168" loading="lazy" decoding="async" alt="${esc(phoneAlt)}">
+      </a>
+      <span class="visit-hint" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6m-3-3v6"/></svg> Нажмите на снимок, чтобы увеличить</span>
+    </div>
+    <div class="visit-detail">
+      <h3>${esc(title)}</h3>
+      <p>${esc(text)}</p>
+      ${ext(href,cta,'visit-open')}
+    </div>
+  </article>`;
+  }).join('')}
+  <dialog class="visit-zoom" aria-label="Увеличенный снимок" data-lenis-prevent>
+    <form method="dialog"><button class="chip" autofocus>Закрыть <span aria-hidden="true">×</span></button></form>
+  </dialog>`),
   sources: (b) => sec(b, '', `${head(b)}
   <div class="c-resources">${b.items.map(it => `
     <a class="c-resource" href="${esc(it.href)}" target="_blank" rel="noopener">
@@ -225,8 +251,8 @@ ${outcome(c)}
   </div>
   <dl class="c-meta" data-reveal>${c.meta.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
 </section>
-${renderScope(c.scope, esc)}
-${c.blocks.map((b) => renderBlock(b, root)).join('\n')}
+${c.blocks.filter(b => b.type === 'venues').map(b => renderBlock(b, root)).join('')}${renderScope(c.scope, esc)}
+${c.blocks.filter(b => b.type !== 'venues').map((b) => renderBlock(b, root)).join('\n')}
 <section class="c-cta wrap" aria-labelledby="cta-h">
   <h2 id="cta-h" class="c-cta-h">${esc(c.cta)}</h2>
 ${c.tip ? '  <p class="case-tip">'+esc(c.tip)+'</p>' : ''}
@@ -256,14 +282,15 @@ export function renderCase(c, all, parts) {
   };
   const features = c.unlisted ? [] : ['outcomes'];
   const fragmentStyle = ['room','chat'].includes(c.fragment.type)
-    ? '<link rel="stylesheet" href="' + root + 'assets/css/' + c.fragment.type + '.css?v=5">'
+    ? '<link rel="stylesheet" href="' + root + 'assets/css/' + c.fragment.type + '.css?v=12">'
     : '';
+  if (c.blocks.some(b => b.type === 'venues')) features.push('visit');
   if (c.fragment.controls) features.push('story');
   if (c.blocks.some(b => b.type === 'handoff')) features.push('handoff');
   if (c.fragment.type === 'audit') features.push('audit');
   if (c.fragment.type === 'study' || c.blocks.some(b => ['compare', 'mail'].includes(b.type))) features.push('studio');
   return fill(parts.tpl, {
-    styles: features.map(name => `<link rel="stylesheet" href="${root}assets/css/${name}.css?v=4">`).join('\n'),
+    styles: features.map(name => `<link rel="stylesheet" href="${root}assets/css/${name}.css?v=12">`).join('\n'),
     modules: features.filter(name => name !== 'story').map(name => `<script type="module" src="${root}assets/js/${name}.js?v=4"></script>`).join('\n'),
     root, url, fragmentStyle,
     indexing: c.unlisted ? '<meta name="robots" content="noindex,follow">' : '',
@@ -310,8 +337,8 @@ function renderSection(key, parts, body) {
     image: SITE + 'assets/og/' + section.image + '.png', jsonld: JSON.stringify(meta),
     nav: fill(parts.nav,{root}).replace('href="../'+key+'/"', 'href="../'+key+'/" aria-current="page"'),
     footer: fill(parts.footer,{root}),
-    styles:section.styles.map(n=>`<link rel="stylesheet" href="../assets/css/${n}.css?v=${n === 'catalog' ? 6 : 2}">`).join('\n'),
-    modules:section.scripts.map(n=>`<script type="module" src="../assets/js/${n}.js${n === 'catalog' ? '?v=10' : ''}"></script>`).join('\n')
+    styles:section.styles.map(n=>`<link rel="stylesheet" href="../assets/css/${n}.css?v=12">`).join('\n'),
+    modules:section.scripts.map(n=>`<script type="module" src="../assets/js/${n}.js${n === 'catalog' ? '?v=12' : ''}"></script>`).join('\n')
   });
 }
 

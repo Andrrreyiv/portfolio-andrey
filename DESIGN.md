@@ -1,69 +1,71 @@
 ---
 name: Портфолио Андрея Брыкуна
-description: Глубокий хвойный зелёный, мята и цитрусовый акцент. Onest для интерфейса и Playfair для редакционных заголовков.
+description: Ночной синий и фарфоровый белый. Лазурные акценты в тёмной теме, кобальтовые в светлой. Onest для интерфейса и Playfair для редакционных заголовков.
 colors:
-  night: "#062C2D"
-  night-raised: "#0C3839"
-  night-deep: "#164748"
-  night-surface: "#103C3D"
-  bone: "#F0FFF9"
-  bone-muted: "#C1DED7"
-  bone-faint: "#9BBFB9"
-  ember: "#D6FA61"
-  ember-soft: "#E6FF98"
-  on-ember: "#11362C"
-  paper: "#E9F7F1"
-  paper-raised: "#D9EEE6"
-  paper-deep: "#C7E4DA"
-  paper-surface: "#F7FFFD"
-  paper-ink: "#092F32"
-  paper-ink-muted: "#304F50"
-  paper-ink-faint: "#426360"
-  ember-on-paper: "#005D56"
-  ember-on-paper-soft: "#04423E"
-  ember-on-sand: "#064E49"
-  day-bg: "#F3FAF8"
-  day-raised: "#E2F3F0"
-  day-deep: "#D2E8E6"
+  night: "#071633"
+  night-raised: "#0D2147"
+  night-deep: "#142E59"
+  night-surface: "#10264E"
+  bone: "#F7FAFF"
+  bone-muted: "#C8D9F3"
+  bone-faint: "#A3BADE"
+  ember: "#82C4FF"
+  ember-soft: "#BADFFF"
+  on-ember: "#071633"
+  paper: "#EDF4FF"
+  paper-raised: "#E0EBFF"
+  paper-deep: "#D1E2FF"
+  paper-surface: "#FAFCFF"
+  paper-ink: "#071633"
+  paper-ink-muted: "#284162"
+  paper-ink-faint: "#405572"
+  ember-on-paper: "#164AC5"
+  ember-on-paper-soft: "#0E338F"
+  ember-on-sand: "#123CA7"
+  day-bg: "#F7FAFF"
+  day-raised: "#EBF2FF"
+  day-deep: "#DCE9FF"
   day-surface: "#FFFFFF"
-  day-ink: "#072E30"
-  day-ink-muted: "#2D5353"
-  day-ink-faint: "#45615F"
-  sand: "#DCF1ED"
-  sand-raised: "#CCE7E1"
-  sand-deep: "#BADFD7"
-  sand-surface: "#F0FDF9"
-  sand-ink-faint: "#355A59"
+  day-ink: "#071633"
+  day-ink-muted: "#2E466A"
+  day-ink-faint: "#445B7F"
+  sand: "#E4EEFF"
+  sand-raised: "#D8E6FF"
+  sand-deep: "#CBDCF7"
+  sand-surface: "#F4F8FF"
+  sand-ink-faint: "#3B4F70"
   white: "#FFFFFF"
-  sea: "#52E6BE"
-  metal: "#1D9282"
-  glint: "#E7FFAD"
-  day-sea: "#006C67"
-  day-metal: "#1DAF9A"
-  day-glint: "#AEFA60"
-  face-edge: "#D9FF64"
-  face-highlight: "#EFFFF6"
-  face-mid: "#68EFC7"
-  face-end: "#A2F8BA"
-  day-edge: "#046457"
-  day-highlight: "#20B094"
-  day-mid: "#084046"
-  day-end: "#108672"
-  state-cool: "#9CDBF4"
-  state-ok: "#80EDBD"
-  state-warn: "#FFE482"
-  state-bad: "#FF999C"
-  state-violet: "#CCB8FC"
+  sea: "#67B1FF"
+  metal: "#356EDD"
+  glint: "#E2F2FF"
+  day-sea: "#1E56CA"
+  day-metal: "#558EEE"
+  day-glint: "#B9DEFF"
+  face-edge: "#66C4FF"
+  face-highlight: "#F6FBFF"
+  face-mid: "#3266FF"
+  face-end: "#B5DCFF"
+  day-edge: "#1247DB"
+  day-highlight: "#82CBFF"
+  day-mid: "#102F9D"
+  day-end: "#337CFF"
+  bevel-highlight: "#FFFFFF"
+  bevel-depth: "#081E68"
+  state-cool: "#9DCFFF"
+  state-ok: "#8BD8FA"
+  state-warn: "#C2B4FF"
+  state-bad: "#FF9EA9"
+  state-violet: "#D8BBFF"
   ink-cool: "#164D88"
-  ink-ok: "#155741"
-  ink-warn: "#74500B"
-  ink-bad: "#A22C35"
-  ink-violet: "#59468C"
+  ink-ok: "#0B517C"
+  ink-warn: "#51488C"
+  ink-bad: "#9D2245"
+  ink-violet: "#653E86"
   # Project illustrations and embedded interface examples. Keep these out of the site controls.
-  jetron-stage: "#062C2D"
-  jetron-day: "#E9F7F1"
-  jetron-ink: "#092F32"
-  report-stage: "#163748"
+  jetron-stage: "#071633"
+  jetron-day: "#EDF4FF"
+  jetron-ink: "#071633"
+  report-stage: "#122A51"
   scoresheet-ink: "#1E2B63"
   lesson-glow: "#3B2C7E"
   lesson-depth: "#251B4D"
@@ -72,20 +74,21 @@ colors:
   lesson-stage: "#322E50"
   lesson-phone: "#272046"
   lesson-ink: "#F3F0FF"
-  lesson-lime: "#C9F55C"
-  lesson-online: "#7EE08F"
+  lesson-accent: "#A3D5FF"
+  lesson-online: "#8BD8FA"
   lesson-pink: "#FF8BC1"
   lesson-dark: "#15122C"
   lesson-lilac: "#B9A6FF"
   lesson-sky: "#8FD8FF"
-  study-felt: "#142E26"
-  study-paper: "#F4ECD8"
-  study-gold: "#E8D0A6"
-  study-label: "#C5D5C9"
-  study-ink: "#292016"
-  study-note: "#665638"
-  study-button: "#163B2F"
-  demo-prompt: "#EEEAE2"
+  jersey-red: "#CE3033"
+  study-felt: "#10264E"
+  study-paper: "#F7FAFF"
+  study-accent: "#BADFFF"
+  study-label: "#C8D9F3"
+  study-ink: "#071633"
+  study-note: "#405572"
+  study-button: "#164AC5"
+  demo-prompt: "#E9F1FF"
   chat-base: "#0E1621"
   chat-chrome: "#17212B"
   chat-received: "#232E3C"
@@ -98,13 +101,13 @@ colors:
   crm-ink: "#1B1F24"
   crm-muted: "#5B6068"
   crm-surface: "#F1F2F4"
-  crm-success: "#165A41"
-  crm-success-bg: "#E3EFE8"
+  crm-success: "#123CA7"
+  crm-success-bg: "#E0EBFF"
   device-rim: "#050709"
   vector-ink: "#000000"
   vector-light: "#ECECEC"
-  study-rule: "#D9CFB8"
-  crm-divider: "#D6D5D2"
+  study-rule: "#C3D6F1"
+  crm-divider: "#D6DEED"
 typography:
   mobile-display:
     fontFamily: "Onest, system-ui, sans-serif"
@@ -264,32 +267,32 @@ components:
 
 ## Overview
 
-The portfolio opens with a working jersey customizer and a switchable set of six projects. The directory, interactive demonstrations and services have separate URLs. Each case opens with a product fragment and an account of the work. Use the same navigation, active section treatment, buttons and footer on all routes.
+The portfolio opens with a monogram and an invitation to explore the projects or try the jersey customizer. The directory, interactive demonstrations and services have separate URLs. Each case opens with a product fragment and an account of the work. Use the same navigation, active section treatment, buttons and footer on all routes.
 
-Deep pine and pale mint frame the work. Onest carries the interface. Playfair adds emphasis.
+Midnight blue and cool white frame the work. Onest carries the interface. Playfair adds emphasis.
 
 ## Colors
 
-Deep pine carries frost text and a citron accent. The light theme uses Atlantic ink on a cool porcelain ground. The monogram reflects mint and citrus in both themes.
+The dark theme pairs cool white lettering with a midnight blue background. The light theme reverses that pairing. The monogram uses facets of sapphire and ice blue with a white highlight.
 
 ### Primary
-The legacy ember tokens now carry citron in the dark theme and marine green in the light theme. Use them for primary actions, focus and selected controls.
+Use `--accent` for primary actions, keyboard focus and selected controls. It resolves to ice blue (`--ember`) at night and cobalt (`--paper-ember`) by day. Use `--on-accent` for text and icons on the accent fill.
 
 ### Neutral
 The night, day, paper and sand ramps specify the canvas, raised surfaces, control backgrounds and image frames. Bone and ink variants supply primary, secondary and caption text. Use the same values for navigation, footer and case links throughout the site.
 
 ### State
-State colours are reserved for success, warnings, errors and chart data. The ink variants provide stronger contrast on light backgrounds.
+Sky blue signals success, violet signals a warning and red marks an error. Pair each state with a label or symbol. The ink variants keep these states legible on light backgrounds.
 
 ### Project colours
-The embedded demos keep their subject colours. Purple and lime mark the classroom, green felt and cream paper the scoresheet, blue the messenger, neutral grey the sales workspace. A black contour and near-white fill belong to vector artwork. Device rims stay dark in both themes. The official screenshots, videos and the selectable jersey hues keep their original colours.
+In the classroom preview, pale blue details stand out against violet. A cool white scoresheet rests on navy felt. The messenger uses blue, and the sales workspace uses cool grey with cobalt details. Device rims stay dark in both themes. Preserve the colours of original screenshots and videos.
 
 ### Named Rules
 **The One Ember Rule.** Ember is for action, the first screen, the case directory, case figures and the finale. Section headlines outside the works chapter keep their italic word in the text colour. If ember is everywhere it stops pointing at anything.
 
 **The Re-declare Rule.** A tone (`.tone-paper`, the light theme) overrides the tokens, including `--line` and `--line-2`, on the element where it applies, and components inherit. Components never hard-code coal or paper values.
 
-**The Product's Own Colours Rule.** Live fragments reconstruct the real product (a messenger's dark theme, a game's violet and lime) in that product's palette. Those values stay inside the fragment and never become site tokens.
+**Product previews.** Scope demonstration colours to the relevant fragment. Use jersey red only as a fabric sample. The jersey controls keep a dark background and a pale blue focus ring in both themes.
 
 ## Typography
 
@@ -326,7 +329,7 @@ Page transitions connect the selected cover to the next case. Reduce motion remo
 
 ## Elevation & Depth
 
-The page is flat. Depth comes from material (pine and mint chapters), the particle field behind the main content, and a fixed film-grain layer (8 % overlay on coal, 35 % multiply in the light theme, hidden under 767px). Shadows appear only under objects that represent a work: screenshots, fragment windows, devices and the "next case" cover. These shadows are long, soft, and offset downward with a negative spread, like a sheet lifted slightly off a desk.
+The page is flat. Sections of midnight blue and pale blue separate chapters. A particle field sits behind the main content. Where enabled, film grain uses an 8% overlay at night and 16% multiply by day. Shadows appear only under objects that represent a work: screenshots, fragment windows, devices and the "next case" cover. These shadows are long, soft, and offset downward with a negative spread, like a sheet lifted slightly off a desk.
 
 ### Shadow Vocabulary
 - **Frame** (`--shadow`; night `0 1px 2px rgba(0,0,0,.4), 0 28px 70px -28px rgba(0,0,0,.85)`, paper and day use the ink colour at 5–6 % and 30–32 %): every work frame and fragment window.
@@ -345,10 +348,10 @@ Use the smallest corner (4px) for the tip of a chat bubble or a paper slip. Smal
 ### Buttons
 Tactile and soft, with a magnetic pull toward the cursor and a quick press.
 - **Shape:** full pill (`rounded.pill`), min height 50px (44px in the nav, 64–84px for the closing Telegram button).
-- **Accent:** ember fill, near-black ink, Onest 600 at 15px.
-- **Secondary button** uses the third surface tone and primary type. Hover inverts the surface and type.
+- **Accent buttons** use Onest 600 at 15px. The dark theme uses navy on ice blue (9.64:1), the light theme white on cobalt (7.45:1).
+- **Secondary buttons** use the third surface tone and a thin inset keyline. Hover inverts the surface and type.
 - **States:** colour transitions run 220ms on the out-curve. The magnet writes `translate` over 380ms, and `:active` scales to 0.96 in 140ms. Movement and press are separate properties so they never cancel. A trailing arrow nudges 4px on hover. The closing button's label rolls to a duplicate on hover.
-- **Inside the finale:** roles invert. The accent button becomes an ink fill with ember text, and the line button uses a 38 % ink border.
+- **In the closing section** the primary button reverses its colours. The secondary button uses a 57% ink keyline.
 
 ### Chips
 - **Style:** transparent pill, 1px `--line-2` border, 14px muted text, 44px tall.
@@ -384,7 +387,7 @@ A high-contrast field with one direct invitation to discuss the project.
 - **Do** use inline SVG for any new icon or arrow.
 
 ### Don't:
-- **Don't** use pure black or pure white grounds. Both canvas tones are tinted with mint.
+- **Don't** introduce warm or green hues into the interface. Use midnight blue or porcelain white for the page background.
 - **Don't** introduce a second accent hue for UI. Product colours stay inside their fragment.
 - **Don't** put captions or labels inside a work frame, or present a case as "cover screenshot, then text".
 - **Don't** auto-snap or hijack scroll. All navigation remains user controlled.

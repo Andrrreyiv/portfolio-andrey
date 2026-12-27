@@ -1,4 +1,4 @@
-import { sampleShape } from './gl.js?v=10';
+import { sampleShape } from './gl.js?v=12';
 
 // A small 2D projection of the same drawings used by the full-screen WebGL scene.
 // No animation loop when settled. A new selection starts at the current coordinates.
@@ -12,7 +12,7 @@ export function mountParticles(canvas) {
   const seed = Float32Array.from({length:count}, () => Math.random());
   const current = new Float32Array(count * 2);
   const from = current.slice();
-  let w, h, frame = 0, start, target, visible = false, ink, accent, name;
+  let w, h, frame = 0, start, target, visible = false, wash, accent, name;
   function paint(now) {
     frame = 0;
     if (!w || !h || !target || !visible || document.hidden) return;
@@ -22,7 +22,7 @@ export function mountParticles(canvas) {
     const radius = Math.max(.68, Math.min(1.43, scale / (large ? 158 : 62)));
     ctx.clearRect(0,0,w,h);
     for (let group=0; group<2; group++) {
-      ctx.fillStyle = group ? accent : ink;
+      ctx.fillStyle = group ? accent : wash;
       ctx.globalAlpha = group ? .94 : .86;
       ctx.beginPath();
       for (let k=group; k<count; k+=2) {
@@ -43,12 +43,16 @@ export function mountParticles(canvas) {
   }
   function refresh() {
     const cs = getComputedStyle(canvas);
-    ink = cs.getPropertyValue('--fg').trim();
+    const ink = cs.getPropertyValue('--fg').trim();
     accent = cs.getPropertyValue('--accent').trim();
     w = canvas.clientWidth; h = canvas.clientHeight;
     const dpr = Math.min(devicePixelRatio,2);
     canvas.width = Math.round(w*dpr); canvas.height = Math.round(h*dpr);
     ctx.setTransform(dpr,0,0,dpr,0,0);
+    wash = ctx.createLinearGradient(w*.22,h*.29,w*.78,h*.71);
+    wash.addColorStop(0,ink);
+    wash.addColorStop(.38,ink);
+    wash.addColorStop(1,accent);
     if (!frame) frame = requestAnimationFrame(paint);
   }
   function select() {

@@ -64,7 +64,7 @@
  .landing .case-shortcuts a:nth-child(n){font-size:13px}
 }
 
-.landing .is-interactive .latest-story .watch a:not(:hover) span{color:var(--paper-deep-ember)}
+.landing .is-interactive .latest-story .watch a:not(:hover) span{color:var(--accent)}
 .gl-on .signature-fallback{visibility:visible;opacity:0}
 @media(prefers-reduced-motion:no-preference){
  .gl-on .signature-fallback{transition:opacity .48s ease-out}

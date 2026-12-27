@@ -13,7 +13,12 @@ test('все фильмы разбиты на короткие главы с т�
   for (const {name,seconds} of films) {
     const steps = moments[name];
     assert.equal(steps[0][0], 0);
-    assert.ok(steps.length >= 3 && steps.length <= 4);
+    if (name === 'visit-event') {
+      // The walkthrough has one separately seekable chapter per live page.
+      assert.deepEqual(steps.map(([start]) => start), [0, 3.2, 6.4, 9.6, 12.8]);
+    } else {
+      assert.ok(steps.length >= 3 && steps.length <= 4);
+    }
     for (const [i,[at,label,x=50]] of steps.entries()) {
       assert.ok(label.length > 1 && label.length <= 12, label);
       assert.ok(x>=0 && x<=100);
@@ -32,4 +37,19 @@ test('клиент может управлять превью без автоз�
     assert.ok(text.includes('mailto:brycun@mail.ru?subject='+encodeURIComponent('Обсудить проект по примеру «'+c.row.t+'»')),c.slug);
   }
   assert.ok(readFileSync(new URL('../assets/js/viewer.js',import.meta.url),'utf8').includes('film-chapters'));
+});
+
+test('У всех пяти страниц Дома Гарри есть парные снимки и прямая ссылка', () => {
+  const page = html['cases/visitor-guide/index.html'];
+  const screens = ['event', 'museum', 'slytherin', 'kvest', 'cafe'];
+  assert.equal((page.match(/class="visit-scene"/g) || []).length, screens.length);
+  assert.match(page, /visit-plan.mp4/);
+  for (const screen of screens) {
+    assert.ok(page.includes('href="../../dom-garri-five/' + screen + '/"'));
+    for (const size of ['800', '1280', 'phone']) {
+      const file = 'assets/img/visit-' + screen + '-' + size + '.webp';
+      assert.ok(page.includes(file), file);
+      assert.equal(readFileSync(new URL('../' + file, import.meta.url)).toString('ascii', 8, 12), 'WEBP');
+    }
+  }
 });

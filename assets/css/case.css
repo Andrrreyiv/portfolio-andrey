@@ -63,11 +63,11 @@
 .frag--tall .frag-stage{max-width:440px}
 .frag--tall .frag-win{border-radius:var(--r-device)}   /* высокое видео — не шире родных 412 px, иначе мылится */
 
-.ss-paper{fill:#F4EEE2}
-.ss-l{fill:none;stroke:rgba(40,32,24,.22);stroke-width:.8}
-.ss-t{font:600 9px var(--f-mono);letter-spacing:.12em;text-anchor:middle;fill:#4A4038}
-.ss-c{font:600 10px var(--f-text);text-anchor:middle;fill:#6B6054}
-.ss-n{font:500 9px var(--f-mono);fill:#6B6054}
+.ss-paper{fill:var(--bone)}
+.ss-l{fill:none;stroke:rgba(7,22,51,.22);stroke-width:.8}
+.ss-t{font:600 9px var(--f-mono);letter-spacing:.12em;text-anchor:middle;fill:#284162}
+.ss-c{font:600 10px var(--f-text);text-anchor:middle;fill:#405572}
+.ss-n{font:500 9px var(--f-mono);fill:#405572}
 .ss-h{font:500 19px 'Hand',var(--f-display);fill:var(--scoresheet-ink)}
 .ss-blot{fill:color-mix(in srgb,var(--scoresheet-ink) 26%,transparent)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -77,14 +77,14 @@
   --crm-ink:#1B1F24;
   --crm-muted:#5B6068;
   --crm-surface:#F1F2F4;
-  --crm-success:#165A41;
-  --crm-success-bg:#E3EFE8;
-  --crm-divider:#D6D5D2;
+  --crm-success:#123CA7;
+  --crm-success-bg:#E0EBFF;
+  --crm-divider:#D6DEED;
 }
 .as{position:relative;height:100%}
-.as-crm{position:absolute;left:0;top:8%;width:60%;border-radius:var(--r);overflow:hidden;background:#F7F5F0;color:var(--crm-ink);
+.as-crm{position:absolute;left:0;top:8%;width:60%;border-radius:var(--r);overflow:hidden;background:#F7FAFF;color:var(--crm-ink);
   box-shadow:0 34px 70px -30px rgba(0,0,0,.8);border:1px solid var(--crm-divider)}
-.as-crm .frag-bar{background:#E9E5DD}
+.as-crm .frag-bar{background:#DCE9FF}
 .as-crm .frag-bar i{background:rgba(27,31,36,.2)}
 .as-crm .frag-bar span{color:var(--crm-muted)}
 .as-crm-in{padding:18px 20px 20px;padding-right:calc(20px + 6%)}
@@ -92,7 +92,7 @@
 .as-k{font:600 11.5px/1.4 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--crm-muted);margin-bottom:8px}
 .as-k--card{display:flex;justify-content:space-between;align-items:baseline;margin:18px 0 10px;padding-top:14px;border-top:1px solid rgba(27,31,36,.12)}
 .as-k--card b{font:700 15px/1.2 var(--f-text);letter-spacing:0;text-transform:none;color:var(--crm-ink)}
-.as-prompt{font-size:14.5px;line-height:1.6;padding:12px 14px;border-radius:var(--r-control);background:#EEEAE2;font-family:var(--f-mono);font-size:12.5px}
+.as-prompt{font-size:14.5px;line-height:1.6;padding:12px 14px;border-radius:var(--r-control);background:#E9F1FF;font-family:var(--f-mono);font-size:12.5px}
 .tag{position:relative;display:inline-block;white-space:nowrap}
 .tag s{text-decoration:none}
 .tag b{position:absolute;inset:-1px -3px;display:grid;place-items:center;border-radius:var(--r-small);background:var(--paper-ember);color:#fff;
@@ -110,7 +110,7 @@
 .as-ava{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--crm-ink);color:#fff;font:700 12px/1 var(--f-mono)}
 .as-head p{display:grid;line-height:1.25}
 .as-head b{font-size:14.5px}
-/* только подпись «онлайн»: прежнее «.as-head span» красило и аватар «AI» зелёным по тёмному (Lighthouse 26.10, 3,87:1) */
+/* Подпись «онлайн» оформляем отдельно, чтобы сохранить контраст букв AI на аватаре. */
 .as-head p span{font-size:12px;color:var(--crm-success)}
 .as-feed{list-style:none;display:flex;flex-direction:column;justify-content:flex-end;gap:9px;padding:14px 12px;overflow:hidden}
 .as-m{align-self:flex-start;max-width:86%;padding:10px 12px;border-radius:var(--r-control) var(--r-control) var(--r-control) var(--r-tip);background:#fff;font-size:14px;line-height:1.45;

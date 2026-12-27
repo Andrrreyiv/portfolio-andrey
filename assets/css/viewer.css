@@ -2,7 +2,7 @@
 .viewer-open{position:absolute;inset:0;cursor:zoom-in;scroll-margin-block:88px}
 .viewer-open:focus-visible{outline-offset:-4px;border-radius:inherit}
 .viewer-open span{position:absolute;right:10px;bottom:10px;display:grid;place-items:center;
-  width:40px;height:40px;border-radius:50%;background:#072E30e6;color:#fff;border:1px solid #ffffff36;
+  width:40px;height:40px;border-radius:50%;background:#071633e6;color:#fff;border:1px solid #ffffff36;
   transition:background var(--t-ui),color var(--t-ui),transform var(--t-ui) var(--e-out)}
 .viewer-open:focus-visible span{background:var(--accent);color:var(--on-accent)}
 @media(hover:hover){
@@ -196,4 +196,10 @@ html.viewer-gutter{scrollbar-gutter:stable}
  .case-body .c-hero .watch>a:first-child{width:100%;padding:8px 10px;gap:10px}
  .watch-thumb{width:68px;min-width:60px}
  .c-hero .watch>a:first-child span:last-child{margin-left:auto}
+}
+
+@media (max-width:375px) and (orientation:portrait){
+  .film .film-chapters:has(>button:nth-child(5)){display:grid;grid-template-columns:repeat(6,1fr)}
+  .film-chapters:has(>button:nth-child(5)) button{grid-column:span 2;font-size:13px}
+  .film-chapters:has(>button:nth-child(5)) button:nth-child(n+4){grid-column:span 3}
 }

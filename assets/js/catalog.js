@@ -1,4 +1,4 @@
-import { mountParticles } from './particles.js?v=10';
+import { mountParticles } from './particles.js?v=12';
 
 // Без модуля видна вся подборка с прямыми ссылками, фильтры скрыты.
 const catalog = document.querySelector('[data-catalog]');

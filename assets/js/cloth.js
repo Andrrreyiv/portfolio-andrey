@@ -43,7 +43,7 @@ export function makeCloth(canvas, photo, print) {
       float amount=smoothstep(-.032,.032,sweep*1.72-.07-uv.x-uv.y*.58);
       vec3 tint=mix(oldTint,newTint,amount);
       vec3 cloth=dyed(tex.rgb,tint);
-      vec3 dye=mix(cloth*.075+vec3(.039,.032,.031),vec3(.99,.962,.895)*(.69+.31*tex.r),mix(oldWhite,newWhite,amount));
+      vec3 dye=mix(cloth*.075+vec3(.018,.04,.092),vec3(.97,.98,1.)*(.69+.31*tex.r),mix(oldWhite,newWhite,amount));
       vec3 frag=mix(cloth,dye,texture2D(ink,(uv-vec2(.284,.13))/vec2(.432,.488)).a);
       gl_FragColor=vec4(frag*light,tex.a);
     }`);

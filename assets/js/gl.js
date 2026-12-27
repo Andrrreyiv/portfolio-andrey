@@ -66,11 +66,14 @@ void main(){
   vec2 rel = p - pivot;
   float turn = fan * (.52 + aR.z*.56);
   p = pivot + mat2(cos(turn),sin(turn),-sin(turn),cos(turn)) * rel * (1.+fan*(aR.x-.42)*.32);
-  float gleam = pow(max(0.,cos(rel.x*4.+rel.y*2.-uTime*1.35)),18.);
+  // Use the same light direction as the diagonal reflection across the SVG.
+  vec2 local = rel / max(.05, uAnchor[0].z);
+  float across = local.x + .34 * local.y;
+  float gleam = pow(max(0.,cos(across*1.8-uTime*1.21+2.35)),22.);
 
   // A small fraction of the particles shed from the silhouette and curl back.
   float face = mix(1.-step(.5, uFrom),1.-step(.5,uTo),t) * (1.-tk);
-  float sparks = step(.885,aR.x)*face;
+  float sparks = step(.92,aR.x)*face;
   float life = fract(aR.z*9.41+uTime*(.19+.075*aR.y));
   float wave = sin(3.14159 * life);
   float angle = wave * (.28+.58*aR.w);
@@ -88,8 +91,7 @@ void main(){
   vec2 q = p - uPulse.xy;
   float w = uPulse.z * (1.-smoothstep(0., .9, length(q)));
   p += normalize(q + 1e-5) * w * .22;
-  // над бумагой та же точка печатается в две краски — чернилами и терракотой (её 20 %, а не 10 %) — и чуть
-  // крупнее: тёмная точка на светлом читается мельче светлой на тёмном. Граница цвета идёт по краю листа.
+  // На светлом фоне тёмная точка кажется мельче. Граница цвета идёт по краю листа.
   float paper = 0.;
   for (int k = 0; k < ${ZONES}; k++) {
     if (k >= uZoneN) break;
@@ -100,9 +102,9 @@ void main(){
   vA = mix(mix(uAlpha[int(uFrom + .5)], uAlpha[int(uTo + .5)], t), uAlpha[9], tk) * (.45 + .55 * aR.z) * (1. + f * .9 + w)
      * mix(1., uPaperK, paper);
   vec3 ca = mix(uColA, uPaperA, paper), cb = mix(uColB, uPaperB, paper);
-  // угли акцента: на чёрном 14 % точек, на бумаге 20 % — печать в две краски
-  vC = mix(mix(ca, cb, step(mix(.86, .8, paper), aR.x)), cb, min(1., f * 1.4 + w));
-  vC = mix(vC, cb, min(.84, .64*gleam + .55*fan));
+  float tint = .18 + .62*smoothstep(-.82,.85,local.x-local.y*.62) + .17*aR.x;
+  vC = mix(ca, cb, min(1., tint + .55*fan + .8*f + w));
+  vC = mix(vC, ca, .85*gleam);
   vA *= mix(1.,.32+.59*wave,sparks) * (1.-.52*face*(1.-sparks));
   vC = mix(vC, cb, sparks*.79);
   vP = paper;
@@ -392,13 +394,13 @@ export async function createGL(canvas, { count, layout }) {
   function theme() {
     const cs = getComputedStyle(document.documentElement);
     gl.uniform1f(U.uGlow, document.documentElement.dataset.theme === 'light' ? 1 : 0.3);
-    gl.uniform3fv(U.uColA, hex(cs.getPropertyValue('--fg').trim() || '#F0FFF9'));
-    gl.uniform3fv(U.uColB, hex(cs.getPropertyValue('--accent').trim() || '#D6FA61'));
-    // цвета бумаги — с настоящей бежевой главы: светлая тема переопределяет их в tokens.css
+    gl.uniform3fv(U.uColA, hex(cs.getPropertyValue('--fg').trim() || '#F7FAFF'));
+    gl.uniform3fv(U.uColB, hex(cs.getPropertyValue('--accent').trim() || '#82C4FF'));
+    // У светлых секций своя палитра в tokens.css.
     const paper = document.querySelector('.tone-paper');
     const ps = paper ? getComputedStyle(paper) : cs;
-    gl.uniform3fv(U.uPaperA, hex(ps.getPropertyValue('--fg').trim() || '#092F32'));
-    gl.uniform3fv(U.uPaperB, hex(ps.getPropertyValue('--accent').trim() || '#005D56'));
+    gl.uniform3fv(U.uPaperA, hex(ps.getPropertyValue('--fg').trim() || '#071633'));
+    gl.uniform3fv(U.uPaperB, hex(ps.getPropertyValue('--accent').trim() || '#164AC5'));
     gl.uniform1f(U.uPaperK, parseFloat(ps.getPropertyValue('--gl-paper-k')) || 1);
   }
   // бежевые главы в координатах документа: [верх, высота, ширина листа 0…1]; в кадре переводим их в координаты экрана.

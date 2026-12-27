@@ -98,7 +98,7 @@
 .home .ix-frame,.home .mock-glass,.home .dash,.home .tg,.home .report,.home .chart{border:0;box-shadow:none}
 .home .kit-inputs:not([hidden]){background:var(--night-raised)}
 .home .tags li{border:0;background:var(--bg-3)}
-.home .hero:not(.classic) .btn-line{background:var(--night-deep);color:var(--fg)}
+.home .hero:not(.classic) .btn-line{background:var(--bg-3);color:var(--fg)}
 .home .hero:not(.classic) .btn-line:hover{background:var(--fg);color:var(--bg)}
 .home .chip:hover,.home .btn-line:hover{background:var(--fg);color:var(--bg)}
 .home .contact .btn-line{background:color-mix(in srgb,var(--ink) 10%,transparent)}
@@ -124,7 +124,7 @@
 .home .tbl :is(th,td){border:0}
 .home .badge,.home .net,.home .bub.a{border:0}
 .home .badge{background:transparent;padding-inline:0}
-.home .badge.h,.home .badge.c{color:var(--paper-deep-ember)}
+.home .badge.h{color:var(--accent)}.home .badge.c{color:var(--bad)}
 .home .proc-n{border:0;background:var(--bg-3)}
 .home .proc-line{height:3px}
 .home .scene-metrics,.home .ix-th{border:0}

@@ -83,8 +83,8 @@ function layout(aspect) {
   const opposite = [-.52 * aspect, -.13, Math.min(.38,aspect*.4)];
   return {
     anchors: [[x,y,z],[0,0,1],sketch,sketch,sketch,sketch,opposite,opposite,opposite,sketch,sketch],
-    alphas: [.85,.22,.52,.52,.46,.54,.24,.25,.28,.8,.8],
-    size:innerWidth<760 ? 1.75 : 2.25
+    alphas: [.85,.22,.67,.67,.59,.65,.24,.25,.28,.84,.84],
+    size:innerWidth<760 ? 2.14 : 2.4
   };
 }
 
@@ -94,13 +94,13 @@ async function startGLAfter() {
   const cores = navigator.hardwareConcurrency || 4;
   let api;
   // Сразу рисуем точки, даже пока браузер готовит буферы WebGL.
-  const { mountParticles } = await import('./particles.js?v=10');
+  const { mountParticles } = await import('./particles.js?v=12');
   fallback.dataset.ready='true';
   mountParticles(fallback);
   const connect = signature(null,fallback,pref);
   if (!reduce && !navigator.connection?.saveData && cores >= 4) {
     try {
-      const { createGL } = await import('./gl.js?v=10');
+      const { createGL } = await import('./gl.js?v=12');
       const count = innerWidth<768 ? 3600 : cores>=8 ? 11000 : 7500;
       api = await createGL(canvas,{count, layout});
     } catch (e) { console.warn('2D mode',e); }
@@ -125,17 +125,27 @@ function signature(api, fallback, pref) {
   ];
   const caption=kineticType($('span',link));
   const stageEl=box.parentElement;
+  const lens=$('.lens-light',stageEl);
   const fine=matchMedia('(pointer:fine)');
   // The foil tips towards the pointer. Touch scrolling and keyboard control stay independent.
   const neutral=()=>{
     stageEl.style.removeProperty('--tilt-x');
     stageEl.style.removeProperty('--tilt-y');
+    lens?.classList.remove('lit');
   };
   stageEl.addEventListener('pointermove',ev=>{
-    if (!fine.matches || pref.matches || pos || stopped || !near || navigator.connection?.saveData) return;
+    if (!fine.matches || ev.pointerType==='touch' || pref.matches || pos || stopped || !near || navigator.connection?.saveData) return;
+    if (box.contains(ev.target)) return neutral();
     const r=stageEl.getBoundingClientRect();
-    stageEl.style.setProperty('--tilt-y',((ev.clientX-r.left)/r.width-.5)*29+'deg');
-    stageEl.style.setProperty('--tilt-x',(.5-(ev.clientY-r.top)/r.height)*23+'deg');
+    const dx=ev.clientX-r.left-r.width/2, dy=ev.clientY-r.top-r.height/2;
+    stageEl.style.setProperty('--tilt-y',dx/r.width*32+'deg');
+    stageEl.style.setProperty('--tilt-x',-dy/r.height*25+'deg');
+    if (lens) {
+      // The SVG uses a centered square viewBox, even on a wide stage.
+      const units=100/Math.max(1,Math.min(r.width*.82,r.height*1.09));
+      lens.style.transform=`translate(${dx*units}px,${dy*units}px)`;
+      lens.classList.add('lit');
+    }
   },{passive:true});
   stageEl.addEventListener('pointerleave',neutral);
   pref.addEventListener('change',neutral);
@@ -166,8 +176,10 @@ function signature(api, fallback, pref) {
     api?.focus(pos ? 1 : 0);
     if (fallback.dataset.shape!==key) fallback.dataset.shape=key;
     const ring=$('.orbit-print');
-    if(ring.dataset.art!==key && !pref.matches && !navigator.connection?.saveData){
-      const ribs=$('.orbit-ribs',ring);
+    const ribs=$('.orbit-ribs',ring);
+    if (pref.matches || navigator.connection?.saveData) {
+      ribs.getAnimations().forEach(a=>a.cancel());
+    } else if(ring.dataset.art!==key){
       ribs.getAnimations().forEach(a=>a.cancel());
       ribs.animate([{transform:'rotate(-14deg) scale(.93)'},{transform:'rotate(0) scale(1)'}],
         {duration:1050,easing:'cubic-bezier(.19,1,.22,1)'});
@@ -187,7 +199,7 @@ function signature(api, fallback, pref) {
     e.preventDefault();manual(e.key==='ArrowRight' ? 1 : -1);
   });
   for (const event of ['pointerenter','pointerleave','focusin','focusout']) box.addEventListener(event,()=>queueMicrotask(schedule));
-  pref.addEventListener('change',schedule);
+  pref.addEventListener('change',()=>show(pos));
   document.addEventListener('visibilitychange',schedule);
   addEventListener('orbit-scene',()=>show(0));
   addEventListener('resize',()=>{if (pos) show(pos)});

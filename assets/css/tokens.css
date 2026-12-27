@@ -13,14 +13,14 @@
 @font-face{font-family:'JetBrains Mono';src:url(../fonts/jetbrains-mono-cyrillic.woff2) format('woff2');
   font-weight:400 600;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 
-/* Хвойный фон, светлый текст и цитрусовый акцент. */
+/* Ночная тема. Светлая лазурь на тёмно-синем фоне. */
 :root{
   color-scheme:dark;
-  --bg-rgb:6,44,45;--fg-rgb:240,255,249;
-  --bg:var(--night);--bg-2:var(--night-raised);--bg-3:var(--night-deep);--surface:#103C3D;
-  --fg:var(--bone);--fg-2:var(--bone-muted);--fg-3:#9BBFB9;
-  --accent:var(--ember);--accent-2:var(--ember-soft);--on-accent:#11362C;
-  --cool:#9CDBF4;--ok:#80EDBD;--warn:#FFE482;--bad:#FF999C;--violet:#CCB8FC;
+  --bg-rgb:7,22,51;--fg-rgb:247,250,255;
+  --bg:var(--night);--bg-2:var(--night-raised);--bg-3:var(--night-deep);--surface:#10264E;
+  --fg:var(--bone);--fg-2:var(--bone-muted);--fg-3:#A3BADE;
+  --accent:var(--ember);--accent-2:var(--ember-soft);--on-accent:#071633;
+  --cool:#9DCFFF;--ok:#8BD8FA;--warn:#C2B4FF;--bad:#FF9EA9;--violet:#D8BBFF;
   --line:rgba(var(--fg-rgb),.10);--line-2:rgba(var(--fg-rgb),.18);
   --shadow:0 1px 2px rgba(0,0,0,.4),0 28px 70px -28px rgba(0,0,0,.85);
   --grain-op:.08;--grain-blend:overlay;
@@ -34,13 +34,13 @@
   --r-tip:4px;--r-small:8px;--r-control:12px;--r:18px;
   --r-device:26px;--r-handset:36px;--r-pill:100px;
   --r-lg:var(--r-device);
-  --sea:#52E6BE;--metal:#1D9282;--glint:#E7FFAD;
-  --night:#062C2D;--night-raised:#0C3839;--night-deep:#164748;
-  --bone:#F0FFF9;--bone-muted:#C1DED7;--ember:#D6FA61;--ember-soft:#E6FF98;
-  --paper-ember:#005D56;--paper-deep-ember:#064E49;
+  --sea:#67B1FF;--metal:#356EDD;--glint:#E2F2FF;
+  --night:#071633;--night-raised:#0D2147;--night-deep:#142E59;
+  --bone:#F7FAFF;--bone-muted:#C8D9F3;--ember:#82C4FF;--ember-soft:#BADFFF;
+  --jersey-red:#CE3033;--paper-ember:#164AC5;--paper-deep-ember:#123CA7;
   --white:#fff;
   --device-rim:#050709;
-  --report-stage:#163748;--scoresheet-ink:#1E2B63;
+  --report-stage:#122A51;--scoresheet-ink:#1E2B63;
   --lesson-glow:#3B2C7E;--lesson-depth:#251B4D;--lesson-screen:#2A1F57;
   --lesson-shadow:rgba(10,6,30,.9);
   --lesson-stage:#322E50;--lesson-phone:#272046;
@@ -51,33 +51,33 @@
   --t-ui:220ms;--t-reveal:900ms;
 }
 
-/* Светлая тема. Тёмная морская зелень на холодном белом. */
+/* Светлая тема. Кобальт на фарфоровом белом. */
 :root[data-theme="light"]{
-  color-scheme:light;--sea:#006C67;--metal:#1DAF9A;--glint:#AEFA60;
-  --bg-rgb:243,250,248;--fg-rgb:7,46,48;
-  --bg:#F3FAF8;--bg-2:#E2F3F0;--bg-3:#D2E8E6;--surface:#FFFFFF;
-  --fg:#072E30;--fg-2:#2D5353;--fg-3:#45615F;
-  --accent:var(--paper-ember);--accent-2:#04423E;--on-accent:var(--white);
-  --cool:#164D88;--ok:#155741;--warn:#74500B;--bad:#A22C35;--violet:#59468C;
-  --shadow:0 1px 2px rgba(7,46,48,.05),0 28px 70px -30px rgba(7,46,48,.30);
+  color-scheme:light;--sea:#1E56CA;--metal:#558EEE;--glint:#B9DEFF;
+  --bg-rgb:247,250,255;--fg-rgb:7,22,51;
+  --bg:#F7FAFF;--bg-2:#EBF2FF;--bg-3:#DCE9FF;--surface:#FFFFFF;
+  --fg:#071633;--fg-2:#2E466A;--fg-3:#445B7F;
+  --accent:var(--paper-ember);--accent-2:#0E338F;--on-accent:var(--white);
+  --cool:#164D88;--ok:#0B517C;--warn:#51488C;--bad:#9D2245;--violet:#653E86;
+  --shadow:0 1px 2px rgba(7,22,51,.05),0 28px 70px -30px rgba(7,22,51,.30);
   --grain-op:.16;--grain-blend:multiply;
 }
 
-/* Светлые секции наследуют цвета мятной бумаги в обеих темах. */
+/* Светлые секции с голубым оттенком в обеих темах. */
 .tone-paper{background:var(--bg);color:var(--fg);
   --line:rgba(var(--fg-rgb),.12);--line-2:rgba(var(--fg-rgb),.22);
-  color-scheme:light;--gl-paper-k:.9;--sea:#006C67;--metal:#1DAF9A;--glint:#AEFA60;
-  --bg-rgb:233,247,241;--fg-rgb:9,47,50;
-  --bg:#E9F7F1;--bg-2:#D9EEE6;--bg-3:#C7E4DA;--surface:#F7FFFD;
-  --fg:#092F32;--fg-2:#304F50;--fg-3:#426360;
-  --accent:var(--paper-ember);--accent-2:#04423E;--on-accent:var(--white);
-  --cool:#164D88;--ok:#155741;--warn:#74500B;--bad:#A22C35;--violet:#59468C;
-  --shadow:0 1px 2px rgba(9,47,50,.06),0 28px 70px -30px rgba(9,47,50,.32);
+  color-scheme:light;--gl-paper-k:.9;--sea:#1E56CA;--metal:#558EEE;--glint:#B9DEFF;
+  --bg-rgb:237,244,255;--fg-rgb:7,22,51;
+  --bg:#EDF4FF;--bg-2:#E0EBFF;--bg-3:#D1E2FF;--surface:#FAFCFF;
+  --fg:#071633;--fg-2:#284162;--fg-3:#405572;
+  --accent:var(--paper-ember);--accent-2:#0E338F;--on-accent:var(--white);
+  --cool:#164D88;--ok:#0B517C;--warn:#51488C;--bad:#9D2245;--violet:#653E86;
+  --shadow:0 1px 2px rgba(7,22,51,.06),0 28px 70px -30px rgba(7,22,51,.32);
 }
 
 :root[data-theme="light"] .tone-paper{
-  --bg-rgb:220,241,237;--bg:#DCF1ED;--bg-2:#CCE7E1;--bg-3:#BADFD7;--surface:#F0FDF9;
-  --fg-3:#355A59;--accent:var(--paper-deep-ember);
+  --bg-rgb:228,238,255;--bg:#E4EEFF;--bg-2:#D8E6FF;--bg-3:#CBDCF7;--surface:#F4F8FF;
+  --fg-3:#3B4F70;--accent:var(--paper-deep-ember);
 }
 
 /* Один мессенджер в интерактивном примере и на экране кейса. */

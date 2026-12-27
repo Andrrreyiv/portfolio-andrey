@@ -1,92 +1,130 @@
-"""Картинки для соцсетей (1200×630) и иконки: тёмный фон, Playfair, кадр работы справа.
+"""Обновление существующих карточек для соцсетей, 1200 × 630.
 
-Запуск из корня репозитория: python scripts/og.py <папка с полными шрифтами Playfair.ttf, Playfair-Italic.ttf, Onest.ttf>
-Шрифты — полные переменные файлы из google/fonts (в репо лежат только урезанные woff2).
+Запуск из корня проекта через python scripts/og.py.
+Нужны Playwright и Chromium (python -m playwright install chromium) или Chrome.
+Браузер загружает шрифты и обложки из локальных файлов проекта.
 """
-import io, json, os, sys
-from fontTools.ttLib import TTFont
-from fontTools.varLib import instancer
-from PIL import Image, ImageDraw, ImageFont
+import json
+from html import escape
+from pathlib import Path
+from xml.etree import ElementTree
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-FONTS = sys.argv[1]
-BG, FG, MUTE, ACC = (16, 14, 12), (239, 232, 221), (142, 132, 120), (255, 91, 46)
-_static = {}
+from playwright.sync_api import Error, sync_playwright
 
 
-def font(name, size, axes=None):
-    """Pillow не всегда применяет оси переменного шрифта (замер 10.10: Playfair вышел светлым
-    и широким), поэтому начертание фиксируется заранее через fontTools в статичную копию."""
-    key = (name, tuple(sorted((axes or {}).items())))
-    if key not in _static:
-        f = TTFont(os.path.join(FONTS, name))
-        if axes:
-            f = instancer.instantiateVariableFont(f, axes)
-        buf = io.BytesIO()
-        f.save(buf)
-        _static[key] = buf.getvalue()
-    return ImageFont.truetype(io.BytesIO(_static[key]), size)
+ROOT = Path(__file__).resolve().parents[1]
+ASSETS = ROOT / 'assets'
+OUT = ASSETS / 'og'
+STYLE = """
+* { margin: 0; box-sizing: border-box }
+body {
+  width: 1200px; height: 630px; overflow: hidden; position: relative; padding: 52px 56px;
+  background: #071633; color: #F7FAFF; font: 500 25px/1.2 Onest;
+  letter-spacing: -.025em;
+}
+p { color: #82C4FF }
+h1 {
+  position: absolute; top: 49%; transform: translateY(-50%); width: 485px;
+  font: 650 66px/1.04 Onest; letter-spacing: -.058em; text-wrap: balance;
+}
+em { display: block; color: #82C4FF; font: italic 600 1.15em/1.02 Playfair; letter-spacing: -.03em }
+footer { position: absolute; bottom: 46px; display: flex; align-items: center; gap: 16px; font-weight: 600 }
+footer svg { color: #82C4FF; width: 60px }
+img {
+  width: 568px; max-height: 514px; object-fit: contain; position: absolute;
+  right: 56px; top: 50%; transform: translateY(-50%); border-radius: 16px;
+  outline: 1px solid #82C4FF35; outline-offset: -1px;
+}
+.home h1 { width: 562px; font-size: 92px; line-height: 1.08 }
+.home em { font: inherit; letter-spacing: inherit }
+.home footer { bottom: 54px; font-size: 30px }
+.brand { position: absolute; width: 560px; top: 35px; right: 34px }
+"""
 
 
-def wrap(draw, text, f, width):
-    lines, line = [], ''
-    for word in text.split():
-        test = (line + ' ' + word).strip()
-        if draw.textlength(test, font=f) <= width:
-            line = test
-        else:
-            lines.append(line)
-            line = word
-    lines.append(line)
-    return lines
+def mark():
+    """Берём контур монограммы из иконки без цвета фона и без внешних полей."""
+    path = ElementTree.parse(ROOT / 'favicon.svg').find('{*}path').attrib['d']
+    return f'<path fill-rule="evenodd" d="{path}"/>'
 
 
-def card(title, kicker, shot, out, align='left'):
-    im = Image.new('RGB', (1200, 630), BG)
-    d = ImageDraw.Draw(im)
-    if shot:
-        s = Image.open(os.path.join(ROOT, 'assets', 'img', shot)).convert('RGB')
-        h = 470
-        s = s.resize((int(s.width * h / s.height), h), Image.Resampling.LANCZOS)
-        w = min(s.width, 520)
-        if align == 'center':   # обложка-фрагмент по центру поля: берём середину
-            x0 = max(0, (s.width - 520) // 2)
-            s = s.crop((x0, 0, min(s.width, x0 + 520), h))
-        elif align == 'frag':   # обложка — снимок первого экрана кейса: берём правую колонку (живой фрагмент) без обрывков текста
-            x0 = int(s.width * 0.47)
-            s = s.crop((x0, 0, min(s.width, x0 + 520), h))
-        else:
-            s = s.crop((s.width - w, 0, s.width, h)) if align == 'right' else s.crop((0, 0, w, h))
-        mask = Image.new('L', s.size, 0)
-        ImageDraw.Draw(mask).rounded_rectangle([0, 0, s.width - 1, h - 1], 18, fill=255)
-        im.paste(s, (1200 - s.width - 56, 80), mask)
-    text_w = 1200 - 112 - (560 if shot else 0)
-    mono = font('Onest.ttf', 22, {'wght': 500})
-    d.text((56, 72), kicker.upper(), font=mono, fill=MUTE)
-    tf = font('Playfair.ttf', 66, {'opsz': 144, 'wdth': 87.5, 'wght': 500})
-    y = 130
-    for ln in wrap(d, title, tf, text_w)[:5]:
-        d.text((56, y), ln, font=tf, fill=FG)
-        y += 70
-    d.ellipse([56, 540, 104, 588], outline=(70, 64, 58), width=2)
-    d.text((80, 566), 'АБ', font=font('Playfair-Italic.ttf', 22, {'opsz': 144, 'wdth': 87.5, 'wght': 500}), fill=ACC, anchor='mm')
-    d.text((120, 552), 'Андрей Брыкун · AI, автоматизация, разработка', font=font('Onest.ttf', 22, {'wght': 500}), fill=FG)
-    os.makedirs(os.path.dirname(out), exist_ok=True)
-    im.save(out, optimize=True)
+def brand(symbol):
+    waves = ''.join(
+        f'<path transform="rotate({i * 1.7} 50 50) translate(0 {i * 1.6})" '
+        'd="M-25 64 Q34 119 56 56 T125 40"/>' for i in range(-16, 17)
+    )
+    return f"""
+    <svg class="brand" viewBox="-4 -4 108 108">
+      <defs>
+        <linearGradient id="face" x1="0" y1="0" x2=".42" y2="1">
+          <stop stop-color="#82C4FF"/><stop offset=".38" stop-color="#F7FAFF"/>
+          <stop offset=".8" stop-color="#82C4FF"/><stop offset="1" stop-color="#164AC5"/>
+        </linearGradient>
+        <radialGradient id="fade" gradientUnits="userSpaceOnUse" cx="50" cy="50" r="54">
+          <stop offset=".58" stop-color="#82C4FF"/><stop offset="1" stop-color="#82C4FF" stop-opacity="0"/>
+        </radialGradient>
+        <mask id="curves" mask-type="alpha" maskUnits="userSpaceOnUse" x="-4" y="-4" width="108" height="108">
+          <circle cx="50" cy="50" r="54" fill="url(#fade)"/>
+        </mask>
+      </defs>
+      <g fill="none" stroke="#82C4FF" mask="url(#curves)" stroke-width=".15" opacity=".52">{waves}</g>
+      <g fill="#164AC5" transform="translate(-1.5 2.5)">{symbol}</g>
+      <g fill="url(#face)">{symbol}</g>
+    </svg>
+    """
 
 
-cases = json.load(open(os.path.join(ROOT, 'content', 'cases.json'), encoding='utf-8'))['cases']
-card('Превращаю задачи бизнеса в работающие решения', 'портфолио · 2026',
-     'jetron-form-800.webp', os.path.join(ROOT, 'assets', 'og', 'home.png'))
-for c in cases:
-    card(c.get('ogTitle', c['title']), c['kicker'], f"{c['cover']['img']}-{c['cover']['widths'][0]}.webp", os.path.join(ROOT, 'assets', 'og', c['slug'] + '.png'), c.get('ogAlign', 'left'))
+def cards(symbol):
+    yield 'home', 'Портфолио', 'Сайты и AI <em>для бизнеса</em>', brand(symbol)
+    data = json.loads((ROOT / 'content/cases.json').read_text(encoding='utf-8'))
+    for case in data['cases']:
+        cover = case['cover']
+        filename = f"{cover['img']}-{max(cover['widths'])}.webp"
+        yield case['slug'], case['dir'], case['titleHtml'], f'<img src="assets/img/{filename}" alt="">'
 
-# иконки: круг угля, «АБ» курсивом в акценте
-for size, name in ((32, 'favicon-32.png'), (180, 'apple-touch-icon.png')):
-    k = 8
-    big = Image.new('RGBA', (size * k, size * k), (0, 0, 0, 0))
-    g = ImageDraw.Draw(big)
-    g.ellipse([0, 0, size * k - 1, size * k - 1], fill=BG + (255,))
-    g.text((size * k / 2, size * k * .52), 'АБ', font=font('Playfair-Italic.ttf', int(size * k * .5), {'opsz': 144, 'wdth': 87.5, 'wght': 600}), fill=ACC, anchor='mm')
-    big.resize((size, size), Image.Resampling.LANCZOS).save(os.path.join(ROOT, name))
-print('готово: assets/og/*.png, favicon-32.png, apple-touch-icon.png')
+
+def render(page, symbol, slug, label, title, visual):
+    home = slug == 'home'
+    logo = '' if home else f'<svg viewBox="0 12 100 76" fill="currentColor">{symbol}</svg>'
+    page.set_content(f"""<!doctype html><html lang="ru"><head>
+      <meta charset="utf-8"><base href="{ROOT.as_uri()}/">
+      <link rel="stylesheet" href="assets/css/tokens.css"><style>{STYLE}</style></head>
+      <body class="{'home' if home else 'case'}">
+      <p>{escape(label)}</p><h1>{title}</h1>{visual}
+      <footer>{logo}Андрей Брыкун</footer></body></html>""")
+    page.evaluate("document.fonts.ready")
+    page.evaluate("""() => {
+      const h = document.querySelector('h1'), img = document.querySelector('img');
+      if (img && !img.naturalWidth) throw Error(img.src);
+      if (![...document.fonts].some(f => f.family === 'Onest' && f.status === 'loaded'))
+        throw Error('Onest');
+      if (img && ![...document.fonts].some(f => f.family === 'Playfair' && f.status === 'loaded'))
+        throw Error('Playfair');
+      let size = parseInt(getComputedStyle(h).fontSize);
+      while (h.scrollWidth > h.clientWidth || h.scrollHeight > 350) {
+        if (--size < 45) throw Error(h.innerText);
+        h.style.fontSize = size + 'px';
+      }
+    }""")
+    page.screenshot(path=OUT / (slug + '.png'), type='png')
+
+
+def main():
+    symbol = mark()
+    existing = {p.stem for p in OUT.glob('*.png')}
+    with sync_playwright() as pw:
+        try:
+            browser = pw.chromium.launch()
+        except Error:
+            browser = pw.chromium.launch(channel='chrome')
+        page = browser.new_page(viewport={'width': 1200, 'height': 630}, reduced_motion='reduce')
+        page.goto((ASSETS / 'css/tokens.css').as_uri())
+        for slug, label, title, visual in cards(symbol):
+            if slug in existing:
+                render(page, symbol, slug, label, title, visual)
+                print(slug)
+        browser.close()
+
+
+if __name__ == '__main__':
+    main()

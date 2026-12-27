@@ -45,7 +45,9 @@ function pulse(parent, path, width) {
 function light(spark, duration) {
   if (!motion.matches || !spark.animate) return;
   spark.getAnimations().forEach(a => a.cancel());
-  spark.animate([{strokeDashoffset:'0'}, {strokeDashoffset:'-1000'}],
+  spark.animate([{strokeDashoffset:'0',strokeDasharray:'1 999'},
+    {strokeDashoffset:'-470',strokeDasharray:'65 935',offset:.48},
+    {strokeDashoffset:'-1000',strokeDasharray:'1 999'}],
     {duration, easing:'cubic-bezier(.27,.48,.42,1)'});
 }
 if (wires && links.length) {
@@ -108,6 +110,7 @@ if (window.ScrollTrigger && window.gsap) {
     if (wires) {
       window.gsap.from(wires.children, {
         opacity:0, y:12, stagger:.07, duration:.7, ease:'power2.out', clearProps:'opacity,transform',
+        onStart:() => wires.querySelectorAll('[pathLength]').forEach((spark,i) => light(spark, 1050 + 135*i)),
         scrollTrigger:{trigger:panel,start:'top 83%',once:true}
       });
     }
