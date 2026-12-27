@@ -1,3 +1,5 @@
+import { hasExample } from './examples.mjs';
+
 // Одну работу можно открыть по разным задачам. В каждой подборке свой порядок.
 export function catalog(cases, index, esc) {
   const available = new Map(cases.map(c => [c.slug, c]));
@@ -46,6 +48,7 @@ export function catalog(cases, index, esc) {
     const category = directions.filter(d=>d.works.includes(slug)).map(d=>d.id).join(' ');
     const chapter = index.collections[slug];
     const label = chapter ? '<li class="catalog-chapter" role="presentation"><h2>'+esc(chapter)+'</h2></li>':'';
+    const demo = hasExample(slug) || slug === 'ux-audit';
     const stage = ({'sales-assistant':'Пилот',lookup:'Прототип',estimate:'Прототип',inventory:'Тестовые данные','field-report':'Тестовая сборка'})[slug];
 
     const { img, w, h, widths = [800, w] } = cover;
@@ -73,6 +76,10 @@ export function catalog(cases, index, esc) {
            aria-label="Смотреть видео. ${esc(row.t)}${film.source ? ', '+esc(film.source) : ''}, ${film.seconds} с">
           <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 3q0-2 2-1l9 5q1.6 1 0 2l-9 5q-2 1-2-1Z"/></svg>
           <span>${film.seconds} с</span>
+        </a>` : demo ? `
+        <a class="catalog-try" href="${esc(href)}#example" aria-label="Попробовать интерактивный пример. ${esc(row.t)}">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7l13 6-5 1-1 6zM8 1v2M1 8h2m0-5 1.5 1.5m7-1 1-1m-9 9-1 1"/></svg>
+          Попробовать
         </a>` : ''}
       </li>`;
   }).join('\n      ');

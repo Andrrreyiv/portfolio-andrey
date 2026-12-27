@@ -29,6 +29,7 @@
 <link rel="stylesheet" href="../../assets/css/outcomes.css?v=12">
 <link rel="stylesheet" href="../../assets/css/story.css?v=12">
 <link rel="stylesheet" href="../../assets/css/proof.css?v=12">
+<link rel="stylesheet" href="../../assets/css/examples.css?v=12">
 <script>
 (function(){var d=document.documentElement;d.classList.add('js');
 try{if(localStorage.getItem('theme')==='light')d.dataset.theme='light';}catch(e){}
@@ -75,7 +76,44 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
       <a class="btn btn-accent" data-magnet href="https://t.me/Guru_Blockchain" target="_blank" rel="noopener">Обсудить похожую задачу <span class="arr ne" aria-hidden="true">↗</span></a>
     </div>
   </div>
-  <div class="c-frag vt-analytics"><figure class="proof proof-analytics" id="proof" data-step="0">
+  <div class="c-frag vt-analytics" id="example" tabindex="-1"><section class="trial trial-analytics" aria-label="Интерактивный пример" data-example="analytics" hidden><div class="trial-label"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h3l3 11h10l2-8H7M11 20a1 1 0 1 1-2 0 1 1 0 0 1 2 0m9 0a1 1 0 1 1-2 0 1 1 0 0 1 2 0"/></svg>Учебный заказ · Без отправки</div>
+    <h2>Что увидит счётчик?</h2>
+    <div class="order-scene">
+      <svg class="order-parcel" viewBox="0 0 220 222" aria-hidden="true" fill="none">
+    <g class="parcel-floor" stroke="currentColor" stroke-width=".8" opacity=".36">
+      <path d="M6 155l107 55M7 155l107-55"/><path d="M26 145l107 55M27 165l107-55"/><path d="M46 135l107 55M47 175l107-55"/><path d="M66 125l107 55M67 185l107-55"/><path d="M86 115l107 55M87 195l107-55"/><path d="M106 105l107 55M107 205l107-55"/>
+    </g>
+    <g class="parcel-case">
+      <path d="M35 105 109 68 185 106 110 147Z" fill="var(--night-deep)"/>
+      <path class="parcel-flap flap-a" d="M35 105 109 68 83 48 10 84Z" fill="var(--sea)"/>
+      <path class="parcel-flap flap-b" d="M109 68 185 106 209 82 133 45Z" fill="var(--ember)"/>
+      <g class="parcel-bill">
+        <path d="M78 26h66v106H78z" fill="var(--bone)"/>
+        <path d="M87 41h18m-18 6h32m-32 13h48m-48 8h48m-48 8h28" stroke="var(--paper-ember)" stroke-width="3"/>
+        <path d="M88 89h46" stroke="var(--night)" stroke-dasharray="2 4" stroke-width="11"/>
+      </g>
+      <path d="M35 105 110 143v58l-75-38Z" fill="var(--metal)"/>
+      <path d="M110 143 185 106v58l-75 37Z" fill="var(--ember)"/>
+      <path d="M64 120l16 8v22l-16-8Z" fill="var(--bone)" opacity=".86"/>
+      <path d="M45 153l14 7m-14-12 21 11" stroke="var(--bone)" stroke-width="2.8"/>
+      <path d="M158 156v-12m-5 7 5-7 5 2m5 5v-12m-5 7 5-7 5 2" stroke="var(--night-raised)" stroke-width="2.2"/>
+      <path class="parcel-lid" d="M35 105 109 68 185 106 110 143Z" fill="var(--ember-soft)"/>
+      <path class="parcel-lid" d="M64 120 138 83l16 8-74 37Z" fill="var(--bone)"/>
+    </g>
+    <g class="parcel-seal">
+      <circle cx="166" cy="72" r="30" fill="var(--paper-ember)" stroke="var(--bone)" stroke-width="3"/>
+      <path d="m153 72 9 9 18-19" stroke="var(--bone)" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+    </g>
+  </svg>
+      <ol aria-label="События в учебном отчёте">
+        <li><i aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg></i>Корзина<span class="trial-sr"></span></li><li><i aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg></i>Оформление<span class="trial-sr"></span></li><li><i aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg></i>Покупка<span class="trial-sr"></span></li>
+      </ol>
+    </div>
+    <div class="order-actions">
+      <button type="button" class="trial-next" data-order="main"><span>Открыть форму</span><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+      <button type="button" data-order="other">Уйти без покупки</button>
+    </div>
+    <div class="trial-feedback" role="status" aria-atomic="true"><strong></strong><p></p></div></section><figure class="proof proof-analytics" id="proof" data-step="0">
     <figcaption>Яндекс Метрика · Цели магазина</figcaption>
     <div class="proof-nav" role="group" aria-label="Выбрать пример" hidden><button type="button" aria-controls="sample-0" aria-pressed="true">Корзина</button><button type="button" aria-controls="sample-1" aria-pressed="false">Форма</button><button type="button" aria-controls="sample-2" aria-pressed="false">Покупка</button></div>
 
@@ -197,6 +235,7 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
 <script type="module" src="../../assets/js/viewer.js?v=16"></script>
 <script type="module" src="../../assets/js/outcomes.js?v=4"></script>
 <script type="module" src="../../assets/js/proof.js?v=4"></script>
+<script type="module" src="../../assets/js/examples.js?v=4"></script>
 <script type="module" src="../../assets/js/events.js?v=1"></script>
 <script type="module" src="../../assets/js/draw.js?v=1"></script>
 </body>

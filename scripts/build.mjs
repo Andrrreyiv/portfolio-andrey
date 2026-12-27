@@ -5,6 +5,7 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { recentWork, clips } from './recent.mjs';
+import { renderExample, hasExample } from './examples.mjs';
 import { fragments } from './fragments.mjs';
 import { studio, compare, mail } from './studio.mjs';
 import { outcome } from './outcomes.mjs';
@@ -233,6 +234,7 @@ export function renderMain(c, all, root) {
   const num = c.hero ? `
     <p class="c-num"><span class="c-num-v">${figure(c.hero.v)}</span><span class="c-num-k">${esc(c.hero.k)}</span></p>` : '';
   const inlineCheck = c.blocks.some(block=>block.type==='registry');
+  const example = renderExample(c.slug);
   const frag = fragments[c.fragment.type](c.fragment, c, root, { esc, video, img });
   return `<main id="main" class="case-main">
 <header class="c-hero wrap">
@@ -246,7 +248,7 @@ export function renderMain(c, all, root) {
       ${acts}
     </div>${c.clips?.length ? `\n    ${clips(c, root, esc)}` : ''}
   </div>
-  <div class="c-frag vt-${c.slug}">${frag}</div>
+  <div class="c-frag vt-${c.slug}"${example || c.fragment.type === 'audit' ? ' id="example" tabindex="-1"' : ''}>${example}${frag}</div>
 </header>
 ${walkthrough(c.clips?.[0], root, esc)}${inlineCheck ? '' : outcome(c)}
 <section class="c-intro wrap" aria-label="Коротко о проекте">
@@ -297,10 +299,11 @@ export function renderCase(c, all, parts) {
   if (c.blocks.some(b => b.type === 'handoff')) features.push('handoff');
   if (c.fragment.type === 'proof') features.push('proof');
   if (c.fragment.type === 'audit') features.push('audit');
+  if (hasExample(c.slug)) features.push('examples');
   if (c.fragment.type === 'study' || c.blocks.some(b => ['compare', 'mail', 'study'].includes(b.type))) features.push('studio');
   return fill(parts.tpl, {
-    styles: features.map(name => `<link rel="stylesheet" href="${root}assets/css/${name}.css?v=${name === 'visit' ? 13 : 12}">`).join('\n'),
-    modules: features.filter(name => name !== 'story').map(name => `<script type="module" src="${root}assets/js/${name}.js?v=${name === 'visit' ? 5 : 4}"></script>`).join('\n'),
+    styles: features.map(name => `<link rel="stylesheet" href="${root}assets/css/${name}.css?v=${name === 'visit' || name === 'audit' ? 13 : 12}">`).join('\n'),
+    modules: features.filter(name => name !== 'story').map(name => `<script type="module" src="${root}assets/js/${name}.js?v=${name === 'visit' || name === 'audit' ? 5 : 4}"></script>`).join('\n'),
     root, url, fragmentStyle,
     indexing: c.unlisted ? '<meta name="robots" content="noindex,follow">' : '',
     pageTitle: esc(`${c.title} | Андрей Брыкун`),
@@ -346,7 +349,7 @@ function renderSection(key, parts, body) {
     image: SITE + 'assets/og/' + section.image + '.png', jsonld: JSON.stringify(meta),
     nav: fill(parts.nav,{root}).replace('href="../'+key+'/"', 'href="../'+key+'/" aria-current="page"'),
     footer: fill(parts.footer,{root}),
-    styles:section.styles.map(n=>`<link rel="stylesheet" href="../assets/css/${n}.css?v=${n === 'catalog' ? 14 : 12}">`).join('\n'),
+    styles:section.styles.map(n=>`<link rel="stylesheet" href="../assets/css/${n}.css?v=${n === 'catalog' ? 15 : 12}">`).join('\n'),
     modules:section.scripts.map(n=>`<script type="module" src="../assets/js/${n}.js${n === 'catalog' ? '?v=14' : ''}"></script>`).join('\n')
   });
 }

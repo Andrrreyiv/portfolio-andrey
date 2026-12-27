@@ -6,7 +6,14 @@
   grid-template-rows: auto auto;
   gap: 8px;
 }
-.vt-ux-audit { display: grid; min-height: 540px; }
+.case-body .c-hero .vt-ux-audit {
+  display: grid;
+  height: auto;
+  min-height: 0;
+  max-height: none;
+  container-type: inline-size;
+  scroll-margin-top: 90px;
+}
 .ux-compare { min-width: 0; border: 0; }
 .ux-sr {
   position: absolute;
@@ -49,10 +56,10 @@
   --paper: #EDF4FF;
   grid-column: 1 / -1;
   display: grid;
-  grid-template-rows: auto minmax(145px, 1fr) auto;
-  min-height: clamp(312px, calc(100cqh - 224px), 604px);
-  margin: 18px 0;
-  padding: clamp(18px, 5cqw, 38px);
+  grid-template-rows: auto 1fr;
+  min-height: clamp(340px, min(64cqw, 45svh), 470px);
+  margin: 16px 0;
+  padding: clamp(16px, 4.5cqw, 34px);
   overflow: hidden;
   border-radius: var(--r);
   background: var(--paper);
@@ -78,20 +85,39 @@
   letter-spacing: .09em;
   text-transform: uppercase;
 }
+/* Одна высота по самому длинному шагу, в том числе при увеличении текста. */
+.ux-pages { display: grid; }
+.ux-page {
+  grid-area: 1 / 1;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  min-width: 0;
+  gap: 12px;
+  padding-top: clamp(14px, 3cqw, 24px);
+}
+.ux-page[hidden] { display: grid; visibility: hidden; }
+.ux-sheet button, .ux-result {
+  scroll-margin-block: 96px;
+  outline-color: var(--action);
+}
+.ux-sheet button {
+  touch-action: manipulation;
+  transition: background-color var(--t-ui) var(--e-out), color var(--t-ui) var(--e-out);
+}
 .ux-main { position: relative; display: flex; align-items: center; }
 .ux-main p {
   position: relative;
-  font: 500 clamp(38px, 10.1cqw, 75px)/.93 var(--f-display);
+  font: 500 clamp(31px, 10.1cqw, 75px)/.98 var(--f-display);
   font-stretch: 87.5%;
   letter-spacing: -.036em;
 }
 .ux-main em { font-weight: 400; }
 .ux-trace {
   position: absolute;
-  right: -9%;
+  right: -4.8%;
   top: 50%;
   transform: translateY(-50%);
-  width: 49%;
+  width: 46%;
   height: 95%;
   color: var(--action);
 }
@@ -104,7 +130,7 @@
   font-size: clamp(14px, 2.65cqw, 17px);
   font-weight: 500;
 }
-.ux-book, #ux-found:checked ~ .ux-sheet .ux-call {
+.ux-book, .ux-sheet [data-edit], #ux-found:checked ~ .ux-sheet .ux-call {
   display: flex;
   gap: 9px;
   align-items: center;
@@ -115,9 +141,70 @@
   background: var(--action);
   color: var(--paper);
 }
-.ux-call { white-space: nowrap; }
-#ux-plan:checked ~ .ux-sheet .ux-call { text-decoration: underline; text-underline-offset: .26em; }
+.ux-book:disabled { cursor: auto; }
+#ux-plan:checked ~ .ux-sheet .ux-call span:last-child,
+#ux-found:checked ~ .ux-sheet .ux-call span:first-child { display: none; }
+#ux-found:checked ~ .ux-sheet .ux-call { display: block; text-align: center; }
 #ux-found:checked ~ .ux-sheet .ux-book { display: none; }
+.ux-choice, .ux-result { align-self: center; }
+.ux-title {
+  font: 500 clamp(27px, 6.7cqw, 46px)/1.08 var(--f-display);
+  font-stretch: 87.5%;
+  letter-spacing: -.025em;
+}
+.ux-title em { color: var(--action); }
+.ux-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: clamp(14px, 3.2cqw, 24px);
+}
+.ux-options button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: clamp(48px, 9cqw, 64px);
+  padding: 8px clamp(10px, 3.2cqw, 24px);
+  border: 1px solid var(--action);
+  color: var(--action);
+  background: var(--white);
+  border-radius: var(--r-control);
+  font-weight: 600;
+  font-size: clamp(16px, 3.1cqw, 22px);
+  line-height: 1.25;
+}
+.ux-times button {
+  font-size: clamp(15px, 2.75cqw, 19px);
+  font-variant-numeric: tabular-nums;
+}
+.ux-times span { font-size: .92em; font-weight: 450; }
+.ux-back, .ux-sheet [data-restart] {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  justify-self: start;
+  color: var(--action);
+  min-height: 44px;
+  font-size: clamp(15px, 2.6cqw, 17px);
+  line-height: 1.25;
+  font-weight: 550;
+  text-underline-offset: .24em;
+}
+.ux-back svg { transform: rotate(180deg); }
+#ux-finish, #ux-specialty {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+  font: 600 clamp(16px, 3cqw, 21px)/1.2 var(--f-text);
+  color: var(--action);
+}
+#ux-end-note { margin-top: 12px; font-size: clamp(15px, 2.75cqw, 18px); line-height: 1.35; }
+@media (hover: hover) {
+  .ux-options button:hover { color: var(--white); background: var(--action); }
+  .ux-book:enabled:hover, .ux-sheet [data-edit]:hover { background: var(--ink); }
+  .ux-back:hover, .ux-sheet [data-restart]:hover { text-decoration: underline; }
+}
 .ux-notes {
   grid-column: 1 / -1;
   display: grid;
@@ -139,21 +226,18 @@
 }
 #ux-check { scroll-margin-top: 80px; }
 
-@media (max-width: 1100px) {
-  .vt-ux-audit { min-height: 0; }
-  .ux-sheet { min-height: clamp(305px, 76cqw, 508px); }
-}
 @container (max-width: 460px) {
-  .ux-main p { font-size: clamp(31px, 10.2cqw, 46px); }
-  .ux-trace { width: 45%; right: -9%; }
-  .ux-actions { min-height: 85px; }
-  #ux-plan:checked ~ .ux-sheet .ux-actions { flex-direction: column; justify-content: center; gap: 14px; }
-  .ux-book, #ux-found:checked ~ .ux-sheet .ux-call { width: 100%; }
+  .ux-trace { width: 42%; }
+  .ux-actions { flex-direction: column; justify-content: center; gap: 6px; min-height: 80px; }
+  .ux-book, .ux-sheet [data-edit], #ux-found:checked ~ .ux-sheet .ux-call { width: 100%; }
+  .ux-options:not(.ux-times) { grid-template-columns: 1fr; }
+  .ux-times button { flex-direction: column; gap: 3px; }
+  .ux-title { font-size: clamp(25px, 8.3cqw, 34px); }
 }
 @media (prefers-reduced-motion: reduce) {
   .ux-demo * { transition: none !important; }
 }
 @media (forced-colors: active) {
   .ux-states input:checked + label { border-bottom: 4px solid Highlight; }
-  .ux-book, .ux-call { outline: 1px solid CanvasText; }
+  .ux-sheet button:not(:focus-visible), .ux-call { outline: 1px solid CanvasText; }
 }

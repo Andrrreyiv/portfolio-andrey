@@ -27,7 +27,7 @@
 <link rel="stylesheet" href="../../assets/css/case.css?v=13">
 <link rel="stylesheet" href="../../assets/css/viewer.css?v=13">
 <link rel="stylesheet" href="../../assets/css/outcomes.css?v=12">
-<link rel="stylesheet" href="../../assets/css/audit.css?v=12">
+<link rel="stylesheet" href="../../assets/css/audit.css?v=13">
 <script>
 (function(){var d=document.documentElement;d.classList.add('js');
 try{if(localStorage.getItem('theme')==='light')d.dataset.theme='light';}catch(e){}
@@ -74,7 +74,7 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
       <a class="btn btn-accent" data-magnet href="https://t.me/Guru_Blockchain" target="_blank" rel="noopener">Обсудить похожую задачу <span class="arr ne" aria-hidden="true">↗</span></a>
     </div>
   </div>
-  <div class="c-frag vt-ux-audit"><figure class="frag ux-demo" data-frag="audit">
+  <div class="c-frag vt-ux-audit" id="example" tabindex="-1"><figure class="frag ux-demo" data-frag="audit">
   <fieldset class="ux-compare" aria-describedby="ux-guide">
     <legend class="ux-sr">Доступность записи для слабовидящих</legend>
     <div class="ux-states">
@@ -82,28 +82,76 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
       <label for="ux-found">При проверке</label>
       <input class="ux-sr" type="radio" name="ux-state" id="ux-plan" aria-describedby="ux-plan-note" checked>
       <label for="ux-plan">Рекомендация</label>
-      <div class="ux-sheet" aria-hidden="true">
+      <div class="ux-sheet" data-step="start">
         <div class="ux-mast">
           <span>Версия для слабовидящих</span>
           <span class="ux-mast-tag">Макет</span>
         </div>
-        <div class="ux-main">
-          <svg class="ux-trace" viewBox="0 0 320 300" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+        <div class="ux-pages">
+          <div class="ux-page" data-page="start">
+            <div class="ux-main">
+              <svg class="ux-trace" viewBox="0 0 320 300" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
     <defs><path id="ux-pulse" d="M-65 129H33C55 129 54 105 67 105S77 129 92 129H103Q110 129 113 145L118 171Q121 181 124 163L141 21Q144 2 147 21L166 232Q169 250 172 232L188 148Q191 129 204 129C230 129 223 76 246 76S262 129 289 129H344"/></defs>
     <use href="#ux-pulse" transform="translate(0 0)" opacity="1.00"/><use href="#ux-pulse" transform="translate(3 2.5)" opacity="0.96"/><use href="#ux-pulse" transform="translate(6 5)" opacity="0.92"/><use href="#ux-pulse" transform="translate(9 7.5)" opacity="0.88"/><use href="#ux-pulse" transform="translate(12 10)" opacity="0.84"/><use href="#ux-pulse" transform="translate(15 12.5)" opacity="0.79"/><use href="#ux-pulse" transform="translate(18 15)" opacity="0.75"/><use href="#ux-pulse" transform="translate(21 17.5)" opacity="0.71"/><use href="#ux-pulse" transform="translate(24 20)" opacity="0.67"/><use href="#ux-pulse" transform="translate(27 22.5)" opacity="0.63"/><use href="#ux-pulse" transform="translate(30 25)" opacity="0.59"/><use href="#ux-pulse" transform="translate(33 27.5)" opacity="0.55"/><use href="#ux-pulse" transform="translate(36 30)" opacity="0.51"/><use href="#ux-pulse" transform="translate(39 32.5)" opacity="0.47"/><use href="#ux-pulse" transform="translate(42 35)" opacity="0.43"/><use href="#ux-pulse" transform="translate(45 37.5)" opacity="0.39"/><use href="#ux-pulse" transform="translate(48 40)" opacity="0.34"/><use href="#ux-pulse" transform="translate(51 42.5)" opacity="0.30"/><use href="#ux-pulse" transform="translate(54 45)" opacity="0.26"/>
   </svg>
-          <p>Приём<br><em>специалиста</em></p>
-        </div>
-        <div class="ux-actions">
-          <span class="ux-book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="21" height="21">
+              <p>Приём<br><em>специалиста</em></p>
+            </div>
+            <div class="ux-actions">
+              <button type="button" class="ux-book" disabled aria-describedby="ux-plan-note"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="21" height="21">
   <rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7.5 3v4m9-4v4M3 10h18m-12 5 2 2 4-4"/>
-</svg><span>Записаться онлайн</span></span>
-          <span class="ux-call">Позвонить в клинику</span>
+</svg>Записаться онлайн</button>
+              <span class="ux-call"><span>или</span><span>Только</span> по телефону</span>
+            </div>
+          </div>
+          <div class="ux-page" data-page="doctor" hidden>
+            <div class="ux-choice" role="group" aria-labelledby="ux-doctor-title">
+              <p class="ux-title" id="ux-doctor-title">Выберите <em>врача</em></p>
+              <div class="ux-options">
+                <button type="button" data-doctor><span>Ортопед</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="21" height="21">
+  <path d="M3 12h17m-7-7 7 7-7 7"/>
+</svg></button>
+                <button type="button" data-doctor><span>Терапевт</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="21" height="21">
+  <path d="M3 12h17m-7-7 7 7-7 7"/>
+</svg></button>
+              </div>
+            </div>
+            <button type="button" class="ux-back" data-back="start"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="21" height="21">
+  <path d="M3 12h17m-7-7 7 7-7 7"/>
+</svg>К началу</button>
+          </div>
+          <div class="ux-page" data-page="time" hidden>
+            <div class="ux-choice" role="group" aria-labelledby="ux-specialty ux-time-title">
+              <p id="ux-specialty"></p>
+              <p class="ux-title" id="ux-time-title">Выберите <em>время</em></p>
+              <div class="ux-options ux-times">
+                <button type="button" data-slot></button><button type="button" data-slot></button><button type="button" data-slot></button><button type="button" data-slot></button>
+              </div>
+            </div>
+            <button type="button" class="ux-back" data-back="doctor"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="21" height="21">
+  <path d="M3 12h17m-7-7 7 7-7 7"/>
+</svg>Сменить врача</button>
+          </div>
+          <div class="ux-page" data-page="result" hidden>
+            <div class="ux-result" tabindex="-1" role="group" aria-labelledby="ux-finish ux-summary" aria-describedby="ux-end-note">
+              <p id="ux-finish">
+                <svg aria-hidden="true" viewBox="0 0 32 32" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="16" cy="16" r="14"/><path d="m9 16 5 5 9-10"/>
+                </svg>
+                Время выбрано
+              </p>
+              <p class="ux-title" id="ux-summary"></p>
+              <p id="ux-end-note">Вы выбрали время в версии для слабовидящих. Запись не создана.</p>
+            </div>
+            <div class="ux-actions">
+              <button type="button" data-edit>Изменить время</button>
+              <button type="button" data-restart>Начать заново</button>
+            </div>
+          </div>
         </div>
       </div>
       <div class="ux-notes">
         <p id="ux-found-note">Пациент мог позвонить в клинику. Виджета онлайн-записи в этой версии сайта не было.</p>
-        <p id="ux-plan-note">Предлагаю подключить тот же виджет записи, что и в обычной версии сайта. Пациент сам выберет, как записаться.</p>
+        <p id="ux-plan-note">Предложил подключить ту же форму записи в обеих версиях. <span data-guide>Пациент сможет выбрать врача и время без звонка.</span></p>
       </div>
     </div>
   </fieldset>
@@ -211,7 +259,7 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
 <script type="module" src="../../assets/js/case.js?v=6"></script>
 <script type="module" src="../../assets/js/viewer.js?v=16"></script>
 <script type="module" src="../../assets/js/outcomes.js?v=4"></script>
-<script type="module" src="../../assets/js/audit.js?v=4"></script>
+<script type="module" src="../../assets/js/audit.js?v=5"></script>
 <script type="module" src="../../assets/js/events.js?v=1"></script>
 <script type="module" src="../../assets/js/draw.js?v=1"></script>
 </body>

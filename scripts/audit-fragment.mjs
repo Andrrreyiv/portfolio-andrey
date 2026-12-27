@@ -1,6 +1,9 @@
 // Образец интерфейса по материалам аудита. Выбор варианта работает без JavaScript.
-const calendar = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="21" height="21">
+const calendar = `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="21" height="21">
   <rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7.5 3v4m9-4v4M3 10h18m-12 5 2 2 4-4"/>
+</svg>`;
+const arrow = `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="21" height="21">
+  <path d="M3 12h17m-7-7 7 7-7 7"/>
 </svg>`;
 
 // Линии напоминают бумажную ленту кардиографа. Это декоративный рисунок.
@@ -23,23 +26,63 @@ export function auditFragment(c, root) {
       <label for="ux-found">При проверке</label>
       <input class="ux-sr" type="radio" name="ux-state" id="ux-plan" aria-describedby="ux-plan-note" checked>
       <label for="ux-plan">Рекомендация</label>
-      <div class="ux-sheet" aria-hidden="true">
+      <div class="ux-sheet" data-step="start">
         <div class="ux-mast">
           <span>Версия для слабовидящих</span>
           <span class="ux-mast-tag">Макет</span>
         </div>
-        <div class="ux-main">
-          ${trace()}
-          <p>Приём<br><em>специалиста</em></p>
-        </div>
-        <div class="ux-actions">
-          <span class="ux-book">${calendar}<span>Записаться онлайн</span></span>
-          <span class="ux-call">Позвонить в клинику</span>
+        <div class="ux-pages">
+          <div class="ux-page" data-page="start">
+            <div class="ux-main">
+              ${trace()}
+              <p>Приём<br><em>специалиста</em></p>
+            </div>
+            <div class="ux-actions">
+              <button type="button" class="ux-book" disabled aria-describedby="ux-plan-note">${calendar}Записаться онлайн</button>
+              <span class="ux-call"><span>или</span><span>Только</span> по телефону</span>
+            </div>
+          </div>
+          <div class="ux-page" data-page="doctor" hidden>
+            <div class="ux-choice" role="group" aria-labelledby="ux-doctor-title">
+              <p class="ux-title" id="ux-doctor-title">Выберите <em>врача</em></p>
+              <div class="ux-options">
+                <button type="button" data-doctor><span>Ортопед</span>${arrow}</button>
+                <button type="button" data-doctor><span>Терапевт</span>${arrow}</button>
+              </div>
+            </div>
+            <button type="button" class="ux-back" data-back="start">${arrow}К началу</button>
+          </div>
+          <div class="ux-page" data-page="time" hidden>
+            <div class="ux-choice" role="group" aria-labelledby="ux-specialty ux-time-title">
+              <p id="ux-specialty"></p>
+              <p class="ux-title" id="ux-time-title">Выберите <em>время</em></p>
+              <div class="ux-options ux-times">
+                ${Array.from({ length: 4 }, () => '<button type="button" data-slot></button>').join('')}
+              </div>
+            </div>
+            <button type="button" class="ux-back" data-back="doctor">${arrow}Сменить врача</button>
+          </div>
+          <div class="ux-page" data-page="result" hidden>
+            <div class="ux-result" tabindex="-1" role="group" aria-labelledby="ux-finish ux-summary" aria-describedby="ux-end-note">
+              <p id="ux-finish">
+                <svg aria-hidden="true" viewBox="0 0 32 32" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="16" cy="16" r="14"/><path d="m9 16 5 5 9-10"/>
+                </svg>
+                Время выбрано
+              </p>
+              <p class="ux-title" id="ux-summary"></p>
+              <p id="ux-end-note">Вы выбрали время в версии для слабовидящих. Запись не создана.</p>
+            </div>
+            <div class="ux-actions">
+              <button type="button" data-edit>Изменить время</button>
+              <button type="button" data-restart>Начать заново</button>
+            </div>
+          </div>
         </div>
       </div>
       <div class="ux-notes">
         <p id="ux-found-note">Пациент мог позвонить в клинику. Виджета онлайн-записи в этой версии сайта не было.</p>
-        <p id="ux-plan-note">Предлагаю подключить тот же виджет записи, что и в обычной версии сайта. Пациент сам выберет, как записаться.</p>
+        <p id="ux-plan-note">Предложил подключить ту же форму записи в обеих версиях. <span data-guide>Пациент сможет выбрать врача и время без звонка.</span></p>
       </div>
     </div>
   </fieldset>
