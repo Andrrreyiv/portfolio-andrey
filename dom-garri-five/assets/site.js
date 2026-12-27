@@ -77,7 +77,7 @@ function city(k){
 on('[data-pin],[data-station]',el=>city(el.dataset.pin||el.dataset.station));
 let generation=0;
 root.addEventListener('nx:flavor',e=>{
- const pictures=[['cafe-05-109','Под шапкой сливок'],['cafe-05-144','Ягодный напиток с мятой'],['disk-14-005','Напиток и десерт в кофейне'],['cafe-27-020','Чай и пряности']];
+ const pictures=[['r11-cup','Под шапкой сливок'],['cafe-05-144','Ягодный напиток с мятой'],['disk-14-005','Напиток и десерт в кофейне'],['cafe-27-020','Чай и пряности']];
  const picture=pictures[e.detail]; if(picture)change(...picture)
 });
 async function change(filename,alt){
@@ -116,7 +116,7 @@ near($('.mg-gallery'),()=>{mount($('template',slides[0]));root.dataset.nxNear=1;
 near($('.mg-map'),()=>{$('.mg-map').dataset.near='1';mount($('.mg-city template'));mount($('[data-address]:not([hidden]) template'));});
 let index=0,spin=0;
 if(page==='event'){
- const sets={"dynamo": [["room-17-000.webp", "В красной гостиной. Дом Гарри. Здесь собираются гости праздника.", "fire", "Зажечь огни", "В красной гостиной", "Соберитесь у камина перед началом приключения."], ["r5-event-wands.webp", "Первые чары. Соберите друзей за одним столом и попробуйте заклинание вместе.", "wands", "Взмахнуть палочками", "Первые чары", "Занятие за общим столом входит в программы с мастер-классом."], ["disk-hall3738.webp", "Тайное послание. В синей гостиной команда ищет ответ в записке.", "letter", "Проявить строчки", "Тайное послание", "В синей гостиной Дома Гарри команда разбирает записку."], ["room-10-023.webp", "За праздничным столом. После приключений можно собраться за угощениями.", "wish", "Загадать желание", "За праздничным столом", "После квеста гости собираются за праздничным столом."]], "museum": [["room-18-040.webp", "По ту сторону занавеса. Рассмотрите парящие книги под потолком.", "passage", "Открыть проход", "По ту сторону занавеса", "Рассмотрите парящие книги под потолком."], ["room-18-064.webp", "За стеклом. Рассмотрите коллекцию волшебных вещей на полках.", "glass", "Подсветить витрины", "За стеклом", "Рассмотрите коллекцию волшебных вещей на полках."], ["room-18-020.webp", "Золотой трон. Примерьте мантию и выберите ракурс для портрета.", "throne", "Вызвать корону", "Золотой трон", "Примерьте мантию и выберите ракурс для портрета."], ["disk-18-096.webp", "Волшебная ботаника. Разглядите листья необычных растений.", "leaves", "Разбудить сад", "Волшебная ботаника", "Разглядите листья необычных растений."]], "slytherin": [["room-19-060.webp", "Каменные своды. Осмотритесь в гостиной подземелья.", "stone", "Зажечь огни", "Каменные своды", "Осмотритесь в гостиной подземелья."], ["room-19-080.webp", "Котёл зельевара. Что закипает под зелёным знаменем?", "bubbles", "Добавить ингредиент", "Котёл зельевара", "Что закипает под зелёным знаменем?"], ["r5-slytherin-lantern.webp", "В свете фонаря. Посмотрите, как меняется цвет стекла в полумраке.", "mirror", "Поймать отражение", "В свете фонаря", "Посмотрите, как меняется цвет стекла в полумраке."], ["room-19-100.webp", "Вечер в Подземелье. Найдите спрятанные знаки в свете лампы.", "books", "Проявить письмена", "Вечер в Подземелье", "Найдите спрятанные знаки в свете лампы."]]}, panels=all('button[data-album]'),album=$('.mg-gallery');
+ const sets={"dynamo": [["room-17-000.webp", "В красной гостиной. Дом Гарри. Здесь собираются гости праздника.", "fire", "Зажечь огни", "В красной гостиной", "Соберитесь у камина перед началом приключения."], ["r5-event-wands.webp", "Первые чары. Соберите друзей за одним столом и попробуйте заклинание вместе.", "wands", "Взмахнуть палочками", "Первые чары", "Занятие за общим столом входит в программы с мастер-классом."], ["disk-hall3738.webp", "Тайное послание. В синей гостиной команда ищет ответ в записке.", "letter", "Проявить строчки", "Тайное послание", "В синей гостиной Дома Гарри команда разбирает записку."], ["room-10-023.webp", "За праздничным столом. После приключений можно собраться за угощениями.", "wish", "Загадать желание", "За праздничным столом", "После квеста гости собираются за праздничным столом."]], "museum": [["r11-library.webp", "Лестница у книжных полок в музее", "fire", "Зажечь огни", "За лестницей", "Посмотрите, какие книги стоят на верхней полке."], ["r11-ink.webp", "Фигура в очках за печатной машинкой", "books", "Проявить строчки", "За печатной машинкой", "О чём пишет этот волшебник? Загляните в его кабинет."], ["r11-chest.webp", "Старинный сундук под портретами в музее", "box", "Найти тайный знак", "У старого сундука", "Рассмотрите стену над сундуком. Кто притаился среди портретов?"], ["r11-case.webp", "Коллекция необычных растений в витринах музея", "glass", "Подсветить витрины", "Ботанический уголок", "Загляните в шкафчики с растениями и стеклянными банками."]], "slytherin": [["r11-greens.webp", "Зелёные диваны под гобеленом в Подземелье", "green", "Зажечь огни", "У гобелена", "Присмотритесь к гобелену над диваном. Видите единорога?"], ["r11-vault.webp", "Каменный кабинет с полками и столом для опытов", "stone", "Зажечь огни", "За каменной аркой", "Отыщите знамя со змеёй над столом для опытов."], ["r11-study.webp", "Круглый стол с письменными принадлежностями у стены писем", "wish", "Загадать желание", "За круглым столом", "Решите, кому вы отправите первое волшебное письмо."], ["r11-wall.webp", "Рисунки рам и зеркала на стене Подземелья", "mirror", "Поймать отражение", "Секрет зеркала", "Присмотритесь к рисункам на стене. Какой из них похож на зеркало?"]]}, panels=all('button[data-album]'),album=$('.mg-gallery');
  let active='dynamo',desired=active,token=0;
  function preview(key){
   desired=key;
@@ -185,7 +185,7 @@ function counter(refresh){
 const allowed=['dynamo','museum','slytherin'],venue=query.get('venue');
 if(page==='event'){
  const prices=JSON.parse($('#mg-fees').textContent);
- const places={dynamo:['Дом Гарри','disk-banquet','Праздничный стол в Доме Гарри'],museum:['Музей Гарри Поттера','museum-1','Лаборатория музея на ВДНХ'],slytherin:['Подземелье Слизерин','slytherin-1','Подземелье Слизерин']};
+ const places={dynamo:['Дом Гарри','disk-banquet','Праздничный стол в Доме Гарри'],museum:['Музей Гарри Поттера','r11-column','Зал с колоннами в музее на ВДНХ'],slytherin:['Подземелье Слизерин','slytherin-1','Подземелье Слизерин']};
  const graduationEnd=Date.parse('2027-07-01T00:00:00+03:00');
  let place=allowed.includes(venue)?venue:'dynamo',kind=query.get('occasion')==='graduation'?'graduation':'birthday',day='weekday',selected='',show='Фокусы';
  const home=$('#mg-place').getAttribute('href');
@@ -323,7 +323,7 @@ all('.mg-rates details,.mg-taste details').forEach(el=>el.addEventListener('togg
  if(!el.open)return;
  all('details',el.parentElement).forEach(x=>{if(x!==el)x.open=false;});
  if(el.closest('.mg-rates')){
-  const options=page==='museum'?[['disk-18-030','Летающие книги'],['museum-4','Распределение'],['disk-11-085','Мастерская музея']]:[['slytherin-2','Кабинет зельеварения'],['slytherin-3','Зелёная гостиная'],['disk-19-090','На столе мастера']];
+  const options=page==='museum'?[['r11-telescope','Телескоп в музее'],['museum-4','Распределение'],['disk-11-085','Мастерская музея']]:[['slytherin-2','Кабинет зельеварения'],['slytherin-3','Зелёная гостиная'],['disk-19-090','На столе мастера']];
   change(...options[all('details',el.parentElement).indexOf(el)]);
  }
  if(el.dataset.taste==='cafe-05-008'&&!$('.nx-dessert',el)){
@@ -600,6 +600,10 @@ function mark(x,y,burst,container){
  if(!pending)pending=requestAnimationFrame(tick);
 }
 function surface(target){
+ if(!target.closest('.mg-hero,.mg-frame,.mg-arch,.v-view,.x-still,.vn-photo,.r5-view,.q10-photo')||target.closest('.mg-intro,.mg-rim,figcaption,.mg-head,.x-type,button,a')){
+  if(pending)reset();
+  return null;
+ }
  // Keep the wand on photos, off the price list, menu, map and calculator.
  if(target.closest('.mg-sheet,.mg-rates,.mg-venues,.p6-controls,.mg-map,.mg-faq,#r-class,.r8-paper,.r8-find,.tm-group')){
   if(pending)reset();
@@ -1582,6 +1586,8 @@ direct(app.querySelector('.mg-frame'),true);
     if(!callout.closest('dialog[open]'))return;
     const box=b.closest('details')?.querySelector('.r8-bill'),game=b.closest('[data-game]');
     memo=callout.textContent;
+    const wants=Array.from(document.querySelectorAll('#mg5 [data-extra11]:checked'),x=>x.value);
+    if(wants.length) memo+=' Уточните, пожалуйста, условия и доплату за выбранные услуги ('+wants.join(', ')+').';
     if(box?.dataset.selection)memo+=' '+box.dataset.selection;
     if(game)memo+=' '+q('#r8-slot').selectedOptions[0].textContent+'. За команду '+q('.w-min',game).textContent+'.';
     update();
@@ -2044,5 +2050,113 @@ direct(app.querySelector('.mg-frame'),true);
       status.textContent = 'Сливочное пиво появилось на столике у окна.';
     }, still() ? 30 : 850);
   });
+})();
+
+
+/* Venue stories. Scoped to one transferable T123 wrapper. */
+;(()=>{
+ const root=document.getElementById('mg5');
+ if(!root || root.dataset.stories==='11')return;
+ root.dataset.stories='11';
+ const one=s=>root.querySelector(s), list=s=>Array.from(root.querySelectorAll(s));
+ const motion=()=>!root.classList.contains('mg-still')&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const scroll=el=>el.scrollIntoView({block:'start',behavior:motion()?'smooth':'instant'});
+ const enter=el=>{
+   if(!el||!motion()||!el.animate)return;
+   el.animate([{opacity:.18,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:270,easing:'cubic-bezier(.2,.72,.28,1)'});
+ };
+ if(one('#extras')){
+  const img=one('.x-still'), controls=list('.x-act'), ask=one('.x-ask'), submit=one('#mg-pick [data-request]');
+  function draw(){
+   if(!motion()||!img.animate)return;
+   for(const a of img.getAnimations({subtree:true}))a.cancel();
+   const [first,second,stars]=img.querySelectorAll('svg>*');
+   [first,second].forEach((el,i)=>el.animate([{strokeDashoffset:1,opacity:.2},{strokeDashoffset:0,opacity:1,offset:.60},{strokeDashoffset:0,opacity:0}],{duration:1400,delay:i*130,easing:'cubic-bezier(.35,.15,.25,1)'}));
+   stars.animate([{opacity:0,transform:'scale(.96)'},{opacity:1,transform:'scale(1)',offset:.38},{opacity:0,transform:'scale(1.02)'}],{duration:720,delay:510});
+  }
+  if('IntersectionObserver' in window){
+   const io=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){draw();io.disconnect();}},{threshold:.44});io.observe(img);
+  }
+  root.addEventListener('click',ev=>{
+   if(ev.target.closest('[data-motion],.nx-pause')&&root.classList.contains('mg-still')){
+    for(const node of [img,...controls,...list('.x-group')])node.getAnimations?.({subtree:true}).forEach(a=>a.cancel());
+   }
+  });
+  controls.forEach(e=>e.addEventListener('toggle',()=>{
+   if(!e.open)return;
+   controls.forEach(x=>{if(x!==e)x.open=false;});
+   enter(e.querySelector('p'));
+   if(!motion()||!e.animate)return;
+   e.querySelector('path').animate([{strokeDashoffset:1},{strokeDashoffset:0}],{duration:580,easing:'ease-out'});
+   if(img.getBoundingClientRect().bottom>120)draw();
+  }));
+  list('.x-group').forEach(e=>e.addEventListener('toggle',()=>{if(e.open)enter(e.querySelector('div'))}));
+  const tally=()=> {
+   const n=list('[data-extra11]:checked').length;
+   list('.x-group').forEach(e=>{const c=e.querySelectorAll('input:checked').length; e.querySelector('summary span').textContent=c?'('+c+')':'';});
+   one('.x-reset').hidden=n===0;
+   one('.x-picked').textContent=n?'Выбрано услуг '+n+'. Стоимость уточнит менеджер.':'Дополнения считаются отдельно.';
+   const link=one('.x-to-extras');
+   link.textContent=n?'Изменить услуги ('+n+')':'Дополнительные услуги ↓';
+  };
+  list('[data-extra11]').forEach(x=>x.addEventListener('change',tally));
+  one('.x-reset').addEventListener('click',()=>{list('[data-extra11]').forEach(x=>x.checked=false);tally();one('#extras summary').focus({preventScroll:true});});
+  function sync(){
+   ask.textContent=submit.disabled?'Выбрать пакет ↑':'Подготовить запрос';
+   const label=one('.mg-choice[aria-pressed="true"] strong')?.textContent;
+   const el=one('.x-base'); if(el)el.textContent=label&&!submit.disabled?'Пакет «'+label+'»':'';
+  }
+  new MutationObserver(sync).observe(one('#mg-pick'),{subtree:true,attributes:true,attributeFilter:['disabled','aria-pressed']});
+  ask.addEventListener('click',()=>{
+   if(submit.disabled){scroll(one('#mg-pick'));return;}
+   submit.click();
+  });
+  sync();tally();
+ }
+ const url=new URL(location.href);
+ const sections=list('main > section[data-reader]');
+ // Preview is explicit, never random. Unknown values cannot introduce markup.
+ const chosen=new Set((url.searchParams.get('large')||'').split(','));
+ sections.forEach(e=>e.classList.toggle('x-large',chosen.has(e.id)));
+ if(url.searchParams.get('type')!=='compare')return;
+ const tool=document.createElement('aside');
+ tool.className='x-type';
+ tool.setAttribute('aria-label','Проверка кегля');
+ tool.innerHTML='<select aria-label="Раздел"></select><button type="button" aria-label="Обычный размер" data-big="0">А</button><button type="button" aria-label="Увеличить на два пикселя" data-big="1">Б +2</button><button type="button" aria-label="Закрыть сравнение">×</button>';
+ root.appendChild(tool);
+ const sel=tool.querySelector('select');
+ sections.forEach(e=>sel.add(new Option(e.dataset.reader,e.id)));
+ const active=()=>sections.find(e=>e.id===sel.value)||sections[0];
+ function show(el){
+  sel.value=el.id;
+  tool.querySelectorAll('[data-big]').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.big==='1')===el.classList.contains('x-large'))));
+ }
+ function save(done){
+  const u=new URL(location.href);
+  const a=sections.filter(e=>e.classList.contains('x-large')).map(e=>e.id);
+  if(a.length)u.searchParams.set('large',a.join(','));else u.searchParams.delete('large');
+  if(done)u.searchParams.delete('type');
+  try{history.replaceState(history.state,'',u.href);}catch(e){}
+ }
+ let explicit=false;
+ sel.addEventListener('change',()=>{explicit=true;const el=active();show(el);el.scrollIntoView({block:'start',behavior:'instant'});});
+ tool.querySelectorAll('[data-big]').forEach(b=>b.addEventListener('click',()=>{
+  explicit=true;const el=active(),top=el.getBoundingClientRect().top;
+  el.classList.toggle('x-large',b.dataset.big==='1');show(el);save(false);
+  window.scrollBy({top:el.getBoundingClientRect().top-top,behavior:'instant'});
+ }));
+ let raf=0;
+ function track(){
+  if(!raf)raf=requestAnimationFrame(()=>{
+    raf=0;
+    const line=innerHeight*.42;
+    const el=sections.find(e=>{const r=e.getBoundingClientRect();return r.top<=line&&r.bottom>line;});
+    if(!explicit&&el&&document.activeElement!==sel)show(el);
+  });
+ }
+ window.addEventListener('scroll',track,{passive:true});
+ tool.lastElementChild.addEventListener('click',()=>{window.removeEventListener('scroll',track);tool.remove();save(true);});
+ show(active());track();
+ list('nav a,.mg-brand').forEach(a=>{if(/^\.\.\/(?:cafe|event|kvest|slytherin|museum)\//.test(a.getAttribute('href')||'')){const u=new URL(a.href);u.searchParams.set('type','compare');a.href=u.href;}});
 })();
 
