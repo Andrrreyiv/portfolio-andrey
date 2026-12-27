@@ -29,6 +29,8 @@
 <link rel="stylesheet" href="../../assets/css/outcomes.css?v=12">
 <link rel="stylesheet" href="../../assets/css/visit.css?v=13">
 <link rel="stylesheet" href="../../assets/css/story.css?v=12">
+<link rel="stylesheet" href="../../assets/css/tryout.css?v=12">
+<link rel="stylesheet" href="../../assets/css/play-products.css?v=12">
 <link rel="stylesheet" href="../../assets/css/studio.css?v=12">
 <script>
 (function(){var d=document.documentElement;d.classList.add('js');
@@ -73,7 +75,8 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
     <a class="work-tools" href="#implementation">Tilda · JavaScript · Python<span aria-hidden="true">↓</span></a>
     <p class="c-num"><span class="c-num-v">68</span><span class="c-num-k">позиций каталога в примерке</span></p>
     <div class="c-acts">
-      <a class="btn btn-accent" data-magnet href="https://stenarium.ru/visualizer" target="_blank" rel="noopener">Открыть визуализатор <span class="arr ne" aria-hidden="true">↗</span></a>
+      <div class="try-other"><a class="btn btn-accent" data-magnet href="https://stenarium.ru/visualizer" target="_blank" rel="noopener">Открыть визуализатор <span class="arr ne" aria-hidden="true">↗</span></a></div>
+      <a class="try-link" href="#example"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M7 7l14 6-6 2-2 6z"/><path d="M8 1v2M1 8h2m0-5 1.5 1.5m7-1 1-1m-9 9-1 1"/></svg>Сменить отделку<span aria-hidden="true">↓</span></a>
     </div>
     <div class="watch"><a href="../../assets/video/viz.mp4" data-film="Три зоны и готовый интерьер" data-explain="По очереди меняю дерево, мрамор и камень, затем сохраняю картинку. В финале открывается получившееся изображение без элементов управления." aria-label="Смотреть видео. Три зоны и готовый интерьер, 18 с">
         <span aria-hidden="true" class="watch-thumb"><img width="96" height="54" src="../../assets/video/viz.webp" alt=""><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 2.8c0-1 .9-1.6 1.8-1.1L14 7c.8.5.8 1.5 0 2l-9.2 5.3c-.9.5-1.8-.1-1.8-1.1Z"/></svg></span>
@@ -85,6 +88,65 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
     <figcaption class="frag-cap mono">От выбора покрытия для каждой стены до сохранения JPG<a class="visit-open visit-jump" href="#screens">Сравнить экраны <span aria-hidden="true">↓</span></a></figcaption>
   </figure></div>
 </header>
+<section class="tryout wrap" id="example" tabindex="-1" aria-labelledby="try-title" data-module="products">
+  <div class="try-info">
+    <p class="try-kicker"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M7 7l14 6-6 2-2 6z"/><path d="M8 1v2M1 8h2m0-5 1.5 1.5m7-1 1-1m-9 9-1 1"/></svg>Интерактивный пример</p>
+    <h2 id="try-title">Три панели в одной комнате</h2>
+    <p class="try-prompt">Нажимайте на участки стены. У каждого два покрытия. Чтобы вернуть прежний вариант, нажмите ещё раз.</p>
+  </div>
+  <div class="try-scene" tabindex="-1" data-scene="stenarium" inert><div class="pd pd-room" role="group" aria-label="Нажмите на панель, чтобы сменить покрытие">
+  <button type="button" data-wall="0" data-wood="Белёный дуб" data-other="Орех" data-alt="false">
+    <span class="pd-pane" aria-hidden="true">
+      <svg viewBox="12 0 194 328">
+        <image href="../../assets/img/room-wood-960.webp" width="960" height="466"/>
+      </svg>
+      <svg class="pd-inlay" viewBox="12 0 194 328">
+        <image href="../../assets/img/room-stone-960.webp" width="960" height="466"/>
+      </svg>
+      <span class="pd-swap">↻</span>
+    </span>
+    <span class="pd-side">Слева</span>
+    <strong>Белёный дуб</strong>
+  </button>
+  <button type="button" data-wall="1" data-wood="Дуб" data-other="Мрамор" data-alt="true">
+    <span class="pd-pane" aria-hidden="true">
+      <svg viewBox="206 0 194 328">
+        <image href="../../assets/img/room-wood-960.webp" width="960" height="466"/>
+      </svg>
+      <svg class="pd-inlay" viewBox="206 0 194 328">
+        <image href="../../assets/img/room-stone-960.webp" width="960" height="466"/>
+      </svg>
+      <span class="pd-swap">↻</span>
+    </span>
+    <span class="pd-side">По центру</span>
+    <strong>Мрамор</strong>
+  </button>
+  <button type="button" data-wall="2" data-wood="Дуб" data-other="Камень" data-alt="false">
+    <span class="pd-pane" aria-hidden="true">
+      <svg viewBox="400 0 194 328">
+        <image href="../../assets/img/room-wood-960.webp" width="960" height="466"/>
+      </svg>
+      <svg class="pd-inlay" viewBox="400 0 194 328">
+        <image href="../../assets/img/room-stone-960.webp" width="960" height="466"/>
+      </svg>
+      <span class="pd-swap">↻</span>
+    </span>
+    <span class="pd-side">Справа</span>
+    <strong>Дуб</strong>
+  </button>
+</div></div>
+  <div class="try-end">
+    <div class="try-feedback" role="status" aria-atomic="true">
+      <strong>Белёный дуб, мрамор, дуб</strong>
+      <p>Поменяйте центральную панель и сравните, как светлая мебель выглядит на фоне дерева и мрамора.</p>
+    </div>
+    <button class="try-reset" type="button" hidden>
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4v6h6M3.3 10a9 9 0 1 1 1 7"/></svg>Сначала
+    </button>
+    <p class="try-fallback" hidden>Пример не загрузился. <a href="../../assets/video/viz.mp4">Посмотреть видео</a></p>
+    <noscript>Для управления примером включите JavaScript. Запись проекта доступна в начале страницы.</noscript>
+  </div>
+</section>
 <section class="oc wrap" aria-labelledby="oc-heading">
     <div>
       <p class="mono">Схема стены. Выберите зону</p>
@@ -282,6 +344,7 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
 <script type="module" src="../../assets/js/viewer.js?v=16"></script>
 <script type="module" src="../../assets/js/outcomes.js?v=4"></script>
 <script type="module" src="../../assets/js/visit.js?v=5"></script>
+<script type="module" src="../../assets/js/tryout.js?v=4"></script>
 <script type="module" src="../../assets/js/studio.js?v=4"></script>
 <script type="module" src="../../assets/js/events.js?v=1"></script>
 <script type="module" src="../../assets/js/draw.js?v=1"></script>

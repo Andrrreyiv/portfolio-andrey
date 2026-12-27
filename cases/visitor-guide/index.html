@@ -29,6 +29,8 @@
 <link rel="stylesheet" href="../../assets/css/outcomes.css?v=12">
 <link rel="stylesheet" href="../../assets/css/visit.css?v=13">
 <link rel="stylesheet" href="../../assets/css/story.css?v=12">
+<link rel="stylesheet" href="../../assets/css/tryout.css?v=12">
+<link rel="stylesheet" href="../../assets/css/play-products.css?v=12">
 <script>
 (function(){var d=document.documentElement;d.classList.add('js');
 try{if(localStorage.getItem('theme')==='light')d.dataset.theme='light';}catch(e){}
@@ -71,8 +73,9 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
     <p class="c-task">Сделал сайт для семейного центра с тремя площадками. Родители могут подобрать занятие по возрасту, рассчитать праздник на всю группу и отправить менеджеру готовый список пожеланий.</p>
     <a class="work-tools" href="#implementation">HTML · CSS · JavaScript · Tilda<span aria-hidden="true">↓</span></a>
     <div class="c-acts">
-      <a class="btn btn-accent" data-magnet href="../../dom-garri-five/event/" target="_blank" rel="noopener">Рассчитать праздник <span class="arr ne" aria-hidden="true">↗</span></a>
-      <a class="chip" href="../../dom-garri-studio/" target="_blank" rel="noopener">Главная центра <span aria-hidden="true">↗</span></a>
+      <div class="try-other"><a class="btn btn-accent" data-magnet href="../../dom-garri-five/event/" target="_blank" rel="noopener">Рассчитать праздник <span class="arr ne" aria-hidden="true">↗</span></a>
+      <a class="chip" href="../../dom-garri-studio/" target="_blank" rel="noopener">Главная центра <span aria-hidden="true">↗</span></a></div>
+      <a class="try-link" href="#example"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M7 7l14 6-6 2-2 6z"/><path d="M8 1v2M1 8h2m0-5 1.5 1.5m7-1 1-1m-9 9-1 1"/></svg>Сравнить цены<span aria-hidden="true">↓</span></a>
     </div>
     <div class="watch"><a href="../../assets/video/visit-event.mp4" data-film="Пять страниц" data-explain="Как на сайте оживают свечи, лестница, зелье, ключ и напиток в кофейне." aria-label="Смотреть видео. Пять страниц, 16 с">
         <span aria-hidden="true" class="watch-thumb"><img width="96" height="54" src="../../assets/video/visit-event.webp" alt=""><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 2.8c0-1 .9-1.6 1.8-1.1L14 7c.8.5.8 1.5 0 2l-9.2 5.3c-.9.5-1.8-.1-1.8-1.1Z"/></svg></span>
@@ -87,6 +90,45 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
     <figcaption class="frag-cap mono">По нажатию на экране вспыхивает фейерверк, оживает лестница или появляется напиток.<a class="visit-open visit-jump" href="#pages">Смотреть страницы крупнее <span aria-hidden="true">↓</span></a></figcaption>
   </figure></div>
 </header>
+<section class="tryout wrap" id="example" tabindex="-1" aria-labelledby="try-title" data-module="products">
+  <div class="try-info">
+    <p class="try-kicker"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M7 7l14 6-6 2-2 6z"/><path d="M8 1v2M1 8h2m0-5 1.5 1.5m7-1 1-1m-9 9-1 1"/></svg>Интерактивный пример</p>
+    <h2 id="try-title">Сколько стоит праздник?</h2>
+    <p class="try-prompt">Выберите день и добавьте гостей на квест «Акцио». Посмотрите, когда появится доплата.</p>
+  </div>
+  <div class="try-scene" tabindex="-1" data-scene="visitor-guide" inert><div class="pd pd-event" data-weekday="34900" data-weekend="49900" data-base="10" data-extra="800">
+  <div class="pd-ticket">
+    <span>«Акцио» · Динамо · 2 часа</span>
+    <div class="pd-candles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i hidden></i><i hidden></i><i hidden></i><i hidden></i><i hidden></i><i hidden></i><i hidden></i><i hidden></i><i hidden></i><i hidden></i><i hidden></i><i hidden></i><i hidden></i><i hidden></i><i hidden></i><i hidden></i><i hidden></i><i hidden></i><i hidden></i><i hidden></i><i hidden></i><i hidden></i><i hidden></i><i hidden></i><i hidden></i><i hidden></i><i hidden></i><i hidden></i><i hidden></i><i hidden></i><i hidden></i><i hidden></i><i hidden></i><i hidden></i><i hidden></i><i hidden></i><i hidden></i><i hidden></i><i hidden></i><i hidden></i><i hidden></i><i hidden></i><i hidden></i><i hidden></i><i hidden></i><i hidden></i><i hidden></i><i hidden></i><i hidden></i><i hidden></i></div>
+    <div class="pd-total">34 900 ₽</div>
+    <span data-event-cost>Пакет до 10 детей</span>
+  </div>
+  <div class="pd-group" role="group" aria-label="День праздника">
+    <button type="button" data-event-day="weekday" aria-pressed="true">Будни</button>
+    <button type="button" data-event-day="weekend" aria-pressed="false">Выходные</button>
+  </div>
+  <div class="pd-row">
+    <span>Детей</span>
+    <div class="pd-group">
+      <button type="button" data-event-add="-1" aria-label="Убрать одного ребёнка">−</button>
+      <strong data-event-count>10</strong>
+      <button type="button" data-event-add="1" aria-label="Добавить одного ребёнка">+</button>
+    </div>
+  </div>
+  <span class="pd-note">В пакет входит до 10 детей. За каждого следующего ещё 800 ₽.</span>
+</div></div>
+  <div class="try-end">
+    <div class="try-feedback" role="status" aria-atomic="true">
+      <strong>Будни · 34 900 ₽</strong>
+      <p>В пакет входят квест с актёром и помощь аниматора. Для группы до 10 детей цена одна.</p>
+    </div>
+    <button class="try-reset" type="button" hidden>
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4v6h6M3.3 10a9 9 0 1 1 1 7"/></svg>Сначала
+    </button>
+    <p class="try-fallback" hidden>Пример не загрузился. <a href="../../assets/video/visit-event.mp4">Посмотреть видео</a></p>
+    <noscript>Для управления примером включите JavaScript. Запись проекта доступна в начале страницы.</noscript>
+  </div>
+</section>
 <section class="oc wrap" aria-labelledby="oc-heading">
     <div>
       <p class="mono">Пример расчёта · «Акцио» у Динамо</p>
@@ -272,6 +314,7 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
 <script type="module" src="../../assets/js/viewer.js?v=16"></script>
 <script type="module" src="../../assets/js/outcomes.js?v=4"></script>
 <script type="module" src="../../assets/js/visit.js?v=5"></script>
+<script type="module" src="../../assets/js/tryout.js?v=4"></script>
 <script type="module" src="../../assets/js/events.js?v=1"></script>
 <script type="module" src="../../assets/js/draw.js?v=1"></script>
 </body>

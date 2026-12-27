@@ -9,6 +9,7 @@ import { renderExample, hasExample } from './examples.mjs';
 import { fragments } from './fragments.mjs';
 import { studio, compare, mail } from './studio.mjs';
 import { outcome } from './outcomes.mjs';
+import { renderTryout, tryoutFamily, tryoutActions } from './tryout.mjs';
 import { catalog } from './catalog.mjs';
 import { handoff } from './handoff.mjs';
 
@@ -245,12 +246,12 @@ export function renderMain(c, all, root) {
     <p class="c-task">${esc(c.task || c.lead)}</p>
     <a class="work-tools" href="#implementation">${esc(c.row.stack)}<span aria-hidden="true">↓</span></a>${num}
     <div class="c-acts">
-      ${acts}
+      ${tryoutActions(c.slug, acts)}
     </div>${c.clips?.length ? `\n    ${clips(c, root, esc)}` : ''}
   </div>
   <div class="c-frag vt-${c.slug}"${example || c.fragment.type === 'audit' ? ' id="example" tabindex="-1"' : ''}>${example}${frag}</div>
 </header>
-${walkthrough(c.clips?.[0], root, esc)}${inlineCheck ? '' : outcome(c)}
+${renderTryout(c, esc)}${walkthrough(c.clips?.[0], root, esc)}${inlineCheck ? '' : outcome(c)}
 <section class="c-intro wrap" aria-label="Коротко о проекте">
   <div class="c-context">
     <p class="c-lead">${esc(c.lead)}</p>
@@ -300,10 +301,12 @@ export function renderCase(c, all, parts) {
   if (c.fragment.type === 'proof') features.push('proof');
   if (c.fragment.type === 'audit') features.push('audit');
   if (hasExample(c.slug)) features.push('examples');
+  const family = tryoutFamily(c.slug);
+  if (family) features.push('tryout', 'play-' + family);
   if (c.fragment.type === 'study' || c.blocks.some(b => ['compare', 'mail', 'study'].includes(b.type))) features.push('studio');
   return fill(parts.tpl, {
     styles: features.map(name => `<link rel="stylesheet" href="${root}assets/css/${name}.css?v=${name === 'visit' || name === 'audit' ? 13 : 12}">`).join('\n'),
-    modules: features.filter(name => name !== 'story').map(name => `<script type="module" src="${root}assets/js/${name}.js?v=${name === 'visit' || name === 'audit' ? 5 : 4}"></script>`).join('\n'),
+    modules: features.filter(name => name !== 'story' && !name.startsWith('play-')).map(name => `<script type="module" src="${root}assets/js/${name}.js?v=${name === 'visit' || name === 'audit' ? 5 : 4}"></script>`).join('\n'),
     root, url, fragmentStyle,
     indexing: c.unlisted ? '<meta name="robots" content="noindex,follow">' : '',
     pageTitle: esc(`${c.title} | Андрей Брыкун`),
@@ -349,7 +352,7 @@ function renderSection(key, parts, body) {
     image: SITE + 'assets/og/' + section.image + '.png', jsonld: JSON.stringify(meta),
     nav: fill(parts.nav,{root}).replace('href="../'+key+'/"', 'href="../'+key+'/" aria-current="page"'),
     footer: fill(parts.footer,{root}),
-    styles:section.styles.map(n=>`<link rel="stylesheet" href="../assets/css/${n}.css?v=${n === 'catalog' ? 15 : 12}">`).join('\n'),
+    styles:section.styles.map(n=>`<link rel="stylesheet" href="../assets/css/${n}.css?v=${n === 'catalog' ? 16 : 12}">`).join('\n'),
     modules:section.scripts.map(n=>`<script type="module" src="../assets/js/${n}.js${n === 'catalog' ? '?v=14' : ''}"></script>`).join('\n')
   });
 }

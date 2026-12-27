@@ -9,9 +9,9 @@ const all = [...open,'editorial'];
 const catalog = pages['cases/index.html'];
 const page = slug => pages['cases/'+slug+'/index.html'];
 
-test('Из каталога можно перейти к трём открытым интерактивам. Биография доступна только по прямой ссылке',()=>{
+test('Из каталога можно перейти к интерактивам всех открытых кейсов. Биография доступна только по прямой ссылке',()=>{
   const links = [...catalog.matchAll(/class="catalog-try" href="\.\/([\w-]+)\/#example"/g)].map(m=>m[1]);
-  assert.deepEqual(links.sort(), open);
+  assert.deepEqual(links.sort(), loadCases().filter(c => !c.unlisted).map(c => c.slug).sort());
   assert.match(page('editorial'),/name="robots" content="noindex,follow"/);
   assert.doesNotMatch(catalog,/editorial\//);
   for (const slug of all) {

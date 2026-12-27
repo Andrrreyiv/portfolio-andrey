@@ -29,6 +29,8 @@
 <link rel="stylesheet" href="../../assets/css/outcomes.css?v=12">
 <link rel="stylesheet" href="../../assets/css/visit.css?v=13">
 <link rel="stylesheet" href="../../assets/css/story.css?v=12">
+<link rel="stylesheet" href="../../assets/css/tryout.css?v=12">
+<link rel="stylesheet" href="../../assets/css/play-engagement.css?v=12">
 <script>
 (function(){var d=document.documentElement;d.classList.add('js');
 try{if(localStorage.getItem('theme')==='light')d.dataset.theme='light';}catch(e){}
@@ -72,7 +74,8 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
     <a class="work-tools" href="#implementation">YandexGPT · MariaDB · amoCRM<span aria-hidden="true">↓</span></a>
     <p class="c-num"><span class="c-num-v">228 724</span><span class="c-num-k">позиции в каталоге подбора</span></p>
     <div class="c-acts">
-      <a class="btn btn-accent" data-magnet href="https://sparks.su/" target="_blank" rel="noopener">Открыть sparks.su <span class="arr ne" aria-hidden="true">↗</span></a>
+      <div class="try-other"><a class="btn btn-accent" data-magnet href="https://sparks.su/" target="_blank" rel="noopener">Открыть sparks.su <span class="arr ne" aria-hidden="true">↗</span></a></div>
+      <a class="try-link" href="#example"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M7 7l14 6-6 2-2 6z"/><path d="M8 1v2M1 8h2m0-5 1.5 1.5m7-1 1-1m-9 9-1 1"/></svg>Подобрать привод<span aria-hidden="true">↓</span></a>
     </div>
     <div class="watch"><a href="../../assets/video/sparks-match.mp4" data-film="Подбор мотор-редуктора" data-explain="В демоверсии выбираю мощность 1,5 кВт и скорость 140 об/мин. Ассистент показывает модели и открывает форму связи с менеджером. Данные не отправляются." aria-label="Смотреть видео. Подбор мотор-редуктора, 16 с">
         <span aria-hidden="true" class="watch-thumb"><img width="96" height="54" src="../../assets/video/sparks-match.webp" alt=""><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 2.8c0-1 .9-1.6 1.8-1.1L14 7c.8.5.8 1.5 0 2l-9.2 5.3c-.9.5-1.8-.1-1.8-1.1Z"/></svg></span>
@@ -84,6 +87,49 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
     <figcaption class="frag-cap mono">Запись демоверсии. Подбор по мощности и исполнению без отправки заявки.<a class="visit-open visit-jump" href="#screens">Сравнить экраны <span aria-hidden="true">↓</span></a></figcaption>
   </figure></div>
 </header>
+<section class="tryout wrap" id="example" tabindex="-1" aria-labelledby="try-title" data-module="engagement">
+  <div class="try-info">
+    <p class="try-kicker"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M7 7l14 6-6 2-2 6z"/><path d="M8 1v2M1 8h2m0-5 1.5 1.5m7-1 1-1m-9 9-1 1"/></svg>Интерактивный пример</p>
+    <h2 id="try-title">Что меняет нагрузка?</h2>
+    <p class="try-prompt">Для привода на 1,5 кВт и 140 об/мин есть четыре варианта. Выберите оборудование и число пусков. Посмотрите, какие артикулы стоит передать инженеру.</p>
+  </div>
+  <div class="try-scene" tabindex="-1" data-scene="sparks" inert><div class="ep ep-drives">
+      <div class="ep-options" role="group" aria-label="Оборудование">
+  <button type="button" data-ep="smooth" aria-pressed="true">Насос</button><button type="button" data-ep="moderate" aria-pressed="false">Смеситель</button><button type="button" data-ep="heavy" aria-pressed="false">Пресс</button>
+</div>
+      <div class="ep-sub">Пусков в час за 8-часовую смену</div>
+      <div class="ep-options" role="group" aria-label="Пусков в час">
+  <button type="button" data-ep="few" aria-pressed="true">Меньше 10</button><button type="button" data-ep="many" aria-pressed="false">От 100 до 200</button>
+</div>
+      <div class="ep-limit">Сервис-фактор от <strong>1,00</strong></div>
+      <div class="ep-datum"><span>Артикул</span><span>Сервис-фактор</span></div>
+      <ul class="ep-plot" aria-label="Сравнение по сервис-фактору"><li data-sf="1.13">
+  <span>1038186</span><span class="ep-track" aria-hidden="true"><i style="width:32.285714285714285%"></i></span>
+  <span>1,13</span><span class="ep-mark" aria-label="Для проверки">✓</span>
+</li><li data-sf="1.47">
+  <span>1038187</span><span class="ep-track" aria-hidden="true"><i style="width:42%"></i></span>
+  <span>1,47</span><span class="ep-mark" aria-label="Для проверки">✓</span>
+</li><li data-sf="2.11">
+  <span>1038189</span><span class="ep-track" aria-hidden="true"><i style="width:60.285714285714285%"></i></span>
+  <span>2,11</span><span class="ep-mark" aria-label="Для проверки">✓</span>
+</li><li data-sf="3.35">
+  <span>1038345</span><span class="ep-track" aria-hidden="true"><i style="width:95.71428571428572%"></i></span>
+  <span>3,35</span><span class="ep-mark" aria-label="Для проверки">✓</span>
+</li></ul>
+      <div class="ep-count">Для проверки инженером · 4 из 4</div>
+    </div></div>
+  <div class="try-end">
+    <div class="try-feedback" role="status" aria-atomic="true">
+      <strong>Четыре варианта для насоса</strong>
+      <p>Сервис-фактор показывает запас привода по нагрузке. Черта на графике показывает минимум по таблице подбора. Совместимость проверит инженер.</p>
+    </div>
+    <button class="try-reset" type="button" hidden>
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4v6h6M3.3 10a9 9 0 1 1 1 7"/></svg>Сначала
+    </button>
+    <p class="try-fallback" hidden>Пример не загрузился. <a href="../../assets/video/sparks-match.mp4">Посмотреть видео</a></p>
+    <noscript>Для управления примером включите JavaScript. Запись проекта доступна в начале страницы.</noscript>
+  </div>
+</section>
 <section class="oc wrap" aria-labelledby="oc-heading">
     <div>
       <p class="mono">Подбор для заявки в amoCRM</p>
@@ -294,6 +340,7 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
 <script type="module" src="../../assets/js/viewer.js?v=16"></script>
 <script type="module" src="../../assets/js/outcomes.js?v=4"></script>
 <script type="module" src="../../assets/js/visit.js?v=5"></script>
+<script type="module" src="../../assets/js/tryout.js?v=4"></script>
 <script type="module" src="../../assets/js/events.js?v=1"></script>
 <script type="module" src="../../assets/js/draw.js?v=1"></script>
 </body>

@@ -29,6 +29,8 @@
 <link rel="stylesheet" href="../../assets/css/outcomes.css?v=12">
 <link rel="stylesheet" href="../../assets/css/story.css?v=12">
 <link rel="stylesheet" href="../../assets/css/proof.css?v=12">
+<link rel="stylesheet" href="../../assets/css/tryout.css?v=12">
+<link rel="stylesheet" href="../../assets/css/play-operations.css?v=12">
 <script>
 (function(){var d=document.documentElement;d.classList.add('js');
 try{if(localStorage.getItem('theme')==='light')d.dataset.theme='light';}catch(e){}
@@ -71,7 +73,8 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
     <p class="c-task">На демопортале Битрикс24 сделал прототип проверки по телефону. Ещё до сохранения сделки менеджер видит, кто ведёт клиента. Договоры коллег остаются закрытыми.</p>
     <a class="work-tools" href="#implementation">Битрикс24 · REST API · JavaScript<span aria-hidden="true">↓</span></a>
     <div class="c-acts">
-      <a class="btn btn-accent" data-magnet href="https://t.me/Guru_Blockchain" target="_blank" rel="noopener">Обсудить похожую задачу <span class="arr ne" aria-hidden="true">↗</span></a>
+      <div class="try-other"><a class="btn btn-accent" data-magnet href="https://t.me/Guru_Blockchain" target="_blank" rel="noopener">Обсудить похожую задачу <span class="arr ne" aria-hidden="true">↗</span></a></div>
+      <a class="try-link" href="#example"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M7 7l14 6-6 2-2 6z"/><path d="M8 1v2M1 8h2m0-5 1.5 1.5m7-1 1-1m-9 9-1 1"/></svg>Найти ответственного<span aria-hidden="true">↓</span></a>
     </div>
     <div class="watch"><a href="../../assets/video/show-lookup.mp4" data-film="Проверка дубля" data-explain="Проверяю два учебных номера в форме пилота. По первому нахожу ответственного, по второму вижу, что совпадений нет. CRM отключена, ответы Битрикс24 подготовлены для теста." data-source="Пилот · Тестовые ответы CRM" aria-label="Смотреть видео. Проверка дубля, Пилот · Тестовые ответы CRM, 16 с">
         <span aria-hidden="true" class="watch-thumb"><img width="96" height="54" src="../../assets/video/show-lookup.webp" alt=""><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 2.8c0-1 .9-1.6 1.8-1.1L14 7c.8.5.8 1.5 0 2l-9.2 5.3c-.9.5-1.8-.1-1.8-1.1Z"/></svg></span>
@@ -102,6 +105,41 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
       </div></div>
   </figure></div>
 </header>
+<section class="tryout wrap" id="example" tabindex="-1" aria-labelledby="try-title" data-module="operations">
+  <div class="try-info">
+    <p class="try-kicker"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M7 7l14 6-6 2-2 6z"/><path d="M8 1v2M1 8h2m0-5 1.5 1.5m7-1 1-1m-9 9-1 1"/></svg>Интерактивный пример</p>
+    <h2 id="try-title">Кому передать звонок?</h2>
+    <p class="try-prompt">Выберите учебный номер. Когда найдёте ответственного, попробуйте открыть его документы с правами коллеги.</p>
+  </div>
+  <div class="try-scene" tabindex="-1" data-scene="lookup" inert><div class="op op-find">
+    <div class="op-pair"><strong>Поиск по телефону</strong><span class="op-meta">CRM</span></div>
+    <div class="op-toggle" role="group" aria-label="Последние цифры учебного номера">
+      <button type="button" data-op-phone="0" aria-pressed="false">••• 01</button><button type="button" data-op-phone="1" aria-pressed="false">••• 02</button><button type="button" data-op-phone="2" aria-pressed="false">••• 03</button>
+    </div>
+    <div class="op-id">
+      <div class="op-avatar" aria-hidden="true"><svg width="36" height="36" viewBox="0 0 36 36" stroke="currentColor" stroke-width="2.5" fill="none"><circle cx="15" cy="15" r="10"/><path d="m22 22 9 9"/></svg></div>
+      <div><span class="op-meta">Ответственный</span><strong>Выберите номер</strong><span class="op-next">Сделка ещё не создана</span></div>
+    </div>
+    <div class="op-docs">
+      <button type="button" data-op-doc="0" disabled><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+  <path d="M7 10V7a5 5 0 0 1 10 0v3M12 14v4"/><rect x="4" y="10" width="16" height="12" rx="3"/></svg> Договор</button>
+      <button type="button" data-op-doc="1" disabled><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+  <path d="M7 10V7a5 5 0 0 1 10 0v3M12 14v4"/><rect x="4" y="10" width="16" height="12" rx="3"/></svg> Предложение</button>
+    </div>
+    <div class="op-access">Для проверки доступа найдите контакт</div>
+  </div></div>
+  <div class="try-end">
+    <div class="try-feedback" role="status" aria-atomic="true">
+      <strong>До сохранения сделки</strong>
+      <p>Поиск идёт по трём тестовым номерам. Менеджер сможет выяснить, кто уже работает с клиентом, до создания второй сделки.</p>
+    </div>
+    <button class="try-reset" type="button" hidden>
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4v6h6M3.3 10a9 9 0 1 1 1 7"/></svg>Сначала
+    </button>
+    <p class="try-fallback" hidden>Пример не загрузился. <a href="../../assets/video/show-lookup.mp4">Посмотреть видео</a></p>
+    <noscript>Для управления примером включите JavaScript. Запись проекта доступна в начале страницы.</noscript>
+  </div>
+</section>
 <section class="walkthrough wrap" aria-labelledby="walkthrough-h">
   <div class="walkthrough-info">
     <h2 id="walkthrough-h">Есть ли дубль в базе?</h2>
@@ -222,6 +260,7 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
 <script type="module" src="../../assets/js/viewer.js?v=16"></script>
 <script type="module" src="../../assets/js/outcomes.js?v=4"></script>
 <script type="module" src="../../assets/js/proof.js?v=4"></script>
+<script type="module" src="../../assets/js/tryout.js?v=4"></script>
 <script type="module" src="../../assets/js/events.js?v=1"></script>
 <script type="module" src="../../assets/js/draw.js?v=1"></script>
 </body>

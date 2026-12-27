@@ -27,6 +27,8 @@
 <link rel="stylesheet" href="../../assets/css/case.css?v=13">
 <link rel="stylesheet" href="../../assets/css/viewer.css?v=13">
 <link rel="stylesheet" href="../../assets/css/outcomes.css?v=12">
+<link rel="stylesheet" href="../../assets/css/tryout.css?v=12">
+<link rel="stylesheet" href="../../assets/css/play-studio.css?v=12">
 <link rel="stylesheet" href="../../assets/css/studio.css?v=12">
 <script>
 (function(){var d=document.documentElement;d.classList.add('js');
@@ -70,7 +72,8 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
     <p class="c-task">Разработал три программы для Windows. Оператор может перенести партии с фото в «Кветку», отличить однофамильцев в архиве и отправить игроку именно его партии.</p>
     <a class="work-tools" href="#implementation">Python · OpenCV · SQLite · Windows<span aria-hidden="true">↓</span></a>
     <div class="c-acts">
-      <a class="btn btn-accent" href="#registry">Сверить игрока в архиве <span aria-hidden="true">↓</span></a>
+      <div class="try-other"><a class="btn btn-accent" href="#registry">Сверить игрока в архиве <span aria-hidden="true">↓</span></a></div>
+      <a class="try-link" href="#example"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M7 7l14 6-6 2-2 6z"/><path d="M8 1v2M1 8h2m0-5 1.5 1.5m7-1 1-1m-9 9-1 1"/></svg>Восстановить очередь<span aria-hidden="true">↓</span></a>
     </div>
     <div class="watch"><a href="../../assets/video/show-chess-tools.mp4" data-film="От бланка до письма" data-explain="На открытой партии Морфи показываю проверку хода, сверку игрока и подбор партий по коду DEMO. Запись сделана в интерактивном веб-примере. Интерфейсы программ для Windows остаются закрытыми." data-source="Веб-пример в портфолио" aria-label="Смотреть видео. От бланка до письма, Веб-пример в портфолио, 18 с">
         <span aria-hidden="true" class="watch-thumb"><img width="96" height="54" src="../../assets/video/show-chess-tools.webp" alt=""><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 2.8c0-1 .9-1.6 1.8-1.1L14 7c.8.5.8 1.5 0 2l-9.2 5.3c-.9.5-1.8-.1-1.8-1.1Z"/></svg></span>
@@ -103,6 +106,39 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
     </div>
   </div><p>Пример проверки хода на открытой партии Морфи. Париж, 1858 год.</p></div></div>
 </header>
+<section class="tryout wrap" id="example" tabindex="-1" aria-labelledby="try-title" data-module="studio">
+  <div class="try-info">
+    <p class="try-kicker"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M7 7l14 6-6 2-2 6z"/><path d="M8 1v2M1 8h2m0-5 1.5 1.5m7-1 1-1m-9 9-1 1"/></svg>Интерактивный пример</p>
+    <h2 id="try-title">Письмо ушло. Связь прервалась.</h2>
+    <p class="try-prompt">Смоделируйте сбой в KvetkaMail и возобновите очередь. Проследите за счётчиком писем. Пример работает без почтового сервера.</p>
+  </div>
+  <div class="try-scene" tabindex="-1" data-scene="chess-tools" inert><div class="sp sp-post">
+  <div class="sp-top"><strong>KvetkaMail</strong><span>Учебная очередь</span></div>
+  <svg class="sp-route" viewBox="0 0 360 128" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M56 70 Q180 -2 304 70" opacity=".48" stroke-dasharray="1 8"/>
+    <path class="sp-trace" pathLength="1" d="M56 70 Q180 -2 304 70"/>
+    <g class="sp-archive"><rect x="18" y="49" width="76" height="61" rx="8"/><path d="M18 67h76M18 88h76M28 58h9m-9 20h9m-9 21h9"/></g>
+    <g class="sp-bin"><path d="M268 80l11-28h50l12 28v30h-73zM269 80h21l5 8h19l5-8h21"/></g>
+    <g class="sp-letter"><rect x="150" y="17" width="60" height="41" rx="6"/><path d="m151 21 29 20 29-20"/></g>
+    <g class="sp-seal"><circle cx="325" cy="47" r="16"/><path d="m318 47 5 5 9-10"/></g>
+  </svg>
+  <div class="sp-row"><span>Архив партий</span><b>Готов</b></div>
+  <div class="sp-row"><span>Письма игроку</span><b data-count>0</b></div>
+  <div class="sp-row"><span>Отметка в почте</span><b data-flag>Ожидает</b></div>
+  <button type="button" class="sp-go" data-mail>Прервать связь после отправки</button>
+</div></div>
+  <div class="try-end">
+    <div class="try-feedback" role="status" aria-atomic="true">
+      <strong>Архив готов к отправке</strong>
+      <p>В SQLite я сохраняю этап обработки каждого запроса. При перезапуске программа знает, что осталось доделать.</p>
+    </div>
+    <button class="try-reset" type="button" hidden>
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4v6h6M3.3 10a9 9 0 1 1 1 7"/></svg>Сначала
+    </button>
+    <p class="try-fallback" hidden>Пример не загрузился. <a href="../../assets/video/show-chess-tools.mp4">Посмотреть видео</a></p>
+    <noscript>Для управления примером включите JavaScript. Запись проекта доступна в начале страницы.</noscript>
+  </div>
+</section>
 <section class="walkthrough wrap" aria-labelledby="walkthrough-h">
   <div class="walkthrough-info">
     <h2 id="walkthrough-h">Как сверить партии перед отправкой?</h2>
@@ -235,6 +271,7 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
 <script type="module" src="../../assets/js/case.js?v=6"></script>
 <script type="module" src="../../assets/js/viewer.js?v=16"></script>
 <script type="module" src="../../assets/js/outcomes.js?v=4"></script>
+<script type="module" src="../../assets/js/tryout.js?v=4"></script>
 <script type="module" src="../../assets/js/studio.js?v=4"></script>
 <script type="module" src="../../assets/js/events.js?v=1"></script>
 <script type="module" src="../../assets/js/draw.js?v=1"></script>

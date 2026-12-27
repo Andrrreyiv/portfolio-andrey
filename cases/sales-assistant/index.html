@@ -28,6 +28,8 @@
 <link rel="stylesheet" href="../../assets/css/viewer.css?v=13">
 <link rel="stylesheet" href="../../assets/css/outcomes.css?v=12">
 <link rel="stylesheet" href="../../assets/css/handoff.css?v=12">
+<link rel="stylesheet" href="../../assets/css/tryout.css?v=12">
+<link rel="stylesheet" href="../../assets/css/play-engagement.css?v=12">
 <script>
 (function(){var d=document.documentElement;d.classList.add('js');
 try{if(localStorage.getItem('theme')==='light')d.dataset.theme='light';}catch(e){}
@@ -71,7 +73,8 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
     <a class="work-tools" href="#implementation">Python · FastAPI · amoCRM<span aria-hidden="true">↓</span></a>
     <p class="c-num"><span class="c-num-v">304 / 304</span><span class="c-num-k">контрольных ответа без критических ошибок. Каждую из 152 ситуаций проверил дважды</span></p>
     <div class="c-acts">
-      <a class="btn btn-accent" href="#handoff">Проверить передачу заказа <span aria-hidden="true">↓</span></a>
+      <div class="try-other"><a class="btn btn-accent" href="#handoff">Проверить передачу заказа <span aria-hidden="true">↓</span></a></div>
+      <a class="try-link" href="#example"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M7 7l14 6-6 2-2 6z"/><path d="M8 1v2M1 8h2m0-5 1.5 1.5m7-1 1-1m-9 9-1 1"/></svg>Изменить заказ<span aria-hidden="true">↓</span></a>
     </div>
     <div class="watch"><a href="../../assets/video/show-sales-assistant.mp4" data-film="Защита контактов" data-explain="Покупателю нужны два изделия к пятнице. В тестовой форме показываю, как модуль сохраняет детали заказа и скрывает контакты. Отправка в amoCRM и языковую модель отключена." data-source="Модуль Python · Тестовая форма" aria-label="Смотреть видео. Защита контактов, Модуль Python · Тестовая форма, 16 с">
         <span aria-hidden="true" class="watch-thumb"><img width="96" height="54" src="../../assets/video/show-sales-assistant.webp" alt=""><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 2.8c0-1 .9-1.6 1.8-1.1L14 7c.8.5.8 1.5 0 2l-9.2 5.3c-.9.5-1.8-.1-1.8-1.1Z"/></svg></span>
@@ -103,6 +106,40 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
     <figcaption class="frag-cap mono">Пример диалога на тестовых данных. Переписка покупателей скрыта.</figcaption>
   </figure></div>
 </header>
+<section class="tryout wrap" id="example" tabindex="-1" aria-labelledby="try-title" data-module="engagement">
+  <div class="try-info">
+    <p class="try-kicker"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M7 7l14 6-6 2-2 6z"/><path d="M8 1v2M1 8h2m0-5 1.5 1.5m7-1 1-1m-9 9-1 1"/></svg>Интерактивный пример</p>
+    <h2 id="try-title">Когда меняется сумма?</h2>
+    <p class="try-prompt">Попросите показать упаковку, согласитесь на доплату, затем передумайте. Сверьте сумму после каждой реплики. Цены в примере условные.</p>
+  </div>
+  <div class="try-scene" tabindex="-1" data-scene="sales-assistant" inert><div class="ep ep-shop">
+      <div class="ep-bill">
+        <div class="ep-sub">Учебный заказ</div>
+        <div class="ep-line">Два изделия <span>100 ₽</span></div>
+        <div class="ep-line ep-extra">Упаковка <span>0 ₽</span></div>
+        <div class="ep-total">Итого <strong>100 ₽</strong></div>
+      </div>
+      <div class="ep-offer">
+        <svg aria-hidden="true" viewBox="0 0 64 64">
+          <path d="M9 30v28h46V30M27 29v29m10-29v29"/>
+          <g><path d="M5 19h54v11H5zM27 19v11m10-11v11M32 19C9 19 9 2 20 5c7 2 9 8 12 14Zm0 0C55 19 55 2 44 5c-7 2-9 8-12 14Z"/></g>
+        </svg>
+        <p>Показать подарочную упаковку?</p>
+      </div>
+      <div class="ep-answers"><button type="button" data-ep="show" class="ep-main">Да, покажите</button><button type="button" data-ep="decline" >Без упаковки</button></div>
+    </div></div>
+  <div class="try-end">
+    <div class="try-feedback" role="status" aria-atomic="true">
+      <strong>Упаковка пока не в заказе</strong>
+      <p>Ассистент учитывает, на какой вопрос ответил покупатель. Согласие посмотреть вариант ещё не означает согласия на доплату.</p>
+    </div>
+    <button class="try-reset" type="button" hidden>
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4v6h6M3.3 10a9 9 0 1 1 1 7"/></svg>Сначала
+    </button>
+    <p class="try-fallback" hidden>Пример не загрузился. <a href="../../assets/video/show-sales-assistant.mp4">Посмотреть видео</a></p>
+    <noscript>Для управления примером включите JavaScript. Запись проекта доступна в начале страницы.</noscript>
+  </div>
+</section>
 <section class="walkthrough wrap" aria-labelledby="walkthrough-h">
   <div class="walkthrough-info">
     <h2 id="walkthrough-h">Заказ без имени и почты</h2>
@@ -254,6 +291,7 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
 <script type="module" src="../../assets/js/viewer.js?v=16"></script>
 <script type="module" src="../../assets/js/outcomes.js?v=4"></script>
 <script type="module" src="../../assets/js/handoff.js?v=4"></script>
+<script type="module" src="../../assets/js/tryout.js?v=4"></script>
 <script type="module" src="../../assets/js/events.js?v=1"></script>
 <script type="module" src="../../assets/js/draw.js?v=1"></script>
 </body>
