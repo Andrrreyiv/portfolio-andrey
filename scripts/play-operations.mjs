@@ -81,7 +81,7 @@ const lookup = {
   prompt: 'Найдите коллегу по учебному номеру. Проверьте, можно ли открыть его договор и предложение.',
   result: ['До сохранения сделки', 'Поиск идёт по трём тестовым номерам. Менеджер сможет выяснить, кто уже работает с клиентом, до создания второй сделки.'],
   html: `<div class="op op-find">
-    <div class="op-pair"><strong>Поиск по телефону</strong><span class="op-meta">Демо CRM</span></div>
+    <div class="op-pair"><strong>Поиск по телефону</strong><span class="op-meta">Битрикс24</span></div>
     <div class="op-toggle" role="group" aria-label="Последние цифры учебного номера">
       ${[0,1,2].map(i=>`<button type="button" data-op-phone="${i}" aria-pressed="false">••• 0${i+1}</button>`).join('')}
     </div>

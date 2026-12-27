@@ -49,7 +49,7 @@ export function catalog(cases, index, esc) {
     const chapter = index.collections[slug];
     const label = chapter ? '<li class="catalog-chapter" role="presentation"><h2>'+esc(chapter)+'</h2></li>':'';
     const demo = film || hasExample(slug) || slug === 'ux-audit';
-    const stage = ({'sales-assistant':'Пилот',lookup:'Прототип',estimate:'Прототип',inventory:'Тестовые данные','field-report':'Тестовая сборка'})[slug];
+    const stage = ({'sales-assistant':'Пилот',estimate:'Прототип',inventory:'Тестовые данные','field-report':'Тестовая сборка'})[slug];
 
     const { img, w, h, widths = [800, w] } = cover;
     const src = width => `../assets/img/${img}-${width}.webp`;

@@ -38,7 +38,12 @@ test('пояснения раскрываются без JavaScript, стату�
     assert.match(page, /<summary>[^<]+<span aria-hidden="true">\+<\/span><\/summary>\s+<p>[^<]{60}/);
   }
   assert.match(pages['cases/inventory/index.html'],/синтетическ/i);
-  assert.match(pages['cases/lookup/index.html'],/демопортал/i);
+  const lookup = pages['cases/lookup/index.html'];
+  assert.match(lookup,/тестовые ответы Битрикс24/i);
+  assert.match(pages['cases/index.html'],/Встроил в Битрикс24 проверку дублей по телефону/);
+  for (const path of ['cases/index.html','cases/lookup/index.html','cases/sales-assistant/index.html']) {
+    assert.doesNotMatch(pages[path],/демо[- ]?портал/i);
+  }
   assert.match(pages['cases/sales-assistant/index.html'],/на тестовых данных/i);
 });
 
