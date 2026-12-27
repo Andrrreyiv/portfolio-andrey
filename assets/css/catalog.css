@@ -44,7 +44,6 @@
 .catalog-cover img{width:100%;height:100%;object-fit:cover;object-position:center top}
 .catalog-cover.is-wide img{object-position:18% center}
 .catalog-cover.is-center img{object-position:center}
-.catalog-list .catalog-link[href="./ux-audit/"] .catalog-cover{aspect-ratio:4/3}
 .catalog-link[href="./stenarium/"] img{object-position:75% center}
 .catalog-cover.is-tall img{object-fit:contain}
 .catalog-link h2{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;
@@ -210,4 +209,12 @@
  .catalog .catalog-list.is-default > li[data-work]:nth-child(n){grid-column:span 2}
  .catalog .catalog-list.is-default > li.catalog-chapter~li[data-work]:nth-child(n){grid-column:span 3}
  .catalog .catalog-list.is-default > li.catalog-chapter:nth-child(n){grid-column:1/-1}
+}
+/* Keep the titles next to the 16:9 Kvetka film on one baseline. */
+@media(min-width:700px){
+ .catalog-list.is-default [data-work="neurochessai"] .catalog-cover{aspect-ratio:16/9}
+ .catalog-list.is-default :is([data-work="neurochessai"],[data-work="field-report"]) .catalog-cover img{object-position:center}
+}
+@media(min-width:1024px){
+ .catalog-list.is-default [data-work="field-report"] .catalog-cover{aspect-ratio:16/9}
 }

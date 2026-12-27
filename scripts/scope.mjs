@@ -1,3 +1,17 @@
+import { moments } from '../assets/js/moments.js';
+
+function episode(clip, index, title, root, esc) {
+  const chapters = moments[clip.name];
+  const [start, label] = chapters[index];
+  const end = chapters[index+1]?.[0] ?? clip.seconds;
+  const name = esc(clip.name);
+  return `      <a class="module-art" href="${root}assets/video/${name}.mp4#t=${start}" data-film="${esc(clip.title)}" data-explain="${esc(clip.description)}" data-start="${start}" data-end="${end}" aria-label="Смотреть видео с главы «${esc(title)}», ${start} с">
+        <div class="episode"><img src="${root}assets/img/${name}-${index+1}.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></div>
+        <span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M3 2 14 8 3 14Z"/></svg>${esc(label)} <time datetime="PT${start}S">0:${String(start).padStart(2,'0')}</time></span>
+      </a>
+`;
+}
+
 // Роль исполнителя и доступные клиенту возможности. Все тексты есть в HTML.
 const marks = {
   "pay": "M3 5h18v14H3z M3 9h18 M7 15h3",
@@ -16,7 +30,7 @@ const marks = {
   "clock": "M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0 M12 7v5l4 2"
 };
 
-export function renderScope(items, esc, scenes, root) {
+export function renderScope(items, esc, scenes, root, clip) {
   return `<section class="scope wrap" aria-labelledby="scope-h">
   <h2 id="scope-h">Что я <em>сделал</em></h2>
   <ul class="scope-flow">${items.map(([mark,title,body], index) => {
@@ -27,7 +41,7 @@ export function renderScope(items, esc, scenes, root) {
       <span class="scope-symbol" aria-hidden="true">
         <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="${marks[mark]}"/></svg>
       </span>
-${image ? `      <a class="module-art" href="#${esc(target)}"><img src="${root}assets/img/${esc(image)}.webp" width="605" height="610" alt="" loading="lazy"><span>${esc(label)} <b aria-hidden="true">↓</b></span></a>
+${clip?.illustrated ? episode(clip, index, title, root, esc) : image ? `      <a class="module-art" href="#${esc(target)}"><img src="${root}assets/img/${esc(image)}.webp" width="605" height="610" alt="" loading="lazy"><span>${esc(label)} <b aria-hidden="true">↓</b></span></a>
 ` : ''}      <h3>${esc(title)}</h3>
       <p>${esc(body)}</p>
     </li>`;

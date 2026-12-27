@@ -1,5 +1,6 @@
 // Сборка, ссылки и честность цифр. Запуск: node --test tests/*.test.mjs
 import { test } from 'node:test';
+import { moments } from '../assets/js/moments.js';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
@@ -40,6 +41,12 @@ test('все локальные ссылки, файлы и якоря рабо�
       assert.ok(existsSync(disk) && statSync(disk).isFile(), `${p}: нет файла для ${ref}`);
       if (target.hash) {
         const id = decodeURIComponent(target.hash.slice(1));
+        // Media fragments seek to an existing chapter instead of an HTML element.
+        if (file.endsWith('.mp4')) {
+          const key = file.split('/').pop().slice(0, -4);
+          assert.ok(moments[key]?.some(([start]) => id === 't=' + start), ref);
+          continue;
+        }
         const destination = out[file] ?? readFileSync(disk, 'utf8');
         assert.ok(destination.includes(`id="${id}"`), `${p}: у ссылки ${ref} нет цели в ${file}`);
       }

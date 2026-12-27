@@ -44,8 +44,10 @@ function img({ img: name, widths, w, h, alt }, root, sizes, eager = false) {
    при reduced-motion и saveData остаётся постер ── */
 export function video({ name, w, h, alt, controls = true }, root, cls = '') {
   const base = `${root}assets/video/${name}`;
+  const mp4 = `<source src="${base}.mp4" type="video/mp4">`;
+  const webm = `<source src="${base}.webm" type="video/webm">`;
   return `<video class="loop${cls ? ' ' + cls : ''}" muted loop playsinline preload="none" poster="${base}.webp" width="${w}" height="${h}" aria-label="${esc(alt)}"${controls ? ' controls' : ''}>`
-    + `<source src="${base}.webm" type="video/webm"><source src="${base}.mp4" type="video/mp4"></video>`;
+    + (name.startsWith('story-') ? mp4 + webm : webm + mp4) + '</video>';
 }
 
 /** Схема diagram-design прямо в разметку: без пролога и комментариев, id с префиксом файла, role="img" и подпись. */
@@ -255,7 +257,7 @@ ${inlineCheck ? '' : outcome(c)}
   </div>
   <dl class="c-meta" data-reveal>${c.meta.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
 </section>
-${c.blocks.filter(b => b.type === 'venues').map(b => renderBlock(b, root)).join('')}${renderScope(c.scope, esc, c.scenes, root)}
+${c.blocks.filter(b => b.type === 'venues').map(b => renderBlock(b, root)).join('')}${renderScope(c.scope, esc, c.scenes, root, c.clips?.[0])}
 ${c.blocks.filter(b => b.type !== 'venues').map((b) => renderBlock(b, root, c)).join('\n')}
 <section class="c-cta wrap" data-sketch="${esc(c.row.glyph)}" aria-labelledby="cta-h">
   <h2 id="cta-h" class="c-cta-h">${esc(c.cta)}</h2>
@@ -341,7 +343,7 @@ function renderSection(key, parts, body) {
     image: SITE + 'assets/og/' + section.image + '.png', jsonld: JSON.stringify(meta),
     nav: fill(parts.nav,{root}).replace('href="../'+key+'/"', 'href="../'+key+'/" aria-current="page"'),
     footer: fill(parts.footer,{root}),
-    styles:section.styles.map(n=>`<link rel="stylesheet" href="../assets/css/${n}.css?v=12">`).join('\n'),
+    styles:section.styles.map(n=>`<link rel="stylesheet" href="../assets/css/${n}.css?v=${n === 'catalog' ? 13 : 12}">`).join('\n'),
     modules:section.scripts.map(n=>`<script type="module" src="../assets/js/${n}.js${n === 'catalog' ? '?v=12' : ''}"></script>`).join('\n')
   });
 }

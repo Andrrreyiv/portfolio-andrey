@@ -53,3 +53,25 @@ test('У всех пяти страниц Дома Гарри есть парн�
     }
   }
 });
+
+test('Иллюстрации открывают проверенные главы и сохраняют исходную демонстрацию', () => {
+  const cases = works.filter(c => c.clips[0].illustrated);
+  assert.equal(cases.length, 12);
+  for (const {slug, scope, clips:[film, original]} of cases) {
+    const page = html['cases/'+slug+'/index.html'];
+    assert.ok(original && original.name !== film.name, slug);
+    const chapters = moments[film.name];
+    assert.equal(chapters.length, scope.length);
+    chapters.forEach(([start, , , description], i) => {
+      assert.ok(description.length > 30 && description.length <= 110, film.name);
+      const file = film.name + '-' + (i+1) + '.webp';
+      const asset = new URL('../assets/img/'+file, import.meta.url);
+      assert.equal(readFileSync(asset).toString('ascii', 8, 12), 'WEBP');
+      assert.ok(page.includes('href="../../assets/video/'+film.name+'.mp4#t='+start+'"'));
+      assert.ok(page.includes('data-start="'+start+'" data-end="'+(chapters[i+1]?.[0] ?? film.seconds)+'"'));
+      assert.ok(page.includes('assets/img/'+file));
+    });
+  }
+  assert.match(html['cases/editorial/index.html'], /noindex/);
+  assert.doesNotMatch(html['cases/index.html'], /story-editorial/);
+});

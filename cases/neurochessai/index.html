@@ -33,7 +33,7 @@ try{if(localStorage.getItem('theme')==='light')d.dataset.theme='light';}catch(e)
 setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
 </script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"NeuroChessAI. Бот и веб-сервис для разбора партий","description":"Разработал Telegram-бота для распознавания рукописных шахматных бланков. Игрок проверяет спорные ходы и открывает разбор в веб-кабинете.","url":"https://andrrreyiv.github.io/portfolio-andrey/cases/neurochessai/","image":"https://andrrreyiv.github.io/portfolio-andrey/assets/og/neurochessai.png","inLanguage":"ru","dateModified":"2026-12-27","creator":{"@type":"Person","@id":"https://andrrreyiv.github.io/portfolio-andrey/#person","name":"Андрей Брыкун"}}</script>
-<link rel="stylesheet" href="../../assets/css/draw.css?v=1">
+<link rel="stylesheet" href="../../assets/css/draw.css?v=2">
 </head>
 <body class="case-body">
 <a class="skip" href="#main">К содержанию</a>
@@ -66,14 +66,17 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
     <a class="c-back mono" href="../../cases/"><span aria-hidden="true">←</span> Работы</a>
     <p class="c-kicker mono">NeuroChessAI · 2026</p>
     <h1 class="c-title">Шахматный <em>тренер по фото</em></h1>
-    <p class="c-task">Разработал Telegram-бота и веб-кабинет. Бот читает рукописный бланк по фото и уточняет спорные ходы у игрока. В кабинете из комментария можно перейти к позиции на доске.</p>
+    <p class="c-task">Разработал Telegram-бота и веб-кабинет для разбора шахматных партий. Игрок фотографирует бланк, уточняет спорные ходы и разбирает свои ошибки на доске.</p>
     <a class="work-tools" href="#implementation">Telegram · Python · Stockfish<span aria-hidden="true">↓</span></a>
     <p class="c-num"><span class="c-num-v" data-odo>352 <span class="ar">→</span> 652</span><span class="c-num-k">полухода без ошибок в начале партий. Суммарный результат на 13 бланках</span></p>
     <div class="c-acts">
       <a class="btn btn-accent" data-magnet href="https://andrrreyiv.github.io/neurochessai-demo/" target="_blank" rel="noopener">Открыть веб-демо <span class="arr ne" aria-hidden="true">↗</span></a>
     </div>
-    <div class="watch"><a href="../../assets/video/neurochessai.mp4" data-film="С бланка на доску" data-explain="Реконструкция работы бота на открытой партии Морфи. Бот читает бланк, просит уточнить ход и показывает разбор жертвы ферзя." aria-label="Смотреть видео. С бланка на доску, 14 с">
-        <span aria-hidden="true" class="watch-thumb"><img width="96" height="54" src="../../assets/video/neurochessai.webp" alt=""><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 2.8c0-1 .9-1.6 1.8-1.1L14 7c.8.5.8 1.5 0 2l-9.2 5.3c-.9.5-1.8-.1-1.8-1.1Z"/></svg></span>
+    <div class="watch"><a href="../../assets/video/story-neurochessai.mp4" data-film="Проверка партии" data-explain="На примере партии Морфи показываю, как игрок уточняет ход перед разбором и возвращается к позиции из комментария." aria-label="Смотреть видео. Проверка партии, 15 с">
+        <span aria-hidden="true" class="watch-thumb"><img width="96" height="54" src="../../assets/video/story-neurochessai.webp" alt=""><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 2.8c0-1 .9-1.6 1.8-1.1L14 7c.8.5.8 1.5 0 2l-9.2 5.3c-.9.5-1.8-.1-1.8-1.1Z"/></svg></span>
+        Проверка партии <span>15 с</span>
+      </a><a href="../../assets/video/neurochessai.mp4" data-film="С бланка на доску" data-explain="Реконструкция работы бота на открытой партии Морфи. Бот читает бланк, просит уточнить ход и показывает разбор жертвы ферзя." aria-label="Смотреть видео. С бланка на доску, 14 с">
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 2.8c0-1 .9-1.6 1.8-1.1L14 7c.8.5.8 1.5 0 2l-9.2 5.3c-.9.5-1.8-.1-1.8-1.1Z"/></svg>
         С бланка на доску <span>14 с</span>
       </a></div>
   </div>
@@ -127,10 +130,10 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
   </section>
 <section class="c-intro wrap" aria-label="Коротко о проекте">
   <div class="c-context">
-    <p class="c-lead">Одна неверно прочитанная буква в рукописном бланке может изменить весь остаток партии. Поэтому я разделил распознавание, проверку и разбор. Сначала игрок подтверждает спорные места, затем получает объяснения с учётом своего уровня.</p>
+    <p class="c-lead">Одна неверная буква в бланке может переместить фигуру на другую клетку. Чтобы разбор опирался на сыгранную партию, сначала игрок проверяет запись.</p>
     <div class="c-implementation" id="implementation">
-      <h2>От фотографии до позиции на доске</h2>
-      <p>В Telegram-боте на aiogram игрок уточняет только спорные ходы. Библиотека python-chess проверяет, возможен ли ход в этой позиции. После проверки партию можно разобрать со Stockfish и вернуться к ошибке в веб-кабинете.</p>
+      <h2>Два прочтения бланка</h2>
+      <p>В боте на aiogram настроил сравнение двух независимых прочтений бланка. Библиотека python-chess проверяет допустимость хода. Расхождения уточняет игрок.</p>
     </div>
   </div>
   <dl class="c-meta" data-reveal><div><dt>Клиент</dt><dd>частный заказ, без названия по договорённости</dd></div><div><dt>Год</dt><dd>2026</dd></div><div><dt>Роль</dt><dd>Бот, распознавание, подключение шахматных движков, веб-кабинет и отдельный демонстрационный сайт</dd></div><div><dt>Стек</dt><dd>Python 3.11, aiogram 3, PostgreSQL, Docker, python-chess, Stockfish, Maia-2</dd></div></dl>
@@ -142,29 +145,34 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
       <span class="scope-symbol" aria-hidden="true">
         <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l1-5L17 3l4 4L8 20z M14 6l4 4 M14 21h7"/></svg>
       </span>
-      <h3>Ввод партии</h3>
-      <p>В боте предусмотрел фото, текст, файл с записью партии и ссылку. Добавил выбор цвета игрока и историю разборов.</p>
+      <a class="module-art" href="../../assets/video/story-neurochessai.mp4#t=0" data-film="Проверка партии" data-explain="На примере партии Морфи показываю, как игрок уточняет ход перед разбором и возвращается к позиции из комментария." data-start="0" data-end="5" aria-label="Смотреть видео с главы «Загрузить партию», 0 с">
+        <div class="episode"><img src="../../assets/img/story-neurochessai-1.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></div>
+        <span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M3 2 14 8 3 14Z"/></svg>Фото <time datetime="PT0S">0:00</time></span>
+      </a>
+      <h3>Загрузить партию</h3>
+      <p>Бот принимает фото, текст, файл или ссылку. Игрок выбирает свой цвет и может вернуться к предыдущей партии через историю разборов.</p>
     </li>
     <li>
       <span class="scope-symbol" aria-hidden="true">
         <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12l6 6L21 5"/></svg>
       </span>
-      <h3>Проверка ходов</h3>
-      <p>Бот сравнивает независимые прочтения и проверяет, возможен ли ход на доске. При расхождении предлагает игроку уточнить запись.</p>
+      <a class="module-art" href="../../assets/video/story-neurochessai.mp4#t=5" data-film="Проверка партии" data-explain="На примере партии Морфи показываю, как игрок уточняет ход перед разбором и возвращается к позиции из комментария." data-start="5" data-end="10" aria-label="Смотреть видео с главы «Сверить запись», 5 с">
+        <div class="episode"><img src="../../assets/img/story-neurochessai-2.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></div>
+        <span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M3 2 14 8 3 14Z"/></svg>Ход <time datetime="PT5S">0:05</time></span>
+      </a>
+      <h3>Сверить запись</h3>
+      <p>Игрок уточняет спорные ходы в Telegram. В веб-кабинете можно проверить запись в формате PGN. Загрузка фото на сайте доступна участникам тестирования.</p>
     </li>
     <li>
       <span class="scope-symbol" aria-hidden="true">
         <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0 M16 16l5 5"/></svg>
       </span>
-      <h3>Разбор</h3>
-      <p>Связал оценку позиции Stockfish с подсказками Maia. В комментарии сервис объясняет угрозу соперника и последствия выбранного хода.</p>
-    </li>
-    <li>
-      <span class="scope-symbol" aria-hidden="true">
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7l10-5 10 5-10 5z M2 12l10 5 10-5 M2 17l10 5 10-5"/></svg>
-      </span>
-      <h3>Веб-кабинет</h3>
-      <p>Добавил проверку записи в формате PGN. Из текста разбора можно открыть нужную позицию на доске и вернуться к комментарию.</p>
+      <a class="module-art" href="../../assets/video/story-neurochessai.mp4#t=10" data-film="Проверка партии" data-explain="На примере партии Морфи показываю, как игрок уточняет ход перед разбором и возвращается к позиции из комментария." data-start="10" data-end="15" aria-label="Смотреть видео с главы «Разобрать ошибку», 10 с">
+        <div class="episode"><img src="../../assets/img/story-neurochessai-3.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></div>
+        <span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M3 2 14 8 3 14Z"/></svg>Разбор <time datetime="PT10S">0:10</time></span>
+      </a>
+      <h3>Разобрать ошибку</h3>
+      <p>Связал оценки Stockfish с подсказками Maia. Из комментария игрок открывает позицию на доске и видит угрозу соперника и последствия своего хода.</p>
     </li>
   </ul>
 </section>
@@ -362,7 +370,7 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
 </section>
 <section class="c-cta wrap" data-sketch="knight" aria-labelledby="cta-h">
   <h2 id="cta-h" class="c-cta-h">Нужен сервис с распознаванием документов?</h2>
-  <p class="case-tip">Пришлите образец бланка без личных данных. Отметьте, какие записи должен перепроверять человек.</p>
+  <p class="case-tip">Пришлите обезличенный образец документа. Выделите пару записей, которые сложно прочесть даже вручную.</p>
   <div class="case-contact">
     <a class="btn btn-accent" data-magnet href="https://t.me/Guru_Blockchain" target="_blank" rel="noopener">Написать в Telegram <span class="arr ne" aria-hidden="true">↗</span></a>
     <a class="btn btn-line" href="mailto:brycun@mail.ru?subject=%D0%9E%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82%20%D0%BF%D0%BE%20%D0%BF%D1%80%D0%B8%D0%BC%D0%B5%D1%80%D1%83%20%C2%ABNeuroChessAI%C2%BB">По почте <span aria-hidden="true">↗</span></a>
@@ -396,7 +404,7 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
 <script defer src="../../assets/vendor/SplitText.min.js"></script>
 <script defer src="../../assets/vendor/lenis.min.js"></script>
 <script type="module" src="../../assets/js/case.js?v=5"></script>
-<script type="module" src="../../assets/js/viewer.js?v=13"></script>
+<script type="module" src="../../assets/js/viewer.js?v=14"></script>
 <script type="module" src="../../assets/js/outcomes.js?v=4"></script>
 <script type="module" src="../../assets/js/events.js?v=1"></script>
 <script type="module" src="../../assets/js/draw.js?v=1"></script>

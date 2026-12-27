@@ -34,7 +34,7 @@ try{if(localStorage.getItem('theme')==='light')d.dataset.theme='light';}catch(e)
 setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
 </script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"UX-аудит сайта медцентра и план исправлений","description":"В обычной версии сайта пациент может записаться к врачу, а в версии для слабовидящих форма исчезает. Нашёл причину и подготовил план исправлений для медцентра.","url":"https://andrrreyiv.github.io/portfolio-andrey/cases/ux-audit/","image":"https://andrrreyiv.github.io/portfolio-andrey/assets/og/ux-audit.png","inLanguage":"ru","dateModified":"2026-12-27","creator":{"@type":"Person","@id":"https://andrrreyiv.github.io/portfolio-andrey/#person","name":"Андрей Брыкун"}}</script>
-<link rel="stylesheet" href="../../assets/css/draw.css?v=1">
+<link rel="stylesheet" href="../../assets/css/draw.css?v=2">
 </head>
 <body class="case-body">
 <a class="skip" href="#main">К содержанию</a>
@@ -66,15 +66,18 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
   <div class="c-hero-txt">
     <a class="c-back mono" href="../../cases/"><span aria-hidden="true">←</span> Работы</a>
     <p class="c-kicker mono">Аудит доступности · 2026</p>
-    <h1 class="c-title">Как пациент <em>находит врача</em></h1>
-    <p class="c-task">Проверил, как пациент ищет врача и выбирает время приёма на телефоне и компьютере. Составил план исправлений на четыре недели и 18 проверок для приёмки работы подрядчика.</p>
+    <h1 class="c-title">Куда пропала <em>запись к врачу?</em></h1>
+    <p class="c-task">Выяснил, почему в версии сайта для слабовидящих пропала запись к врачу. Для медцентра составил план правок на четыре недели и 18 проверок для приёмки.</p>
     <a class="work-tools" href="#implementation">UX-аудит · WCAG 2.2<span aria-hidden="true">↓</span></a>
     <p class="c-num"><span class="c-num-v" data-odo>51</span><span class="c-num-k">проблема в отчёте. У каждой есть приоритет, рекомендация и способ проверки</span></p>
     <div class="c-acts">
       <a class="btn btn-accent" data-magnet href="https://t.me/Guru_Blockchain" target="_blank" rel="noopener">Обсудить похожую задачу <span class="arr ne" aria-hidden="true">↗</span></a>
     </div>
-    <div class="watch"><a href="../../assets/video/ux-audit.mp4" data-film="Запись в доступной версии" data-explain="Реконструкция проблемы. При переключении версии сайта исчезает виджет записи. В конце показана рекомендация для команды." aria-label="Смотреть видео. Запись в доступной версии, 16 с">
-        <span aria-hidden="true" class="watch-thumb"><img width="96" height="54" src="../../assets/video/ux-audit.webp" alt=""><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 2.8c0-1 .9-1.6 1.8-1.1L14 7c.8.5.8 1.5 0 2l-9.2 5.3c-.9.5-1.8-.1-1.8-1.1Z"/></svg></span>
+    <div class="watch"><a href="../../assets/video/story-ux-audit.mp4" data-film="Запись к врачу" data-explain="Реконструкция проблемы на сайте медцентра и план проверки предложенных исправлений." aria-label="Смотреть видео. Запись к врачу, 15 с">
+        <span aria-hidden="true" class="watch-thumb"><img width="96" height="54" src="../../assets/video/story-ux-audit.webp" alt=""><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 2.8c0-1 .9-1.6 1.8-1.1L14 7c.8.5.8 1.5 0 2l-9.2 5.3c-.9.5-1.8-.1-1.8-1.1Z"/></svg></span>
+        Запись к врачу <span>15 с</span>
+      </a><a href="../../assets/video/ux-audit.mp4" data-film="Запись в доступной версии" data-explain="Реконструкция проблемы. При переключении версии сайта исчезает виджет записи. В конце показана рекомендация для команды." aria-label="Смотреть видео. Запись в доступной версии, 16 с">
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 2.8c0-1 .9-1.6 1.8-1.1L14 7c.8.5.8 1.5 0 2l-9.2 5.3c-.9.5-1.8-.1-1.8-1.1Z"/></svg>
         Запись в доступной версии <span>16 с</span>
       </a></div>
   </div>
@@ -128,10 +131,10 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
   </section>
 <section class="c-intro wrap" aria-label="Коротко о проекте">
   <div class="c-context">
-    <p class="c-lead">На обычной странице я открыл форму записи и дошёл до выбора времени. В версии для слабовидящих форма исчезла. Я сравнил код обеих страниц, предложил два способа вернуть запись и описал проверку для команды.</p>
+    <p class="c-lead">На обычной странице я дошёл до выбора времени приёма. После переключения в режим для слабовидящих настройки текста работали, но форма записи исчезала.</p>
     <div class="c-implementation" id="implementation">
-      <h2>Как клиника примет исправления</h2>
-      <p>Я сравнил разметку форм в двух версиях сайта и проверил доступность по критериям WCAG 2.2. Для подрядчика описал, где прерывается запись и как это воспроизвести. Администратор клиники может повторить путь пациента после исправлений.</p>
+      <h2>Где исчезла форма</h2>
+      <p>Сравнил код страниц. В версии для слабовидящих отсутствовал виджет записи. Предложил подключить его или дать пациенту упрощённую форму и крупную кнопку звонка.</p>
     </div>
   </div>
   <dl class="c-meta" data-reveal><div><dt>Клиент</dt><dd>Медицинский центр. Название и адрес сайта скрыты по договорённости.</dd></div><div><dt>Проверка</dt><dd>Компьютер и смартфон, навигация с клавиатуры, доступность по WCAG 2.2</dd></div><div><dt>Результат</dt><dd>Отчёт с примерами, приоритетами и критериями проверки правок</dd></div></dl>
@@ -143,22 +146,34 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
       <span class="scope-symbol" aria-hidden="true">
         <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4q0-2 2-2h8q2 0 2 2v16q0 2-2 2H8q-2 0-2-2z M11 18h2"/></svg>
       </span>
-      <h3>Путь пациента</h3>
-      <p>Прошёл сайт на компьютере и смартфоне. Отдельно проверил крупный текст, клавиатуру и доступность управления без мыши.</p>
+      <a class="module-art" href="../../assets/video/story-ux-audit.mp4#t=0" data-film="Запись к врачу" data-explain="Реконструкция проблемы на сайте медцентра и план проверки предложенных исправлений." data-start="0" data-end="5" aria-label="Смотреть видео с главы «Пройти путь пациента», 0 с">
+        <div class="episode"><img src="../../assets/img/story-ux-audit-1.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></div>
+        <span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M3 2 14 8 3 14Z"/></svg>Запись <time datetime="PT0S">0:00</time></span>
+      </a>
+      <h3>Пройти путь пациента</h3>
+      <p>Проверил сайт на смартфоне и компьютере по критериям WCAG 2.2. Показал, где при работе с клавиатурой пациенту трудно понять, какой элемент выбран.</p>
     </li>
     <li>
       <span class="scope-symbol" aria-hidden="true">
         <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7l10-5 10 5-10 5z M2 12l10 5 10-5 M2 17l10 5 10-5"/></svg>
       </span>
-      <h3>Очередность</h3>
-      <p>Выделил шесть критических проблем. Для каждой описал, что мешает пациенту и с какой правки стоит начать.</p>
+      <a class="module-art" href="../../assets/video/story-ux-audit.mp4#t=5" data-film="Запись к врачу" data-explain="Реконструкция проблемы на сайте медцентра и план проверки предложенных исправлений." data-start="5" data-end="10" aria-label="Смотреть видео с главы «Расставить приоритеты», 5 с">
+        <div class="episode"><img src="../../assets/img/story-ux-audit-2.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></div>
+        <span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M3 2 14 8 3 14Z"/></svg>План <time datetime="PT5S">0:05</time></span>
+      </a>
+      <h3>Расставить приоритеты</h3>
+      <p>Выделил шесть критических проблем. По каждой описал, где пациент сталкивается с препятствием и какую задачу поставить подрядчику.</p>
     </li>
     <li>
       <span class="scope-symbol" aria-hidden="true">
         <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12l6 6L21 5"/></svg>
       </span>
-      <h3>Приёмка</h3>
-      <p>Подготовил задания для подрядчика и короткие проверки для руководителя. Их можно повторить после обновления сайта.</p>
+      <a class="module-art" href="../../assets/video/story-ux-audit.mp4#t=10" data-film="Запись к врачу" data-explain="Реконструкция проблемы на сайте медцентра и план проверки предложенных исправлений." data-start="10" data-end="15" aria-label="Смотреть видео с главы «Принять исправления», 10 с">
+        <div class="episode"><img src="../../assets/img/story-ux-audit-3.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></div>
+        <span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M3 2 14 8 3 14Z"/></svg>Приёмка <time datetime="PT10S">0:10</time></span>
+      </a>
+      <h3>Принять исправления</h3>
+      <p>Включил в план приёмки конкретный сценарий. Руководитель может проверить, удаётся ли выбрать врача и время приёма в режиме для слабовидящих.</p>
     </li>
   </ul>
 </section>
@@ -179,7 +194,7 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
 </section>
 <section class="c-cta wrap" data-sketch="loupe" aria-labelledby="cta-h">
   <h2 id="cta-h" class="c-cta-h">Хотите проверить путь клиента до заявки?</h2>
-  <p class="case-tip">Пришлите ссылку на форму. Укажите устройство и шаг, на котором посетители прерывают заполнение.</p>
+  <p class="case-tip">Пришлите ссылку на форму. Опишите, до какого шага доходит посетитель и каким устройством пользуется.</p>
   <div class="case-contact">
     <a class="btn btn-accent" data-magnet href="https://t.me/Guru_Blockchain" target="_blank" rel="noopener">Написать в Telegram <span class="arr ne" aria-hidden="true">↗</span></a>
     <a class="btn btn-line" href="mailto:brycun@mail.ru?subject=%D0%9E%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82%20%D0%BF%D0%BE%20%D0%BF%D1%80%D0%B8%D0%BC%D0%B5%D1%80%D1%83%20%C2%ABUX-%D0%B0%D1%83%D0%B4%D0%B8%D1%82%20%D0%BC%D0%B5%D0%B4%D1%86%D0%B5%D0%BD%D1%82%D1%80%D0%B0%C2%BB">По почте <span aria-hidden="true">↗</span></a>
@@ -190,7 +205,7 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
     <span class="mono">Следующий кейс · Веб-аналитика</span>
     <h2 class="c-next-title">Яндекс Метрика. Аудит целей интернет-магазина</h2>
     <span class="c-next-arr" aria-hidden="true">→</span>
-    <span class="shot c-next-shot is-center"><img src="../../assets/img/analytics-film-800.webp" srcset="../../assets/img/analytics-film-800.webp 800w, ../../assets/img/analytics-film-1600.webp 1600w" sizes="(min-width:1320px) 1224px, 92vw" width="1600" height="900" alt="" loading="lazy" decoding="async"></span>
+    <span class="shot c-next-shot"><img src="../../assets/img/story-analytics-800.webp" srcset="../../assets/img/story-analytics-800.webp 800w, ../../assets/img/story-analytics-1280.webp 1280w" sizes="(min-width:1320px) 1224px, 92vw" width="1280" height="820" alt="" loading="lazy" decoding="async"></span>
   </a>
 </nav>
 </main>
@@ -213,7 +228,7 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
 <script defer src="../../assets/vendor/SplitText.min.js"></script>
 <script defer src="../../assets/vendor/lenis.min.js"></script>
 <script type="module" src="../../assets/js/case.js?v=5"></script>
-<script type="module" src="../../assets/js/viewer.js?v=13"></script>
+<script type="module" src="../../assets/js/viewer.js?v=14"></script>
 <script type="module" src="../../assets/js/outcomes.js?v=4"></script>
 <script type="module" src="../../assets/js/audit.js?v=4"></script>
 <script type="module" src="../../assets/js/events.js?v=1"></script>

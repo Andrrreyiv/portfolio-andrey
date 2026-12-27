@@ -1,6 +1,6 @@
 // Снимки внутри кейса. Кадр и его исходное изображение остаются на месте:
 // их появлением по-прежнему управляют core.js и case.js.
-import { moments } from './moments.js?v=13';
+import { moments } from './moments.js?v=14';
 import { lenis, reduce } from './core.js';
 
 const photos = [...document.querySelectorAll(
@@ -208,6 +208,7 @@ if (document.querySelector('[data-film]') && window.HTMLDialogElement?.prototype
   const caseLink = browse.querySelector('a');
   const chapters = film.querySelector('.film-chapters');
   const focus = film.querySelector('.film-focus');
+  const transcript = film.querySelector('#film-description');
   let steps = [], activeStep = -1;
   const rail = film.querySelector('.film-pan');
   const pan = rail.querySelector('input');
@@ -239,6 +240,7 @@ if (document.querySelector('[data-film]') && window.HTMLDialogElement?.prototype
     const n = Math.max(0,steps.findLastIndex(([sec]) => sec <= player.currentTime + 0.02));
     if (n === activeStep || !steps.length) return;
     activeStep = n;
+    for (const [i, line] of [...transcript.children].entries()) line.style.visibility = i === n ? 'visible' : 'hidden';
     if (!manualPan) moveTo(steps[n][2] ?? 50);
     for (const [i,button] of [...chapters.children].entries()) {
       if (i===n) button.setAttribute('aria-current','step');
@@ -249,6 +251,18 @@ if (document.querySelector('[data-film]') && window.HTMLDialogElement?.prototype
   function cueFilm(link) {
     const key = new URL(link.href).pathname.split('/').pop().replace(/\.mp4$/,'');
     steps = moments[key] || [];
+    // Stack the captions in one cell so seeking never moves the player controls.
+    transcript.style.display = steps[0]?.[3] ? 'grid' : '';
+    if (steps[0]?.[3]) {
+      transcript.replaceChildren(...steps.map(([, , , text]) => {
+        const line = document.createElement('span');
+        line.style.gridArea = '1 / 1';
+        line.textContent = text;
+        return line;
+      }));
+    } else {
+      transcript.textContent = link.dataset.explain;
+    }
     activeStep = -1;
     setFocus(false);
     focus.hidden = true;
@@ -272,7 +286,6 @@ if (document.querySelector('[data-film]') && window.HTMLDialogElement?.prototype
   let opener, resumeScroll, paused, playlist, position;
   function showClip(link) {
     film.querySelector('strong').textContent = link.dataset.film;
-    film.querySelector('p').textContent = link.dataset.explain;
     fallback.href = link.href;
     fallback.hidden = true;
     const entry = link.closest('.reel-story, .latest-story');
@@ -288,8 +301,10 @@ if (document.querySelector('[data-film]') && window.HTMLDialogElement?.prototype
       browse.querySelector('.film-paging').hidden = playlist.length < 2;
       browse.querySelector('span').textContent = (position + 1) + ' / ' + playlist.length;
     }
-    player.poster = link.href.replace(/\.mp4$/, '.webp');
-    player.src = link.href;
+    const source = link.href.split('#')[0];
+    player.poster = source.replace(/\.mp4$/, '.webp');
+    player.src = source;
+    if (link.dataset.start) player.currentTime = Number(link.dataset.start);
     cueFilm(link);
     player.play().catch(() => { /* Остаются штатные кнопки видео. */ });
   }
@@ -348,3 +363,62 @@ if (document.querySelector('[data-film]') && window.HTMLDialogElement?.prototype
   });
   window.addEventListener('pagehide', () => { if (film.open) film.close(); });
 }
+
+// A single decoder follows the active illustration. Each still is a square
+// crop of the corresponding chapter and stays visible until the seek finishes.
+function previewChapters(links) {
+  if (!links.length || !window.IntersectionObserver || navigator.connection?.saveData) return;
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const touch = matchMedia('(hover: none)');
+  const video = document.createElement('video');
+  video.muted = video.playsInline = true;
+  video.setAttribute('aria-hidden', 'true');
+  video.tabIndex = -1;
+  let active;
+  const played = new WeakSet();
+  function stop() {
+    active = null;
+    video.pause();
+    video.remove();
+  }
+  function preview(link) {
+    if (active === link || still.matches || document.hidden || document.querySelector('dialog[open]')) return;
+    stop();
+    active = link;
+    const url = link.href.split('#')[0];
+    if (video.src !== url) video.src = url;
+    video.currentTime = Number(link.dataset.start) + 0.13;
+    video.play().catch(() => { if (active === link && video.paused) stop(); });
+  }
+  function sync() {
+    if (!active || video.seeking || video.paused) return;
+    const { start, end } = active.dataset;
+    if (video.currentTime >= Number(end) - .42) return stop();
+    if (video.currentTime >= Number(start) && !video.parentNode) active.querySelector('.episode').append(video);
+  }
+  video.onseeked = video.onplaying = video.ontimeupdate = sync;
+  video.onerror = video.onended = stop;
+  const io = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      const link = entry.target;
+      if (active === link && entry.intersectionRatio < .25) stop();
+      if (touch.matches && entry.intersectionRatio >= .68 && !played.has(link)) {
+        played.add(link);
+        preview(link);
+      }
+    }
+  }, { threshold: [.25,.68] });
+  for (const link of links) {
+    io.observe(link);
+    link.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') preview(link); });
+    link.addEventListener('focus', () => { if (link.matches(':focus-visible')) preview(link); });
+    for (const event of ['pointerleave', 'blur']) {
+      link.addEventListener(event, () => { if (active === link) stop(); });
+    }
+  }
+  document.addEventListener('click', stop, true);
+  document.addEventListener('visibilitychange', stop);
+  window.addEventListener('pagehide', stop);
+  still.addEventListener('change', stop);
+}
+previewChapters(document.querySelectorAll('.module-art[data-start]'));

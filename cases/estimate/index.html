@@ -34,7 +34,7 @@ try{if(localStorage.getItem('theme')==='light')d.dataset.theme='light';}catch(e)
 setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
 </script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"Сверка сметы с прайсом и подготовка предложения","description":"Разработал демонстратор для оптовых продаж. Он сверяет позиции по коду, названию, единице и остатку, отмечает исключения и собирает черновик коммерческого предложения.","url":"https://andrrreyiv.github.io/portfolio-andrey/cases/estimate/","image":"https://andrrreyiv.github.io/portfolio-andrey/assets/og/estimate.png","inLanguage":"ru","dateModified":"2026-12-27","creator":{"@type":"Person","@id":"https://andrrreyiv.github.io/portfolio-andrey/#person","name":"Андрей Брыкун"}}</script>
-<link rel="stylesheet" href="../../assets/css/draw.css?v=1">
+<link rel="stylesheet" href="../../assets/css/draw.css?v=2">
 </head>
 <body class="case-body">
 <a class="skip" href="#main">К содержанию</a>
@@ -67,28 +67,31 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
     <a class="c-back mono" href="../../cases/"><span aria-hidden="true">←</span> Работы</a>
     <p class="c-kicker mono">Демо для отдела продаж · 2026</p>
     <h1 class="c-title">Из сметы <em>в предложение</em></h1>
-    <p class="c-task">Написал программу для сверки сметы с прайсом поставщика. В прототипе менеджер видит, где расходятся единицы измерения или не хватает товара, и может проверить эти строки.</p>
+    <p class="c-task">Создал прототип для оптовых продаж. Он сверяет смету с прайсом, выделяет спорные строки и собирает проверенные позиции в черновик коммерческого предложения.</p>
     <a class="work-tools" href="#implementation">JavaScript · Excel · PDF<span aria-hidden="true">↓</span></a>
     <div class="c-acts">
       <a class="btn btn-accent" data-magnet href="https://t.me/Guru_Blockchain" target="_blank" rel="noopener">Обсудить похожую задачу <span class="arr ne" aria-hidden="true">↗</span></a>
     </div>
-    <div class="watch"><a href="../../assets/video/estimate.mp4" data-film="Проверка отрезка" data-explain="Учебный пример. Менеджер проверяет возможность поставки кабеля одним отрезком до подтверждения заказа." aria-label="Смотреть видео. Проверка отрезка, 14 с">
-        <span aria-hidden="true" class="watch-thumb"><img width="96" height="54" src="../../assets/video/estimate.webp" alt=""><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 2.8c0-1 .9-1.6 1.8-1.1L14 7c.8.5.8 1.5 0 2l-9.2 5.3c-.9.5-1.8-.1-1.8-1.1Z"/></svg></span>
+    <div class="watch"><a href="../../assets/video/story-estimate.mp4" data-film="От сметы до предложения" data-explain="Схема работы прототипа. На примере заказа кабеля видно, какую строку стоит уточнить у поставщика." aria-label="Смотреть видео. От сметы до предложения, 15 с">
+        <span aria-hidden="true" class="watch-thumb"><img width="96" height="54" src="../../assets/video/story-estimate.webp" alt=""><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 2.8c0-1 .9-1.6 1.8-1.1L14 7c.8.5.8 1.5 0 2l-9.2 5.3c-.9.5-1.8-.1-1.8-1.1Z"/></svg></span>
+        От сметы до предложения <span>15 с</span>
+      </a><a href="../../assets/video/estimate.mp4" data-film="Проверка отрезка" data-explain="Учебный пример. Менеджер проверяет возможность поставки кабеля одним отрезком до подтверждения заказа." aria-label="Смотреть видео. Проверка отрезка, 14 с">
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 2.8c0-1 .9-1.6 1.8-1.1L14 7c.8.5.8 1.5 0 2l-9.2 5.3c-.9.5-1.8-.1-1.8-1.1Z"/></svg>
         Проверка отрезка <span>14 с</span>
       </a></div>
   </div>
   <div class="c-frag vt-estimate"><figure class="frag frag--video frag--story" data-frag="video" style="--ar:1.7778">
-    <div class="frag-stage"><div class="frag-win shot"><div class="frag-bar" aria-hidden="true"><i></i><i></i><i></i><span></span></div><video class="loop" muted loop playsinline preload="none" poster="../../assets/video/estimate.webp" width="1280" height="720" aria-label="Две кабельные бухты и общий остаток в учебной смете" controls><source src="../../assets/video/estimate.webm" type="video/webm"><source src="../../assets/video/estimate.mp4" type="video/mp4"></video></div></div>
-    <figcaption class="frag-cap mono">Учебный пример. Менеджер проверяет возможность поставки кабеля одним отрезком до подтверждения заказа.</figcaption>
+    <div class="frag-stage"><div class="frag-win shot"><div class="frag-bar" aria-hidden="true"><i></i><i></i><i></i><span></span></div><video class="loop" muted loop playsinline preload="none" poster="../../assets/video/story-estimate.webp" width="1280" height="720" aria-label="Две бухты с кабелем, смета поставщика и файлы предложения для клиента." controls><source src="../../assets/video/story-estimate.mp4" type="video/mp4"><source src="../../assets/video/story-estimate.webm" type="video/webm"></video></div></div>
+    <figcaption class="frag-cap mono">Схема работы прототипа. На примере заказа кабеля видно, какую строку стоит уточнить у поставщика.</figcaption>
   </figure></div>
 </header>
 <template data-oc-answers><ol class="oc-route"><li class="oc-lit">Прайс</li><li class="oc-lit">Метраж</li><li class="oc-lit">Уточнение</li></ol><ol class="oc-route"><li class="oc-lit">Прайс</li><li class="oc-lit">Бухта</li><li class="oc-lit">Проверка</li></ol></template>
 <section class="c-intro wrap" aria-label="Коротко о проекте">
   <div class="c-context">
-    <p class="c-lead">Покупателю нужно 600 метров кабеля одним отрезком. В сумме на двух бухтах кабеля хватает. А есть ли нужная длина на одной? Пока менеджер этого не подтвердит, строка сметы остаётся на проверке.</p>
+    <p class="c-lead">Клиенту нужно 600 метров кабеля одним отрезком. На двух бухтах в сумме хватает. Есть ли нужная длина на одной? Эту строку менеджер проверяет отдельно.</p>
     <div class="c-implementation" id="implementation">
-      <h2>Сверка до отправки предложения</h2>
-      <p>На JavaScript я реализовал сверку позиций, единиц измерения и количества. Спорные позиции можно найти по номеру строки исходной сметы. Менеджер выгружает таблицу в Excel для правок или сохраняет предложение в PDF.</p>
+      <h2>Номер из сметы</h2>
+      <p>При импорте я сохранил исходную нумерацию. После фильтрации менеджер видит номер строки из файла покупателя и может сослаться на него при уточнении заказа.</p>
     </div>
   </div>
   <dl class="c-meta" data-reveal><div><dt>Формат</dt><dd>Интерактивный прототип на учебных данных</dd></div><div><dt>Моя роль</dt><dd>Правила сверки, интерфейс менеджера, импорт и выгрузка документов</dd></div><div><dt>Инструменты</dt><dd>JavaScript · Excel · PDF</dd></div></dl>
@@ -100,22 +103,34 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
       <span class="scope-symbol" aria-hidden="true">
         <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7l10-5 10 5-10 5z M2 12l10 5 10-5 M2 17l10 5 10-5"/></svg>
       </span>
-      <h3>Импорт</h3>
-      <p>Разделил загрузку прайса и сметы. Номер исходной строки сохраняется, даже когда менеджер отфильтровал список.</p>
+      <a class="module-art" href="../../assets/video/story-estimate.mp4#t=0" data-film="От сметы до предложения" data-explain="Схема работы прототипа. На примере заказа кабеля видно, какую строку стоит уточнить у поставщика." data-start="0" data-end="5" aria-label="Смотреть видео с главы «Загрузить два файла», 0 с">
+        <div class="episode"><img src="../../assets/img/story-estimate-1.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></div>
+        <span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M3 2 14 8 3 14Z"/></svg>Файлы <time datetime="PT0S">0:00</time></span>
+      </a>
+      <h3>Загрузить два файла</h3>
+      <p>Разделил загрузку прайса и сметы. В предварительном просмотре менеджер видит, каких обязательных колонок не хватает для расчёта.</p>
     </li>
     <li>
       <span class="scope-symbol" aria-hidden="true">
         <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0 M16 16l5 5"/></svg>
       </span>
-      <h3>Сопоставление</h3>
-      <p>Связал позиции с каталогом и добавил проверки единиц измерения и доступного количества. Спорные совпадения требуют решения.</p>
+      <a class="module-art" href="../../assets/video/story-estimate.mp4#t=5" data-film="От сметы до предложения" data-explain="Схема работы прототипа. На примере заказа кабеля видно, какую строку стоит уточнить у поставщика." data-start="5" data-end="10" aria-label="Смотреть видео с главы «Проверить совпадения», 5 с">
+        <div class="episode"><img src="../../assets/img/story-estimate-2.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></div>
+        <span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M3 2 14 8 3 14Z"/></svg>Длина <time datetime="PT5S">0:05</time></span>
+      </a>
+      <h3>Проверить совпадения</h3>
+      <p>Добавил сверку по коду, названию, единице и остатку. В учебной смете семь строк из десяти проходят сразу, по трём видно, что нужно уточнить.</p>
     </li>
     <li>
       <span class="scope-symbol" aria-hidden="true">
         <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l1-5L17 3l4 4L8 20z M14 6l4 4 M14 21h7"/></svg>
       </span>
-      <h3>Предложение</h3>
-      <p>Собрал в одном месте проверенные позиции и комментарии. Добавил выгрузку для дальнейшей работы в Excel и печати в PDF.</p>
+      <a class="module-art" href="../../assets/video/story-estimate.mp4#t=10" data-film="От сметы до предложения" data-explain="Схема работы прототипа. На примере заказа кабеля видно, какую строку стоит уточнить у поставщика." data-start="10" data-end="15" aria-label="Смотреть видео с главы «Собрать предложение», 10 с">
+        <div class="episode"><img src="../../assets/img/story-estimate-3.webp" width="600" height="600" alt="" loading="lazy" decoding="async"></div>
+        <span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M3 2 14 8 3 14Z"/></svg>Документы <time datetime="PT10S">0:10</time></span>
+      </a>
+      <h3>Собрать предложение</h3>
+      <p>Объединил проверенные позиции и комментарии в черновике. Менеджер может продолжить работу с таблицей в Excel или сохранить предложение в PDF.</p>
     </li>
   </ul>
 </section>
@@ -140,7 +155,7 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
 </section></div>
 <section class="c-cta wrap" data-sketch="spool" aria-labelledby="cta-h">
   <h2 id="cta-h" class="c-cta-h">Хотите ускорить разбор входящих смет?</h2>
-  <p class="case-tip">Пришлите строку сметы без данных клиента. Опишите случай, когда товар есть на складе, но заказ выполнить нельзя.</p>
+  <p class="case-tip">Пришлите по одной строке из сметы и прайса без данных клиента. Опишите, что нужно проверить до расчёта.</p>
   <div class="case-contact">
     <a class="btn btn-accent" data-magnet href="https://t.me/Guru_Blockchain" target="_blank" rel="noopener">Написать в Telegram <span class="arr ne" aria-hidden="true">↗</span></a>
     <a class="btn btn-line" href="mailto:brycun@mail.ru?subject=%D0%9E%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82%20%D0%BF%D0%BE%20%D0%BF%D1%80%D0%B8%D0%BC%D0%B5%D1%80%D1%83%20%C2%AB%D0%A1%D0%B2%D0%B5%D1%80%D0%BA%D0%B0%20%D1%81%D0%BC%D0%B5%D1%82%D1%8B%C2%BB">По почте <span aria-hidden="true">↗</span></a>
@@ -151,7 +166,7 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
     <span class="mono">Следующий кейс · Инструмент проверки импорта</span>
     <h2 class="c-next-title">WooCommerce. Проверка нового прайса до импорта</h2>
     <span class="c-next-arr" aria-hidden="true">→</span>
-    <span class="shot c-next-shot is-center"><img src="../../assets/img/inventory-800.webp" srcset="../../assets/img/inventory-800.webp 800w, ../../assets/img/inventory-1600.webp 1600w" sizes="(min-width:1320px) 1224px, 92vw" width="1600" height="900" alt="" loading="lazy" decoding="async"></span>
+    <span class="shot c-next-shot"><img src="../../assets/img/story-inventory-800.webp" srcset="../../assets/img/story-inventory-800.webp 800w, ../../assets/img/story-inventory-1280.webp 1280w" sizes="(min-width:1320px) 1224px, 92vw" width="1280" height="820" alt="" loading="lazy" decoding="async"></span>
   </a>
 </nav>
 </main>
@@ -174,7 +189,7 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
 <script defer src="../../assets/vendor/SplitText.min.js"></script>
 <script defer src="../../assets/vendor/lenis.min.js"></script>
 <script type="module" src="../../assets/js/case.js?v=5"></script>
-<script type="module" src="../../assets/js/viewer.js?v=13"></script>
+<script type="module" src="../../assets/js/viewer.js?v=14"></script>
 <script type="module" src="../../assets/js/outcomes.js?v=4"></script>
 <script type="module" src="../../assets/js/events.js?v=1"></script>
 <script type="module" src="../../assets/js/draw.js?v=1"></script>
