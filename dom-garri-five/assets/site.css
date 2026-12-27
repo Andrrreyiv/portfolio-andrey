@@ -1757,15 +1757,16 @@
 /* R10. A single calculator controls the totals on all eligible games. */
 #mg5[data-page=kvest] #mg-pick .mg-quests {display:block}
 #mg5 #mg-pick .mg-quests .mg-sheet {
-  display:grid;grid-template-columns:minmax(310px,32%) minmax(0,1fr);
+  /* Allow the venue labels to grow with the reader’s text setting. */
+  display:grid;grid-template-columns:minmax(max(310px,calc(16.5 * var(--x-note, 18px) + 40px)),32%) minmax(0,1fr);
   gap:clamp(24px,4vw,82px);align-items:start;width:100%;margin:0
 }
 #mg5 #mg-pick .q10-filters {min-width:0;background:linear-gradient(164deg,var(--nx-back),transparent 90%);padding:18px;border-top:1px solid var(--line)}
 @media(min-width:941px) and (min-height:665px){
   #mg5 #mg-pick .q10-filters {position:sticky;top:118px}
 }
-#mg5 #mg-pick .q10-filters .mg-switch {display:grid;grid-template-columns:.6fr 1fr 1.2fr}
-#mg5 #mg-pick .q10-filters .mg-switch button {font:700 14px/1.3 MGManrope,sans-serif;min-height:46px;padding:8px 3px;white-space:nowrap}
+#mg5 #mg-pick .q10-filters .mg-switch {display:flex;flex-wrap:wrap}
+#mg5 #mg-pick .q10-filters .mg-switch button {font:700 14px/1.3 MGManrope,sans-serif;flex:1 0 auto;min-height:46px;padding:8px 9px;white-space:nowrap}
 #mg5 #mg-pick .q10-filters .mg-row {display:grid;gap:14px;grid-template-columns:minmax(0,1fr);margin:18px 0 14px}
 #mg5 #mg-pick .q10-filters :is(.mg-row label,.r8-slot) {font:650 14px/1.35 MGManrope,sans-serif;color:var(--fg)}
 #mg5 #mg-pick .q10-filters #mg-age {padding:8px;width:154px;min-width:0;background:#0b1524;color:var(--fg);border:1px solid var(--line);border-radius:0;font:600 16px/1.2 MGManrope,sans-serif}
@@ -1932,7 +1933,7 @@
 #mg5[data-page] main>[data-reader].x-large{--xs:2px}
 #mg5[data-page] main [data-reader]:not(.mg-hero) :is(p,blockquote,.mg-summary,.mg-rates td,.mg-rates th,.mg-sheet li,.tm-group li>strong,.mg-faq details div,.mg-address span,.vn-booking,.r5-note){font-size:var(--x-copy)!important;line-height:1.52}
 #mg5[data-page] main [data-reader]:not(.mg-hero) :is(small,.f8-guide,.p6-includes,.f8-caption,.mg-recap>span,.mg-choice span,.r8-hints button,.f8-alternative,.mg-fine,.r-unit,.q10-story,.q10-summary,.q10-choose,.mg-links a,.mg-switch button,.mg-table,.mg-rates small,.mg-cost,.vn-booking a,.mg-address,.mg-steps label,.mg-slide p,.r-info,.r8-bill p,.w-context,.tm-group li,.tm-group li span,.tm-group li p){font-size:var(--x-note)!important;line-height:1.42}
-#mg5[data-page] .mg-hero .mg-intro>p{font-size:calc(clamp(21px,1.86vw,37px) + var(--xs))!important;line-height:1.28}
+#mg5[data-page] .mg-hero .mg-intro>p{font-size:calc(clamp(21px,1.86vw,37px) + var(--xs))!important;line-height:1.38}
 #mg5[data-page] .mg-hero :is(small,.mg-rim,.mg-rim a,.mg-rim button,.v-pause){font-size:calc(clamp(15px,1.09vw,19px) + var(--xs))!important}
 #mg5 .mg-faq details summary{font-size:calc(clamp(21px,1.65vw,31px) + var(--xs));line-height:1.25}
 #mg5 .mg-faq details p{max-width:68ch;color:var(--x-dim)}
