@@ -203,7 +203,7 @@ export function renderMain(c, all, root) {
   return `<main id="main" class="case-main">
 <header class="c-hero wrap">
   <div class="c-hero-txt">
-    <a class="c-back mono" href="${root}cases/"><span aria-hidden="true">←</span> Все работы</a>
+    <a class="c-back mono" href="${root}cases/"><span aria-hidden="true">←</span> Работы</a>
     <p class="c-kicker mono">${esc(c.dir)} · ${esc(c.year)}</p>
     <h1 class="c-title">${c.titleHtml.replace(/ — /g, '&nbsp;— ')}</h1>
     <p class="c-task">${esc(c.task || c.lead)}</p>
@@ -256,7 +256,7 @@ export function renderCase(c, all, parts) {
   };
   const features = c.unlisted ? [] : ['outcomes'];
   const fragmentStyle = ['room','chat'].includes(c.fragment.type)
-    ? '<link rel="stylesheet" href="' + root + 'assets/css/' + c.fragment.type + '.css?v=4">'
+    ? '<link rel="stylesheet" href="' + root + 'assets/css/' + c.fragment.type + '.css?v=5">'
     : '';
   if (c.fragment.controls) features.push('story');
   if (c.blocks.some(b => b.type === 'handoff')) features.push('handoff');
@@ -280,14 +280,14 @@ export function renderCase(c, all, parts) {
 // Страницы разделов используют одну оболочку. Ссылки всегда относительны каталогу сайта.
 const sections = {
   cases: {
-    title: 'Все работы', description: 'Сайты, конструкторы, AI-ассистенты, приложения и аудит. Выберите задачу и посмотрите, как я её решал.',
+    title: 'Работы', description: 'Подборка моих проектов. Сайты, конструкторы, AI-ассистенты, приложения и аудит. Выберите задачу и посмотрите, как я её решал.',
     styles:['catalog'], scripts:['catalog'], classes:'directory', image:'jetron',
     next:'../demo/', label:'Попробовать демо'
   },
   demo: {
     title:'Интерактивные демо', description:'Сравните отделку в интерьере, проверьте ход на доске и настройте цвет формы. Три интерактивных примера в браузере.',
     styles:['home','studio','recent'], scripts:['studio'], classes:'home inner demo-page', image:'stenarium',
-    next:'../cases/', label:'Все работы'
+    next:'../cases/', label:'Работы'
   },
   services: {
     title:'Услуги и этапы работы', description:'Разработка и доработка сайтов, приложений и AI-ассистентов. Этапы, оценка стоимости, ответы на вопросы и поддержка.',
@@ -311,7 +311,7 @@ function renderSection(key, parts, body) {
     nav: fill(parts.nav,{root}).replace('href="../'+key+'/"', 'href="../'+key+'/" aria-current="page"'),
     footer: fill(parts.footer,{root}),
     styles:section.styles.map(n=>`<link rel="stylesheet" href="../assets/css/${n}.css?v=${n === 'catalog' ? 6 : 2}">`).join('\n'),
-    modules:section.scripts.map(n=>`<script type="module" src="../assets/js/${n}.js${n === 'catalog' ? '?v=4' : ''}"></script>`).join('\n')
+    modules:section.scripts.map(n=>`<script type="module" src="../assets/js/${n}.js${n === 'catalog' ? '?v=10' : ''}"></script>`).join('\n')
   });
 }
 

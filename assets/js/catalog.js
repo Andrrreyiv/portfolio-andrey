@@ -1,6 +1,6 @@
-import { mountParticles } from './particles.js?v=3';
+import { mountParticles } from './particles.js?v=10';
 
-// Без модуля все работы и прямые ссылки доступны, фильтры скрыты.
+// Без модуля видна вся подборка с прямыми ссылками, фильтры скрыты.
 const catalog = document.querySelector('[data-catalog]');
 if (catalog) {
   const filters = catalog.querySelector('.catalog-filters');
@@ -62,7 +62,7 @@ if (catalog) {
     list.classList.toggle('is-default', next === 'all');
     reset.hidden = next === 'all';
     if (reset.hidden) buttons[0].removeAttribute('title');
-    else buttons[0].title = 'Показать все работы';
+    else buttons[0].title = 'Сбросить фильтр';
 
     status.textContent='Показано '+visible.length+' из '+works.length;
     list.classList.toggle('is-trio',visible.length===3);

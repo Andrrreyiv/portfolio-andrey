@@ -2,7 +2,7 @@
 .viewer-open{position:absolute;inset:0;cursor:zoom-in;scroll-margin-block:88px}
 .viewer-open:focus-visible{outline-offset:-4px;border-radius:inherit}
 .viewer-open span{position:absolute;right:10px;bottom:10px;display:grid;place-items:center;
-  width:40px;height:40px;border-radius:50%;background:#15110de6;color:#fff;border:1px solid #ffffff36;
+  width:40px;height:40px;border-radius:50%;background:#072E30e6;color:#fff;border:1px solid #ffffff36;
   transition:background var(--t-ui),color var(--t-ui),transform var(--t-ui) var(--e-out)}
 .viewer-open:focus-visible span{background:var(--accent);color:var(--on-accent)}
 @media(hover:hover){

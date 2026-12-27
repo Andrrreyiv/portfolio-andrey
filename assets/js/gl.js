@@ -68,6 +68,13 @@ void main(){
   p = pivot + mat2(cos(turn),sin(turn),-sin(turn),cos(turn)) * rel * (1.+fan*(aR.x-.42)*.32);
   float gleam = pow(max(0.,cos(rel.x*4.+rel.y*2.-uTime*1.35)),18.);
 
+  // A small fraction of the particles shed from the silhouette and curl back.
+  float face = mix(1.-step(.5, uFrom),1.-step(.5,uTo),t) * (1.-tk);
+  float sparks = step(.885,aR.x)*face;
+  float life = fract(aR.z*9.41+uTime*(.19+.075*aR.y));
+  float wave = sin(3.14159 * life);
+  float angle = wave * (.28+.58*aR.w);
+  p += sparks * wave * (vec2(-rel.y,rel.x)*angle + rel*(aR.y-.3)*.36);
   // дыхание на месте; пыль дрейфует заметнее (в знаке фокуса — нет)
   float dust = ((uFrom == 1. ? 1. - t : 0.) + (uTo == 1. ? t : 0.)) * (1. - tk);
   float tt = uTime * .35;
@@ -75,11 +82,11 @@ void main(){
   // курсор раздвигает и закручивает точки, рядом с ним они загораются акцентом
   vec2 m = p - uMouse;
   vec2 nm = normalize(m + 1e-5);
-  float f = uMouseOn * smoothstep(.46, 0., length(m));
+  float f = uMouseOn * (1.-smoothstep(0., .39, length(m)));
   p += nm * f * .17 + vec2(-nm.y, nm.x) * f * .06;
   // клик или касание: волна от точки нажатия
   vec2 q = p - uPulse.xy;
-  float w = uPulse.z * smoothstep(.9, 0., length(q));
+  float w = uPulse.z * (1.-smoothstep(0., .9, length(q)));
   p += normalize(q + 1e-5) * w * .22;
   // над бумагой та же точка печатается в две краски — чернилами и терракотой (её 20 %, а не 10 %) — и чуть
   // крупнее: тёмная точка на светлом читается мельче светлой на тёмном. Граница цвета идёт по краю листа.
@@ -96,6 +103,8 @@ void main(){
   // угли акцента: на чёрном 14 % точек, на бумаге 20 % — печать в две краски
   vC = mix(mix(ca, cb, step(mix(.86, .8, paper), aR.x)), cb, min(1., f * 1.4 + w));
   vC = mix(vC, cb, min(.84, .64*gleam + .55*fan));
+  vA *= mix(1.,.32+.59*wave,sparks) * (1.-.52*face*(1.-sparks));
+  vC = mix(vC, cb, sparks*.79);
   vP = paper;
 }`;
 
@@ -106,17 +115,15 @@ precision mediump float;
 in float vA; in vec3 vC; in float vP; out vec4 o;
 uniform float uGlow;
 void main(){
-  float a = smoothstep(.5, .12, length(gl_PointCoord - .5)) * vA;
+  float a = (1. - smoothstep(.12, .5, length(gl_PointCoord - .5))) * vA;
   if (a < .01) discard;
   o = vec4(vC * a, a * mix(uGlow, 1., vP));
 }`;
 
 /* ── формы: рисуем белым на чёрном в квадрате 100×100 условных единиц ── */
 function drawAB(ctx) {
-  ctx.font = 'italic 500 66px Playfair, Georgia, serif';
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-  ctx.fillText('АБ', 50, 54);
+  const path = document.getElementById("cut-ab")?.getAttribute("d") || "M2 75 29.5 24H44L49.5 75H36L35.35 64H21.6L16.2 75ZM26.5 53.8H34.65L33.6 38.8ZM51 75 59.9 24H97L95 35H70.4L69 43H78.8C90.4 43 96.6 48.5 95.1 58.2C93.5 69.1 85.9 75 72.7 75ZM66.95 53.2 64.98 64.5H74.6C79.55 64.5 82.4 62.9 83 58.8C83.6 55 81.5 53.2 76.6 53.2Z";
+  ctx.fill(new Path2D(path), "evenodd");
 }
 function drawJersey(ctx) {
   ctx.beginPath();
@@ -385,13 +392,13 @@ export async function createGL(canvas, { count, layout }) {
   function theme() {
     const cs = getComputedStyle(document.documentElement);
     gl.uniform1f(U.uGlow, document.documentElement.dataset.theme === 'light' ? 1 : 0.3);
-    gl.uniform3fv(U.uColA, hex(cs.getPropertyValue('--fg').trim() || '#EFE8DD'));
-    gl.uniform3fv(U.uColB, hex(cs.getPropertyValue('--accent').trim() || '#FF5B2E'));
+    gl.uniform3fv(U.uColA, hex(cs.getPropertyValue('--fg').trim() || '#F0FFF9'));
+    gl.uniform3fv(U.uColB, hex(cs.getPropertyValue('--accent').trim() || '#D6FA61'));
     // цвета бумаги — с настоящей бежевой главы: светлая тема переопределяет их в tokens.css
     const paper = document.querySelector('.tone-paper');
     const ps = paper ? getComputedStyle(paper) : cs;
-    gl.uniform3fv(U.uPaperA, hex(ps.getPropertyValue('--fg').trim() || '#18130E'));
-    gl.uniform3fv(U.uPaperB, hex(ps.getPropertyValue('--accent').trim() || '#BF401C'));
+    gl.uniform3fv(U.uPaperA, hex(ps.getPropertyValue('--fg').trim() || '#092F32'));
+    gl.uniform3fv(U.uPaperB, hex(ps.getPropertyValue('--accent').trim() || '#005D56'));
     gl.uniform1f(U.uPaperK, parseFloat(ps.getPropertyValue('--gl-paper-k')) || 1);
   }
   // бежевые главы в координатах документа: [верх, высота, ширина листа 0…1]; в кадре переводим их в координаты экрана.

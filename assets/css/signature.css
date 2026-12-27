@@ -1,0 +1,65 @@
+/* Monogram and the plotter strokes follow the same bounds as the particle field. */
+.landing .hero.classic{background:none}
+.landing .hero.classic .signature-stage{
+  --foil-a:#D9FF64;--foil-b:#EFFFF6;--foil-c:#68EFC7;--foil-d:#A2F8BA;
+  background:none;
+}
+[data-theme=light] .landing .hero.classic .signature-stage{
+  --foil-a:#046457;--foil-b:#20B094;--foil-c:#084046;--foil-d:#108672;
+}
+.landing .signature-stage .orbit-print{
+  inset:-2% -5% 4%;width:110%;height:98%;opacity:.94;z-index:-1;
+}
+.alloy{position:absolute;left:50%;top:50%;width:82%;height:109%;
+  pointer-events:none;translate:-50% -50%;
+  transform:perspective(1000px) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg));
+  opacity:var(--cover-alpha,1);z-index:1}
+.signature-fallback[data-shape=ab]{opacity:.14}
+.alloy svg{display:block;width:100%;height:100%;overflow:visible}
+.orbit-print:not([data-art=ab])[data-art]+.alloy{visibility:hidden;opacity:0}
+.landing .hero.classic .signature-stage .signature:not([hidden]){gap:9px;z-index:2}
+.landing .signature-stage .signature button{border:1px solid var(--line-2);background:transparent}
+.landing .signature-stage .signature button:is(:hover,:focus-visible){color:var(--on-accent);background:var(--accent)}
+.landing .signature a{text-decoration:none;letter-spacing:-.02em}
+.landing .signature a span{position:relative;padding:4px 0}
+.landing .signature a span:after{content:"";position:absolute;inset:auto 0 0;height:2px;background:var(--accent)}
+.landing .signature-stage .signature-play{margin-left:3px}
+.spun-motion{transform-origin:0 0;transform-box:view-box}
+@media(min-width:801px) and (min-aspect-ratio:9/10){
+  .landing .hero.classic .signature-stage{inset:13% 3.2% 25% 52.8%}
+  .landing .hero.classic .signature-stage .signature:not([hidden]){top:calc(100% + 17px)}
+}
+@media(min-width:560px) and (max-aspect-ratio:9/10){
+  .landing .hero.classic .signature-stage{margin-top:-4vh;min-height:clamp(245px,35svh,425px)}
+}
+@media(min-width:1700px){
+  .landing .nav-in{max-width:calc(82vw + 2 * var(--gut))}
+  .landing .hero .hero-foot{max-width:min(38vw,610px)}
+}
+@media(max-width:620px){
+  .landing .signature-stage .orbit-print{width:103%;left:-1.5%;height:98%;top:0}
+  .landing .hero.classic .signature-stage .signature:not([hidden]){gap:5px}
+}
+@media(max-height:500px){
+  .landing .hero.classic .signature-stage .signature:not([hidden]){top:100%;gap:3px}
+}
+@media(prefers-reduced-motion:no-preference) {
+ .alloy{transition:opacity .38s ease,visibility 0s,transform .52s var(--e-out)}
+ .signature-stage .orbit-print{transition:opacity .55s}
+ .signature-stage .orbit-print[data-art]:not([data-art=ab]){opacity:.52}
+ .alloy svg{animation:stamp-in .87s var(--e-out) both, alloy-float 6.2s ease-in-out infinite}
+ .orbit-print:not([data-art=ab])[data-art]+.alloy{transition:opacity .22s ease-in,visibility 0s .22s}
+ .polish{animation:reflect 5.6s cubic-bezier(.39,.05,.22,.93) infinite}
+ .spun-motion{transform-origin:50% 50%;animation:unwind 10s ease-in-out infinite alternate}
+ .spun-lights{animation:chase 12s linear infinite}
+ .signature-stage.at-rest :is(.alloy svg,.polish,.spun-motion,.spun-lights){animation-play-state:paused}
+ .landing .signature-stage .signature button{transition:background .22s ease,color .22s ease,transform .27s var(--e-out)}
+ .landing .signature button:active{transform:scale(.9)}
+ .landing .signature a:is(:hover,:focus-visible) span:after{animation:underline .52s var(--e-out)}
+ @keyframes stamp-in{from{transform:perspective(720px) rotateY(-27deg) rotateZ(-8deg) scale(.8)}}
+ @keyframes alloy-float{0%,100%{translate:0 0;rotate:0deg}50%{translate:0 -1.6%;rotate:1.9deg}}
+ @keyframes unwind{0%{transform:rotate(-8deg) scale(.98,1.02)}100%{transform:rotate(12deg) scale(1.02,.91)}}
+ @keyframes reflect{0%,4%{transform:translateX(0)}43%,100%{transform:translateX(182px)}}
+ @keyframes chase{to{stroke-dashoffset:-1000}}
+ @keyframes underline{0%{scale:1 1;transform-origin:right}48%{scale:0 1;transform-origin:right}52%{scale:0 1;transform-origin:left}100%{scale:1 1;transform-origin:left}}
+}

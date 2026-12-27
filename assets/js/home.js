@@ -1,4 +1,5 @@
 // Сценарий главной страницы.
+import { kineticType } from './kinetic-type.mjs';
 import { gsap, ScrollTrigger, SplitText, reduce, lenis, withMotion, ready, splitHeading, batchReveal, loopVideos } from './core.js';
 
 const root = document.documentElement;
@@ -28,11 +29,11 @@ ready(() => {
         scrollTrigger: { trigger: shortcuts, start: 'top 99%', once: true },
       });
     }
-    const stopOrbit = orbit();
     const groups = ['.landing .choices', '.brief-links'];
     for(const selector of groups){
       const section=$(selector);
-      if(section) gsap.from(section.children,{y:18,opacity:.38,stagger:.055,duration:.64,ease:'power3.out',
+      if(section) gsap.fromTo(section.children, {y:18,opacity:.38}, {
+        y:0, opacity:1, clearProps:'opacity,transform', stagger:.055, duration:.64, ease:'power3.out',
         scrollTrigger:{trigger:section,start:'top 94%',once:true}});
     }
     finale();
@@ -44,7 +45,7 @@ ready(() => {
       });
     }
 
-    return stopOrbit;
+
   });
 });
 /* ── первый экран: заголовок по словам, потом подводка лесенкой ── */
@@ -56,39 +57,6 @@ function hero() {
   return gsap.timeline({ delay: 0 })
     .from(words, { yPercent: 100, duration: .68, ease: 'expo.out', stagger: 0.06 }, 0)
     .to($$('.hero [data-reveal]'), { opacity: 1, y: 0, duration: .56, ease: 'expo.out', stagger: 0.05 }, 0.13);
-}
-
-function orbit() {
-  const shape = $('.route-art svg');
-  gsap.fromTo(shape, {rotate:-20, scale:.84}, {
-    rotate:20, scale:1, ease:'none',
-    scrollTrigger:{trigger:'#explore',start:'top 95%',end:'bottom 12%',scrub:.6}
-  });
-  const links = $$('.route, .brief-links a');
-  const fan = $$('ellipse',shape);
-  const twist = (angle) => gsap.to(fan,{
-    attr:{transform:i=>'rotate('+((i-7.5)*angle)+')'}, duration:.65, ease:'power3.out', overwrite:true
-  });
-  // A single short preview in view. Keep the poster on small screens and data saver.
-  const movie = $('.samples video');
-  const ctrl = new AbortController();
-  if (!navigator.connection?.saveData) {
-    ScrollTrigger.create({
-      trigger:movie, start:'top 78%', once:true,
-      onEnter() {
-        if(movie.clientWidth && !reduce) movie.play().catch(()=>{});
-      }
-    });
-    movie.addEventListener('timeupdate', () => {
-      if(movie.currentTime >= 4.5) movie.pause();
-    }, {signal:ctrl.signal});
-  }
-  for(const a of links) {
-    const active = () => twist(a.dataset.symbol==='knight' ? 10 : 2.4);
-    for(const ev of ['mouseenter','focus']) a.addEventListener(ev, active, {signal:ctrl.signal});
-    for(const ev of ['mouseleave','blur']) a.addEventListener(ev, () => twist(5.8), {signal:ctrl.signal});
-  }
-  return () => { ctrl.abort(); movie.pause(); gsap.killTweensOf(fan); twist(5.8).progress(1); };
 }
 
 function finale() {
@@ -106,7 +74,7 @@ function stage() {
   const h = $('#gl').clientHeight || innerHeight;
   const x = (2 * box.left + box.width - innerWidth) / h;
   const y = 1 - (2 * (box.top + scrollY) + box.height) / h;
-  return [x, y, Math.min(box.width * .90, box.height * 1.18) / h];
+  return [x, y, Math.min(box.width * .82, box.height * 1.09) / h];
 }
 
 function layout(aspect) {
@@ -126,13 +94,13 @@ async function startGLAfter() {
   const cores = navigator.hardwareConcurrency || 4;
   let api;
   // Сразу рисуем точки, даже пока браузер готовит буферы WebGL.
-  const { mountParticles } = await import('./particles.js?v=3');
+  const { mountParticles } = await import('./particles.js?v=10');
   fallback.dataset.ready='true';
   mountParticles(fallback);
   const connect = signature(null,fallback,pref);
   if (!reduce && !navigator.connection?.saveData && cores >= 4) {
     try {
-      const { createGL } = await import('./gl.js?v=3');
+      const { createGL } = await import('./gl.js?v=10');
       const count = innerWidth<768 ? 3600 : cores>=8 ? 11000 : 7500;
       api = await createGL(canvas,{count, layout});
     } catch (e) { console.warn('2D mode',e); }
@@ -152,9 +120,26 @@ function signature(api, fallback, pref) {
   const box = $('.signature'), link = $('a',box), pause = $('.signature-play',box);
   // Одна последовательность для монограммы, эскизов и кнопок шести работ.
   const items = [
-    ['ab','Все работы','cases/'],
+    ['ab','Работы','cases/'],
     ...$$('.choices .pick').map(el=>[el.dataset.glyph, $('.pick-label',el).firstChild.textContent, el.getAttribute('href')])
   ];
+  const caption=kineticType($('span',link));
+  const stageEl=box.parentElement;
+  const fine=matchMedia('(pointer:fine)');
+  // The foil tips towards the pointer. Touch scrolling and keyboard control stay independent.
+  const neutral=()=>{
+    stageEl.style.removeProperty('--tilt-x');
+    stageEl.style.removeProperty('--tilt-y');
+  };
+  stageEl.addEventListener('pointermove',ev=>{
+    if (!fine.matches || pref.matches || pos || stopped || !near || navigator.connection?.saveData) return;
+    const r=stageEl.getBoundingClientRect();
+    stageEl.style.setProperty('--tilt-y',((ev.clientX-r.left)/r.width-.5)*29+'deg');
+    stageEl.style.setProperty('--tilt-x',(.5-(ev.clientY-r.top)/r.height)*23+'deg');
+  },{passive:true});
+  stageEl.addEventListener('pointerleave',neutral);
+  pref.addEventListener('change',neutral);
+  addEventListener('pagehide',ev=>{if(!ev.persisted) caption.destroy()});
   let pos=0, timer, stopped=false, near=true;
   const active = () => $('.hero').classList.contains('classic');
   function schedule() {
@@ -162,19 +147,20 @@ function signature(api, fallback, pref) {
     const hold=stopped || pref.matches || navigator.connection?.saveData || !near || document.hidden;
     box.parentElement.classList.toggle('at-rest',!!hold);
     api?.hold(!!hold);
+    if(hold) neutral();
     pause.hidden=pref.matches || !!navigator.connection?.saveData;
     pause.setAttribute('aria-pressed',String(stopped));
     pause.setAttribute('aria-label',stopped ? 'Продолжить смену эскизов' : 'Остановить смену эскизов');
     if (!near || !active() || stopped || pause.hidden || document.hidden ||
         box.matches(':hover') || (box.contains(document.activeElement) && document.activeElement!==pause)) return;
-    timer=setTimeout(()=>show(pos+1),pos===0 ? 6200 : 4100);
+    timer=setTimeout(()=>show(pos+1),pos===0 ? 7400 : 4400);
   }
   function show(next) {
     pos=(next+items.length)%items.length;
     const [key,title,href]=items[pos];
     if (api && pos && active()) {
       const [x,y,z]=stage();
-      api.place(x,y,Math.min(z*.82,.5));
+      api.place(x,y,Math.min(z*.88,.53));
       api.glyph(key);
     }
     api?.focus(pos ? 1 : 0);
@@ -187,11 +173,8 @@ function signature(api, fallback, pref) {
         {duration:1050,easing:'cubic-bezier(.19,1,.22,1)'});
     }
     ring.dataset.art=key;
-    if (!pref.matches && link.textContent !== title) {
-      link.getAnimations?.().forEach(a=>a.cancel());
-      link.animate?.([{opacity:0,transform:'translateY(7px)'},{opacity:1,transform:'none'}],{duration:280,easing:'ease-out'});
-    }
-    link.textContent=title;
+    caption.set(title,{instant:pref.matches || !!navigator.connection?.saveData});
+    if (pos) neutral();
     link.href=href;
     schedule();
   }
@@ -218,12 +201,13 @@ function signature(api, fallback, pref) {
 
 // Scroll reverses the transformation. No pinned screen or hijacking the scroll wheel.
 function driveGL(api) {
-  const canvas=$('#gl');
+  const canvas=$('#gl'), stageEl=$('.signature-stage');
   let intro={v:scrollY<40 ? 0 : 1}, tween;
   const limit=(v)=>Math.max(0,Math.min(1,v));
   function update() {
     const y=scrollY, h=canvas.clientHeight || innerHeight;
     const progress=y/h;
+    stageEl.style.setProperty('--cover-alpha',String(1-limit((progress-.01)/.13)));
     const idle = progress>1.16 || !$('.hero').classList.contains('classic');
     if (canvas.hasAttribute('data-idle')!==idle) {
       canvas.toggleAttribute('data-idle',idle);

@@ -12,7 +12,7 @@ for (const group of document.querySelectorAll('[data-recent]')) {
     toggle.querySelector('span').textContent = on ? 'Обложки' : 'Эскизы';
     toggle.setAttribute('aria-label', on ? 'Показать обложки проектов' : 'Показать эскизы из точек');
   }
-  import('./particles.js?v=3').then(({mountParticles}) => {
+  import('./particles.js?v=10').then(({mountParticles}) => {
     mountParticles(glyph);
     layer.hidden = false;
     toggle.addEventListener('click',()=>setSketchMode(!group.classList.contains('show-sketch')));

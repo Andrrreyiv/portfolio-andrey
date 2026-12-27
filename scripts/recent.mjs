@@ -27,8 +27,9 @@ export function recentWork(cases, index, image, esc) {
   return `    <div class="latest" data-recent>
       <div class="latest-head">
         <h2 id="latest-h">Кейсы</h2>
-        <a class="latest-all" href="cases/">Все работы (${index.listed.length}) <span aria-hidden="true">↗</span></a>
+        <a class="latest-all" href="cases/">Работы <span aria-hidden="true">↗</span></a>
       </div>
+      <p class="work-selection">Здесь только часть моих проектов. <a href="#contact">Опишите задачу</a>, и я подберу другие примеры.</p>
       <div class="latest-body">
         <div class="choices" aria-label="Кейсы">${tabs}
         </div>

@@ -15,7 +15,7 @@ export function catalog(cases, index, esc) {
   });
   const groups = directions.map(d=>[d.id, d.label, d.works.join(' ')]);
   const grid = '<svg aria-hidden="true" width="17" height="17" viewBox="0 0 16 16" fill="currentColor"><path d="M1 1h6v6H1zM9 1h6v6H9zM1 9h6v6H1zM9 9h6v6H9z"/></svg>';
-  const filters = [['all', grid + 'Все работы'], ...groups].map(([key, title, order]) =>
+  const filters = [['all', grid + 'Работы'], ...groups].map(([key, title, order]) =>
     `<button type="button" id="${key}" data-filter="${key}" data-order="${order || ''}" aria-controls="catalog-list" aria-pressed="${key === 'all'}">${title}</button>`
   ).join('\n      ');
 
@@ -91,6 +91,7 @@ export function catalog(cases, index, esc) {
       </div>
       <canvas class="catalog-art" aria-hidden="true" data-shape="ab" width="230" height="125" hidden></canvas>
     </div>
+    <p class="work-selection">В подборке только часть моих работ. Нужны другие примеры? <a href="../#contact">Напишите мне</a>.</p>
     <div class="catalog-filters" role="group" aria-label="Фильтр по задаче" hidden>
       ${filters}
     </div>
@@ -99,7 +100,7 @@ export function catalog(cases, index, esc) {
     </ul>
     <div class="catalog-return" hidden>
       <button type="button" class="btn btn-line" aria-controls="catalog-list">
-        Показать все работы
+        Сбросить фильтр
         <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg>
       </button>
     </div>

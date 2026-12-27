@@ -1,54 +1,68 @@
 ---
 name: Портфолио Андрея Брыкуна
-description: Тёмно-синяя и светлая темы, тёплая бумага, оранжевые акценты. Onest для интерфейса и Playfair для редакционных заголовков.
+description: Глубокий хвойный зелёный, мята и цитрусовый акцент. Onest для интерфейса и Playfair для редакционных заголовков.
 colors:
-  night: "#0A0F1C"
-  night-raised: "#11192B"
-  night-deep: "#192334"
-  night-surface: "#151C2B"
-  bone: "#EFE8DD"
-  bone-muted: "#C9C6C4"
-  bone-faint: "#A69F9A"
-  ember: "#FF693B"
-  ember-soft: "#FF8A5C"
-  on-ember: "#160B06"
-  paper: "#F3ECE0"
-  paper-raised: "#EAE1D2"
-  paper-deep: "#E1D6C3"
-  paper-surface: "#FBF7F0"
-  paper-ink: "#18130E"
-  paper-ink-muted: "#4A4038"
-  paper-ink-faint: "#6B6054"
-  ember-on-paper: "#BF401C"
-  ember-on-paper-soft: "#A73616"
-  ember-on-sand: "#A8361A"
-  day-bg: "#F6F2EB"
-  day-raised: "#EFE9DF"
-  day-deep: "#E7DECF"
-  day-surface: "#FFFEFB"
-  day-ink: "#15110D"
-  day-ink-muted: "#4A433C"
-  day-ink-faint: "#6E655B"
-  sand: "#EAE0CE"
-  sand-raised: "#E1D5BF"
-  sand-deep: "#D7C9B0"
-  sand-surface: "#F7F1E6"
-  sand-ink-faint: "#62574B"
+  night: "#062C2D"
+  night-raised: "#0C3839"
+  night-deep: "#164748"
+  night-surface: "#103C3D"
+  bone: "#F0FFF9"
+  bone-muted: "#C1DED7"
+  bone-faint: "#9BBFB9"
+  ember: "#D6FA61"
+  ember-soft: "#E6FF98"
+  on-ember: "#11362C"
+  paper: "#E9F7F1"
+  paper-raised: "#D9EEE6"
+  paper-deep: "#C7E4DA"
+  paper-surface: "#F7FFFD"
+  paper-ink: "#092F32"
+  paper-ink-muted: "#304F50"
+  paper-ink-faint: "#426360"
+  ember-on-paper: "#005D56"
+  ember-on-paper-soft: "#04423E"
+  ember-on-sand: "#064E49"
+  day-bg: "#F3FAF8"
+  day-raised: "#E2F3F0"
+  day-deep: "#D2E8E6"
+  day-surface: "#FFFFFF"
+  day-ink: "#072E30"
+  day-ink-muted: "#2D5353"
+  day-ink-faint: "#45615F"
+  sand: "#DCF1ED"
+  sand-raised: "#CCE7E1"
+  sand-deep: "#BADFD7"
+  sand-surface: "#F0FDF9"
+  sand-ink-faint: "#355A59"
   white: "#FFFFFF"
-  state-cool: "#9DB4C8"
-  state-ok: "#6FBF95"
-  state-warn: "#E5B653"
-  state-bad: "#E8664F"
-  state-violet: "#B294E0"
-  ink-cool: "#2B5E8A"
-  ink-ok: "#195E47"
-  ink-warn: "#7F5C12"
-  ink-bad: "#AC3024"
-  ink-violet: "#6A4C93"
+  sea: "#52E6BE"
+  metal: "#1D9282"
+  glint: "#E7FFAD"
+  day-sea: "#006C67"
+  day-metal: "#1DAF9A"
+  day-glint: "#AEFA60"
+  face-edge: "#D9FF64"
+  face-highlight: "#EFFFF6"
+  face-mid: "#68EFC7"
+  face-end: "#A2F8BA"
+  day-edge: "#046457"
+  day-highlight: "#20B094"
+  day-mid: "#084046"
+  day-end: "#108672"
+  state-cool: "#9CDBF4"
+  state-ok: "#80EDBD"
+  state-warn: "#FFE482"
+  state-bad: "#FF999C"
+  state-violet: "#CCB8FC"
+  ink-cool: "#164D88"
+  ink-ok: "#155741"
+  ink-warn: "#74500B"
+  ink-bad: "#A22C35"
+  ink-violet: "#59468C"
   # Project illustrations and embedded interface examples. Keep these out of the site controls.
-  jetron-stage: "#101011"
-  jetron-day: "#FFECC7"
-  jetron-ink: "#10192E"
+  jetron-stage: "#062C2D"
+  jetron-day: "#E9F7F1"
+  jetron-ink: "#092F32"
   report-stage: "#163748"
   scoresheet-ink: "#1E2B63"
   lesson-glow: "#3B2C7E"
@@ -71,6 +85,7 @@ colors:
   study-ink: "#292016"
   study-note: "#665638"
   study-button: "#163B2F"
+  demo-prompt: "#EEEAE2"
   chat-base: "#0E1621"
   chat-chrome: "#17212B"
   chat-received: "#232E3C"
@@ -91,6 +106,24 @@ colors:
   study-rule: "#D9CFB8"
   crm-divider: "#D6D5D2"
 typography:
+  mobile-display:
+    fontFamily: "Onest, system-ui, sans-serif"
+    fontSize: "clamp(50px, min(13.2vw, 9.3svh), 100px)"
+  reel-copy:
+    fontFamily: "Onest, system-ui, sans-serif"
+    fontSize: "clamp(16px, 1.3vw, 20px)"
+  signature-control:
+    fontFamily: "Onest, system-ui, sans-serif"
+    fontSize: "21px"
+  service-link:
+    fontFamily: "Onest, system-ui, sans-serif"
+    fontSize: "clamp(18px, 1.5vw, 25px)"
+  mobile-service:
+    fontFamily: "Onest, system-ui, sans-serif"
+    fontSize: "clamp(17px, 4.6vw, 23px)"
+  audit-preview-heading:
+    fontFamily: "Onest, system-ui, sans-serif"
+    fontSize: "clamp(31px, 10.2cqw, 46px)"
   display:
     fontFamily: "Onest, system-ui, sans-serif"
     fontSize: "clamp(68px, min(7.9vw, 14.4svh), 146px)"
@@ -233,14 +266,14 @@ components:
 
 The portfolio opens with a working jersey customizer and a switchable set of six projects. The directory, interactive demonstrations and services have separate URLs. Each case opens with a product fragment and an account of the work. Use the same navigation, active section treatment, buttons and footer on all routes.
 
-The interface alternates between dark navy and warm paper. Light mode pairs ivory and sand. Use orange for actions and emphasis. Onest carries the main headings, Playfair adds emphasis to case titles and figures. The WebGL signature, live interface fragments and recordings give each project its own character.
+Deep pine and pale mint frame the work. Onest carries the interface. Playfair adds emphasis.
 
 ## Colors
 
-The night theme uses deep navy, warm ivory type and a single orange action colour. Day mode uses warm white with dark ink and a deeper orange. The paper section gets its own surface scale in both modes. Keep focus rings and button text legible when the navigation enters a paper section.
+Deep pine carries frost text and a citron accent. The light theme uses Atlantic ink on a cool porcelain ground. The monogram reflects mint and citrus in both themes.
 
 ### Primary
-Use ember for the primary action, the current section, active controls and key figures. Use ember-soft for hover on dark grounds. Use ember-on-paper for light sections and ember-on-sand on the darker paper variant.
+The legacy ember tokens now carry citron in the dark theme and marine green in the light theme. Use them for primary actions, focus and selected controls.
 
 ### Neutral
 The night, day, paper and sand ramps specify the canvas, raised surfaces, control backgrounds and image frames. Bone and ink variants supply primary, secondary and caption text. Use the same values for navigation, footer and case links throughout the site.
@@ -279,7 +312,7 @@ The embedded demos keep their subject colours. Purple and lime mark the classroo
 - **Label** (400, 12px, 0.08em tracking, uppercase, `label`): table keys, list numbers, window address bars, codes.
 
 ### Named Rules
-**Emphasis.** A case title pairs a bold Onest phrase with a short orange Playfair italic. Navigation and directory headings stay in Onest.
+**Emphasis.** A case title pairs a bold Onest phrase with a short accented Playfair italic. Navigation and directory headings stay in Onest.
 
 **The Unbroken Dash Rule.** A dash never opens a line: a non-breaking space precedes it in source and in the build, and split-word animation must preserve it.
 
@@ -293,7 +326,7 @@ Page transitions connect the selected cover to the next case. Reduce motion remo
 
 ## Elevation & Depth
 
-The page is flat. Depth comes from material (navy and paper chapters), the particle field behind the main content, and a fixed film-grain layer (8 % overlay on coal, 35 % multiply in the light theme, hidden under 767px). Shadows appear only under objects that represent a work: screenshots, fragment windows, devices and the "next case" cover. These shadows are long, soft, and offset downward with a negative spread, like a sheet lifted slightly off a desk.
+The page is flat. Depth comes from material (pine and mint chapters), the particle field behind the main content, and a fixed film-grain layer (8 % overlay on coal, 35 % multiply in the light theme, hidden under 767px). Shadows appear only under objects that represent a work: screenshots, fragment windows, devices and the "next case" cover. These shadows are long, soft, and offset downward with a negative spread, like a sheet lifted slightly off a desk.
 
 ### Shadow Vocabulary
 - **Frame** (`--shadow`; night `0 1px 2px rgba(0,0,0,.4), 0 28px 70px -28px rgba(0,0,0,.85)`, paper and day use the ink colour at 5–6 % and 30–32 %): every work frame and fragment window.
@@ -336,7 +369,7 @@ The case's first-screen exhibit. The build prints the final state, so the fragme
 A vertical 1px rail with 11px ring dots. An ember line grows down the rail with scroll, and each passed dot fills in.
 
 ### Closing Scene
-A full-bleed ember stage. An italic display ticker (72–220px) alternates filled and outlined words above the final call to Telegram.
+A high-contrast field with one direct invitation to discuss the project.
 
 ## Do's and Don'ts
 
@@ -351,7 +384,7 @@ A full-bleed ember stage. An italic display ticker (72–220px) alternates fille
 - **Do** use inline SVG for any new icon or arrow.
 
 ### Don't:
-- **Don't** use pure black or pure white grounds. Navy and paper are tinted warm.
+- **Don't** use pure black or pure white grounds. Both canvas tones are tinted with mint.
 - **Don't** introduce a second accent hue for UI. Product colours stay inside their fragment.
 - **Don't** put captions or labels inside a work frame, or present a case as "cover screenshot, then text".
 - **Don't** auto-snap or hijack scroll. All navigation remains user controlled.

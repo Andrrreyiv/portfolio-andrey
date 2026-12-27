@@ -27,9 +27,9 @@ test('у фильтров есть работы, у каждой работы е
   assert.equal(html.match(/aria-pressed="true"/g).length, 1);
 });
 
-test('кнопки возврата к полному каталогу доступны после загрузки модуля', () => {
-  assert.match(html, /class="catalog-filters"[^>]*hidden>\s*<button [^>]*data-filter="all"[^>]*>.*Все работы<\/button>/);
-  assert.match(html, /<\/ul>\s*<div class="catalog-return" hidden>\s*<button [^>]*aria-controls="catalog-list">\s*Показать все работы/);
+test('кнопки сброса фильтра доступны после загрузки модуля', () => {
+  assert.match(html, /class="catalog-filters"[^>]*hidden>\s*<button [^>]*data-filter="all"[^>]*>.*<\/svg>Работы<\/button>/);
+  assert.match(html, /<\/ul>\s*<div class="catalog-return" hidden>\s*<button [^>]*aria-controls="catalog-list">\s*Сбросить фильтр/);
 });
 
 test('общий холст декоративный, символы работ соответствуют исходным данным', () => {

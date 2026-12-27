@@ -31,6 +31,5 @@ test('клиент может управлять превью без автоз�
     }
     assert.ok(text.includes('mailto:brycun@mail.ru?subject='+encodeURIComponent('Обсудить проект по примеру «'+c.row.t+'»')),c.slug);
   }
-  assert.ok(html['index.html'].includes('Все работы ('+works.filter(c=>!c.unlisted).length+')'));
   assert.ok(readFileSync(new URL('../assets/js/viewer.js',import.meta.url),'utf8').includes('film-chapters'));
 });

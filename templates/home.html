@@ -35,25 +35,28 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#090F20">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#062C2D">
+<link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png?v=2" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
 <link rel="preload" href="assets/img/kit-640.webp" media="(max-width: 760px)" as="image" fetchpriority="high">
 <link rel="preload" href="assets/img/kit-980.webp" media="(min-width: 761px)" as="image" fetchpriority="high">
 <link rel="modulepreload" fetchpriority="high" href="assets/js/showcase.js?v=3">
 <link rel="modulepreload" href="assets/js/cloth.js?v=2" media="(prefers-reduced-motion:no-preference)">
 <link rel="preload" href="assets/fonts/playfair-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/onest.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/tokens.css?v=4">
-<link rel="stylesheet" href="assets/css/base.css?v=3">
+<link rel="stylesheet" href="assets/css/tokens.css?v=10">
+<link rel="stylesheet" href="assets/css/base.css?v=10">
 <link rel="stylesheet" href="assets/css/home.css?v=2">
 <link rel="stylesheet" href="assets/css/studio.css?v=2">
-<link rel="stylesheet" href="assets/css/viewer.css?v=5">
-<link rel="stylesheet" href="assets/css/showcase.css?v=4">
+<link rel="stylesheet" href="assets/css/viewer.css?v=10">
+<link rel="stylesheet" href="assets/css/showcase.css?v=10">
 <link rel="stylesheet" href="assets/css/recent.css?v=5">
-<link rel="stylesheet" href="assets/css/paths.css?v=5">
-<link rel="stylesheet" href="assets/css/showroom.css?v=1">
+<link rel="stylesheet" href="assets/css/paths.css?v=10">
+<link rel="stylesheet" href="assets/css/showroom.css?v=10">
+<link rel="stylesheet" href="assets/css/kinetic-type.css">
+<link rel="stylesheet" href="assets/css/signature.css?v=1">
+<link rel="stylesheet" href="assets/css/encore.css?v=1">
 <script>
 /* Блокирующий и крошечный нарочно: тема и класс .js должны стоять на <html> до первой
    отрисовки, иначе светлая тема мигнёт тёмной, а без JS блоки остались бы скрытыми. */
@@ -189,50 +192,104 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
   <div class="signature-stage">
       <svg class="orbit-print" viewBox="-340 -270 680 540" aria-hidden="true" fill="none">
         <defs>
-          <linearGradient id="orbit-ink" x1="0" x2="1" y1="0" y2="1">
-            <stop stop-color="var(--fg)" stop-opacity=".04"/>
-            <stop offset=".31" stop-color="var(--accent)" stop-opacity=".68"/>
-            <stop offset=".6" stop-color="var(--fg)" stop-opacity=".09"/>
-            <stop offset=".91" stop-color="var(--accent)" stop-opacity=".74"/>
+          <linearGradient id="spun-ink" x1="0" x2="1" y1="0" y2=".6">
+            <stop stop-color="var(--sea)"/><stop offset=".18" stop-color="var(--metal)"/>
+            <stop offset=".4" stop-color="var(--accent)" stop-opacity=".26"/><stop offset=".7" stop-color="var(--sea)"/>
+            <stop offset=".89" stop-color="var(--accent)"/><stop offset="1" stop-color="var(--metal)"/>
           </linearGradient>
-          <radialGradient id="orbit-fade"><stop offset=".5" stop-color="white" stop-opacity="0"/>
-            <stop offset=".82" stop-color="white" stop-opacity=".94"/></radialGradient>
-          <mask id="orbit-mask"><rect x="-340" y="-265" width="680" height="530" fill="url(#orbit-fade)"/></mask>
-        </defs>
-        <g mask="url(#orbit-mask)">
-          <g class="orbit-ribs" stroke="url(#orbit-ink)" stroke-width=".92">
-            <ellipse rx="329" ry="100" transform="rotate(-33.0)"/>
-            <ellipse rx="325" ry="107" transform="rotate(-29.9)"/>
-            <ellipse rx="321" ry="114" transform="rotate(-26.8)"/>
-            <ellipse rx="317" ry="121" transform="rotate(-23.7)"/>
-            <ellipse rx="313" ry="128" transform="rotate(-20.6)"/>
-            <ellipse rx="309" ry="135" transform="rotate(-17.5)"/>
-            <ellipse rx="305" ry="142" transform="rotate(-14.4)"/>
-            <ellipse rx="301" ry="149" transform="rotate(-11.3)"/>
-            <ellipse rx="297" ry="156" transform="rotate(-8.2)"/>
-            <ellipse rx="293" ry="163" transform="rotate(-5.1)"/>
-            <ellipse rx="289" ry="170" transform="rotate(-2.0)"/>
-            <ellipse rx="285" ry="177" transform="rotate(1.1)"/>
-            <ellipse rx="281" ry="184" transform="rotate(4.2)"/>
-            <ellipse rx="277" ry="191" transform="rotate(7.3)"/>
-            <ellipse rx="273" ry="198" transform="rotate(10.4)"/>
-            <ellipse rx="269" ry="205" transform="rotate(13.5)"/>
-            <ellipse rx="265" ry="212" transform="rotate(16.6)"/>
-            <ellipse rx="261" ry="219" transform="rotate(19.7)"/>
-            <ellipse rx="257" ry="226" transform="rotate(22.8)"/>
+          <g id="spun" stroke-width=".92">
+          <path d="M -282.0 58.0 C -264.0 -32.0 -112.0 -242.0 54.0 -211.0 S 282.0 -293.0 283.0 -91.0 C 289.0 55.0 120.0 260.0 -37.0 140.0 S -308.0 256.0 -282.0 58.0 Z" pathLength="1000"/>
+          <path d="M -280.5 55.0 C -266.9 -38.6 -114.2 -237.4 53.7 -210.8 S 280.4 -286.8 281.2 -86.1 C 291.7 59.6 117.3 256.0 -36.5 140.2 S -305.5 252.3 -280.5 55.0 Z" pathLength="1000"/>
+          <path d="M -279.1 51.9 C -269.8 -45.2 -116.4 -232.8 53.4 -210.4 S 278.8 -280.7 279.4 -81.2 C 294.3 64.2 114.5 252.0 -35.9 140.8 S -302.9 248.6 -279.1 51.9 Z" pathLength="1000"/>
+          <path d="M -277.6 48.9 C -272.6 -51.8 -118.5 -228.2 53.1 -209.6 S 277.2 -274.5 277.6 -76.3 C 296.9 68.8 111.8 248.0 -35.4 141.8 S -300.4 244.9 -277.6 48.9 Z" pathLength="1000"/>
+          <path d="M -276.2 45.9 C -275.5 -58.4 -120.7 -223.6 52.8 -208.5 S 275.6 -268.4 275.9 -71.4 C 299.4 73.4 109.1 244.0 -34.8 143.2 S -297.8 241.2 -276.2 45.9 Z" pathLength="1000"/>
+          <path d="M -274.7 42.8 C -278.4 -65.0 -122.9 -219.0 52.5 -207.1 S 274.0 -262.2 274.3 -66.5 C 301.8 78.0 106.4 240.0 -34.3 145.0 S -295.3 237.5 -274.7 42.8 Z" pathLength="1000"/>
+          <path d="M -273.3 39.8 C -281.3 -71.6 -125.1 -214.4 52.2 -205.4 S 272.4 -256.1 272.7 -61.5 C 304.1 82.6 103.6 236.0 -33.7 147.1 S -292.7 233.8 -273.3 39.8 Z" pathLength="1000"/>
+          <path d="M -271.8 36.8 C -284.2 -78.2 -127.3 -209.8 51.9 -203.5 S 270.8 -249.9 271.3 -56.6 C 306.3 87.2 100.9 232.0 -33.2 149.6 S -290.2 230.1 -271.8 36.8 Z" pathLength="1000"/>
+          <path d="M -270.4 33.8 C -287.0 -84.8 -129.5 -205.2 51.6 -201.3 S 269.2 -243.8 269.9 -51.7 C 308.3 91.8 98.2 228.0 -32.6 152.4 S -287.6 226.4 -270.4 33.8 Z" pathLength="1000"/>
+          <path d="M -268.9 30.7 C -289.9 -91.5 -131.6 -200.5 51.3 -198.9 S 267.5 -237.6 268.6 -46.8 C 310.2 96.5 95.5 224.0 -32.1 155.5 S -285.1 222.7 -268.9 30.7 Z" pathLength="1000"/>
+          <path d="M -267.5 27.7 C -292.8 -98.1 -133.8 -195.9 51.0 -196.3 S 265.9 -231.5 267.5 -41.9 C 311.8 101.1 92.7 220.0 -31.5 158.9 S -282.5 219.0 -267.5 27.7 Z" pathLength="1000"/>
+          <path d="M -266.0 24.7 C -295.7 -104.7 -136.0 -191.3 50.7 -193.5 S 264.3 -225.3 266.5 -37.0 C 313.2 105.7 90.0 216.0 -31.0 162.5 S -280.0 215.3 -266.0 24.7 Z" pathLength="1000"/>
+          <path d="M -264.5 21.6 C -298.5 -111.3 -138.2 -186.7 50.4 -190.5 S 262.7 -219.2 265.7 -32.1 C 314.5 110.3 87.3 212.0 -30.5 166.3 S -277.5 211.6 -264.5 21.6 Z" pathLength="1000"/>
+          <path d="M -263.1 18.6 C -301.4 -117.9 -140.4 -182.1 50.1 -187.4 S 261.1 -213.0 265.0 -27.2 C 315.5 114.9 84.5 208.0 -29.9 170.3 S -274.9 207.9 -263.1 18.6 Z" pathLength="1000"/>
+          <path d="M -261.6 15.6 C -304.3 -124.5 -142.5 -177.5 49.8 -184.3 S 259.5 -206.9 264.5 -22.3 C 316.2 119.5 81.8 204.0 -29.4 174.4 S -272.4 204.2 -261.6 15.6 Z" pathLength="1000"/>
+          <path d="M -260.2 12.5 C -307.2 -131.1 -144.7 -172.9 49.5 -181.0 S 257.9 -200.7 264.2 -17.4 C 316.7 124.1 79.1 200.0 -28.8 178.6 S -269.8 200.5 -260.2 12.5 Z" pathLength="1000"/>
+          <path d="M -258.7 9.5 C -310.1 -137.7 -146.9 -168.3 49.2 -177.7 S 256.3 -194.6 264.0 -12.5 C 317.0 128.7 76.4 196.0 -28.3 182.9 S -267.3 196.8 -258.7 9.5 Z" pathLength="1000"/>
+          <path d="M -257.3 6.5 C -312.9 -144.3 -149.1 -163.7 48.8 -174.3 S 254.7 -188.4 264.0 -7.5 C 317.0 133.3 73.6 192.0 -27.7 187.1 S -264.7 193.2 -257.3 6.5 Z" pathLength="1000"/>
+          <path d="M -255.8 3.5 C -315.8 -150.9 -151.3 -159.1 48.5 -171.0 S 253.1 -182.3 264.2 -2.6 C 316.7 137.9 70.9 188.0 -27.2 191.4 S -262.2 189.5 -255.8 3.5 Z" pathLength="1000"/>
+          <path d="M -254.4 0.4 C -318.7 -157.5 -153.5 -154.5 48.2 -167.7 S 251.5 -176.1 264.5 2.3 C 316.2 142.5 68.2 184.0 -26.6 195.6 S -259.6 185.8 -254.4 0.4 Z" pathLength="1000"/>
+          <path d="M -252.9 -2.6 C -321.6 -164.1 -155.6 -149.9 47.9 -164.6 S 249.9 -170.0 265.0 7.2 C 315.5 147.1 65.5 180.0 -26.1 199.7 S -257.1 182.1 -252.9 -2.6 Z" pathLength="1000"/>
+          <path d="M -251.5 -5.6 C -324.5 -170.7 -157.8 -145.3 47.6 -161.5 S 248.3 -163.8 265.7 12.1 C 314.5 151.7 62.7 176.0 -25.5 203.7 S -254.5 178.4 -251.5 -5.6 Z" pathLength="1000"/>
+          <path d="M -250.0 -8.7 C -327.3 -177.3 -160.0 -140.7 47.3 -158.5 S 246.7 -157.7 266.5 17.0 C 313.2 156.3 60.0 172.0 -25.0 207.5 S -252.0 174.7 -250.0 -8.7 Z" pathLength="1000"/>
+          <path d="M -248.5 -11.7 C -330.2 -183.9 -162.2 -136.1 47.0 -155.7 S 245.1 -151.5 267.5 21.9 C 311.8 160.9 57.3 168.0 -24.5 211.1 S -249.5 171.0 -248.5 -11.7 Z" pathLength="1000"/>
+          <path d="M -247.1 -14.7 C -333.1 -190.5 -164.4 -131.5 46.7 -153.1 S 243.5 -145.4 268.6 26.8 C 310.2 165.5 54.5 164.0 -23.9 214.5 S -246.9 167.3 -247.1 -14.7 Z" pathLength="1000"/>
+          <path d="M -245.6 -17.8 C -336.0 -197.2 -166.5 -126.8 46.4 -150.7 S 241.8 -139.2 269.9 31.7 C 308.3 170.2 51.8 160.0 -23.4 217.6 S -244.4 163.6 -245.6 -17.8 Z" pathLength="1000"/>
+          <path d="M -244.2 -20.8 C -338.8 -203.8 -168.7 -122.2 46.1 -148.5 S 240.2 -133.1 271.3 36.6 C 306.3 174.8 49.1 156.0 -22.8 220.4 S -241.8 159.9 -244.2 -20.8 Z" pathLength="1000"/>
+          <path d="M -242.7 -23.8 C -341.7 -210.4 -170.9 -117.6 45.8 -146.6 S 238.6 -126.9 272.7 41.5 C 304.1 179.4 46.4 152.0 -22.3 222.9 S -239.3 156.2 -242.7 -23.8 Z" pathLength="1000"/>
+          <path d="M -241.3 -26.8 C -344.6 -217.0 -173.1 -113.0 45.5 -144.9 S 237.0 -120.8 274.3 46.5 C 301.8 184.0 43.6 148.0 -21.7 225.0 S -236.7 152.5 -241.3 -26.8 Z" pathLength="1000"/>
+          <path d="M -239.8 -29.9 C -347.5 -223.6 -175.3 -108.4 45.2 -143.5 S 235.4 -114.6 275.9 51.4 C 299.4 188.6 40.9 144.0 -21.2 226.8 S -234.2 148.8 -239.8 -29.9 Z" pathLength="1000"/>
+          <path d="M -238.4 -32.9 C -350.4 -230.2 -177.5 -103.8 44.9 -142.4 S 233.8 -108.5 277.6 56.3 C 296.9 193.2 38.2 140.0 -20.6 228.2 S -231.6 145.1 -238.4 -32.9 Z" pathLength="1000"/>
+          <path d="M -236.9 -35.9 C -353.2 -236.8 -179.6 -99.2 44.6 -141.6 S 232.2 -102.3 279.4 61.2 C 294.3 197.8 35.5 136.0 -20.1 229.2 S -229.1 141.4 -236.9 -35.9 Z" pathLength="1000"/>
+          <path d="M -235.5 -39.0 C -356.1 -243.4 -181.8 -94.6 44.3 -141.2 S 230.6 -96.2 281.2 66.1 C 291.7 202.4 32.7 132.0 -19.5 229.8 S -226.5 137.7 -235.5 -39.0 Z" pathLength="1000"/>
+          <path d="M -234.0 -42.0 C -359.0 -250.0 -184.0 -90.0 44.0 -141.0 S 229.0 -90.0 283.0 71.0 C 289.0 207.0 30.0 128.0 -19.0 230.0 S -224.0 134.0 -234.0 -42.0 Z" pathLength="1000"/>
           </g>
-          <g class="orbit-signal" stroke="var(--accent)" stroke-linecap="round">
-            <ellipse rx="330" ry="104" transform="rotate(-33)" pathLength="1000" stroke-dasharray="65 935" stroke-width="1.6"/>
-            <ellipse rx="330" ry="104" transform="rotate(-33)" pathLength="1000" stroke-dasharray=".1 999.9" stroke-width="8"/>
-            <ellipse rx="265" ry="212" transform="rotate(16.6)" pathLength="1000" stroke-dasharray=".1 499.9" stroke-width="5"/>
+        </defs>
+        <g class="orbit-ribs">
+          <g class="spun-motion">
+            <use href="#spun" stroke="url(#spun-ink)" opacity=".55"/>
+            <use class="spun-lights" href="#spun" stroke="var(--accent)" stroke-dasharray="3 153 38 116 1 190 6 172 20 301" stroke-linecap="round" opacity=".8"/>
           </g>
         </g>
       </svg>
-    <div class="hero-mark" aria-hidden="true">АБ</div>
+      <div class="alloy" aria-hidden="true">
+        <svg viewBox="0 0 100 100" fill="none" focusable="false">
+          <defs>
+            <path id="cut-ab" fill-rule="evenodd" d="M2 75 29.5 24H44L49.5 75H36L35.35 64H21.6L16.2 75ZM26.5 53.8H34.65L33.6 38.8ZM51 75 59.9 24H97L95 35H70.4L69 43H78.8C90.4 43 96.6 48.5 95.1 58.2C93.5 69.1 85.9 75 72.7 75ZM66.95 53.2 64.98 64.5H74.6C79.55 64.5 82.4 62.9 83 58.8C83.6 55 81.5 53.2 76.6 53.2Z"/>
+            <linearGradient id="facet" x1=".03" y1=".1" x2=".95" y2=".85">
+              <stop stop-color="var(--foil-a)"/><stop offset=".24" stop-color="var(--foil-b)"/>
+              <stop offset=".49" stop-color="var(--foil-c)"/><stop offset=".7" stop-color="var(--foil-a)"/>
+              <stop offset=".94" stop-color="var(--foil-d)"/>
+            </linearGradient>
+            <linearGradient id="cut-edge" x1="0" y1=".25" x2=".85" y2=".8">
+              <stop stop-color="var(--metal)"/><stop offset=".19" stop-color="var(--sea)"/>
+              <stop offset=".27" stop-color="var(--night)"/><stop offset=".41" stop-color="var(--metal)"/>
+              <stop offset=".72" stop-color="var(--night)"/><stop offset="1" stop-color="var(--sea)"/>
+            </linearGradient>
+            <linearGradient id="gloss"><stop stop-color="white" stop-opacity="0"/>
+              <stop offset=".5" stop-color="white" stop-opacity=".86"/><stop offset=".54" stop-color="white" stop-opacity=".2"/>
+              <stop offset="1" stop-color="white" stop-opacity="0"/></linearGradient>
+            <clipPath id="face-clip"><path d="M2 75 29.5 24H44L49.5 75H36L35.35 64H21.6L16.2 75ZM26.5 53.8H34.65L33.6 38.8ZM51 75 59.9 24H97L95 35H70.4L69 43H78.8C90.4 43 96.6 48.5 95.1 58.2C93.5 69.1 85.9 75 72.7 75ZM66.95 53.2 64.98 64.5H74.6C79.55 64.5 82.4 62.9 83 58.8C83.6 55 81.5 53.2 76.6 53.2Z" clip-rule="evenodd"/></clipPath>
+          </defs>
+          <g fill="url(#cut-edge)" stroke="var(--sea)" stroke-width=".082">
+            <use href="#cut-ab" transform="translate(-4.20 4.80)" opacity=".98"/>
+            <use href="#cut-ab" transform="translate(-3.92 4.48)" opacity=".61"/>
+            <use href="#cut-ab" transform="translate(-3.64 4.16)" opacity=".61"/>
+            <use href="#cut-ab" transform="translate(-3.36 3.84)" opacity=".61"/>
+            <use href="#cut-ab" transform="translate(-3.08 3.52)" opacity=".98"/>
+            <use href="#cut-ab" transform="translate(-2.80 3.20)" opacity=".61"/>
+            <use href="#cut-ab" transform="translate(-2.52 2.88)" opacity=".61"/>
+            <use href="#cut-ab" transform="translate(-2.24 2.56)" opacity=".61"/>
+            <use href="#cut-ab" transform="translate(-1.96 2.24)" opacity=".98"/>
+            <use href="#cut-ab" transform="translate(-1.68 1.92)" opacity=".61"/>
+            <use href="#cut-ab" transform="translate(-1.40 1.60)" opacity=".61"/>
+            <use href="#cut-ab" transform="translate(-1.12 1.28)" opacity=".61"/>
+            <use href="#cut-ab" transform="translate(-0.84 0.96)" opacity=".98"/>
+            <use href="#cut-ab" transform="translate(-0.56 0.64)" opacity=".61"/>
+            <use href="#cut-ab" transform="translate(-0.28 0.32)" opacity=".61"/>
+          </g>
+          <use href="#cut-ab" fill="url(#facet)" stroke="var(--foil-b)" stroke-width=".3"/>
+          <g clip-path="url(#face-clip)">
+            <g transform="skewX(-19)">
+              <rect class="polish" x="-45" y="12" width="38" height="80" fill="url(#gloss)"/>
+            </g>
+            <path d="M-5 80Q53 12 118 46V86H-5Z" fill="var(--metal)" opacity=".14"/>
+          </g>
+        </svg>
+      </div>
     <canvas class="signature-fallback" data-shape="ab" aria-hidden="true"></canvas>
     <div class="signature" role="group" aria-label="Проекты в точках" hidden>
       <button type="button" aria-label="Предыдущий эскиз" data-step="-1">←</button>
-      <a href="cases/" aria-atomic="true">Все работы</a>
+      <a href="cases/" aria-atomic="true"><span data-kinetic-type>Работы</span></a>
       <button type="button" aria-label="Следующий эскиз" data-step="1">→</button>
       <button type="button" class="signature-play" aria-label="Остановить смену эскизов" aria-pressed="false">
         <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M3 2h3v12H3zm7 0h3v12h-3z"/><path d="M4 2l10 6-10 6z"/></svg>
@@ -270,14 +327,11 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
 </section>
 <section class="routes" id="explore" aria-labelledby="explore-title">
   <div class="wrap routes-in">
-    <div class="route-art" aria-hidden="true">
-      <svg viewBox="0 0 360 254" width="360" height="254" fill="none" stroke="currentColor">
-        <g transform="translate(180,127)"><ellipse rx="146" ry="62" transform="rotate(-43)"/><ellipse rx="146" ry="62" transform="rotate(-37.2)"/><ellipse rx="146" ry="62" transform="rotate(-31.4)"/><ellipse rx="146" ry="62" transform="rotate(-25.6)"/><ellipse rx="146" ry="62" transform="rotate(-19.8)"/><ellipse rx="146" ry="62" transform="rotate(-14)"/><ellipse rx="146" ry="62" transform="rotate(-8.2)"/><ellipse rx="146" ry="62" transform="rotate(-2.4)"/><ellipse rx="146" ry="62" transform="rotate(3.4)"/><ellipse rx="146" ry="62" transform="rotate(9.2)"/><ellipse rx="146" ry="62" transform="rotate(15)"/><ellipse rx="146" ry="62" transform="rotate(20.8)"/><ellipse rx="146" ry="62" transform="rotate(26.6)"/><ellipse rx="146" ry="62" transform="rotate(32.4)"/><ellipse rx="146" ry="62" transform="rotate(38.2)"/><ellipse rx="146" ry="62" transform="rotate(44)"/></g>
-      </svg>
-      <div class="samples">
-        <video class="interior" muted playsinline preload="none" poster="assets/video/viz.webp" aria-label="Как выглядит комната с разной отделкой стен" width="960" height="466"><source src="assets/video/viz.webm" type="video/webm"><source src="assets/video/viz.mp4" type="video/mp4"></video>
-        <img src="assets/img/chess-line-390.webp" alt="" width="390" height="950" loading="lazy" decoding="async">
-      </div>
+    <div class="finish-view">
+      <img src="assets/img/room-wood-960.webp" width="960" height="466" alt="Комната с деревянной отделкой стен" decoding="async" loading="lazy">
+      <img src="assets/img/room-stone-960.webp" width="960" height="466" alt="Та же комната с каменными панелями" decoding="async" loading="lazy">
+      <span class="finish-edge" aria-hidden="true"></span>
+      <input type="range" min="0" max="100" value="51" aria-label="Сравнить отделку стен. Доля каменных панелей" hidden>
     </div>
     <div class="routes-copy">
       <h2 id="explore-title" data-split>Попробуйте <em>сами</em></h2>
@@ -289,13 +343,14 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
 </section>
 <nav class="brief-routes wrap" aria-label="Услуги по задачам">
   <h2 data-split>Что вам <em>нужно?</em></h2>
+  <div class="brief-fibres" aria-hidden="true"></div>
   <div class="brief-links">
-    <a href="cases/#landing">Запустить лендинг<span>↗</span></a>
-    <a href="cases/#sites">Продвинуть сайт<span>↗</span></a>
-    <a href="cases/#builders">Настроить магазин<span>↗</span></a>
-    <a href="cases/#ai">Связать AI и CRM<span>↗</span></a>
-    <a href="cases/#automation">Автоматизировать работу<span>↗</span></a>
-    <a href="cases/#audit">Проверить путь до заявки<span>↗</span></a>
+    <a href="cases/#landing">Запустить лендинг<span aria-hidden="true">↗</span></a>
+    <a href="cases/#sites">Продвинуть сайт<span aria-hidden="true">↗</span></a>
+    <a href="cases/#builders">Настроить магазин<span aria-hidden="true">↗</span></a>
+    <a href="cases/#ai">Связать AI и CRM<span aria-hidden="true">↗</span></a>
+    <a href="cases/#automation">Автоматизировать работу<span aria-hidden="true">↗</span></a>
+    <a href="cases/#audit">Проверить путь до заявки<span aria-hidden="true">↗</span></a>
   </div>
   <a class="route" href="services/" data-symbol="browser">Услуги и этапы работы <span aria-hidden="true">↗</span></a>
 </nav>
@@ -310,8 +365,9 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
 <script defer src="assets/vendor/ScrollTrigger.min.js"></script>
 <script defer src="assets/vendor/SplitText.min.js"></script>
 <script defer src="assets/vendor/lenis.min.js"></script>
-<script type="module" src="assets/js/recent.js?v=8"></script>
-<script type="module" src="assets/js/home.js?v=8"></script>
+<script type="module" src="assets/js/recent.js?v=10"></script>
+<script type="module" src="assets/js/home.js?v=10"></script>
+<script type="module" src="assets/js/encore.js?v=1"></script>
 <script type="module" src="assets/js/viewer.js?v=6"></script>
 <script type="module" src="assets/js/events.js?v=1"></script>
 </body>

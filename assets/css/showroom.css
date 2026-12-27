@@ -17,8 +17,9 @@
 .brief-links a:is(:hover,:focus-visible){color:var(--accent)}
 .landing .brief-routes .route{color:var(--accent);font-size:clamp(18px,1.5vw,25px)}
 @media(prefers-reduced-motion:no-preference){
- .brief-links a,.brief-links a span{transition:transform .32s var(--e-out),color .2s}
- .brief-links a:is(:hover,:focus-visible){transform:translateX(5px)}
+ .brief-links a{transition:translate .32s var(--e-out),color .2s}
+ .brief-links a span{transition:transform .32s var(--e-out),color .2s}
+ .brief-links a:is(:hover,:focus-visible){translate:5px 0}
  .brief-links a:is(:hover,:focus-visible) span{transform:translateY(-3px) rotate(45deg)}
  .landing .latest-link:hover .latest-shot>img{scale:1.027}
  .landing .latest-shot>img{transition:scale .7s var(--e-out)}
@@ -51,8 +52,6 @@
  .landing .is-interactive .sketch-layer{top:52px}
  .landing .is-interactive .sketch-toggle,.landing .is-interactive .latest-story .watch{top:-52px}
  .landing .routes .routes-in{display:flex;flex-direction:column;align-items:stretch;gap:20px;padding-block:42px}
- .landing .routes-in .route-art{display:block;position:relative;opacity:1;align-self:center;z-index:auto;inset:auto;width:min(78%,350px)}
- .landing .route-art .samples{display:block}
  .landing .routes-copy p{margin-block:14px 8px}
  .landing .routes-copy .route{width:max-content}
 }

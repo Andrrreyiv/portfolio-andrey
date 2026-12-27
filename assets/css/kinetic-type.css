@@ -1,0 +1,7 @@
+span[data-kinetic-type] {
+  display: block;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}

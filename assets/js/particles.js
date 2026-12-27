@@ -1,4 +1,4 @@
-import { sampleShape } from './gl.js?v=3';
+import { sampleShape } from './gl.js?v=10';
 
 // A small 2D projection of the same drawings used by the full-screen WebGL scene.
 // No animation loop when settled. A new selection starts at the current coordinates.
@@ -18,8 +18,8 @@ export function mountParticles(canvas) {
     if (!w || !h || !target || !visible || document.hidden) return;
     const t = motion.matches || navigator.connection?.saveData ? 1 : Math.min(1, (now-start)/820);
     const monogram = name === 'ab' && large;
-    const scale = monogram ? Math.min(h*.67,w*.49) : Math.min(h*.44,w*.45);
-    const radius = Math.max(.72, Math.min(1.65, scale / (large ? 158 : 62)));
+    const scale = monogram ? Math.min(h*.545,w*.41) : Math.min(h*.44,w*.45);
+    const radius = Math.max(.68, Math.min(1.43, scale / (large ? 158 : 62)));
     ctx.clearRect(0,0,w,h);
     for (let group=0; group<2; group++) {
       ctx.fillStyle = group ? accent : ink;
@@ -34,7 +34,8 @@ export function mountParticles(canvas) {
         const x = current[i] = from[i]+f*dx+dy*bend;
         const y = current[i+1] = from[i+1]+f*dy-dx*bend;
         const r = radius*(.48+seed[k]*.71);
-        ctx.rect(w/2+x*scale-r,h/2-y*scale-r,2*r,2*r);
+        ctx.moveTo(w/2+x*scale+r,h/2-y*scale);
+        ctx.arc(w/2+x*scale,h/2-y*scale,r,0,Math.PI*2);
       }
       ctx.fill();
     }

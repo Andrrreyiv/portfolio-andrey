@@ -8,6 +8,20 @@ const pages = build({ write: false });
 const index = pages['index.html'];
 const newest = loadIndex().recent;
 
+test('главная и каталог показывают подборку и предлагают запросить другие примеры', () => {
+  assert.match(index, /class="latest-all" href="cases\/">Работы\s*<span/);
+  assert.match(index, /href="cases\/" aria-atomic="true"><span data-kinetic-type>Работы<\/span><\/a>/);
+  for (const [file, href] of [['index.html', '#contact'], ['cases/index.html', '../#contact']]) {
+    const note = pages[file].match(/<p class="work-selection">(.+?)<\/p>/)?.[1] || '';
+    assert.match(note, /часть моих (проектов|работ)/, file);
+    assert.match(note, /другие примеры/, file);
+    assert.ok(note.includes('href="' + href + '"'), file);
+  }
+  for (const [file, html] of Object.entries(pages)) {
+    assert.doesNotMatch(html, /все(?:\s|&nbsp;)+работы/iu, file);
+  }
+});
+
 test('свежие работы ведут на доступные страницы и обходятся без скриптов', () => {
   for (const slug of newest) {
     assert.ok(pages[`cases/${slug}/index.html`]);
