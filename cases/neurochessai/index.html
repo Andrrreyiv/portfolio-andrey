@@ -3,14 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+
 <title>NeuroChessAI. Бот и веб-сервис для разбора партий | Андрей Брыкун</title>
-<meta name="description" content="Telegram-бот и веб-кабинет для разбора партии. Проверка шахматной записи, исправление спорных ходов и комментарии с переходом на доску.">
+<meta name="description" content="Разработал Telegram-бота для распознавания рукописных шахматных бланков. Игрок проверяет спорные ходы и открывает разбор в веб-кабинете.">
 <link rel="canonical" href="https://andrrreyiv.github.io/portfolio-andrey/cases/neurochessai/">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="ru_RU">
 <meta property="og:url" content="https://andrrreyiv.github.io/portfolio-andrey/cases/neurochessai/">
 <meta property="og:title" content="NeuroChessAI. Бот и веб-сервис для разбора партий | Андрей Брыкун">
-<meta property="og:description" content="Telegram-бот и веб-кабинет для разбора партии. Проверка шахматной записи, исправление спорных ходов и комментарии с переходом на доску.">
+<meta property="og:description" content="Разработал Telegram-бота для распознавания рукописных шахматных бланков. Игрок проверяет спорные ходы и открывает разбор в веб-кабинете.">
 <meta property="og:image" content="https://andrrreyiv.github.io/portfolio-andrey/assets/og/neurochessai.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -23,15 +24,15 @@
 <link rel="preload" href="../../assets/fonts/onest.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../assets/css/tokens.css?v=4">
 <link rel="stylesheet" href="../../assets/css/base.css?v=3">
-<link rel="stylesheet" href="../../assets/css/chat.css?v=4"><link rel="stylesheet" href="../../assets/css/case.css?v=5">
-<link rel="stylesheet" href="../../assets/css/viewer.css?v=4">
-
+<link rel="stylesheet" href="../../assets/css/chat.css?v=4"><link rel="stylesheet" href="../../assets/css/case.css?v=6">
+<link rel="stylesheet" href="../../assets/css/viewer.css?v=5">
+<link rel="stylesheet" href="../../assets/css/outcomes.css?v=4">
 <script>
 (function(){var d=document.documentElement;d.classList.add('js');
 try{if(localStorage.getItem('theme')==='light')d.dataset.theme='light';}catch(e){}
 setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
 </script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"NeuroChessAI. Бот и веб-сервис для разбора партий","description":"Telegram-бот и веб-кабинет для разбора партии. Проверка шахматной записи, исправление спорных ходов и комментарии с переходом на доску.","url":"https://andrrreyiv.github.io/portfolio-andrey/cases/neurochessai/","image":"https://andrrreyiv.github.io/portfolio-andrey/assets/og/neurochessai.png","inLanguage":"ru","dateModified":"2026-12-27","creator":{"@type":"Person","@id":"https://andrrreyiv.github.io/portfolio-andrey/#person","name":"Андрей Брыкун"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"NeuroChessAI. Бот и веб-сервис для разбора партий","description":"Разработал Telegram-бота для распознавания рукописных шахматных бланков. Игрок проверяет спорные ходы и открывает разбор в веб-кабинете.","url":"https://andrrreyiv.github.io/portfolio-andrey/cases/neurochessai/","image":"https://andrrreyiv.github.io/portfolio-andrey/assets/og/neurochessai.png","inLanguage":"ru","dateModified":"2026-12-27","creator":{"@type":"Person","@id":"https://andrrreyiv.github.io/portfolio-andrey/#person","name":"Андрей Брыкун"}}</script>
 </head>
 <body class="case-body">
 <a class="skip" href="#main">К содержанию</a>
@@ -71,7 +72,7 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
       <a class="btn btn-accent" data-magnet href="https://andrrreyiv.github.io/neurochessai-demo/" target="_blank" rel="noopener">Открыть веб-демо <span class="arr ne" aria-hidden="true">↗</span></a>
     </div>
     <div class="watch"><a href="../../assets/video/neurochessai.mp4" data-film="С бланка на доску" data-explain="Реконструкция работы бота на открытой партии Морфи. Бот читает бланк, просит уточнить ход и показывает разбор жертвы ферзя." aria-label="Смотреть видео. С бланка на доску, 14 с">
-        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 2.8c0-1 .9-1.6 1.8-1.1L14 7c.8.5.8 1.5 0 2l-9.2 5.3c-.9.5-1.8-.1-1.8-1.1Z"/></svg>
+        <span aria-hidden="true" class="watch-thumb"><img width="96" height="54" src="../../assets/video/neurochessai.webp" alt=""><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 2.8c0-1 .9-1.6 1.8-1.1L14 7c.8.5.8 1.5 0 2l-9.2 5.3c-.9.5-1.8-.1-1.8-1.1Z"/></svg></span>
         С бланка на доску <span>14 с</span>
       </a></div>
   </div>
@@ -93,6 +94,36 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
     <figcaption class="frag-cap mono">Реконструкция интерфейса на партии из открытого доступа. Пол Морфи, Париж, 1858 год. Данные учеников не используются.</figcaption>
   </figure></div>
 </header>
+<section class="oc wrap" aria-labelledby="oc-heading">
+    <div>
+      <p class="mono">Сравнение версий распознавания</p>
+      <h2 id="oc-heading">Что изменилось на тех же 13 бланках?</h2>
+      <div class="oc-options" role="radiogroup" aria-labelledby="oc-heading">
+        <label><input type="radio" name="oc-mode" value="0" aria-describedby="oc-summary-0" checked><span>Точные ходы</span></label><label><input type="radio" name="oc-mode" value="1" aria-describedby="oc-summary-1"><span>Уточнения</span></label><label><input type="radio" name="oc-mode" value="2" aria-describedby="oc-summary-2"><span>Пропуски</span></label>
+      </div>
+    </div>
+    <div class="oc-stage">
+      <div class="oc-item" data-scene="0"><svg viewBox="0 0 360 128" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="" transform="translate(6 26)">
+    <text x="33" y="8" text-anchor="middle" fill="currentColor" stroke="none">До</text><path d="M80 0h210" stroke-width="14" opacity=".14"/>
+    <rect class="oc-bar" x="80" y="-7" width="113.37423312883436" height="14" rx="4" fill="currentColor" stroke="none"/>
+    <text x="326" y="8" text-anchor="middle" fill="currentColor" stroke="none">352</text></g><g class="oc-lit" transform="translate(6 80)">
+    <text x="33" y="8" text-anchor="middle" fill="currentColor" stroke="none">После</text><path d="M80 0h210" stroke-width="14" opacity=".14"/>
+    <rect class="oc-bar" x="80" y="-7" width="210" height="14" rx="4" fill="currentColor" stroke="none"/>
+    <text x="326" y="8" text-anchor="middle" fill="currentColor" stroke="none">652</text></g></svg><p id="oc-summary-0">Сумма полуходов до первой ошибки выросла с 352 до 652.</p></div><div class="oc-item" data-scene="1"><svg viewBox="0 0 360 128" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="" transform="translate(6 26)">
+    <text x="33" y="8" text-anchor="middle" fill="currentColor" stroke="none">До</text><path d="M80 0h210" stroke-width="14" opacity=".14"/>
+    <rect class="oc-bar" x="80" y="-7" width="210" height="14" rx="4" fill="currentColor" stroke="none"/>
+    <text x="326" y="8" text-anchor="middle" fill="currentColor" stroke="none">454</text></g><g class="oc-lit" transform="translate(6 80)">
+    <text x="33" y="8" text-anchor="middle" fill="currentColor" stroke="none">После</text><path d="M80 0h210" stroke-width="14" opacity=".14"/>
+    <rect class="oc-bar" x="80" y="-7" width="122.11453744493392" height="14" rx="4" fill="currentColor" stroke="none"/>
+    <text x="326" y="8" text-anchor="middle" fill="currentColor" stroke="none">264</text></g></svg><p id="oc-summary-1">Число вопросов игрокам сократилось с 454 до 264.</p></div><div class="oc-item" data-scene="2"><svg viewBox="0 0 360 128" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="" transform="translate(6 26)">
+    <text x="33" y="8" text-anchor="middle" fill="currentColor" stroke="none">До</text><path d="M80 0h210" stroke-width="14" opacity=".14"/>
+    <rect class="oc-bar" x="80" y="-7" width="210" height="14" rx="4" fill="currentColor" stroke="none"/>
+    <text x="326" y="8" text-anchor="middle" fill="currentColor" stroke="none">59</text></g><g class="oc-lit" transform="translate(6 80)">
+    <text x="33" y="8" text-anchor="middle" fill="currentColor" stroke="none">После</text><path d="M80 0h210" stroke-width="14" opacity=".14"/>
+    <rect class="oc-bar" x="80" y="-7" width="170.84745762711864" height="14" rx="4" fill="currentColor" stroke="none"/>
+    <text x="326" y="8" text-anchor="middle" fill="currentColor" stroke="none">48</text></g></svg><p id="oc-summary-2">В первой версии без уточнения прошли бы 59 ошибок, во второй 48.</p></div>
+    </div>
+  </section>
 <section class="c-intro wrap" aria-label="Коротко о проекте">
   <div class="c-context">
     <p class="c-lead">Одна неверно прочитанная буква в рукописном бланке может изменить весь остаток партии. Поэтому я разделил распознавание, проверку и разбор. Сначала игрок подтверждает спорные места, затем получает объяснения с учётом своего уровня.</p>
@@ -330,17 +361,18 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
 </section>
 <section class="c-cta wrap" aria-labelledby="cta-h">
   <h2 id="cta-h" class="c-cta-h">Нужен сервис с распознаванием документов?</h2>
+  <p class="case-tip">Пришлите образец бланка без личных данных. Отметьте, какие записи должен перепроверять человек.</p>
   <div class="case-contact">
     <a class="btn btn-accent" data-magnet href="https://t.me/Guru_Blockchain" target="_blank" rel="noopener">Написать в Telegram <span class="arr ne" aria-hidden="true">↗</span></a>
     <a class="btn btn-line" href="mailto:brycun@mail.ru?subject=%D0%9E%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82%20%D0%BF%D0%BE%20%D0%BF%D1%80%D0%B8%D0%BC%D0%B5%D1%80%D1%83%20%C2%ABNeuroChessAI%C2%BB">По почте <span aria-hidden="true">↗</span></a>
   </div>
 </section>
 <nav class="c-next" aria-label="Следующий кейс">
-  <a class="wrap c-next-in" href="../visitor-guide/">
-    <span class="mono">Следующий кейс · Дизайн и разработка сайта</span>
-    <h2 class="c-next-title">Дом Гарри. Сайт с подбором праздника и расчётом цены</h2>
+  <a class="wrap c-next-in" href="../chess-tools/">
+    <span class="mono">Следующий кейс · Автоматизация работы с архивом</span>
+    <h2 class="c-next-title">Шахматный архив. Три программы для Windows</h2>
     <span class="c-next-arr" aria-hidden="true">→</span>
-    <span class="shot c-next-shot"><img src="../../assets/img/visit-800.webp" srcset="../../assets/img/visit-800.webp 800w, ../../assets/img/visit-1360.webp 1360w" sizes="(min-width:1320px) 1224px, 92vw" width="1360" height="750" alt="" loading="lazy" decoding="async"></span>
+    <span class="shot c-next-shot is-center"><img src="../../assets/img/chess-tools-800.webp" srcset="../../assets/img/chess-tools-800.webp 800w, ../../assets/img/chess-tools-1440.webp 1440w" sizes="(min-width:1320px) 1224px, 92vw" width="1440" height="1080" alt="" loading="lazy" decoding="async"></span>
   </a>
 </nav>
 </main>
@@ -363,7 +395,8 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
 <script defer src="../../assets/vendor/SplitText.min.js"></script>
 <script defer src="../../assets/vendor/lenis.min.js"></script>
 <script type="module" src="../../assets/js/case.js?v=5"></script>
-<script type="module" src="../../assets/js/viewer.js?v=5"></script>
-
+<script type="module" src="../../assets/js/viewer.js?v=6"></script>
+<script type="module" src="../../assets/js/outcomes.js?v=4"></script>
+<script type="module" src="../../assets/js/events.js?v=1"></script>
 </body>
 </html>

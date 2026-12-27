@@ -31,8 +31,8 @@ function examples(nav) {
 function preview(box) {
   const img = $('img',box);
   const desktop = matchMedia('(min-width:901px) and (min-height:665px)');
-  const update = () => {
-    const link = $('.offer-row[open] [data-cover]');
+  const update = event => {
+    const link = event?.currentTarget?.dataset?.cover ? event.currentTarget : $('.offer-row[open] [data-cover]');
     box.hidden = !link || !desktop.matches;
     if (box.hidden) return;
     $('figcaption',box).textContent = link.textContent.replace('↗','').trim();
@@ -40,6 +40,10 @@ function preview(box) {
     img.src = link.dataset.cover;
     if (!reduce) box.animate?.([{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:380,easing:'ease-out'});
   };
+  for (const link of $$('[data-cover]')) {
+    link.addEventListener('pointerenter',update);
+    link.addEventListener('focus',update);
+  }
   desktop.addEventListener('change',update);
   $$('.offer-row').forEach(row => row.addEventListener('toggle',update));
   update();

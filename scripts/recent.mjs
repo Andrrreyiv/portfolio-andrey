@@ -1,4 +1,5 @@
 export function recentWork(cases, index, image, esc) {
+  if (index.recent.some(slug=>!index.listed.includes(slug))) throw new Error('На главной разрешены только работы из каталога');
   const featured = index.recent.map(slug => cases.find(c => c.slug === slug));
   if (new Set(featured).size !== featured.length || featured.some(c => !c?.recent || c.nda)) {
     throw new Error('Проверьте порядок, доступность и тексты свежих работ');
@@ -26,12 +27,7 @@ export function recentWork(cases, index, image, esc) {
   return `    <div class="latest" data-recent>
       <div class="latest-head">
         <h2 id="latest-h">Кейсы</h2>
-        <a class="latest-all" href="cases/">Все работы (${featured.length}) <span aria-hidden="true">↗</span></a>
-      </div>
-      <div class="case-picker" hidden>
-        <button type="button" aria-label="Предыдущий кейс" data-change="-1">←</button>
-        <label><select aria-label="Выбрать кейс">${featured.map(c=>`<option value="${c.slug}">${esc(c.recent.name)}</option>`).join('')}</select><span aria-hidden="true"></span><svg aria-hidden="true" viewBox="0 0 16 16" width="17" height="17"><path fill="none" stroke="currentColor" stroke-width="1.8" d="m3 6 5 5 5-5"/></svg></label>
-        <button type="button" aria-label="Следующий кейс" data-change="1">→</button>
+        <a class="latest-all" href="cases/">Все работы (${index.listed.length}) <span aria-hidden="true">↗</span></a>
       </div>
       <div class="latest-body">
         <div class="choices" aria-label="Кейсы">${tabs}
@@ -61,10 +57,11 @@ export function recentWork(cases, index, image, esc) {
 export function clips(c, root, esc, first = false) {
   if (!c.clips?.length) return '';
   const videos = first ? c.clips.slice(0, 1) : c.clips;
-  return `<div class="watch">${videos.map(clip => {
+  return `<div class="watch">${videos.map((clip,i) => {
     const title = esc(clip.title);
+    const poster = !first && i===0;
     return `<a href="${root}assets/video/${clip.name}.mp4" data-film="${title}" data-explain="${esc(clip.description)}" aria-label="Смотреть видео. ${title}, ${clip.seconds} с">
-        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 2.8c0-1 .9-1.6 1.8-1.1L14 7c.8.5.8 1.5 0 2l-9.2 5.3c-.9.5-1.8-.1-1.8-1.1Z"/></svg>
+        ${poster ? '<span aria-hidden="true" class="watch-thumb"><img width="96" height="54" src="'+root+'assets/video/'+clip.name+'.webp" alt="">' : ''}<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 2.8c0-1 .9-1.6 1.8-1.1L14 7c.8.5.8 1.5 0 2l-9.2 5.3c-.9.5-1.8-.1-1.8-1.1Z"/></svg>${poster ? '</span>' : ''}
         ${first ? 'Видео' : title} <span>${clip.seconds} с</span>
       </a>`;
   }).join('')}</div>`;

@@ -1,0 +1,107 @@
+/* Нативная группа вариантов. Все исходы доступны без сценариев. */
+.oc {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  gap:clamp(24px,5vw,76px);
+  align-items:center;
+  padding-block:clamp(32px,4vw,60px);
+  border-top:1px solid var(--line);
+}
+.oc .mono{font-size:12px;line-height:1.55}
+.oc h2{
+  margin-block:12px 24px;
+  font:570 clamp(27px,2.85vw,46px)/1.1 var(--f-text);
+  letter-spacing:-.04em;
+  max-width:22ch;
+  overflow-wrap:anywhere;
+}
+.oc-options{display:flex;flex-wrap:wrap;gap:8px}
+.oc-options label{position:relative;display:grid;max-width:100%;cursor:pointer;touch-action:manipulation}
+.oc-options input{position:absolute;width:100%;height:100%;opacity:0;cursor:inherit}
+.oc-options span{
+  display:flex;
+  align-items:center;
+  min-height:46px;
+  padding:10px 16px;
+  border:1px solid var(--line-2);
+  border-radius:var(--r-pill);
+  color:var(--fg-2);
+  font:550 15px/1.3 var(--f-text);
+  text-align:center;
+}
+.oc-options label:hover span{border-color:var(--fg)}
+.oc-options input:checked + span{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.oc-options input:focus-visible + span{outline:2px solid var(--accent);outline-offset:4px}
+.oc-stage{display:grid;align-items:start}
+.oc-item{display:grid;grid-area:1/1;gap:20px;visibility:hidden;min-width:0}
+.oc-item:first-child{visibility:visible}
+.oc-legacy .oc-item{visibility:hidden}
+.oc-legacy .oc-item.oc-current{visibility:visible}
+.oc:has(input:checked) .oc-item{visibility:hidden}
+.oc:has([value="0"]:checked) [data-scene="0"],
+.oc:has([value="1"]:checked) [data-scene="1"],
+.oc:has([value="2"]:checked) [data-scene="2"]{visibility:visible}
+.oc-item svg{width:min(100%,430px);margin:auto;font:550 18px var(--f-text)}
+.oc-item p{font-size:clamp(16px,1.3vw,19px);line-height:1.5;color:var(--fg-2);max-width:52ch;margin-inline:auto;text-align:center}
+.oc-lit{color:var(--accent)}
+.oc-route{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  color:var(--fg-3);
+  padding-block:20px;
+}
+.oc-route li{
+  position:relative;
+  font:550 clamp(13px,1.3vw,18px)/1.2 var(--f-text);
+  letter-spacing:-.015em;
+  text-align:center;
+  overflow-wrap:anywhere;
+  padding-inline:2px;
+}
+.oc-route li::before{
+  content:"";
+  display:block;
+  width:16px;
+  height:16px;
+  margin:0 auto 14px;
+  border-radius:50%;
+  border:2px solid currentColor;
+}
+.oc-route li.oc-lit::before{background:currentColor}
+.oc-route li + li::after{
+  content:"";
+  position:absolute;
+  right:calc(50% + 15px);
+  width:calc(100% - 30px);
+  top:7px;
+  border-top:1px dashed currentColor;
+  transform-origin:left;
+}
+.oc-route li.oc-lit::after{border-top-style:solid}
+.choice-list .oc-route{padding-block:8px 22px}
+.oc-bar{transform-box:fill-box;transform-origin:left}
+@media (max-width:820px) {
+  .oc{grid-template-columns:minmax(0,1fr);gap:22px}
+  .oc-options span{padding-inline:13px;font-size:14px}
+  .oc h2{margin-block:10px 18px}
+  .oc-item{gap:14px}
+  .oc-item p{text-align:left;margin-inline:0}
+}
+@media (max-width:410px) {
+  .oc-route li{font-size:12px}
+  .oc-options{gap:6px}
+}
+@media (forced-colors:active) {
+  .oc-options input:checked + span{outline:2px solid Highlight;outline-offset:-4px}
+}
+@media (prefers-reduced-motion:no-preference) {
+  .oc-options span{transition:color .18s,border-color .18s,background-color .18s}
+  .oc-item.oc-current .oc-trace{stroke-dasharray:1;animation:oc-ink .66s var(--e-out) both}
+  .oc-item.oc-current .oc-bar,.oc-current .oc-route li + li::after,
+  details[open] .oc-route li + li::after{animation:oc-length .58s var(--e-out) both}
+  .oc-current .oc-route li:last-child::after,details[open] .oc-route li:last-child::after{animation-delay:.15s}
+  .oc-item.oc-current svg,.oc-item.oc-current p{animation:oc-enter .35s var(--e-out)}
+}
+@keyframes oc-ink{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes oc-length{from{transform:scaleX(0)}}
+@keyframes oc-enter{from{opacity:.55;transform:translateY(4px)}}

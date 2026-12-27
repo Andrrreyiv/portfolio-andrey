@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+
 <title>Android-приложение для отчётов со стройплощадки | Андрей Брыкун</title>
 <meta name="description" content="Приложение для телефона и планшета с учётом времени, черновиками и почтовым обработчиком. Фотографии распределяются по письмам с учётом лимита.">
 <link rel="canonical" href="https://andrrreyiv.github.io/portfolio-andrey/cases/field-report/">
@@ -23,8 +24,9 @@
 <link rel="preload" href="../../assets/fonts/onest.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../assets/css/tokens.css?v=4">
 <link rel="stylesheet" href="../../assets/css/base.css?v=3">
-<link rel="stylesheet" href="../../assets/css/case.css?v=5">
-<link rel="stylesheet" href="../../assets/css/viewer.css?v=4">
+<link rel="stylesheet" href="../../assets/css/case.css?v=6">
+<link rel="stylesheet" href="../../assets/css/viewer.css?v=5">
+<link rel="stylesheet" href="../../assets/css/outcomes.css?v=4">
 <link rel="stylesheet" href="../../assets/css/story.css?v=4">
 <script>
 (function(){var d=document.documentElement;d.classList.add('js');
@@ -64,14 +66,14 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
     <a class="c-back mono" href="../../cases/"><span aria-hidden="true">←</span> Все работы</a>
     <p class="c-kicker mono">Мобильная разработка · 2026</p>
     <h1 class="c-title">Отчёт за смену <em>на Android</em></h1>
-    <p class="c-task">Разработал Android-приложение для прораба и сервер для отправки отчётов. Приложение считает часы по каждому сотруднику, а сервер делит снимки за смену на несколько писем.</p>
+    <p class="c-task">Перенёс рабочую форму прораба в приложение для Android. Добавил черновики, учёт часов и отправку фотографий с учётом почтового лимита. Сборка передана на проверку.</p>
     <a class="work-tools" href="#implementation">Android · Java · PHP<span aria-hidden="true">↓</span></a>
     <p class="c-num"><span class="c-num-v" data-odo>100 МБ</span><span class="c-num-k">фотографий в девяти частях отчёта. Нагрузочный тест почтового обработчика</span></p>
     <div class="c-acts">
       <a class="btn btn-accent" data-magnet href="https://t.me/Guru_Blockchain" target="_blank" rel="noopener">Обсудить похожую задачу <span class="arr ne" aria-hidden="true">↗</span></a>
     </div>
     <div class="watch"><a href="../../assets/video/field-report.mp4" data-film="Отчёт перед отправкой" data-explain="Реконструкция на учебных данных. Прораб вводит часы двух сотрудников и сверяет недоработку и переработку перед отправкой отчёта." aria-label="Смотреть видео. Отчёт перед отправкой, 16 с">
-        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 2.8c0-1 .9-1.6 1.8-1.1L14 7c.8.5.8 1.5 0 2l-9.2 5.3c-.9.5-1.8-.1-1.8-1.1Z"/></svg>
+        <span aria-hidden="true" class="watch-thumb"><img width="96" height="54" src="../../assets/video/field-report.webp" alt=""><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 2.8c0-1 .9-1.6 1.8-1.1L14 7c.8.5.8 1.5 0 2l-9.2 5.3c-.9.5-1.8-.1-1.8-1.1Z"/></svg></span>
         Отчёт перед отправкой <span>16 с</span>
       </a></div>
   </div>
@@ -80,9 +82,21 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
     <figcaption class="frag-cap mono">Реконструкция на учебных данных. Прораб вводит часы двух сотрудников и сверяет недоработку и переработку перед отправкой отчёта.</figcaption>
   </figure></div>
 </header>
+<section class="oc wrap" aria-labelledby="oc-heading">
+    <div>
+      <p class="mono">Пример смены на восемь часов</p>
+      <h2 id="oc-heading">Что скрывает общий итог?</h2>
+      <div class="oc-options" role="radiogroup" aria-labelledby="oc-heading">
+        <label><input type="radio" name="oc-mode" value="0" aria-describedby="oc-summary-0" checked><span>Бригада</span></label><label><input type="radio" name="oc-mode" value="1" aria-describedby="oc-summary-1"><span>По сотрудникам</span></label>
+      </div>
+    </div>
+    <div class="oc-stage">
+      <div class="oc-item" data-scene="0"><ol class="oc-route"><li class="oc-lit">6 ч</li><li class="oc-lit">9 ч 30 мин</li><li class="oc-lit">15 ч 30 мин</li></ol><p id="oc-summary-0">За двоих вышло 15 часов 30 минут. До плана не хватает получаса.</p></div><div class="oc-item" data-scene="1"><ol class="oc-route"><li class="oc-lit">−2 ч</li><li class="oc-lit">+1 ч 30 мин</li><li class="oc-lit">−30 мин</li></ol><p id="oc-summary-1">Один сотрудник недоработал два часа, другой переработал полтора. Оба отклонения видны в отчёте.</p></div>
+    </div>
+  </section>
 <section class="c-intro wrap" aria-label="Коротко о проекте">
   <div class="c-context">
-    <p class="c-lead">У заказчика уже были веб-форма и справочники. На стройплощадке прораб часто прерывается, поэтому я добавил черновики на телефоне. Вечером можно вернуться к записям и отправить отчёт, даже если все фото не помещаются в одно письмо.</p>
+    <p class="c-lead">На стройплощадке прораб часто прерывается. Чтобы он мог открыть черновик с последней записью, я добавил сохранение на телефоне. Форму и справочники взял из веб-версии заказчика.</p>
     <div class="c-implementation" id="implementation">
       <h2>Отчёт с объекта</h2>
       <p>В приложении на Java прораб сохраняет записи в течение смены. Сервер на PHP разбивает вложения с учётом ограничения на размер письма. В тестовой сборке можно повторить отправку без повторного заполнения отчёта.</p>
@@ -152,17 +166,18 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
 </section>
 <section class="c-cta wrap" aria-labelledby="cta-h">
   <h2 id="cta-h" class="c-cta-h">Нужно перенести рабочую форму в приложение?</h2>
+  <p class="case-tip">Пришлите пустой бланк отчёта. Отметьте, что сотрудники записывают на месте и что потом вводят повторно.</p>
   <div class="case-contact">
     <a class="btn btn-accent" data-magnet href="https://t.me/Guru_Blockchain" target="_blank" rel="noopener">Написать в Telegram <span class="arr ne" aria-hidden="true">↗</span></a>
     <a class="btn btn-line" href="mailto:brycun@mail.ru?subject=%D0%9E%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82%20%D0%BF%D0%BE%20%D0%BF%D1%80%D0%B8%D0%BC%D0%B5%D1%80%D1%83%20%C2%AB%D0%9E%D1%82%D1%87%D1%91%D1%82%20%D0%B7%D0%B0%20%D1%81%D0%BC%D0%B5%D0%BD%D1%83%C2%BB">По почте <span aria-hidden="true">↗</span></a>
   </div>
 </section>
 <nav class="c-next" aria-label="Следующий кейс">
-  <a class="wrap c-next-in" href="../chess-tools/">
-    <span class="mono">Следующий кейс · Автоматизация работы с архивом</span>
-    <h2 class="c-next-title">Шахматный архив. Три программы для Windows</h2>
+  <a class="wrap c-next-in" href="../neurochessai/">
+    <span class="mono">Следующий кейс · NeuroChessAI</span>
+    <h2 class="c-next-title">NeuroChessAI. Бот и веб-сервис для разбора партий</h2>
     <span class="c-next-arr" aria-hidden="true">→</span>
-    <span class="shot c-next-shot is-center"><img src="../../assets/img/chess-tools-800.webp" srcset="../../assets/img/chess-tools-800.webp 800w, ../../assets/img/chess-tools-1440.webp 1440w" sizes="(min-width:1320px) 1224px, 92vw" width="1440" height="1080" alt="" loading="lazy" decoding="async"></span>
+    <span class="shot c-next-shot is-center"><img src="../../assets/img/bot-cover-800.webp" srcset="../../assets/img/bot-cover-800.webp 800w, ../../assets/img/bot-cover-1600.webp 1600w" sizes="(min-width:1320px) 1224px, 92vw" width="1600" height="686" alt="" loading="lazy" decoding="async"></span>
   </a>
 </nav>
 </main>
@@ -185,7 +200,8 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
 <script defer src="../../assets/vendor/SplitText.min.js"></script>
 <script defer src="../../assets/vendor/lenis.min.js"></script>
 <script type="module" src="../../assets/js/case.js?v=5"></script>
-<script type="module" src="../../assets/js/viewer.js?v=5"></script>
-
+<script type="module" src="../../assets/js/viewer.js?v=6"></script>
+<script type="module" src="../../assets/js/outcomes.js?v=4"></script>
+<script type="module" src="../../assets/js/events.js?v=1"></script>
 </body>
 </html>

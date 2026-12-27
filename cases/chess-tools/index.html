@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+
 <title>Шахматный архив. Три программы для Windows | Андрей Брыкун</title>
 <meta name="description" content="Три приложения для Windows. Оператор оцифровывает шахматные бланки, проверяет имена игроков по спискам FIDE и готовит ответ на письмо.">
 <link rel="canonical" href="https://andrrreyiv.github.io/portfolio-andrey/cases/chess-tools/">
@@ -23,8 +24,9 @@
 <link rel="preload" href="../../assets/fonts/onest.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../assets/css/tokens.css?v=4">
 <link rel="stylesheet" href="../../assets/css/base.css?v=3">
-<link rel="stylesheet" href="../../assets/css/case.css?v=5">
-<link rel="stylesheet" href="../../assets/css/viewer.css?v=4">
+<link rel="stylesheet" href="../../assets/css/case.css?v=6">
+<link rel="stylesheet" href="../../assets/css/viewer.css?v=5">
+<link rel="stylesheet" href="../../assets/css/outcomes.css?v=4">
 <link rel="stylesheet" href="../../assets/css/studio.css?v=4">
 <script>
 (function(){var d=document.documentElement;d.classList.add('js');
@@ -64,13 +66,13 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
     <a class="c-back mono" href="../../cases/"><span aria-hidden="true">←</span> Все работы</a>
     <p class="c-kicker mono">Автоматизация работы с архивом · 2026</p>
     <h1 class="c-title">Шахматный <em>архив на Windows</em></h1>
-    <p class="c-task">Написал три самостоятельные программы для сотрудников архива. Одна помогает перенести рукописную партию на доску, вторая сверяет имена игроков, третья собирает ответ на запрос по почте.</p>
+    <p class="c-task">Написал три программы для архива на Windows. Сотрудник переносит ходы с бланка на доску, сверяет имена игроков по спискам FIDE и прикладывает к письму партии нужного человека.</p>
     <a class="work-tools" href="#implementation">Windows · OCR · PGN<span aria-hidden="true">↓</span></a>
     <div class="c-acts">
       <a class="btn btn-accent" data-magnet href="https://t.me/Guru_Blockchain" target="_blank" rel="noopener">Обсудить похожую задачу <span class="arr ne" aria-hidden="true">↗</span></a>
     </div>
     <div class="watch"><a href="../../assets/video/chess-tools.mp4" data-film="Проверка хода на доске" data-explain="Демонстрация на открытой партии. Проверяю спорный ход по записи и разыгрываю матовую комбинацию на доске." aria-label="Смотреть видео. Проверка хода на доске, 13 с">
-        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 2.8c0-1 .9-1.6 1.8-1.1L14 7c.8.5.8 1.5 0 2l-9.2 5.3c-.9.5-1.8-.1-1.8-1.1Z"/></svg>
+        <span aria-hidden="true" class="watch-thumb"><img width="96" height="54" src="../../assets/video/chess-tools.webp" alt=""><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 2.8c0-1 .9-1.6 1.8-1.1L14 7c.8.5.8 1.5 0 2l-9.2 5.3c-.9.5-1.8-.1-1.8-1.1Z"/></svg></span>
         Проверка хода на доске <span>13 с</span>
       </a></div>
   </div>
@@ -100,6 +102,18 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
     </div>
   </div><p>Реконструкция на партии Пола Морфи, Париж, 1858 год.</p></div></div>
 </header>
+<section class="oc wrap" aria-labelledby="oc-heading">
+    <div>
+      <p class="mono">Сверка с данными FIDE</p>
+      <h2 id="oc-heading">Что можно исправить в архиве?</h2>
+      <div class="oc-options" role="radiogroup" aria-labelledby="oc-heading">
+        <label><input type="radio" name="oc-mode" value="0" aria-describedby="oc-summary-0" checked><span>Вариант фамилии</span></label><label><input type="radio" name="oc-mode" value="1" aria-describedby="oc-summary-1"><span>Однофамильцы</span></label>
+      </div>
+    </div>
+    <div class="oc-stage">
+      <div class="oc-item" data-scene="0"><ol class="oc-route"><li class="oc-lit">Список FIDE</li><li class="oc-lit">Заголовок</li><li class="oc-lit">Журнал</li></ol><p id="oc-summary-0">Программа уточняет имя в заголовке PGN, сохраняет правку в журнале и оставляет ходы партии без изменений.</p></div><div class="oc-item" data-scene="1"><ol class="oc-route"><li class="oc-lit">Список FIDE</li><li class="oc-lit">Проверка</li><li class="oc-lit">Решение</li></ol><p id="oc-summary-1">Если запись подходит двум игрокам, оператор решает, чьё имя указать в заголовке.</p></div>
+    </div>
+  </section>
 <section class="c-intro wrap" aria-label="Коротко о проекте">
   <div class="c-context">
     <p class="c-lead">У одного шахматиста в архиве может быть несколько вариантов фамилии. По одному написанию найдутся не все партии, а при автоматической замене можно перепутать однофамильцев. Поэтому спорные совпадения программа показывает оператору.</p>
@@ -165,17 +179,18 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
 </section>
 <section class="c-cta wrap" aria-labelledby="cta-h">
   <h2 id="cta-h" class="c-cta-h">Нужно автоматизировать работу с архивом?</h2>
+  <p class="case-tip">Опишите, как сотрудники различают однофамильцев или похожие записи. Предложу правила сверки для вашего архива.</p>
   <div class="case-contact">
     <a class="btn btn-accent" data-magnet href="https://t.me/Guru_Blockchain" target="_blank" rel="noopener">Написать в Telegram <span class="arr ne" aria-hidden="true">↗</span></a>
     <a class="btn btn-line" href="mailto:brycun@mail.ru?subject=%D0%9E%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82%20%D0%BF%D0%BE%20%D0%BF%D1%80%D0%B8%D0%BC%D0%B5%D1%80%D1%83%20%C2%AB%D0%A8%D0%B0%D1%85%D0%BC%D0%B0%D1%82%D0%BD%D1%8B%D0%B9%20%D0%B0%D1%80%D1%85%D0%B8%D0%B2%C2%BB">По почте <span aria-hidden="true">↗</span></a>
   </div>
 </section>
 <nav class="c-next" aria-label="Следующий кейс">
-  <a class="wrap c-next-in" href="../ux-audit/">
-    <span class="mono">Следующий кейс · Аудит доступности</span>
-    <h2 class="c-next-title">UX-аудит сайта медцентра и план исправлений</h2>
+  <a class="wrap c-next-in" href="../field-report/">
+    <span class="mono">Следующий кейс · Мобильная разработка</span>
+    <h2 class="c-next-title">Android-приложение для отчётов со стройплощадки</h2>
     <span class="c-next-arr" aria-hidden="true">→</span>
-    <span class="shot c-next-shot is-center"><img src="../../assets/img/ux-review-800.webp" srcset="../../assets/img/ux-review-800.webp 800w, ../../assets/img/ux-review-1440.webp 1440w" sizes="(min-width:1320px) 1224px, 92vw" width="1440" height="1080" alt="" loading="lazy" decoding="async"></span>
+    <span class="shot c-next-shot is-center"><img src="../../assets/img/report-800.webp" srcset="../../assets/img/report-800.webp 800w, ../../assets/img/report-1360.webp 1360w" sizes="(min-width:1320px) 1224px, 92vw" width="1360" height="816" alt="" loading="lazy" decoding="async"></span>
   </a>
 </nav>
 </main>
@@ -198,7 +213,9 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
 <script defer src="../../assets/vendor/SplitText.min.js"></script>
 <script defer src="../../assets/vendor/lenis.min.js"></script>
 <script type="module" src="../../assets/js/case.js?v=5"></script>
-<script type="module" src="../../assets/js/viewer.js?v=5"></script>
+<script type="module" src="../../assets/js/viewer.js?v=6"></script>
+<script type="module" src="../../assets/js/outcomes.js?v=4"></script>
 <script type="module" src="../../assets/js/studio.js?v=4"></script>
+<script type="module" src="../../assets/js/events.js?v=1"></script>
 </body>
 </html>

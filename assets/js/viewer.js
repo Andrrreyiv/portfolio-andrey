@@ -1,6 +1,6 @@
 // Снимки внутри кейса. Кадр и его исходное изображение остаются на месте:
 // их появлением по-прежнему управляют core.js и case.js.
-import { moments } from './moments.js?v=2';
+import { moments } from './moments.js?v=3';
 import { lenis, reduce } from './core.js';
 
 const photos = [...document.querySelectorAll(
@@ -278,10 +278,12 @@ if (document.querySelector('[data-film]') && window.HTMLDialogElement?.prototype
     const entry = link.closest('.reel-story, .latest-story');
     const project = entry?.querySelector('.reel-case, .latest-link') || link.parentElement.querySelector('.catalog-link');
     const label = link.dataset.project || entry?.querySelector('h3')?.textContent;
-    browse.hidden = !project || !label;
+    browse.hidden = !project && playlist.length < 2;
+    caseLink.hidden = !project || !label;
     if (!browse.hidden) {
-      caseLink.href = project.href;
-      caseLink.textContent = (entry?.matches('.latest-story') ? 'Смотреть кейс' : label) + ' ↗';
+      caseLink.href = project?.href || '#';
+      const selected = entry?.closest('.latest') ? document.getElementById(entry.getAttribute('aria-labelledby')) : null;
+      caseLink.textContent = (selected?.querySelector('.pick-label')?.firstChild?.textContent || label || '') + ' ↗';
       caseLink.setAttribute('aria-label', 'Открыть кейс «' + label + '»');
       browse.querySelector('.film-paging').hidden = playlist.length < 2;
       browse.querySelector('span').textContent = (position + 1) + ' / ' + playlist.length;
@@ -291,6 +293,12 @@ if (document.querySelector('[data-film]') && window.HTMLDialogElement?.prototype
     cueFilm(link);
     player.play().catch(() => { /* Остаются штатные кнопки видео. */ });
   }
+  film.addEventListener('keydown',e=>{
+    if (playlist.length < 2 || !['ArrowLeft','ArrowRight'].includes(e.key) || e.target.matches('video,input')) return;
+    e.preventDefault();
+    position = (position + (e.key==='ArrowRight' ? 1 : -1) + playlist.length) % playlist.length;
+    showClip(playlist[position]);
+  });
   for (const button of browse.querySelectorAll('button')) {
     button.addEventListener('click', () => {
       position = (position + Number(button.dataset.skip) + playlist.length) % playlist.length;
@@ -304,6 +312,9 @@ if (document.querySelector('[data-film]') && window.HTMLDialogElement?.prototype
       opener = link;
       playlist = link.dataset.project
         ? Array.from(document.querySelectorAll('.catalog-list > li:not([hidden]) .catalog-film'))
+        : link.closest('.latest-story') ? [...document.querySelectorAll('.latest-story [data-film]')]
+        : link.closest('.c-hero') ? [...document.querySelectorAll('.c-hero [data-film]')]
+        : link.closest('.reel-story') ? [...document.querySelectorAll('.reel-story [data-film]')]
         : [link];
       position = playlist.indexOf(link);
       paused = [...document.querySelectorAll('video.loop')].filter(v => !v.paused);

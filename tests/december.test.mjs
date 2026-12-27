@@ -14,12 +14,12 @@ test('в разделе кейсов нет забытых страниц вне
   assert.deepEqual(dirs, cases.map(c=>c.slug).sort());
 });
 
-test('ролики декабря доступны с главной и страницы кейса, у встроенных есть управление', () => {
+test('ролики декабря доступны из каталога и страницы кейса, у встроенных есть управление', () => {
   for (const slug of ['estimate','visibility','lookup','inventory','sales-assistant']) {
     const c=cases.find(x=>x.slug===slug);
     const file='assets/video/'+c.clips[0].name+'.mp4';
     const page=pages['cases/'+slug+'/index.html'];
-    assert.ok(pages['index.html'].includes(file) && page.includes(file));
+    assert.ok(pages['cases/index.html'].includes(file) && page.includes(file));
     assert.ok(statSync(join(ROOT,'assets/og/'+slug+'.png')).size>500);
     if(c.fragment.type==='video'){
       assert.match(page, /<video [^>]+ controls>/);

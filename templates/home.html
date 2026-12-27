@@ -49,10 +49,11 @@
 <link rel="stylesheet" href="assets/css/base.css?v=3">
 <link rel="stylesheet" href="assets/css/home.css?v=2">
 <link rel="stylesheet" href="assets/css/studio.css?v=2">
-<link rel="stylesheet" href="assets/css/viewer.css?v=4">
+<link rel="stylesheet" href="assets/css/viewer.css?v=5">
 <link rel="stylesheet" href="assets/css/showcase.css?v=4">
 <link rel="stylesheet" href="assets/css/recent.css?v=5">
 <link rel="stylesheet" href="assets/css/paths.css?v=5">
+<link rel="stylesheet" href="assets/css/showroom.css?v=1">
 <script>
 /* Блокирующий и крошечный нарочно: тема и класс .js должны стоять на <html> до первой
    отрисовки, иначе светлая тема мигнёт тёмной, а без JS блоки остались бы скрытыми. */
@@ -88,10 +89,10 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
   <div class="wrap hero-in">
     <h1 class="hero-title" id="hero-h" data-split>Сайты и AI <br><em>для бизнеса</em></h1>
     <div class="hero-foot">
-      <p class="hero-lead" data-reveal>Разрабатываю сайты и&nbsp;приложения. Подключаю оплату подписок, создаю конструкторы товаров и&nbsp;AI&#8209;ассистентов, которые передают заказы в&nbsp;CRM.</p>
+      <p class="hero-lead" data-reveal>Запускаю сайты и&nbsp;продвигаю их в&nbsp;поиске. Создаю конструкторы товаров, сервисы с&nbsp;подпиской и&nbsp;AI&#8209;ассистентов для отделов продаж.</p>
       <div class="hero-cta" data-reveal>
         <a href="#about" class="btn btn-accent" data-magnet>Смотреть кейсы<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 5l14 14m0-14v14H5"/></svg></a>
-        <a href="demo/#kit" class="btn btn-line try-kit"><svg viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><path d="M4 3a1 1 0 0 1 1.5-.86l10 6a1 1 0 0 1 0 1.72l-10 6A1 1 0 0 1 4 15Z"/></svg>Собрать форму</a>
+        <a href="demo/#kit" class="btn btn-line try-kit"><svg viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><path d="M4 3a1 1 0 0 1 1.5-.86l10 6a1 1 0 0 1 0 1.72l-10 6A1 1 0 0 1 4 15Z"/></svg><span class="try-long">Попробовать конструктор</span><span class="try-short">Конструктор</span></a>
       </div>
     </div>
   </div>
@@ -251,11 +252,12 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
 
 <nav class="case-shortcuts" aria-label="Кейсы по направлениям">
   <div class="wrap">
-    <a href="cases/#sites">Сайты и сервисы</a>
-    <a href="cases/#builders">Конструкторы</a>
-    <a href="cases/#ai">AI и боты</a>
+    <a href="cases/#sites">Сайты и SEO</a>
+    <a href="cases/#builders">Магазины</a>
+    <a href="cases/#ai">AI и CRM</a>
+    <a href="cases/#subscriptions">Подписки</a>
     <a href="cases/#automation">Автоматизация</a>
-    <a href="cases/#apps">Приложения</a>
+    <a href="cases/#audit">Аудит</a>
   </div>
 </nav>
 
@@ -278,13 +280,25 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
       </div>
     </div>
     <div class="routes-copy">
-      <h2 id="explore-title" data-split>Как я <em>работаю</em></h2>
-      <p>Сначала согласуем, что должен уметь ваш клиент. Затем покажу рабочий пример. Например, для магазина отделки соберу комнату, в которой можно менять панели. После проверки подключу каталог и оформление заказа.</p>
-      <a class="route" href="demo/" data-symbol="knight">Попробовать демо <span aria-hidden="true">↗</span></a>
-      <a class="route" href="services/" data-symbol="browser">Услуги и этапы работы <span aria-hidden="true">↗</span></a>
+      <h2 id="explore-title" data-split>Попробуйте <em>сами</em></h2>
+      <p>Поменяйте отделку стен в комнате, проверьте ход на шахматной доске или соберите форму команды. Все три демо работают в браузере.</p>
+      <a class="route" href="demo/" data-symbol="knight">Открыть демо <span aria-hidden="true">↗</span></a>
+
     </div>
   </div>
 </section>
+<nav class="brief-routes wrap" aria-label="Услуги по задачам">
+  <h2 data-split>Что вам <em>нужно?</em></h2>
+  <div class="brief-links">
+    <a href="cases/#landing">Запустить лендинг<span>↗</span></a>
+    <a href="cases/#sites">Продвинуть сайт<span>↗</span></a>
+    <a href="cases/#builders">Настроить магазин<span>↗</span></a>
+    <a href="cases/#ai">Связать AI и CRM<span>↗</span></a>
+    <a href="cases/#automation">Автоматизировать работу<span>↗</span></a>
+    <a href="cases/#audit">Проверить путь до заявки<span>↗</span></a>
+  </div>
+  <a class="route" href="services/" data-symbol="browser">Услуги и этапы работы <span aria-hidden="true">↗</span></a>
+</nav>
 <!--#contact-->
 <!--/#contact-->
 </main>
@@ -296,8 +310,9 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
 <script defer src="assets/vendor/ScrollTrigger.min.js"></script>
 <script defer src="assets/vendor/SplitText.min.js"></script>
 <script defer src="assets/vendor/lenis.min.js"></script>
-<script type="module" src="assets/js/recent.js?v=7"></script>
-<script type="module" src="assets/js/home.js?v=7"></script>
-<script type="module" src="assets/js/viewer.js?v=5"></script>
+<script type="module" src="assets/js/recent.js?v=8"></script>
+<script type="module" src="assets/js/home.js?v=8"></script>
+<script type="module" src="assets/js/viewer.js?v=6"></script>
+<script type="module" src="assets/js/events.js?v=1"></script>
 </body>
 </html>

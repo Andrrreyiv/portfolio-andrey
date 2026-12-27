@@ -17,10 +17,10 @@
 <link rel="preload" href="../assets/fonts/onest.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/tokens.css?v=4">
 <link rel="stylesheet" href="../assets/css/base.css?v=3">
-<link rel="stylesheet" href="../assets/css/viewer.css?v=4">
+<link rel="stylesheet" href="../assets/css/viewer.css?v=5">
 <link rel="stylesheet" href="../assets/css/home.css?v=2">
 <link rel="stylesheet" href="../assets/css/recent.css?v=2">
-<link rel="stylesheet" href="../assets/css/paths.css?v=5">
+<link rel="stylesheet" href="../assets/css/paths.css?v=6">
 <script>
 /* Блокирующий и крошечный нарочно: тема и класс .js должны стоять на <html> до первой
    отрисовки, иначе светлая тема мигнёт тёмной, а без JS блоки остались бы скрытыми. */
@@ -62,45 +62,82 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
     <h1 id="svc-h" data-split>Услуги</h1>
     <p>Беру проекты с нуля и подключаюсь к работающим продуктам. Можно начать с одного экрана, оплаты или автоматизации отчёта.</p>
     <figure class="offer-preview" aria-hidden="true" hidden>
-      <img src="../assets/img/lesson-stage-800.webp" width="800" height="500" alt="" loading="lazy"><figcaption></figcaption>
+      <img src="../assets/img/andr-home-800.webp" width="800" height="500" alt="" loading="lazy"><figcaption></figcaption>
     </figure>
   </div>
   <div class="offer-menu">
     <details class="offer-row" name="offering" open>
-      <summary>Сайты и сервисы<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="22" height="22" aria-hidden="true"><path d="M3 12h18M12 3v18"/></svg></summary>
-      <div class="offer-body"><p>Разработаю сайт на WordPress или Tilda, подключу личный кабинет и оплату. Для интернет-магазина на WooCommerce свяжу выбор товара с корзиной и оформлением заказа.</p><a href="../cases/englishgamematters/" data-cover="../assets/img/lesson-stage-800.webp">Сервис с подпиской <span aria-hidden="true">↗</span></a></div>
+      <summary>Создание и доработка сайтов<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="22" height="22" aria-hidden="true"><path d="M3 12h18M12 3v18"/></svg></summary>
+      <div class="offer-body">
+        <p>Спроектирую структуру, соберу страницы и настрою приём заявок. Если сайт уже есть, смогу перенести его на ваш хостинг или добавить расчёт стоимости прямо в форму.</p>
+        <div class="offer-examples"><a href="../cases/andrianov/" data-cover="../assets/img/andr-home-800.webp">Сайт на WordPress <span aria-hidden="true">↗</span></a>
+          <a href="../cases/visitor-guide/" data-cover="../assets/img/visit-800.webp">Расчёт цены <span aria-hidden="true">↗</span></a>
+          <a href="../cases/sheymarket/" data-cover="../assets/img/sheymarket-800.webp">Лендинг с нуля <span aria-hidden="true">↗</span></a>
+          <a href="../cases/gglass/" data-cover="../assets/img/gglass-800.webp">Перенос из Lovable <span aria-hidden="true">↗</span></a></div>
+      </div>
     </details>
     <details class="offer-row" name="offering">
-      <summary>Конструкторы товаров<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="22" height="22" aria-hidden="true"><path d="M3 12h18M12 3v18"/></svg></summary>
-      <div class="offer-body"><p>Покупатель выбирает модель, размещает надпись или логотип и видит итоговую стоимость. Магазин получает заказ вместе с макетом для производства.</p><a href="../cases/jetron/" data-cover="../assets/img/jetron-form-800.webp">Форма, футболки и постеры <span aria-hidden="true">↗</span></a></div>
+      <summary>Интернет-магазины и конструкторы<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="22" height="22" aria-hidden="true"><path d="M3 12h18M12 3v18"/></svg></summary>
+      <div class="offer-body">
+        <p>Свяжу конструктор товара с ценами, остатками и корзиной WooCommerce. Покупатель увидит свой вариант до оплаты, а менеджер получит параметры заказа и макет.</p>
+        <div class="offer-examples"><a href="../cases/jetron/" data-cover="../assets/img/jetron-form-800.webp">Конструктор формы <span aria-hidden="true">↗</span></a>
+          <a href="../cases/inventory/" data-cover="../assets/img/inventory-800.webp">Импорт прайса <span aria-hidden="true">↗</span></a></div>
+      </div>
     </details>
     <details class="offer-row" name="offering">
-      <summary>Виртуальная примерка<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="22" height="22" aria-hidden="true"><path d="M3 12h18M12 3v18"/></svg></summary>
-      <div class="offer-body"><p>Подготовлю образцы из вашего каталога. Клиент сможет сравнить сочетания в интерьере и отправить выбранный вариант менеджеру по ссылке.</p><a href="../cases/stenarium/" data-cover="../assets/img/stenarium-800.webp">Примерка отделки <span aria-hidden="true">↗</span></a></div>
+      <summary>Визуализация товара<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="22" height="22" aria-hidden="true"><path d="M3 12h18M12 3v18"/></svg></summary>
+      <div class="offer-body">
+        <p>Подготовлю образцы из вашего каталога. Клиент сможет сравнить сочетания в интерьере и отправить выбранный вариант менеджеру по ссылке.</p>
+        <div class="offer-examples"><a href="../cases/stenarium/" data-cover="../assets/img/stenarium-800.webp">Визуализатор на Tilda <span aria-hidden="true">↗</span></a></div>
+      </div>
     </details>
     <details class="offer-row" name="offering">
-      <summary>AI-ассистенты и чат-боты<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="22" height="22" aria-hidden="true"><path d="M3 12h18M12 3v18"/></svg></summary>
-      <div class="offer-body"><p>Свяжу каталог и базу знаний с AI-ассистентом. Настрою передачу диалога в amoCRM. Для Битрикс24 могу добавить проверку контакта до сохранения сделки.</p><a href="../cases/sparks/" data-cover="../assets/img/sparks-site-800.webp">Подбор оборудования <span aria-hidden="true">↗</span></a></div>
+      <summary>Личные кабинеты и подписки<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="22" height="22" aria-hidden="true"><path d="M3 12h18M12 3v18"/></svg></summary>
+      <div class="offer-body">
+        <p>Подключу платежи к вашему сайту и настрою доступ к закрытым материалам. При переносе сервиса сверю сроки уже оплаченных подписок. Покажу, как менять доступ из кабинета.</p>
+        <div class="offer-examples"><a href="../cases/englishgamematters/" data-cover="../assets/img/lesson-stage-800.webp">Подписки в Game Matters <span aria-hidden="true">↗</span></a></div>
+      </div>
+    </details>
+    <details class="offer-row" name="offering">
+      <summary>AI-ассистенты и CRM<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="22" height="22" aria-hidden="true"><path d="M3 12h18M12 3v18"/></svg></summary>
+      <div class="offer-body">
+        <p>Свяжу подбор товаров с каталогом и заявками в amoCRM. Настрою, какие данные ассистент уточняет в диалоге, а какие решения остаются за менеджером.</p>
+        <div class="offer-examples"><a href="../cases/sparks/" data-cover="../assets/img/sparks-site-800.webp">Промышленный каталог <span aria-hidden="true">↗</span></a>
+          <a href="../cases/sales-assistant/" data-cover="../assets/img/assistant-cover-800.webp">Пилот для Instagram <span aria-hidden="true">↗</span></a>
+          <a href="../cases/lookup/" data-cover="../assets/img/lookup-800.webp">Проверка в Битрикс24 <span aria-hidden="true">↗</span></a></div>
+      </div>
     </details>
     <details class="offer-row" name="offering">
       <summary>Приложения и автоматизация<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="22" height="22" aria-hidden="true"><path d="M3 12h18M12 3v18"/></svg></summary>
-      <div class="offer-body"><p>Перенесу рабочий процесс из писем и таблиц в приложение для Android или Windows. Свяжу формы, расчёты и отправку отчётов с вашими системами.</p><a href="../cases/field-report/" data-cover="../assets/img/report-800.webp">Отчёт со стройплощадки <span aria-hidden="true">↗</span></a></div>
+      <div class="offer-body">
+        <p>Перенесу рабочий процесс из писем и таблиц в приложение для Android или Windows. Свяжу справочники, расчёты и подготовку документов.</p>
+        <div class="offer-examples"><a href="../cases/field-report/" data-cover="../assets/img/report-800.webp">Отчёт прораба <span aria-hidden="true">↗</span></a>
+          <a href="../cases/chess-tools/" data-cover="../assets/img/chess-tools-800.webp">Программы для Windows <span aria-hidden="true">↗</span></a>
+          <a href="../cases/estimate/" data-cover="../assets/img/estimate-800.webp">Сверка сметы <span aria-hidden="true">↗</span></a></div>
+      </div>
     </details>
     <details class="offer-row" name="offering">
-      <summary>Telegram-боты<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="22" height="22" aria-hidden="true"><path d="M3 12h18M12 3v18"/></svg></summary>
-      <div class="offer-body"><p>Создам Telegram-бота, который принимает сообщения и фотографии, проверяет данные и передаёт их в веб-кабинет. Спорные места пользователь сможет уточнить прямо в чате.</p><a href="../cases/neurochessai/" data-cover="../assets/img/bot-cover-800.webp">Бот для разбора партий <span aria-hidden="true">↗</span></a></div>
-    </details>
-    <details class="offer-row" name="offering">
-      <summary>Цены и аналитика<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="22" height="22" aria-hidden="true"><path d="M3 12h18M12 3v18"/></svg></summary>
-      <div class="offer-body"><p>Сверю прайс поставщика с товарами магазина и выделю изменения до импорта. Проверю, как в Яндекс Метрике учитываются корзина, оформление и покупка.</p><a href="../cases/inventory/" data-cover="../assets/img/inventory-800.webp">Проверка прайса WooCommerce <span aria-hidden="true">↗</span></a></div>
+      <summary>Telegram-боты и распознавание<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="22" height="22" aria-hidden="true"><path d="M3 12h18M12 3v18"/></svg></summary>
+      <div class="offer-body">
+        <p>Создам Telegram-бота, который принимает сообщения и фотографии, проверяет данные и передаёт их в веб-кабинет. Спорные места пользователь сможет уточнить прямо в чате.</p>
+        <div class="offer-examples"><a href="../cases/neurochessai/" data-cover="../assets/img/bot-cover-800.webp">С бланка в веб-кабинет <span aria-hidden="true">↗</span></a></div>
+      </div>
     </details>
     <details class="offer-row" name="offering">
       <summary>SEO и продвижение<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="22" height="22" aria-hidden="true"><path d="M3 12h18M12 3v18"/></svg></summary>
-      <div class="offer-body"><p>Проверю индексацию, заголовки и разметку сайта. Подготовлю страницы под поисковые запросы и проверю, какую информацию о компании находят нейросети.</p><a href="../cases/andrianov/" data-cover="../assets/img/andr-home-800.webp">Сайт и продвижение PR-агентства <span aria-hidden="true">↗</span></a></div>
+      <div class="offer-body">
+        <p>Проверю, по каким запросам находят ваши услуги, как выглядят страницы в поиске и на какие источники ссылаются нейросети. Подготовлю правки на сайте и сравню повторные замеры.</p>
+        <div class="offer-examples"><a href="../cases/andrianov/" data-cover="../assets/img/andr-home-800.webp">Продвижение агентства <span aria-hidden="true">↗</span></a>
+          <a href="../cases/visibility/" data-cover="../assets/img/visibility-800.webp">SEO для эксперта <span aria-hidden="true">↗</span></a></div>
+      </div>
     </details>
     <details class="offer-row" name="offering">
-      <summary>Дизайн и аудит<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="22" height="22" aria-hidden="true"><path d="M3 12h18M12 3v18"/></svg></summary>
-      <div class="offer-body"><p>Проверю, на каком шаге посетителю трудно выбрать услугу или оставить заявку. Подготовлю макеты, список приоритетных правок и критерии приёмки. Отдельно провожу аудит кода и безопасности.</p><a href="../cases/ux-audit/" data-cover="../assets/img/ux-review-800.webp">Аудит записи к врачу <span aria-hidden="true">↗</span></a></div>
+      <summary>UX-аудит и аналитика<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="22" height="22" aria-hidden="true"><path d="M3 12h18M12 3v18"/></svg></summary>
+      <div class="offer-body">
+        <p>Проверю на телефоне и компьютере, где прерывается путь до обращения. Сопоставлю действия посетителей с целями в Яндекс Метрике и составлю план правок для команды.</p>
+        <div class="offer-examples"><a href="../cases/ux-audit/" data-cover="../assets/img/ux-review-800.webp">Запись к врачу <span aria-hidden="true">↗</span></a>
+          <a href="../cases/analytics/" data-cover="../assets/img/analytics-film-800.webp">Аудит целей магазина <span aria-hidden="true">↗</span></a></div>
+      </div>
     </details>
   </div>
 </section>
@@ -158,8 +195,9 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
 <script defer src="../assets/vendor/ScrollTrigger.min.js"></script>
 <script defer src="../assets/vendor/SplitText.min.js"></script>
 <script defer src="../assets/vendor/lenis.min.js"></script>
-<script type="module" src="../assets/js/sections.js?v=2"></script>
+<script type="module" src="../assets/js/sections.js?v=3"></script>
 
-<script type="module" src="../assets/js/viewer.js?v=5"></script>
+<script type="module" src="../assets/js/viewer.js?v=6"></script>
+<script type="module" src="../assets/js/events.js?v=1"></script>
 </body>
 </html>

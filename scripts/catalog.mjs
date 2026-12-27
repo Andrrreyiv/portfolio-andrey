@@ -1,22 +1,22 @@
-// Короткие подписи и постоянные адреса фильтров. Состав и порядок групп заданы в content/index.json.
-const labels = new Map([
-  ['Сайты, сервисы и продвижение', ['sites', 'Сайты и сервисы']],
-  ['Конструкторы и визуализаторы', ['builders', 'Конструкторы']],
-  ['AI-ассистенты и боты', ['ai', 'AI и боты']],
-  ['Автоматизация', ['automation', 'Автоматизация']],
-  ['Приложения для Android и Windows', ['apps', 'Приложения']],
-  ['Аудит', ['audit', 'Аудит']],
-  ['Редактура и проверка фактов', ['editing', 'Редактура']],
-]);
-
+// Одну работу можно открыть по разным задачам. В каждой подборке свой порядок.
 export function catalog(cases, index, esc) {
-  const groups = new Map(index.groups.map(group => {
-    if (!labels.has(group)) throw new Error(`Добавьте фильтр для группы «${group}»`);
-    return [group, labels.get(group)];
-  }));
+  const available = new Map(cases.map(c => [c.slug, c]));
+  const unique = ids => new Set(ids).size === ids.length;
+  if (available.size !== cases.length || !unique(index.listed)) throw new Error('В каталоге повторяются ссылки на работы');
+  const directions = index.directions;
+  if (!unique(directions.map(d => d.id)) || directions.some(d =>
+    !d.works.length || !unique(d.works) || d.works.some(slug => !index.listed.includes(slug)))) {
+    throw new Error('Проверьте состав направлений каталога');
+  }
+  cases = index.listed.map(slug => {
+    const item = available.get(slug);
+    if (!item || item.unlisted || item.nda || !directions.some(d => d.works.includes(slug))) throw new Error('Не найдена работа или её направление: '+slug);
+    return item;
+  });
+  const groups = directions.map(d=>[d.id, d.label, d.works.join(' ')]);
   const grid = '<svg aria-hidden="true" width="17" height="17" viewBox="0 0 16 16" fill="currentColor"><path d="M1 1h6v6H1zM9 1h6v6H9zM1 9h6v6H1zM9 9h6v6H9z"/></svg>';
-  const filters = [['all', grid + 'Все работы'], ...groups.values()].map(([key, title]) =>
-    `<button type="button" id="${key}" data-filter="${key}" aria-controls="catalog-list" aria-pressed="${key === 'all'}">${title}</button>`
+  const filters = [['all', grid + 'Все работы'], ...groups].map(([key, title, order]) =>
+    `<button type="button" id="${key}" data-filter="${key}" data-order="${order || ''}" aria-controls="catalog-list" aria-pressed="${key === 'all'}">${title}</button>`
   ).join('\n      ');
 
   // Платформы ищем только по данным об инструментах конкретной работы.
@@ -36,15 +36,18 @@ export function catalog(cases, index, esc) {
     return count ? `<option value="tech-${id}">${label} (${count})</option>` : '';
   }).join('');
   const entries = [
-    ...cases.map(({ slug, cover, row, clips }) => ({ href: `./${slug}/`, cover, row, film: clips?.[0] })),
+    ...cases.map(({ slug, cover, row, clips }) => ({ slug, href: `./${slug}/`, cover, row, film: clips?.[0] })),
     ...index.items.map(row => ({ href: `../${row.href}`, cover: row.shot, row, photo: true })),
   ];
   if (new Set(entries.map(entry => entry.href)).size !== entries.length) {
     throw new Error('В каталоге повторяются ссылки на работы');
   }
-  const works = entries.map(({ href, cover, row, photo, film }, i) => {
-    if (!groups.has(row.group)) throw new Error(`Неизвестная группа работы «${row.t}»`);
-    const [category] = groups.get(row.group);
+  const works = entries.map(({ slug, href, cover, row, photo, film }, i) => {
+    const category = directions.filter(d=>d.works.includes(slug)).map(d=>d.id).join(' ');
+    const chapter = index.collections[slug];
+    const label = chapter ? '<li class="catalog-chapter" role="presentation"><h2>'+esc(chapter)+'</h2></li>':'';
+    const stage = ({'sales-assistant':'Пилот',lookup:'Прототип',estimate:'Прототип',inventory:'Тестовые данные','field-report':'Тестовая сборка'})[slug];
+
     const { img, w, h, widths = [800, w] } = cover;
     const src = width => `../assets/img/${img}-${width}.webp`;
     const srcset = widths.map(width => `${src(width)} ${width}w`).join(', ');
@@ -54,7 +57,7 @@ export function catalog(cases, index, esc) {
       : '';
     const icon = photo ? 'M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6' : 'M5 19 19 5M6 5h13v13';
     const fit = h > w ? ' is-tall' : w / h > 1.8 ? ' is-wide' : '';
-    return `<li data-category="${category}" data-tech="${(bySlug.get(row) || []).join(' ')}" data-glyph="${esc(row.glyph || 'ab')}">
+    return `${label}<li data-category="${category}" data-tech="${(bySlug.get(row) || []).join(' ')}" data-work="${slug}" data-glyph="${esc(row.glyph || 'ab')}">
         <a class="catalog-link${photo ? ' ix-a' : ''}" href="${esc(href)}">
           <div class="catalog-cover${fit}${cover.center ? ' is-center' : ''}">
             <img${viewer} src="${esc(src(widths[0]))}" srcset="${esc(srcset)}"
@@ -64,7 +67,7 @@ export function catalog(cases, index, esc) {
           <h2>${esc(row.t)}<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="${icon}"/></svg></h2>
           <p>${esc(did)}</p>
         </a>
-        <div class="project-tools">${esc(row.stack)}</div>${film ? `
+        <div class="project-tools">${stage ? '<strong>'+stage+' · </strong>' : ''}${esc(row.stack)}</div>${film ? `
         <a class="catalog-film" href="../assets/video/${esc(film.name)}.mp4" data-film="${esc(film.title)}"
            data-project="${esc(row.t)}" data-explain="${esc(film.description)}"
            aria-label="Смотреть видео. ${esc(row.t)}, ${film.seconds} с">
@@ -91,7 +94,7 @@ export function catalog(cases, index, esc) {
     <div class="catalog-filters" role="group" aria-label="Фильтр по задаче" hidden>
       ${filters}
     </div>
-    <ul class="catalog-list" id="catalog-list">
+    <ul class="catalog-list is-default" id="catalog-list">
       ${works}
     </ul>
     <div class="catalog-return" hidden>

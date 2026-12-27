@@ -29,6 +29,12 @@ ready(() => {
       });
     }
     const stopOrbit = orbit();
+    const groups = ['.landing .choices', '.brief-links'];
+    for(const selector of groups){
+      const section=$(selector);
+      if(section) gsap.from(section.children,{y:18,opacity:.38,stagger:.055,duration:.64,ease:'power3.out',
+        scrollTrigger:{trigger:section,start:'top 94%',once:true}});
+    }
     finale();
     const sheet = $('#about');
     if (matchMedia('(pointer:fine) and (min-width:768px)').matches) {
@@ -58,7 +64,7 @@ function orbit() {
     rotate:20, scale:1, ease:'none',
     scrollTrigger:{trigger:'#explore',start:'top 95%',end:'bottom 12%',scrub:.6}
   });
-  const links = $$('.route');
+  const links = $$('.route, .brief-links a');
   const fan = $$('ellipse',shape);
   const twist = (angle) => gsap.to(fan,{
     attr:{transform:i=>'rotate('+((i-7.5)*angle)+')'}, duration:.65, ease:'power3.out', overwrite:true
@@ -119,6 +125,11 @@ async function startGLAfter() {
   const pref = matchMedia('(prefers-reduced-motion: reduce)');
   const cores = navigator.hardwareConcurrency || 4;
   let api;
+  // Сразу рисуем точки, даже пока браузер готовит буферы WebGL.
+  const { mountParticles } = await import('./particles.js?v=3');
+  fallback.dataset.ready='true';
+  mountParticles(fallback);
+  const connect = signature(null,fallback,pref);
   if (!reduce && !navigator.connection?.saveData && cores >= 4) {
     try {
       const { createGL } = await import('./gl.js?v=3');
@@ -126,39 +137,23 @@ async function startGLAfter() {
       api = await createGL(canvas,{count, layout});
     } catch (e) { console.warn('2D mode',e); }
   }
-  const { mountParticles } = await import('./particles.js?v=3');
-  const sync = () => {
-    root.classList.toggle('gl-on',!!api && !pref.matches);
-    if (!api || pref.matches) {
-      if (!fallback.dataset.ready) {
-        fallback.dataset.ready='true';
-        mountParticles(fallback);
-      }
-    }
-  };
+  const sync = () => root.classList.toggle('gl-on',!!api && !pref.matches);
   sync();
   pref.addEventListener('change',sync);
-  signature(api,fallback,pref);
+  connect(api);
   if (!api) return;
   driveGL(api);
   // A lost context should not leave an empty cover.
-  canvas.addEventListener('webglcontextlost', () => {api=null;sync();});
+  canvas.addEventListener('webglcontextlost', () => {api=null;connect(null);sync();});
   dispatchEvent(new Event('gl-ready'));
 }
 
 function signature(api, fallback, pref) {
   const box = $('.signature'), link = $('a',box), pause = $('.signature-play',box);
+  // Одна последовательность для монограммы, эскизов и кнопок шести работ.
   const items = [
     ['ab','Все работы','cases/'],
-    ['jersey','Форма Jetron','cases/jetron/'],
-    ['chat','ТД «Спаркс»','cases/sparks/'],
-    ['knight','NeuroChessAI','cases/neurochessai/'],
-    ['wall','Стенариум','cases/stenarium/'],
-    ['browser','Сайт агентства','cases/andrianov/'],
-    ['game','Game Matters','cases/englishgamematters/'],
-    ['castle','Дом Гарри','cases/visitor-guide/'],
-    ['mail','Отчёт за смену','cases/field-report/'],
-    ['loupe','UX-аудит','cases/ux-audit/']
+    ...$$('.choices .pick').map(el=>[el.dataset.glyph, $('.pick-label',el).firstChild.textContent, el.getAttribute('href')])
   ];
   let pos=0, timer, stopped=false, near=true;
   const active = () => $('.hero').classList.contains('classic');
@@ -183,7 +178,7 @@ function signature(api, fallback, pref) {
       api.glyph(key);
     }
     api?.focus(pos ? 1 : 0);
-    fallback.dataset.shape=key;
+    if (fallback.dataset.shape!==key) fallback.dataset.shape=key;
     const ring=$('.orbit-print');
     if(ring.dataset.art!==key && !pref.matches && !navigator.connection?.saveData){
       const ribs=$('.orbit-ribs',ring);
@@ -192,6 +187,10 @@ function signature(api, fallback, pref) {
         {duration:1050,easing:'cubic-bezier(.19,1,.22,1)'});
     }
     ring.dataset.art=key;
+    if (!pref.matches && link.textContent !== title) {
+      link.getAnimations?.().forEach(a=>a.cancel());
+      link.animate?.([{opacity:0,transform:'translateY(7px)'},{opacity:1,transform:'none'}],{duration:280,easing:'ease-out'});
+    }
     link.textContent=title;
     link.href=href;
     schedule();
@@ -214,6 +213,7 @@ function signature(api, fallback, pref) {
     if (next!==near) {near=next;show(0)}
   },{passive:true});
   show(0);
+  return renderer => { api=renderer; show(pos); };
 }
 
 // Scroll reverses the transformation. No pinned screen or hijacking the scroll wheel.
@@ -241,8 +241,8 @@ function driveGL(api) {
   function assemble() {
     tween?.kill();
     if (reduce || scrollY>innerHeight*.2) {intro.v=1;update();return}
-    intro.v=0;
-    tween=gsap.to(intro,{v:1,duration:2.05,ease:'power3.out',onUpdate:update});
+    intro.v=.56;
+    tween=gsap.to(intro,{v:1,duration:1.35,ease:'power3.out',onUpdate:update});
   }
   new ResizeObserver(()=>{api.resize(true);update()}).observe($('.signature-stage'));
   addEventListener('orbit-scene',()=>{api.resize(true);assemble()});

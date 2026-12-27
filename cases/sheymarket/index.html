@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+
 <title>Швеймаркет. Лендинг для швейного производства | Андрей Брыкун</title>
 <meta name="description" content="Лендинг для производителя одежды. Фотокаталог, этапы пошива, отдельный путь для покупателей фурнитуры и две формы обращения.">
 <link rel="canonical" href="https://andrrreyiv.github.io/portfolio-andrey/cases/sheymarket/">
@@ -23,8 +24,9 @@
 <link rel="preload" href="../../assets/fonts/onest.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../assets/css/tokens.css?v=4">
 <link rel="stylesheet" href="../../assets/css/base.css?v=3">
-<link rel="stylesheet" href="../../assets/css/case.css?v=5">
-<link rel="stylesheet" href="../../assets/css/viewer.css?v=4">
+<link rel="stylesheet" href="../../assets/css/case.css?v=6">
+<link rel="stylesheet" href="../../assets/css/viewer.css?v=5">
+<link rel="stylesheet" href="../../assets/css/outcomes.css?v=4">
 <link rel="stylesheet" href="../../assets/css/story.css?v=4">
 <script>
 (function(){var d=document.documentElement;d.classList.add('js');
@@ -64,13 +66,13 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
     <a class="c-back mono" href="../../cases/"><span aria-hidden="true">←</span> Все работы</a>
     <p class="c-kicker mono">B2B-лендинг · 2026</p>
     <h1 class="c-title">Швеймаркет. <em>Пошив и опт</em></h1>
-    <p class="c-task">С нуля спроектировал и сверстал лендинг для швейного производства. Уже на первом экране можно перейти к заказу партии одежды или выбрать фурнитуру.</p>
+    <p class="c-task">С нуля разработал структуру и дизайн лендинга для швейного производства. Сверстал фотокаталог и две формы для запроса расчёта, короткую и подробную.</p>
     <a class="work-tools" href="#implementation">HTML · JavaScript · Google Apps Script<span aria-hidden="true">↓</span></a>
     <div class="c-acts">
       <a class="btn btn-accent" data-magnet href="https://andrrreyiv.github.io/sheymarket-landing/" target="_blank" rel="noopener">Посмотреть лендинг <span class="arr ne" aria-hidden="true">↗</span></a>
     </div>
     <div class="watch"><a href="../../assets/video/sheymarket.mp4" data-film="Пошив и фурнитура" data-explain="Демонстрационная копия лендинга. Показываю фотокаталог, этапы пошива партии и раздел с фурнитурой." aria-label="Смотреть видео. Пошив и фурнитура, 16 с">
-        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 2.8c0-1 .9-1.6 1.8-1.1L14 7c.8.5.8 1.5 0 2l-9.2 5.3c-.9.5-1.8-.1-1.8-1.1Z"/></svg>
+        <span aria-hidden="true" class="watch-thumb"><img width="96" height="54" src="../../assets/video/sheymarket.webp" alt=""><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 2.8c0-1 .9-1.6 1.8-1.1L14 7c.8.5.8 1.5 0 2l-9.2 5.3c-.9.5-1.8-.1-1.8-1.1Z"/></svg></span>
         Пошив и фурнитура <span>16 с</span>
       </a></div>
   </div>
@@ -79,6 +81,18 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
     <figcaption class="frag-cap mono">Демонстрационная копия лендинга. Показываю фотокаталог, этапы пошива партии и раздел с фурнитурой.</figcaption>
   </figure></div>
 </header>
+<section class="oc wrap" aria-labelledby="oc-heading">
+    <div>
+      <p class="mono">Формы на сайте производства</p>
+      <h2 id="oc-heading">Что узнает менеджер до звонка?</h2>
+      <div class="oc-options" role="radiogroup" aria-labelledby="oc-heading">
+        <label><input type="radio" name="oc-mode" value="0" aria-describedby="oc-summary-0" checked><span>Быстрый запрос</span></label><label><input type="radio" name="oc-mode" value="1" aria-describedby="oc-summary-1"><span>Подробный запрос</span></label>
+      </div>
+    </div>
+    <div class="oc-stage">
+      <div class="oc-item" data-scene="0"><ol class="oc-route"><li class="oc-lit">Имя</li><li class="oc-lit">Телефон</li><li class="oc-lit">Звонок</li></ol><p id="oc-summary-0">Посетитель оставляет имя и телефон. Детали заказа можно обсудить при звонке.</p></div><div class="oc-item" data-scene="1"><ol class="oc-route"><li class="oc-lit">Каталог</li><li class="oc-lit">Тема</li><li class="oc-lit">Звонок</li></ol><p id="oc-summary-1">Посетитель выбирает одну из четырёх тем. Менеджер заранее знает, с чего начать разговор.</p></div>
+    </div>
+  </section>
 <section class="c-intro wrap" aria-label="Коротко о проекте">
   <div class="c-context">
     <p class="c-lead">Заказчик партии одежды хочет увидеть, что шьёт фабрика и как устроена работа. Покупатель фурнитуры ищет ассортимент. Я дал обоим прямые ссылки с первого экрана, а для запроса расчёта оставил короткую форму.</p>
@@ -122,6 +136,7 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
 </section>
 <section class="c-cta wrap" aria-labelledby="cta-h">
   <h2 id="cta-h" class="c-cta-h">Две аудитории на одном лендинге?</h2>
+  <p class="case-tip">Назовите две самые частые задачи ваших клиентов. Подскажу, как провести каждого от первого экрана до заявки.</p>
   <div class="case-contact">
     <a class="btn btn-accent" data-magnet href="https://t.me/Guru_Blockchain" target="_blank" rel="noopener">Написать в Telegram <span class="arr ne" aria-hidden="true">↗</span></a>
     <a class="btn btn-line" href="mailto:brycun@mail.ru?subject=%D0%9E%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82%20%D0%BF%D0%BE%20%D0%BF%D1%80%D0%B8%D0%BC%D0%B5%D1%80%D1%83%20%C2%AB%D0%A8%D0%B2%D0%B5%D0%B9%D0%BC%D0%B0%D1%80%D0%BA%D0%B5%D1%82%C2%BB">По почте <span aria-hidden="true">↗</span></a>
@@ -155,7 +170,8 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
 <script defer src="../../assets/vendor/SplitText.min.js"></script>
 <script defer src="../../assets/vendor/lenis.min.js"></script>
 <script type="module" src="../../assets/js/case.js?v=5"></script>
-<script type="module" src="../../assets/js/viewer.js?v=5"></script>
-
+<script type="module" src="../../assets/js/viewer.js?v=6"></script>
+<script type="module" src="../../assets/js/outcomes.js?v=4"></script>
+<script type="module" src="../../assets/js/events.js?v=1"></script>
 </body>
 </html>

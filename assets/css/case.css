@@ -410,3 +410,7 @@
  .work-tools span{transition:transform .28s var(--e-out)}
  .work-tools:is(:focus-visible,:hover) span{transform:translateY(3px)}
 }
+
+.case-tip{font-size:clamp(17px,1.35vw,22px);line-height:1.55;color:var(--fg-2);max-width:51ch;text-wrap:pretty}
+.case-body .c-cta{gap:16px}
+.case-body .case-contact{margin-top:8px}

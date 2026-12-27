@@ -12,13 +12,18 @@ const pages = Object.entries(out).filter(([p]) => p.endsWith('.html'));
 const cases = loadCases();
 const clone = () => JSON.parse(JSON.stringify(cases));
 
-test('кольцо «следующий кейс» обходит все кейсы ровно по разу', () => {
-  const seen = [];
-  for (let c = cases[0]; !seen.includes(c.slug); c = cases.find((x) => x.slug === c.next)) seen.push(c.slug);
-  assert.equal(seen.length, cases.length);
-  const broken = clone();
-  broken[1].next = broken[0].slug;   // короткое кольцо: часть кейсов выпадает
-  assert.throws(() => validate(broken), /кольцо/);
+test('переходы по близкой задаче ведут только на доступные в каталоге работы', () => {
+  const listed = new Set(loadIndex().listed);
+  for (const c of cases) {
+    assert.ok(listed.has(c.next));
+    assert.notEqual(c.slug,c.next);
+    assert.ok(out['cases/'+c.slug+'/index.html'].includes('href="../'+c.next+'/"'));
+  }
+  for(const key of [cases[0].slug,'editorial','missing']){
+    const bad=clone();
+    bad[0].next=key;
+    assert.throws(()=>validate(bad),/переход|не найден/);
+  }
 });
 
 test('validate ловит неизвестный блок, две бежевые полосы подряд и цифры у NDA', () => {
@@ -46,7 +51,7 @@ test('каталог включает каждую работу без нуме�
   const catalog = out['cases/index.html'].match(/<main\b[^>]*>([\s\S]+?)<\/main>/)[1];
   assert.equal(catalog.match(/<section\b/g)?.length, 1, 'внутри каталога не должно быть других глав');
   assert.doesNotMatch(catalog, /class="scene|ix-n|>\s*0\d\s*<|\d+(?:\s|&nbsp;)+(?:работ|кейс)/u);
-  for (const { slug } of cases) {
+  for (const { slug } of cases.filter(c=>!c.unlisted)) {
     assert.ok(catalog.includes(`href="./${slug}/"`), `нет кейса ${slug}`);
     const page = out[`cases/${slug}/index.html`];
     assert.match(page, /class="c-back mono" href="\.\.\/\.\.\/cases\/"/, slug + ' не ведёт в каталог');

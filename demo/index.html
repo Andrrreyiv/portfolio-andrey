@@ -17,11 +17,11 @@
 <link rel="preload" href="../assets/fonts/onest.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/tokens.css?v=4">
 <link rel="stylesheet" href="../assets/css/base.css?v=3">
-<link rel="stylesheet" href="../assets/css/viewer.css?v=4">
+<link rel="stylesheet" href="../assets/css/viewer.css?v=5">
 <link rel="stylesheet" href="../assets/css/home.css?v=2">
 <link rel="stylesheet" href="../assets/css/studio.css?v=2">
 <link rel="stylesheet" href="../assets/css/recent.css?v=2">
-<link rel="stylesheet" href="../assets/css/paths.css?v=5">
+<link rel="stylesheet" href="../assets/css/paths.css?v=6">
 <script>
 /* Блокирующий и крошечный нарочно: тема и класс .js должны стоять на <html> до первой
    отрисовки, иначе светлая тема мигнёт тёмной, а без JS блоки остались бы скрытыми. */
@@ -144,14 +144,14 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
       <button type="button" aria-controls="example-search" data-topic="search">SEO</button>
     </div>
     <article class="reel-story" id="example-support" aria-labelledby="heading-support">
-      <a class="reel-stage" id="support" href="../assets/video/drive-pick.mp4" data-film="Подбор привода" data-explain="Локальная демонстрация подбора мотор-редуктора на 1,5 кВт и 140 об/мин. Ответы подготовлены для показа, заявка не отправляется." aria-label="Смотреть видео. ТД «Спаркс», 15 с">
-        <img src="../assets/video/drive-pick.webp" width="1280" height="720" loading="lazy" alt="">
-        <span><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 2 14 8 3 14Z"/></svg> Смотреть · 15 с</span>
+      <a class="reel-stage" id="support" href="../assets/video/sparks-match.mp4" data-film="Как подобрать замену приводу" data-explain="Ассистент уточняет характеристики и ищет варианты в каталоге. Чат работает в деморежиме. Разбор маркировки и передачу данных в amoCRM показываю на схеме." aria-label="Смотреть видео. ТД «Спаркс», 16 с">
+        <img src="../assets/video/sparks-match.webp" width="1280" height="720" loading="lazy" alt="">
+        <span><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 2 14 8 3 14Z"/></svg> Смотреть · 16 с</span>
       </a>
       <div>
         <div class="project-tools">YandexGPT · MariaDB · amoCRM</div>
         <h3 id="heading-support">ТД «Спаркс»</h3>
-        <p>Спроектировал диалог и написал поиск по 228 724 позициям. Ассистент уточняет параметры привода, предлагает варианты для проверки инженером и передаёт заявку в amoCRM.</p>
+        <p>Создал AI-ассистента для каталога из 228 724 позиций. Покупатель указывает маркировку, инженер получает в amoCRM исходный запрос и параметры для проверки замены.</p>
         <a class="reel-case" href="../cases/sparks/">Смотреть кейс <span aria-hidden="true">↗</span></a>
       </div>
     </article>
@@ -163,19 +163,19 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
       <div>
         <div class="project-tools">Python · WooCommerce · CSV</div>
         <h3 id="heading-pricing">Прайс WooCommerce</h3>
-        <p>Написал программу для сверки прайса с выгрузкой магазина. В учебном файле из 300 строк она нашла 149 изменений и одну спорную позицию. Проверка не меняет цены на сайте.</p>
+        <p>Написал программу для сверки цен по размерам и цветам. На 300 строках синтетических данных она нашла 149 изменений и одну спорную позицию. Цены в магазине при проверке не меняются.</p>
         <a class="reel-case" href="../cases/inventory/">Смотреть кейс <span aria-hidden="true">↗</span></a>
       </div>
     </article>
     <article class="reel-story" id="example-booking" aria-labelledby="heading-booking">
-      <a class="reel-stage" id="booking" href="../assets/video/game-matters.mp4" data-film="Как проходит урок" data-explain="Иллюстрация урока Sketch Relay. Один ученик описывает картинку по-английски, второй рисует по описанию. Класс сравнивает рисунок с оригиналом." aria-label="Смотреть видео. Game Matters, 12 с">
-        <img src="../assets/video/game-matters.webp" width="1280" height="720" loading="lazy" alt="">
-        <span><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 2 14 8 3 14Z"/></svg> Смотреть · 12 с</span>
+      <a class="reel-stage" id="booking" href="../assets/video/game-membership.mp4" data-film="От оплаты до урока" data-explain="На действующем сайте я с нуля разработал сервис подписок. На схеме показываю путь от оплаты до кабинета учителя, затем пример урока по QR-коду." aria-label="Смотреть видео. Game Matters, 16 с">
+        <img src="../assets/video/game-membership.webp" width="1280" height="720" loading="lazy" alt="">
+        <span><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 2 14 8 3 14Z"/></svg> Смотреть · 16 с</span>
       </a>
       <div>
         <div class="project-tools">Tilda · Node.js · PostgreSQL</div>
         <h3 id="heading-booking">Game Matters</h3>
-        <p>С нуля разработал сервис подписок и связал две платёжные системы с кабинетом учителя. В контрольном замере каталог открылся за 2,4 секунды вместо 8,7.</p>
+        <p>С нуля разработал сервис подписок и связал две платёжные системы с кабинетом учителя. Перенёс действующие подписки. Владелица сама меняет сроки доступа к играм.</p>
         <a class="reel-case" href="../cases/englishgamematters/">Смотреть кейс <span aria-hidden="true">↗</span></a>
       </div>
     </article>
@@ -199,7 +199,7 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
       <div>
         <div class="project-tools">SEO · Tilda · Яндекс Метрика</div>
         <h3 id="heading-search">SEO для эксперта</h3>
-        <p>Провёл SEO-продвижение сайта на Tilda. Сравнил два замера по одним и тем же запросам в поиске и нейросетях. Показал эксперту, где читатели видят его статьи и какие страницы услуг стоит дополнить.</p>
+        <p>Создал раздел публикаций на Tilda и добавил разметку автора. Провёл два замера по одинаковым запросам в поиске и нейросетях. Предложил, как дополнить страницы услуг.</p>
         <a class="reel-case" href="../cases/visibility/">Смотреть кейс <span aria-hidden="true">↗</span></a>
       </div>
     </article>
@@ -229,8 +229,9 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
 <script defer src="../assets/vendor/ScrollTrigger.min.js"></script>
 <script defer src="../assets/vendor/SplitText.min.js"></script>
 <script defer src="../assets/vendor/lenis.min.js"></script>
-<script type="module" src="../assets/js/sections.js?v=2"></script>
+<script type="module" src="../assets/js/sections.js?v=3"></script>
 <script type="module" src="../assets/js/studio.js"></script>
-<script type="module" src="../assets/js/viewer.js?v=5"></script>
+<script type="module" src="../assets/js/viewer.js?v=6"></script>
+<script type="module" src="../assets/js/events.js?v=1"></script>
 </body>
 </html>

@@ -17,9 +17,9 @@
 <link rel="preload" href="../assets/fonts/onest.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/tokens.css?v=4">
 <link rel="stylesheet" href="../assets/css/base.css?v=3">
-<link rel="stylesheet" href="../assets/css/viewer.css?v=4">
-<link rel="stylesheet" href="../assets/css/catalog.css?v=5">
-<link rel="stylesheet" href="../assets/css/paths.css?v=5">
+<link rel="stylesheet" href="../assets/css/viewer.css?v=5">
+<link rel="stylesheet" href="../assets/css/catalog.css?v=6">
+<link rel="stylesheet" href="../assets/css/paths.css?v=6">
 <script>
 /* Блокирующий и крошечный нарочно: тема и класс .js должны стоять на <html> до первой
    отрисовки, иначе светлая тема мигнёт тёмной, а без JS блоки остались бы скрытыми. */
@@ -72,35 +72,18 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
       <canvas class="catalog-art" aria-hidden="true" data-shape="ab" width="230" height="125" hidden></canvas>
     </div>
     <div class="catalog-filters" role="group" aria-label="Фильтр по задаче" hidden>
-      <button type="button" id="all" data-filter="all" aria-controls="catalog-list" aria-pressed="true"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 16 16" fill="currentColor"><path d="M1 1h6v6H1zM9 1h6v6H9zM1 9h6v6H1zM9 9h6v6H9z"/></svg>Все работы</button>
-      <button type="button" id="sites" data-filter="sites" aria-controls="catalog-list" aria-pressed="false">Сайты и сервисы</button>
-      <button type="button" id="builders" data-filter="builders" aria-controls="catalog-list" aria-pressed="false">Конструкторы</button>
-      <button type="button" id="ai" data-filter="ai" aria-controls="catalog-list" aria-pressed="false">AI и боты</button>
-      <button type="button" id="automation" data-filter="automation" aria-controls="catalog-list" aria-pressed="false">Автоматизация</button>
-      <button type="button" id="apps" data-filter="apps" aria-controls="catalog-list" aria-pressed="false">Приложения</button>
-      <button type="button" id="audit" data-filter="audit" aria-controls="catalog-list" aria-pressed="false">Аудит</button>
-      <button type="button" id="editing" data-filter="editing" aria-controls="catalog-list" aria-pressed="false">Редактура</button>
+      <button type="button" id="all" data-filter="all" data-order="" aria-controls="catalog-list" aria-pressed="true"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 16 16" fill="currentColor"><path d="M1 1h6v6H1zM9 1h6v6H9zM1 9h6v6H1zM9 9h6v6H9z"/></svg>Все работы</button>
+      <button type="button" id="sites" data-filter="sites" data-order="andrianov visibility visitor-guide sheymarket gglass stenarium ux-audit analytics" aria-controls="catalog-list" aria-pressed="false">Сайты и SEO</button>
+      <button type="button" id="builders" data-filter="builders" data-order="jetron stenarium inventory sparks sales-assistant estimate analytics" aria-controls="catalog-list" aria-pressed="false">Интернет-магазины</button>
+      <button type="button" id="ai" data-filter="ai" data-order="sparks sales-assistant lookup neurochessai" aria-controls="catalog-list" aria-pressed="false">AI и CRM</button>
+      <button type="button" id="subscriptions" data-filter="subscriptions" data-order="englishgamematters" aria-controls="catalog-list" aria-pressed="false">Сервисы с подпиской</button>
+      <button type="button" id="automation" data-filter="automation" data-order="field-report neurochessai chess-tools estimate inventory sparks sales-assistant lookup" aria-controls="catalog-list" aria-pressed="false">Приложения и автоматизация</button>
+      <button type="button" id="audit" data-filter="audit" data-order="ux-audit analytics visibility andrianov" aria-controls="catalog-list" aria-pressed="false">Аудит и аналитика</button>
+      <button type="button" id="landing" data-filter="landing" data-order="sheymarket gglass" aria-controls="catalog-list" aria-pressed="false">Лендинги и заявки</button>
+      <button type="button" id="stock" data-filter="stock" data-order="estimate inventory" aria-controls="catalog-list" aria-pressed="false">Проверка цен и остатков</button>
     </div>
-    <ul class="catalog-list" id="catalog-list">
-      <li data-category="sites" data-tech="tech-tilda tech-node tech-postgres" data-glyph="game">
-        <a class="catalog-link" href="./englishgamematters/">
-          <div class="catalog-cover">
-            <img src="../assets/img/lesson-stage-800.webp" srcset="../assets/img/lesson-stage-800.webp 800w, ../assets/img/lesson-stage-1100.webp 1100w"
-              sizes="(min-width: 1320px) 600px, (min-width: 700px) 45vw, 92vw"
-              width="1100" height="720" alt="" loading="eager" decoding="async">
-          </div>
-          <h2>Game Matters<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></h2>
-          <p>С нуля разработал сервис подписок и связал его с играми на сайте. Учитель оплачивает доступ, открывает игру в кабинете и приглашает класс по QR-коду.</p>
-        </a>
-        <div class="project-tools">Tilda · Node.js · PostgreSQL</div>
-        <a class="catalog-film" href="../assets/video/game-matters.mp4" data-film="Как проходит урок"
-           data-project="Game Matters" data-explain="Иллюстрация урока Sketch Relay. Один ученик описывает картинку по-английски, второй рисует по описанию. Класс сравнивает рисунок с оригиналом."
-           aria-label="Смотреть видео. Game Matters, 12 с">
-          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 3q0-2 2-1l9 5q1.6 1 0 2l-9 5q-2 1-2-1Z"/></svg>
-          <span>12 с</span>
-        </a>
-      </li>
-      <li data-category="builders" data-tech="tech-wordpress tech-woocommerce tech-php" data-glyph="jersey">
+    <ul class="catalog-list is-default" id="catalog-list">
+      <li data-category="builders" data-tech="tech-wordpress tech-woocommerce tech-php" data-work="jetron" data-glyph="jersey">
         <a class="catalog-link" href="./jetron/">
           <div class="catalog-cover">
             <img src="../assets/img/jetron-form-800.webp" srcset="../assets/img/jetron-form-800.webp 800w, ../assets/img/jetron-form-1280.webp 1280w"
@@ -111,55 +94,19 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
           <p>Встроил в магазин три конструктора. Покупатель видит цену и макет до оплаты, а менеджер получает параметры печати вместе с заказом.</p>
         </a>
         <div class="project-tools">WordPress · WooCommerce · Fabric.js</div>
-        <a class="catalog-film" href="../assets/video/jetron.mp4" data-film="Конструктор формы"
-           data-project="Jetron" data-explain="Выбор модели и расцветки, ввод фамилии и номера игрока."
-           aria-label="Смотреть видео. Jetron, 12 с">
-          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 3q0-2 2-1l9 5q1.6 1 0 2l-9 5q-2 1-2-1Z"/></svg>
-          <span>12 с</span>
-        </a>
-      </li>
-      <li data-category="ai" data-tech="tech-amocrm tech-js tech-php tech-yandexgpt" data-glyph="chat">
-        <a class="catalog-link" href="./sparks/">
-          <div class="catalog-cover">
-            <img src="../assets/img/sparks-site-800.webp" srcset="../assets/img/sparks-site-800.webp 800w, ../assets/img/sparks-site-1440.webp 1440w"
-              sizes="(min-width: 1320px) 600px, (min-width: 700px) 45vw, 92vw"
-              width="1440" height="900" alt="" loading="lazy" decoding="async">
-          </div>
-          <h2>ТД «Спаркс»<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></h2>
-          <p>Создал ассистента для подбора приводов по каталогу из 228 724 позиций. Менеджер получает параметры, переписку и варианты для проверки инженером.</p>
-        </a>
-        <div class="project-tools">YandexGPT · MariaDB · amoCRM</div>
-        <a class="catalog-film" href="../assets/video/drive-pick.mp4" data-film="Подбор привода"
-           data-project="ТД «Спаркс»" data-explain="Локальная демонстрация подбора мотор-редуктора на 1,5 кВт и 140 об/мин. Ответы подготовлены для показа, заявка не отправляется."
-           aria-label="Смотреть видео. ТД «Спаркс», 15 с">
-          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 3q0-2 2-1l9 5q1.6 1 0 2l-9 5q-2 1-2-1Z"/></svg>
-          <span>15 с</span>
-        </a>
-      </li>
-      <li data-category="ai" data-tech="tech-amocrm tech-python tech-postgres tech-yandexgpt" data-glyph="sales">
-        <a class="catalog-link" href="./sales-assistant/">
-          <div class="catalog-cover is-wide is-center">
-            <img src="../assets/img/assistant-cover-800.webp" srcset="../assets/img/assistant-cover-800.webp 800w, ../assets/img/assistant-cover-1600.webp 1600w"
-              sizes="(min-width: 1320px) 600px, (min-width: 700px) 45vw, 92vw"
-              width="1600" height="686" alt="" loading="lazy" decoding="async">
-          </div>
-          <h2>AI-ассистент продаж<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></h2>
-          <p>Разработал пилот AI-ассистента для магазина. Он пересчитывает заказ при изменении выбора и передаёт менеджеру в amoCRM согласованные детали.</p>
-        </a>
-        <div class="project-tools">Python · FastAPI · amoCRM</div>
-        <a class="catalog-film" href="../assets/video/assistant.mp4" data-film="Диалог и передача заказа"
-           data-project="AI-ассистент продаж" data-explain="Демонстрация на тестовых данных. Ассистент учитывает выбор упаковки и передаёт вопрос о сроке доставки менеджеру."
-           aria-label="Смотреть видео. AI-ассистент продаж, 16 с">
+        <a class="catalog-film" href="../assets/video/jetron-order.mp4" data-film="От выбора формы до заказа"
+           data-project="Jetron" data-explain="Покупатель выбирает модель и цвет. Магазин рассчитывает цену, проверяет размеры в наличии и передаёт менеджеру макет с параметрами печати."
+           aria-label="Смотреть видео. Jetron, 16 с">
           <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 3q0-2 2-1l9 5q1.6 1 0 2l-9 5q-2 1-2-1Z"/></svg>
           <span>16 с</span>
         </a>
       </li>
-      <li data-category="sites" data-tech="tech-wordpress tech-seo tech-php" data-glyph="browser">
+      <li data-category="sites audit" data-tech="tech-wordpress tech-seo tech-php" data-work="andrianov" data-glyph="browser">
         <a class="catalog-link" href="./andrianov/">
           <div class="catalog-cover">
             <img src="../assets/img/andr-home-800.webp" srcset="../assets/img/andr-home-800.webp 800w, ../assets/img/andr-home-1440.webp 1440w"
               sizes="(min-width: 1320px) 600px, (min-width: 700px) 45vw, 92vw"
-              width="1440" height="900" alt="" loading="lazy" decoding="async">
+              width="1440" height="900" alt="" loading="eager" decoding="async">
           </div>
           <h2>Агентство Андрианова<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></h2>
           <p>Запустил сайт PR-агентства на WordPress и провёл SEO-аудит 70 страниц. Связал услуги с кейсами, публикациями и отзывами, которые можно проверить.</p>
@@ -172,25 +119,43 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
           <span>10 с</span>
         </a>
       </li>
-      <li data-category="ai" data-tech="tech-telegram tech-python tech-postgres" data-glyph="knight">
-        <a class="catalog-link" href="./neurochessai/">
-          <div class="catalog-cover is-wide is-center">
-            <img src="../assets/img/bot-cover-800.webp" srcset="../assets/img/bot-cover-800.webp 800w, ../assets/img/bot-cover-1600.webp 1600w"
+      <li data-category="builders ai automation" data-tech="tech-amocrm tech-js tech-php tech-yandexgpt" data-work="sparks" data-glyph="chat">
+        <a class="catalog-link" href="./sparks/">
+          <div class="catalog-cover">
+            <img src="../assets/img/sparks-site-800.webp" srcset="../assets/img/sparks-site-800.webp 800w, ../assets/img/sparks-site-1440.webp 1440w"
               sizes="(min-width: 1320px) 600px, (min-width: 700px) 45vw, 92vw"
-              width="1600" height="686" alt="" loading="lazy" decoding="async">
+              width="1440" height="900" alt="" loading="lazy" decoding="async">
           </div>
-          <h2>NeuroChessAI<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></h2>
-          <p>Создал Telegram-бота и кабинет для разбора партий. Игрок фотографирует бланк, уточняет спорные ходы и из комментария переходит к позиции на доске.</p>
+          <h2>ТД «Спаркс»<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></h2>
+          <p>Создал ассистента для подбора приводов по каталогу из 228 724 позиций. Менеджер получает параметры, переписку и варианты для проверки инженером.</p>
         </a>
-        <div class="project-tools">Telegram · Python · Stockfish</div>
-        <a class="catalog-film" href="../assets/video/neurochessai.mp4" data-film="С бланка на доску"
-           data-project="NeuroChessAI" data-explain="Реконструкция работы бота на открытой партии Морфи. Бот читает бланк, просит уточнить ход и показывает разбор жертвы ферзя."
-           aria-label="Смотреть видео. NeuroChessAI, 14 с">
+        <div class="project-tools">YandexGPT · MariaDB · amoCRM</div>
+        <a class="catalog-film" href="../assets/video/sparks-match.mp4" data-film="Как подобрать замену приводу"
+           data-project="ТД «Спаркс»" data-explain="Ассистент уточняет характеристики и ищет варианты в каталоге. Чат работает в деморежиме. Разбор маркировки и передачу данных в amoCRM показываю на схеме."
+           aria-label="Смотреть видео. ТД «Спаркс», 16 с">
           <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 3q0-2 2-1l9 5q1.6 1 0 2l-9 5q-2 1-2-1Z"/></svg>
-          <span>14 с</span>
+          <span>16 с</span>
         </a>
       </li>
-      <li data-category="sites" data-tech="tech-js" data-glyph="castle">
+      <li data-category="subscriptions" data-tech="tech-tilda tech-node tech-postgres" data-work="englishgamematters" data-glyph="game">
+        <a class="catalog-link" href="./englishgamematters/">
+          <div class="catalog-cover">
+            <img src="../assets/img/lesson-stage-800.webp" srcset="../assets/img/lesson-stage-800.webp 800w, ../assets/img/lesson-stage-1100.webp 1100w"
+              sizes="(min-width: 1320px) 600px, (min-width: 700px) 45vw, 92vw"
+              width="1100" height="720" alt="" loading="lazy" decoding="async">
+          </div>
+          <h2>Game Matters<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></h2>
+          <p>С нуля разработал сервис подписок и связал его с играми на сайте. Учитель оплачивает доступ, открывает игру в кабинете и приглашает класс по QR-коду.</p>
+        </a>
+        <div class="project-tools">Tilda · Node.js · PostgreSQL</div>
+        <a class="catalog-film" href="../assets/video/game-membership.mp4" data-film="От оплаты до урока"
+           data-project="Game Matters" data-explain="На действующем сайте я с нуля разработал сервис подписок. На схеме показываю путь от оплаты до кабинета учителя, затем пример урока по QR-коду."
+           aria-label="Смотреть видео. Game Matters, 16 с">
+          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 3q0-2 2-1l9 5q1.6 1 0 2l-9 5q-2 1-2-1Z"/></svg>
+          <span>16 с</span>
+        </a>
+      </li>
+      <li data-category="sites" data-tech="tech-js" data-work="visitor-guide" data-glyph="castle">
         <a class="catalog-link" href="./visitor-guide/">
           <div class="catalog-cover is-wide">
             <img src="../assets/img/visit-800.webp" srcset="../assets/img/visit-800.webp 800w, ../assets/img/visit-1360.webp 1360w"
@@ -208,7 +173,7 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
           <span>13 с</span>
         </a>
       </li>
-      <li data-category="builders" data-tech="tech-tilda tech-python tech-js" data-glyph="wall">
+      <li data-category="sites builders" data-tech="tech-tilda tech-python tech-js" data-work="stenarium" data-glyph="wall">
         <a class="catalog-link" href="./stenarium/">
           <div class="catalog-cover is-wide">
             <img src="../assets/img/stenarium-800.webp" srcset="../assets/img/stenarium-800.webp 800w, ../assets/img/stenarium-1432.webp 1432w"
@@ -226,7 +191,25 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
           <span>13 с</span>
         </a>
       </li>
-      <li data-category="apps" data-tech="tech-android tech-php" data-glyph="mail">
+      <li data-category="ai automation" data-tech="tech-telegram tech-python tech-postgres" data-work="neurochessai" data-glyph="knight">
+        <a class="catalog-link" href="./neurochessai/">
+          <div class="catalog-cover is-wide is-center">
+            <img src="../assets/img/bot-cover-800.webp" srcset="../assets/img/bot-cover-800.webp 800w, ../assets/img/bot-cover-1600.webp 1600w"
+              sizes="(min-width: 1320px) 600px, (min-width: 700px) 45vw, 92vw"
+              width="1600" height="686" alt="" loading="lazy" decoding="async">
+          </div>
+          <h2>NeuroChessAI<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></h2>
+          <p>Разработал Telegram-бота для распознавания рукописных бланков. Бот уточняет спорные ходы у игрока и готовит разбор партии.</p>
+        </a>
+        <div class="project-tools">Telegram · Python · Stockfish</div>
+        <a class="catalog-film" href="../assets/video/neurochessai.mp4" data-film="С бланка на доску"
+           data-project="NeuroChessAI" data-explain="Реконструкция работы бота на открытой партии Морфи. Бот читает бланк, просит уточнить ход и показывает разбор жертвы ферзя."
+           aria-label="Смотреть видео. NeuroChessAI, 14 с">
+          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 3q0-2 2-1l9 5q1.6 1 0 2l-9 5q-2 1-2-1Z"/></svg>
+          <span>14 с</span>
+        </a>
+      </li>
+      <li data-category="automation" data-tech="tech-android tech-php" data-work="field-report" data-glyph="mail">
         <a class="catalog-link" href="./field-report/">
           <div class="catalog-cover is-center">
             <img src="../assets/img/report-800.webp" srcset="../assets/img/report-800.webp 800w, ../assets/img/report-1360.webp 1360w"
@@ -236,7 +219,7 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
           <h2>Отчёт за смену<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></h2>
           <p>Разработал приложение для прораба с учётом часов и черновиками. На стенде сервер распределил 100 МБ фотографий по девяти письмам.</p>
         </a>
-        <div class="project-tools">Android · Java · PHP</div>
+        <div class="project-tools"><strong>Тестовая сборка · </strong>Android · Java · PHP</div>
         <a class="catalog-film" href="../assets/video/field-report.mp4" data-film="Отчёт перед отправкой"
            data-project="Отчёт за смену" data-explain="Реконструкция на учебных данных. Прораб вводит часы двух сотрудников и сверяет недоработку и переработку перед отправкой отчёта."
            aria-label="Смотреть видео. Отчёт за смену, 16 с">
@@ -244,79 +227,25 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
           <span>16 с</span>
         </a>
       </li>
-      <li data-category="apps" data-tech="" data-glyph="rook">
-        <a class="catalog-link" href="./chess-tools/">
-          <div class="catalog-cover is-center">
-            <img src="../assets/img/chess-tools-800.webp" srcset="../assets/img/chess-tools-800.webp 800w, ../assets/img/chess-tools-1440.webp 1440w"
+      <li data-category="builders ai automation" data-tech="tech-amocrm tech-python tech-postgres tech-yandexgpt" data-work="sales-assistant" data-glyph="sales">
+        <a class="catalog-link" href="./sales-assistant/">
+          <div class="catalog-cover is-wide is-center">
+            <img src="../assets/img/assistant-cover-800.webp" srcset="../assets/img/assistant-cover-800.webp 800w, ../assets/img/assistant-cover-1600.webp 1600w"
               sizes="(min-width: 1320px) 600px, (min-width: 700px) 45vw, 92vw"
-              width="1440" height="1080" alt="" loading="lazy" decoding="async">
+              width="1600" height="686" alt="" loading="lazy" decoding="async">
           </div>
-          <h2>Шахматный архив<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></h2>
-          <p>Написал три программы для архива. Оператор оцифровывает партии, сверяет имена по спискам FIDE и готовит письма с нужными вложениями.</p>
+          <h2>AI-ассистент продаж<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></h2>
+          <p>Разработал пилот AI-ассистента для Instagram. Он уточняет согласие на доплату, пересчитывает заказ и передаёт детали в amoCRM.</p>
         </a>
-        <div class="project-tools">Windows · OCR · PGN</div>
-        <a class="catalog-film" href="../assets/video/chess-tools.mp4" data-film="Проверка хода на доске"
-           data-project="Шахматный архив" data-explain="Демонстрация на открытой партии. Проверяю спорный ход по записи и разыгрываю матовую комбинацию на доске."
-           aria-label="Смотреть видео. Шахматный архив, 13 с">
-          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 3q0-2 2-1l9 5q1.6 1 0 2l-9 5q-2 1-2-1Z"/></svg>
-          <span>13 с</span>
-        </a>
-      </li>
-      <li data-category="audit" data-tech="" data-glyph="loupe">
-        <a class="catalog-link" href="./ux-audit/">
-          <div class="catalog-cover is-center">
-            <img src="../assets/img/ux-review-800.webp" srcset="../assets/img/ux-review-800.webp 800w, ../assets/img/ux-review-1440.webp 1440w"
-              sizes="(min-width: 1320px) 600px, (min-width: 700px) 45vw, 92vw"
-              width="1440" height="1080" alt="" loading="lazy" decoding="async">
-          </div>
-          <h2>UX-аудит медцентра<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></h2>
-          <p>Нашёл причину пропажи записи к врачу в версии для слабовидящих. Передал клинике план правок и 18 проверок для приёмки сайта.</p>
-        </a>
-        <div class="project-tools">UX-аудит · WCAG 2.2</div>
-        <a class="catalog-film" href="../assets/video/ux-audit.mp4" data-film="Запись в доступной версии"
-           data-project="UX-аудит медцентра" data-explain="Реконструкция проблемы. При переключении версии сайта исчезает виджет записи. В конце показана рекомендация для команды."
-           aria-label="Смотреть видео. UX-аудит медцентра, 16 с">
+        <div class="project-tools"><strong>Пилот · </strong>Python · FastAPI · amoCRM</div>
+        <a class="catalog-film" href="../assets/video/assistant.mp4" data-film="Диалог и передача заказа"
+           data-project="AI-ассистент продаж" data-explain="Демонстрация на тестовых данных. Ассистент учитывает выбор упаковки и передаёт вопрос о сроке доставки менеджеру."
+           aria-label="Смотреть видео. AI-ассистент продаж, 16 с">
           <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 3q0-2 2-1l9 5q1.6 1 0 2l-9 5q-2 1-2-1Z"/></svg>
           <span>16 с</span>
         </a>
       </li>
-      <li data-category="automation" data-tech="tech-bitrix24 tech-js" data-glyph="people">
-        <a class="catalog-link" href="./lookup/">
-          <div class="catalog-cover is-center">
-            <img src="../assets/img/lookup-800.webp" srcset="../assets/img/lookup-800.webp 800w, ../assets/img/lookup-1600.webp 1600w"
-              sizes="(min-width: 1320px) 600px, (min-width: 700px) 45vw, 92vw"
-              width="1600" height="900" alt="" loading="lazy" decoding="async">
-          </div>
-          <h2>Контакты в Битрикс24<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></h2>
-          <p>Сделал прототип проверки контакта в Битрикс24. Менеджер до сохранения сделки видит, кто ведёт клиента, сохраняя конфиденциальность договоров.</p>
-        </a>
-        <div class="project-tools">Битрикс24 · REST API · JavaScript</div>
-        <a class="catalog-film" href="../assets/video/lookup.mp4" data-film="Проверка контакта"
-           data-project="Контакты в Битрикс24" data-explain="Проверка на тестовых данных. Менеджер видит совпадение по телефону, а документы коллеги остаются закрытыми."
-           aria-label="Смотреть видео. Контакты в Битрикс24, 14 с">
-          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 3q0-2 2-1l9 5q1.6 1 0 2l-9 5q-2 1-2-1Z"/></svg>
-          <span>14 с</span>
-        </a>
-      </li>
-      <li data-category="automation" data-tech="tech-js" data-glyph="spool">
-        <a class="catalog-link" href="./estimate/">
-          <div class="catalog-cover is-center">
-            <img src="../assets/img/estimate-800.webp" srcset="../assets/img/estimate-800.webp 800w, ../assets/img/estimate-1600.webp 1600w"
-              sizes="(min-width: 1320px) 600px, (min-width: 700px) 45vw, 92vw"
-              width="1600" height="900" alt="" loading="lazy" decoding="async">
-          </div>
-          <h2>Сверка сметы<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></h2>
-          <p>Создал прототип для оптовых продаж. Он отмечает расхождения в смете и собирает проверенные позиции в черновик коммерческого предложения.</p>
-        </a>
-        <div class="project-tools">JavaScript · Excel · PDF</div>
-        <a class="catalog-film" href="../assets/video/estimate.mp4" data-film="Проверка отрезка"
-           data-project="Сверка сметы" data-explain="Учебный пример. Менеджер проверяет возможность поставки кабеля одним отрезком до подтверждения заказа."
-           aria-label="Смотреть видео. Сверка сметы, 14 с">
-          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 3q0-2 2-1l9 5q1.6 1 0 2l-9 5q-2 1-2-1Z"/></svg>
-          <span>14 с</span>
-        </a>
-      </li>
-      <li data-category="sites" data-tech="tech-tilda tech-seo tech-metrica" data-glyph="citation">
+      <li data-category="sites audit" data-tech="tech-tilda tech-seo tech-metrica" data-work="visibility" data-glyph="citation">
         <a class="catalog-link" href="./visibility/">
           <div class="catalog-cover is-center">
             <img src="../assets/img/visibility-800.webp" srcset="../assets/img/visibility-800.webp 800w, ../assets/img/visibility-1600.webp 1600w"
@@ -334,7 +263,43 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
           <span>14 с</span>
         </a>
       </li>
-      <li data-category="sites" data-tech="tech-js" data-glyph="thread">
+      <li data-category="sites audit" data-tech="" data-work="ux-audit" data-glyph="loupe">
+        <a class="catalog-link" href="./ux-audit/">
+          <div class="catalog-cover is-center">
+            <img src="../assets/img/ux-review-800.webp" srcset="../assets/img/ux-review-800.webp 800w, ../assets/img/ux-review-1440.webp 1440w"
+              sizes="(min-width: 1320px) 600px, (min-width: 700px) 45vw, 92vw"
+              width="1440" height="1080" alt="" loading="lazy" decoding="async">
+          </div>
+          <h2>UX-аудит медцентра<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></h2>
+          <p>Выяснил, почему в версии сайта для слабовидящих исчезла форма записи к врачу. Подготовил для клиники план правок и 18 проверок для приёмки.</p>
+        </a>
+        <div class="project-tools">UX-аудит · WCAG 2.2</div>
+        <a class="catalog-film" href="../assets/video/ux-audit.mp4" data-film="Запись в доступной версии"
+           data-project="UX-аудит медцентра" data-explain="Реконструкция проблемы. При переключении версии сайта исчезает виджет записи. В конце показана рекомендация для команды."
+           aria-label="Смотреть видео. UX-аудит медцентра, 16 с">
+          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 3q0-2 2-1l9 5q1.6 1 0 2l-9 5q-2 1-2-1Z"/></svg>
+          <span>16 с</span>
+        </a>
+      </li>
+      <li data-category="automation" data-tech="" data-work="chess-tools" data-glyph="rook">
+        <a class="catalog-link" href="./chess-tools/">
+          <div class="catalog-cover is-center">
+            <img src="../assets/img/chess-tools-800.webp" srcset="../assets/img/chess-tools-800.webp 800w, ../assets/img/chess-tools-1440.webp 1440w"
+              sizes="(min-width: 1320px) 600px, (min-width: 700px) 45vw, 92vw"
+              width="1440" height="1080" alt="" loading="lazy" decoding="async">
+          </div>
+          <h2>Шахматный архив<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></h2>
+          <p>Написал три программы для архива. Оператор оцифровывает партии, сверяет имена по спискам FIDE и готовит письма с нужными вложениями.</p>
+        </a>
+        <div class="project-tools">Windows · OCR · PGN</div>
+        <a class="catalog-film" href="../assets/video/chess-tools.mp4" data-film="Проверка хода на доске"
+           data-project="Шахматный архив" data-explain="Демонстрация на открытой партии. Проверяю спорный ход по записи и разыгрываю матовую комбинацию на доске."
+           aria-label="Смотреть видео. Шахматный архив, 13 с">
+          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 3q0-2 2-1l9 5q1.6 1 0 2l-9 5q-2 1-2-1Z"/></svg>
+          <span>13 с</span>
+        </a>
+      </li>
+      <li class="catalog-chapter" role="presentation"><h2>Лендинги и заявки</h2></li><li data-category="sites landing" data-tech="tech-js" data-work="sheymarket" data-glyph="thread">
         <a class="catalog-link" href="./sheymarket/">
           <div class="catalog-cover">
             <img src="../assets/img/sheymarket-800.webp" srcset="../assets/img/sheymarket-800.webp 800w, ../assets/img/sheymarket-1280.webp 1280w"
@@ -352,7 +317,7 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
           <span>16 с</span>
         </a>
       </li>
-      <li data-category="sites" data-tech="tech-js tech-php" data-glyph="academy">
+      <li data-category="sites landing" data-tech="tech-js tech-php" data-work="gglass" data-glyph="academy">
         <a class="catalog-link" href="./gglass/">
           <div class="catalog-cover is-wide">
             <img src="../assets/img/gglass-800.webp" srcset="../assets/img/gglass-800.webp 800w, ../assets/img/gglass-1600.webp 1600w"
@@ -370,7 +335,25 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
           <span>15 с</span>
         </a>
       </li>
-      <li data-category="automation" data-tech="tech-woocommerce tech-python" data-glyph="carton">
+      <li class="catalog-chapter" role="presentation"><h2>Проверка цен и остатков</h2></li><li data-category="builders automation stock" data-tech="tech-js" data-work="estimate" data-glyph="spool">
+        <a class="catalog-link" href="./estimate/">
+          <div class="catalog-cover is-center">
+            <img src="../assets/img/estimate-800.webp" srcset="../assets/img/estimate-800.webp 800w, ../assets/img/estimate-1600.webp 1600w"
+              sizes="(min-width: 1320px) 600px, (min-width: 700px) 45vw, 92vw"
+              width="1600" height="900" alt="" loading="lazy" decoding="async">
+          </div>
+          <h2>Сверка сметы<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></h2>
+          <p>Создал прототип для оптовых продаж. Он отмечает расхождения в смете и собирает проверенные позиции в черновик коммерческого предложения.</p>
+        </a>
+        <div class="project-tools"><strong>Прототип · </strong>JavaScript · Excel · PDF</div>
+        <a class="catalog-film" href="../assets/video/estimate.mp4" data-film="Проверка отрезка"
+           data-project="Сверка сметы" data-explain="Учебный пример. Менеджер проверяет возможность поставки кабеля одним отрезком до подтверждения заказа."
+           aria-label="Смотреть видео. Сверка сметы, 14 с">
+          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 3q0-2 2-1l9 5q1.6 1 0 2l-9 5q-2 1-2-1Z"/></svg>
+          <span>14 с</span>
+        </a>
+      </li>
+      <li data-category="builders automation stock" data-tech="tech-woocommerce tech-python" data-work="inventory" data-glyph="carton">
         <a class="catalog-link" href="./inventory/">
           <div class="catalog-cover is-center">
             <img src="../assets/img/inventory-800.webp" srcset="../assets/img/inventory-800.webp 800w, ../assets/img/inventory-1600.webp 1600w"
@@ -380,7 +363,7 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
           <h2>Прайс WooCommerce<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></h2>
           <p>Написал программу для проверки прайса перед обновлением магазина. В тесте на 300 строках синтетических данных она выявила 149 изменений и одну спорную позицию.</p>
         </a>
-        <div class="project-tools">Python · WooCommerce · CSV</div>
+        <div class="project-tools"><strong>Тестовые данные · </strong>Python · WooCommerce · CSV</div>
         <a class="catalog-film" href="../assets/video/inventory.mp4" data-film="Разбор прайса"
            data-project="Прайс WooCommerce" data-explain="Синтетический прогон на 300 строках. Числа описывают сверку файла. Цены в действующем магазине не менялись."
            aria-label="Смотреть видео. Прайс WooCommerce, 14 с">
@@ -388,7 +371,25 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
           <span>14 с</span>
         </a>
       </li>
-      <li data-category="audit" data-tech="tech-metrica" data-glyph="basket">
+      <li class="catalog-chapter" role="presentation"><h2>Интеграции и аналитика</h2></li><li data-category="ai automation" data-tech="tech-bitrix24 tech-js" data-work="lookup" data-glyph="people">
+        <a class="catalog-link" href="./lookup/">
+          <div class="catalog-cover is-center">
+            <img src="../assets/img/lookup-800.webp" srcset="../assets/img/lookup-800.webp 800w, ../assets/img/lookup-1600.webp 1600w"
+              sizes="(min-width: 1320px) 600px, (min-width: 700px) 45vw, 92vw"
+              width="1600" height="900" alt="" loading="lazy" decoding="async">
+          </div>
+          <h2>Контакты в Битрикс24<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></h2>
+          <p>Сделал прототип для Битрикс24. По телефону менеджер находит ответственного за контакт до сохранения сделки. Договоры коллег остаются закрытыми.</p>
+        </a>
+        <div class="project-tools"><strong>Прототип · </strong>Битрикс24 · REST API · JavaScript</div>
+        <a class="catalog-film" href="../assets/video/lookup.mp4" data-film="Проверка контакта"
+           data-project="Контакты в Битрикс24" data-explain="Проверка на тестовых данных. Менеджер видит совпадение по телефону, а документы коллеги остаются закрытыми."
+           aria-label="Смотреть видео. Контакты в Битрикс24, 14 с">
+          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 3q0-2 2-1l9 5q1.6 1 0 2l-9 5q-2 1-2-1Z"/></svg>
+          <span>14 с</span>
+        </a>
+      </li>
+      <li data-category="sites builders audit" data-tech="tech-metrica" data-work="analytics" data-glyph="basket">
         <a class="catalog-link" href="./analytics/">
           <div class="catalog-cover is-center">
             <img src="../assets/img/analytics-film-800.webp" srcset="../assets/img/analytics-film-800.webp 800w, ../assets/img/analytics-film-1600.webp 1600w"
@@ -402,24 +403,6 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
         <a class="catalog-film" href="../assets/video/analytics.mp4" data-film="Три этапа покупки"
            data-project="Яндекс Метрика" data-explain="Анимация по материалам аудита. Каждому действию на пути к заказу соответствует своя цель."
            aria-label="Смотреть видео. Яндекс Метрика, 14 с">
-          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 3q0-2 2-1l9 5q1.6 1 0 2l-9 5q-2 1-2-1Z"/></svg>
-          <span>14 с</span>
-        </a>
-      </li>
-      <li data-category="editing" data-tech="" data-glyph="book">
-        <a class="catalog-link" href="./editorial/">
-          <div class="catalog-cover is-center">
-            <img src="../assets/img/editorial-film-800.webp" srcset="../assets/img/editorial-film-800.webp 800w, ../assets/img/editorial-film-1600.webp 1600w"
-              sizes="(min-width: 1320px) 600px, (min-width: 700px) 45vw, 92vw"
-              width="1600" height="900" alt="" loading="lazy" decoding="async">
-          </div>
-          <h2>Статья для Википедии<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></h2>
-          <p>Подготовил биографическую статью и проверил 47 сносок после переноса. По ссылкам можно сверить результаты выступлений с публикациями в прессе и справочниках.</p>
-        </a>
-        <div class="project-tools">Википедия · Фактчекинг</div>
-        <a class="catalog-film" href="../assets/video/editorial.mp4" data-film="Проверка сносок"
-           data-project="Статья для Википедии" data-explain="Иллюстрация редакторской работы. От сверки факта по публикациям до проверки ссылок после переноса."
-           aria-label="Смотреть видео. Статья для Википедии, 14 с">
           <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 3q0-2 2-1l9 5q1.6 1 0 2l-9 5q-2 1-2-1Z"/></svg>
           <span>14 с</span>
         </a>
@@ -455,8 +438,9 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
 <script defer src="../assets/vendor/ScrollTrigger.min.js"></script>
 <script defer src="../assets/vendor/SplitText.min.js"></script>
 <script defer src="../assets/vendor/lenis.min.js"></script>
-<script type="module" src="../assets/js/sections.js?v=2"></script>
-<script type="module" src="../assets/js/catalog.js?v=3"></script>
-<script type="module" src="../assets/js/viewer.js?v=5"></script>
+<script type="module" src="../assets/js/sections.js?v=3"></script>
+<script type="module" src="../assets/js/catalog.js?v=4"></script>
+<script type="module" src="../assets/js/viewer.js?v=6"></script>
+<script type="module" src="../assets/js/events.js?v=1"></script>
 </body>
 </html>

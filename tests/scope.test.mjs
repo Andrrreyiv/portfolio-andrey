@@ -22,12 +22,12 @@ test('даже без JS каждый кейс показывает вклад, 
   assert.equal(calls.size, cases.length);
 });
 
-test('первый выбор показывает сервис подписки и демонстрацию урока', () => {
-  assert.equal(loadIndex().recent[0], 'englishgamematters');
+test('на главной виден сервис подписок, в кейсе сохранён показ урока', () => {
+  assert.equal(loadIndex().recent[0], 'jetron');
   const story = pages['index.html'].split('id="story-englishgamematters"')[1].split('</article>')[0];
   assert.match(story, /сервис подписок/i);
   assert.match(story, /кабинетом учителя/);
-  assert.match(story, /game-matters\.mp4/);
+  assert.match(story, /game-membership\.mp4/);
   assert.match(pages['cases/englishgamematters/index.html'], /нагрузочный тест/i);
 });
 
@@ -46,12 +46,12 @@ test('переключатель на главной открывает кажд
   const about = home.match(/<section [^>]*id="about"[^>]*>([\s\S]+?)<\/section>/)[1];
   const featured = [...hero.matchAll(/href="cases\/([\w-]+)\/"/g)].map(m => m[1]);
   const stories = [...about.matchAll(/<article [^>]*id="story-([\w-]+)"/g)].map(m => m[1]);
-  const options = [...about.matchAll(/<option value="([\w-]+)"/g)].map(m => m[1]);
+  const options = [...about.matchAll(/id="pick-([\w-]+)"/g)].map(m => m[1]);
   assert.deepEqual(featured, ['jetron']);
   assert.deepEqual(stories, loadIndex().recent);
   assert.deepEqual(options, stories);
   assert.equal(new Set(stories).size, stories.length);
-  assert.deepEqual(stories.slice().sort(), cases.map(c => c.slug).sort());
+  assert.equal(stories.length,6);
   for (const item of loadIndex().items) assert.ok(about.includes('href="' + item.href + '"'));
   assert.match(about, /href="cases\/"/);
   assert.doesNotMatch(home, /data-catalog|id="(?:catalog|more|demo|solutions|process|faq)"|class="scene"/);

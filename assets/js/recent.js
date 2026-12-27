@@ -22,16 +22,12 @@ for (const group of document.querySelectorAll('[data-recent]')) {
   counter.className = 'case-number';
   counter.setAttribute('aria-hidden','true');
   layer.parentElement.append(counter);
-  const picker = group.querySelector('.case-picker');
-  const select = picker.querySelector('select');
   list.setAttribute('role','tablist');
-  list.setAttribute('aria-orientation','vertical');
-  picker.hidden = false;
-  select.addEventListener('change', () => choose(select.selectedIndex));
-  picker.querySelectorAll('button').forEach(button => button.addEventListener('click', () => {
-    choose((select.selectedIndex + Number(button.dataset.change) + tabs.length) % tabs.length);
-  }));
-
+  const compact = matchMedia('(max-width:760px)');
+  const orientation = () => list.setAttribute('aria-orientation',compact.matches?'horizontal':'vertical');
+  compact.addEventListener('change',orientation);
+  orientation();
+  let selected = -1;
   function choose(i, focus = false) {
     for (const [j, tab] of tabs.entries()) {
       tab.setAttribute('aria-selected', String(i === j));
@@ -46,8 +42,14 @@ for (const group of document.querySelectorAll('[data-recent]')) {
       const rect = current.getBoundingClientRect();
       if (rect.top<82 || rect.bottom>innerHeight-8) current.scrollIntoView({block:'center',behavior:'instant'});
     }
-    select.selectedIndex = i;
-    picker.querySelector('label span').textContent = select.options[i].textContent;
+    if (i !== selected && selected >= 0 && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const shot = panels[i].querySelector('.latest-shot');
+      const from = selected < i ? 'inset(0 60% 0 0 round 18px)' : 'inset(0 0 0 60% round 18px)';
+      shot.getAnimations?.().forEach(a=>a.cancel());
+      shot.animate?.([{clipPath:from},{clipPath:'inset(0 0 0 0 round 18px)'}],
+        {duration:420,easing:'cubic-bezier(.2,.8,.2,1)'});
+    }
+    selected=i;
     try { sessionStorage.setItem('recent-work',current.id); } catch {}
   }
 
@@ -60,7 +62,8 @@ for (const group of document.querySelectorAll('[data-recent]')) {
       choose(i, true);
     });
     tab.addEventListener('keydown', e => {
-      const delta = {ArrowRight:1,ArrowLeft:-1,ArrowUp:-1,ArrowDown:1};
+      const stride=compact.matches?2:1;
+      const delta = {ArrowRight:1,ArrowLeft:-1,ArrowUp:-stride,ArrowDown:stride};
       if (e.key === ' ') { e.preventDefault(); choose(i, true); return; }
       if (!(e.key in delta) && !['Home','End'].includes(e.key)) return;
       e.preventDefault();
@@ -69,6 +72,18 @@ for (const group of document.querySelectorAll('[data-recent]')) {
     });
   }
   let start = 0;
+  let touch;
+  const stage = group.querySelector('.latest-window');
+  stage.addEventListener('touchstart', e => {
+    touch = e.touches.length===1 && e.target.closest('.latest-shot,.case-glyph') ? e.touches[0] : null;
+  },{passive:true});
+  stage.addEventListener('touchend', e => {
+    const end = e.changedTouches[0];
+    if (!touch || !end || e.touches.length) return;
+    const dx=end.clientX-touch.clientX, dy=end.clientY-touch.clientY;
+    touch=null;
+    if(Math.abs(dx)>55 && Math.abs(dx)>Math.abs(dy)*1.8) choose((selected+(dx<0?1:-1)+tabs.length)%tabs.length);
+  },{passive:true});
   try {
     if (performance.getEntriesByType('navigation')[0]?.type === 'back_forward')
       start = Math.max(0, tabs.findIndex(t => t.id === sessionStorage.getItem('recent-work')));

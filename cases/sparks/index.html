@@ -3,14 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+
 <title>ТД «Спаркс». AI-подбор оборудования и заявки в amoCRM | Андрей Брыкун</title>
-<meta name="description" content="Ассистент на сайте производителя ищет привод по маркировке или параметрам, предлагает замену для проверки инженером и передаёт диалог в amoCRM.">
+<meta name="description" content="Поиск замены по маркировке старого привода среди 228 724 позиций. Инженер проверяет совместимость, а менеджер получает запрос и параметры в amoCRM.">
 <link rel="canonical" href="https://andrrreyiv.github.io/portfolio-andrey/cases/sparks/">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="ru_RU">
 <meta property="og:url" content="https://andrrreyiv.github.io/portfolio-andrey/cases/sparks/">
 <meta property="og:title" content="ТД «Спаркс». AI-подбор оборудования и заявки в amoCRM | Андрей Брыкун">
-<meta property="og:description" content="Ассистент на сайте производителя ищет привод по маркировке или параметрам, предлагает замену для проверки инженером и передаёт диалог в amoCRM.">
+<meta property="og:description" content="Поиск замены по маркировке старого привода среди 228 724 позиций. Инженер проверяет совместимость, а менеджер получает запрос и параметры в amoCRM.">
 <meta property="og:image" content="https://andrrreyiv.github.io/portfolio-andrey/assets/og/sparks.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -23,15 +24,15 @@
 <link rel="preload" href="../../assets/fonts/onest.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../assets/css/tokens.css?v=4">
 <link rel="stylesheet" href="../../assets/css/base.css?v=3">
-<link rel="stylesheet" href="../../assets/css/case.css?v=5">
-<link rel="stylesheet" href="../../assets/css/viewer.css?v=4">
-
+<link rel="stylesheet" href="../../assets/css/case.css?v=6">
+<link rel="stylesheet" href="../../assets/css/viewer.css?v=5">
+<link rel="stylesheet" href="../../assets/css/outcomes.css?v=4">
 <script>
 (function(){var d=document.documentElement;d.classList.add('js');
 try{if(localStorage.getItem('theme')==='light')d.dataset.theme='light';}catch(e){}
 setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
 </script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"ТД «Спаркс». AI-подбор оборудования и заявки в amoCRM","description":"Ассистент на сайте производителя ищет привод по маркировке или параметрам, предлагает замену для проверки инженером и передаёт диалог в amoCRM.","url":"https://andrrreyiv.github.io/portfolio-andrey/cases/sparks/","image":"https://andrrreyiv.github.io/portfolio-andrey/assets/og/sparks.png","inLanguage":"ru","dateModified":"2026-12-27","creator":{"@type":"Person","@id":"https://andrrreyiv.github.io/portfolio-andrey/#person","name":"Андрей Брыкун"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"ТД «Спаркс». AI-подбор оборудования и заявки в amoCRM","description":"Поиск замены по маркировке старого привода среди 228 724 позиций. Инженер проверяет совместимость, а менеджер получает запрос и параметры в amoCRM.","url":"https://andrrreyiv.github.io/portfolio-andrey/cases/sparks/","image":"https://andrrreyiv.github.io/portfolio-andrey/assets/og/sparks.png","inLanguage":"ru","dateModified":"2026-12-27","creator":{"@type":"Person","@id":"https://andrrreyiv.github.io/portfolio-andrey/#person","name":"Андрей Брыкун"}}</script>
 </head>
 <body class="case-body">
 <a class="skip" href="#main">К содержанию</a>
@@ -64,13 +65,16 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
     <a class="c-back mono" href="../../cases/"><span aria-hidden="true">←</span> Все работы</a>
     <p class="c-kicker mono">Промышленное оборудование · 2026</p>
     <h1 class="c-title">Подбор привода <em>для «Спаркса»</em></h1>
-    <p class="c-task">Разработал ассистента для сайта производителя приводов. Он ищет модель в каталоге и предлагает замену для проверки инженером. Менеджер получает параметры и переписку в amoCRM.</p>
+    <p class="c-task">Разработал ассистента для подбора приводов. По маркировке старой модели он ищет варианты замены в каталоге и передаёт заявку в amoCRM. Совместимость проверяет инженер.</p>
     <a class="work-tools" href="#implementation">YandexGPT · MariaDB · amoCRM<span aria-hidden="true">↓</span></a>
     <p class="c-num"><span class="c-num-v" data-odo>228 724</span><span class="c-num-k">позиции в каталоге подбора</span></p>
     <div class="c-acts">
       <a class="btn btn-accent" data-magnet href="https://sparks.su/" target="_blank" rel="noopener">Открыть sparks.su <span class="arr ne" aria-hidden="true">↗</span></a>
     </div>
-    <div class="watch"><a href="../../assets/video/drive-pick.mp4" data-film="Подбор привода" data-explain="Локальная демонстрация подбора мотор-редуктора на 1,5 кВт и 140 об/мин. Ответы подготовлены для показа, заявка не отправляется." aria-label="Смотреть видео. Подбор привода, 15 с">
+    <div class="watch"><a href="../../assets/video/sparks-match.mp4" data-film="Как подобрать замену приводу" data-explain="Ассистент уточняет характеристики и ищет варианты в каталоге. Чат работает в деморежиме. Разбор маркировки и передачу данных в amoCRM показываю на схеме." aria-label="Смотреть видео. Как подобрать замену приводу, 16 с">
+        <span aria-hidden="true" class="watch-thumb"><img width="96" height="54" src="../../assets/video/sparks-match.webp" alt=""><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 2.8c0-1 .9-1.6 1.8-1.1L14 7c.8.5.8 1.5 0 2l-9.2 5.3c-.9.5-1.8-.1-1.8-1.1Z"/></svg></span>
+        Как подобрать замену приводу <span>16 с</span>
+      </a><a href="../../assets/video/drive-pick.mp4" data-film="Подбор привода" data-explain="Локальная демонстрация подбора мотор-редуктора на 1,5 кВт и 140 об/мин. Ответы подготовлены для показа, заявка не отправляется." aria-label="Смотреть видео. Подбор привода, 15 с">
         <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 2.8c0-1 .9-1.6 1.8-1.1L14 7c.8.5.8 1.5 0 2l-9.2 5.3c-.9.5-1.8-.1-1.8-1.1Z"/></svg>
         Подбор привода <span>15 с</span>
       </a></div>
@@ -80,12 +84,54 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
     <figcaption class="frag-cap mono">Подбор мотор-редуктора по типу исполнения и мощности</figcaption>
   </figure></div>
 </header>
+<section class="oc wrap" aria-labelledby="oc-heading">
+    <div>
+      <p class="mono">Подбор для заявки в amoCRM</p>
+      <h2 id="oc-heading">Что покупатель знает о приводе?</h2>
+      <div class="oc-options" role="radiogroup" aria-labelledby="oc-heading">
+        <label><input type="radio" name="oc-mode" value="0" aria-describedby="oc-summary-0" checked><span>Старый код</span></label><label><input type="radio" name="oc-mode" value="1" aria-describedby="oc-summary-1"><span>Мощность</span></label><label><input type="radio" name="oc-mode" value="2" aria-describedby="oc-summary-2"><span>Маркировку</span></label>
+      </div>
+    </div>
+    <div class="oc-stage">
+      <div class="oc-item" data-scene="0"><svg viewBox="0 0 360 128" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <g opacity=".32"><path d="M14 20H68C118 20 97 64 144 64"/><path d="M14 64H68C118 64 97 64 144 64"/><path d="M14 108H68C118 108 97 64 144 64"/></g>
+    <g class="oc-lit"><path class="oc-trace" d="M14 20H68C118 20 97 64 144 64" pathLength="1"/><circle cx="14" cy="20" r="6" fill="currentColor"/></g>
+    <g transform="translate(180 64)">
+      <path d="M-5-27v-8H5v8" transform="rotate(0)"/><path d="M-5-27v-8H5v8" transform="rotate(30)"/><path d="M-5-27v-8H5v8" transform="rotate(60)"/><path d="M-5-27v-8H5v8" transform="rotate(90)"/><path d="M-5-27v-8H5v8" transform="rotate(120)"/><path d="M-5-27v-8H5v8" transform="rotate(150)"/><path d="M-5-27v-8H5v8" transform="rotate(180)"/><path d="M-5-27v-8H5v8" transform="rotate(210)"/><path d="M-5-27v-8H5v8" transform="rotate(240)"/><path d="M-5-27v-8H5v8" transform="rotate(270)"/><path d="M-5-27v-8H5v8" transform="rotate(300)"/><path d="M-5-27v-8H5v8" transform="rotate(330)"/>
+      <circle r="27"/><circle r="17"/><circle r="8" class="oc-lit"/>
+    </g>
+    <g class="oc-lit"><path class="oc-trace" d="M216 64h51m-7-7 7 7-7 7" pathLength="1"/></g>
+    <rect x="278" y="21" width="72" height="86" rx="7"/>
+    <path d="M290 36h36M290 47h48M290 58h31"/>
+    <g class="oc-lit"><path class="oc-trace" d="M290 86h15m8-6v10m9-10v10m8-10v10" pathLength="1"/></g></svg><p id="oc-summary-0">Ассистент разбирает обозначение и предлагает замену. Инженер проверяет, подойдёт ли она.</p></div><div class="oc-item" data-scene="1"><svg viewBox="0 0 360 128" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <g opacity=".32"><path d="M14 20H68C118 20 97 64 144 64"/><path d="M14 64H68C118 64 97 64 144 64"/><path d="M14 108H68C118 108 97 64 144 64"/></g>
+    <g class="oc-lit"><path class="oc-trace" d="M14 64H68C118 64 97 64 144 64" pathLength="1"/><circle cx="14" cy="64" r="6" fill="currentColor"/></g>
+    <g transform="translate(180 64)">
+      <path d="M-5-27v-8H5v8" transform="rotate(0)"/><path d="M-5-27v-8H5v8" transform="rotate(30)"/><path d="M-5-27v-8H5v8" transform="rotate(60)"/><path d="M-5-27v-8H5v8" transform="rotate(90)"/><path d="M-5-27v-8H5v8" transform="rotate(120)"/><path d="M-5-27v-8H5v8" transform="rotate(150)"/><path d="M-5-27v-8H5v8" transform="rotate(180)"/><path d="M-5-27v-8H5v8" transform="rotate(210)"/><path d="M-5-27v-8H5v8" transform="rotate(240)"/><path d="M-5-27v-8H5v8" transform="rotate(270)"/><path d="M-5-27v-8H5v8" transform="rotate(300)"/><path d="M-5-27v-8H5v8" transform="rotate(330)"/>
+      <circle r="27"/><circle r="17"/><circle r="8" class="oc-lit"/>
+    </g>
+    <g class="oc-lit"><path class="oc-trace" d="M216 64h51m-7-7 7 7-7 7" pathLength="1"/></g>
+    <rect x="278" y="21" width="72" height="86" rx="7"/>
+    <path d="M290 36h36M290 47h48M290 58h31"/>
+    <g class="oc-lit"><path class="oc-trace" d="M290 77h48m-48 12h26" pathLength="1"/></g></svg><p id="oc-summary-1">Ассистент уточняет остальные параметры. Менеджер получает их вместе с перепиской.</p></div><div class="oc-item" data-scene="2"><svg viewBox="0 0 360 128" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <g opacity=".32"><path d="M14 20H68C118 20 97 64 144 64"/><path d="M14 64H68C118 64 97 64 144 64"/><path d="M14 108H68C118 108 97 64 144 64"/></g>
+    <g class="oc-lit"><path class="oc-trace" d="M14 108H68C118 108 97 64 144 64" pathLength="1"/><circle cx="14" cy="108" r="6" fill="currentColor"/></g>
+    <g transform="translate(180 64)">
+      <path d="M-5-27v-8H5v8" transform="rotate(0)"/><path d="M-5-27v-8H5v8" transform="rotate(30)"/><path d="M-5-27v-8H5v8" transform="rotate(60)"/><path d="M-5-27v-8H5v8" transform="rotate(90)"/><path d="M-5-27v-8H5v8" transform="rotate(120)"/><path d="M-5-27v-8H5v8" transform="rotate(150)"/><path d="M-5-27v-8H5v8" transform="rotate(180)"/><path d="M-5-27v-8H5v8" transform="rotate(210)"/><path d="M-5-27v-8H5v8" transform="rotate(240)"/><path d="M-5-27v-8H5v8" transform="rotate(270)"/><path d="M-5-27v-8H5v8" transform="rotate(300)"/><path d="M-5-27v-8H5v8" transform="rotate(330)"/>
+      <circle r="27"/><circle r="17"/><circle r="8" class="oc-lit"/>
+    </g>
+    <g class="oc-lit"><path class="oc-trace" d="M216 64h51m-7-7 7 7-7 7" pathLength="1"/></g>
+    <rect x="278" y="21" width="72" height="86" rx="7"/>
+    <path d="M290 36h36M290 47h48M290 58h31"/>
+    <g class="oc-lit"><path class="oc-trace" d="M290 77h48m-48 12h26" pathLength="1"/></g></svg><p id="oc-summary-2">Ассистент ищет модель в каталоге. В заявке остаётся исходная маркировка.</p></div>
+    </div>
+  </section>
 <section class="c-intro wrap" aria-label="Коротко о проекте">
   <div class="c-context">
-    <p class="c-lead">Одни покупатели знают точную маркировку. Другие могут назвать только мощность или прислать обозначение старого привода. Я спроектировал разные пути подбора и связал их с одной базой оборудования.</p>
+    <p class="c-lead">У покупателя может остаться только код привода SEW или NORD. Я составил таблицы соответствий и добавил уточняющие вопросы. Если по коду нельзя определить мощность, ассистент спрашивает её у покупателя.</p>
     <div class="c-implementation" id="implementation">
       <h2>Подбор по каталогу производителя</h2>
-      <p>YandexGPT помогает уточнить запрос, а код на PHP ищет подходящие позиции в MariaDB. Вместе с заявкой в amoCRM передаются исходная маркировка и параметры. Инженер видит, по каким условиям подбирали замену.</p>
+      <p>YandexGPT помогает уточнить запрос. Для поиска по каталогу я написал сервис на PHP, который берёт модели и характеристики из MariaDB. В amoCRM менеджер видит исходную маркировку, параметры, ссылки на модели и переписку.</p>
     </div>
   </div>
   <dl class="c-meta" data-reveal><div><dt>Клиент</dt><dd>ТД «Спаркс», производитель приводной техники</dd></div><div><dt>Год</dt><dd>2026</dd></div><div><dt>Роль</dt><dd>Два этапа разработки. Виджет, сервер подбора, таблицы соответствий и интеграция с amoCRM</dd></div><div><dt>Стек</dt><dd>JavaScript, PHP, MariaDB, YandexGPT, amoCRM</dd></div></dl>
@@ -162,6 +208,7 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
 </section>
 <section class="c-cta wrap" aria-labelledby="cta-h">
   <h2 id="cta-h" class="c-cta-h">Нужен подбор по большому каталогу?</h2>
+  <p class="case-tip">С чего обычно начинается подбор у вас? Пришлите пример маркировки или запроса без контактов клиента.</p>
   <div class="case-contact">
     <a class="btn btn-accent" data-magnet href="https://t.me/Guru_Blockchain" target="_blank" rel="noopener">Написать в Telegram <span class="arr ne" aria-hidden="true">↗</span></a>
     <a class="btn btn-line" href="mailto:brycun@mail.ru?subject=%D0%9E%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82%20%D0%BF%D0%BE%20%D0%BF%D1%80%D0%B8%D0%BC%D0%B5%D1%80%D1%83%20%C2%AB%D0%A2%D0%94%20%C2%AB%D0%A1%D0%BF%D0%B0%D1%80%D0%BA%D1%81%C2%BB%C2%BB">По почте <span aria-hidden="true">↗</span></a>
@@ -195,7 +242,8 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
 <script defer src="../../assets/vendor/SplitText.min.js"></script>
 <script defer src="../../assets/vendor/lenis.min.js"></script>
 <script type="module" src="../../assets/js/case.js?v=5"></script>
-<script type="module" src="../../assets/js/viewer.js?v=5"></script>
-
+<script type="module" src="../../assets/js/viewer.js?v=6"></script>
+<script type="module" src="../../assets/js/outcomes.js?v=4"></script>
+<script type="module" src="../../assets/js/events.js?v=1"></script>
 </body>
 </html>

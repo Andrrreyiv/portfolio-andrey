@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { build, loadCases } from '../scripts/build.mjs';
+import { build, loadCases, loadIndex } from '../scripts/build.mjs';
 
 const pages = build({write:false});
 const works = loadCases();
@@ -12,7 +12,9 @@ test('У каждой работы есть связанное с задачей
     assert.ok(engineering.value.length>=100 && !texts.has(engineering.value),slug);
     texts.add(engineering.value);
     assert.ok(page.includes(engineering.label) && page.includes(engineering.value),slug);
-    for(const html of [pages['index.html'],pages['cases/index.html'],page])assert.ok(html.includes(row.stack),slug);
+    assert.ok(page.includes(row.stack),slug);
+    if(loadIndex().listed.includes(slug))assert.ok(pages['cases/index.html'].includes(row.stack),slug);
+    if(loadIndex().recent.includes(slug))assert.ok(pages['index.html'].includes(row.stack),slug);
     assert.match(page, /class="work-tools" href="#implementation"/);
     assert.match(page, /class="c-implementation" id="implementation"/);
     assert.doesNotMatch(page, /class="c-(?:title|task|acts)" data-(?:reveal|split)/);
@@ -21,7 +23,7 @@ test('У каждой работы есть связанное с задачей
 test('В каталог попадают только действующие работы с указанными платформами',()=>{
   const catalog=pages['cases/index.html'];
   const cards=[...catalog.matchAll(/<li data-category="[^"]+" data-tech="([^"]*)"[^>]*>\s*<a class="catalog-link" href="\.\/([^/]+)/g)];
-  assert.equal(cards.length,works.length);
+  assert.equal(cards.length,loadIndex().listed.length);
   for(const [name,projects] of Object.entries({
     wordpress:['jetron','andrianov'],amocrm:['sparks','sales-assistant'],
     bitrix24:['lookup'],seo:['andrianov','visibility'],tilda:['englishgamematters','stenarium','visibility']

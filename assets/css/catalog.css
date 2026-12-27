@@ -173,3 +173,41 @@
 .catalog-list .catalog-cover.is-center{aspect-ratio:16/9}
 .catalog-list .catalog-cover.is-center img{object-fit:contain}
 .catalog-link:hover .catalog-cover.is-center img{transform:none}
+
+/* Группы в общем каталоге. При выборе задачи список следует её порядку. */
+.catalog-list > li[hidden]{display:none}
+.catalog .catalog-list .catalog-chapter:not([hidden]){
+ display:block;grid-column:1/-1;padding-top:clamp(14px,2.4vw,36px);
+}
+.catalog .catalog-chapter h2{color:var(--fg);font-size:clamp(28px,3.8vw,60px);letter-spacing:-.052em;line-height:1.14;margin:0;text-wrap:balance}
+.catalog-list .project-tools strong{color:var(--accent);font-weight:550}
+@media(min-width:1024px){
+ .catalog .catalog-list.is-default>li[data-work]{grid-column:span 2}
+ .catalog .catalog-list.is-default>li.catalog-chapter~li[data-work]{grid-column:span 3}
+}
+@media(min-width:700px) and (max-width:1023px){
+ .catalog .catalog-list.is-default{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .catalog .catalog-list.is-default>li[data-work]{grid-column:span 1}
+}
+@media(prefers-reduced-motion:no-preference){
+ .catalog-link .catalog-cover img{transition:transform .75s var(--e-out)}
+ .catalog-link:is(:hover,:focus-visible) .catalog-cover img{transform:scale(1.035)}
+}
+
+.catalog-task{display:none}
+@media(max-width:699px){
+ .catalog .catalog-filters{display:none}
+ .catalog .catalog-tools:not([hidden]){display:grid;grid-template-columns:1fr;gap:8px;width:100%;margin-top:5px}
+ .catalog-task,.catalog .technology select{display:block;width:100%;appearance:auto;min-height:46px;color:var(--fg);background:var(--bg-2);border:1px solid var(--line-2);border-radius:var(--r-control);padding:10px 12px;font:550 16px/1.35 var(--f-text)}
+ .technology svg{display:none}
+ .catalog-task:has(option:checked:not([value=all])){border-color:var(--accent)}
+ .catalog-task:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+ .catalog-tools [role=status]{margin:4px 0 0}
+ .catalog-list{margin-top:10px}
+ .catalog .catalog-art{top:26px}
+}
+@media(min-width:1024px){
+ .catalog .catalog-list.is-default > li[data-work]:nth-child(n){grid-column:span 2}
+ .catalog .catalog-list.is-default > li.catalog-chapter~li[data-work]:nth-child(n){grid-column:span 3}
+ .catalog .catalog-list.is-default > li.catalog-chapter:nth-child(n){grid-column:1/-1}
+}

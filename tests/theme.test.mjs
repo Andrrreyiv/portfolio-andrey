@@ -65,7 +65,7 @@ test('Ссылки на главной ведут в существующие п
   assert.equal(new Set(keys).size, keys.length);
   for (const key of keys) {
     assert.ok(built['cases/index.html'].includes('data-filter="' + key + '"'), key);
-    assert.ok(built['cases/index.html'].includes('data-category="' + key + '"'), key);
+    assert.ok([...built['cases/index.html'].matchAll(/data-category="([^"]+)"/g)].some(m=>m[1].split(' ').includes(key)),key);
   }
   assert.doesNotMatch(home, /class="(?:ticker-track|contact-track)"/);
   assert.doesNotMatch(read('assets/css/base.css'), /animation:shot-wait[^;}]*infinite/);

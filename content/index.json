@@ -1,34 +1,123 @@
 {
-  "_rule": "Каждая работа имеет страницу и видео. Порядок в каталоге, на главной и в переходах между кейсами совпадает. Первые позиции занимают проекты с подтверждёнными результатами и широким объёмом работ.",
-  "groups": [
-    "Сайты, сервисы и продвижение",
-    "Конструкторы и визуализаторы",
-    "AI-ассистенты и боты",
-    "Автоматизация",
-    "Приложения для Android и Windows",
-    "Аудит",
-    "Редактура и проверка фактов"
-  ],
+  "_rule": "Главная использует recent. Общий каталог следует порядку listed. В каждой подборке порядок определяется задачей клиента. Страницы вне listed доступны по прямым адресам.",
   "items": [],
   "recent": [
-    "englishgamematters",
     "jetron",
-    "sparks",
-    "sales-assistant",
     "andrianov",
-    "neurochessai",
+    "sparks",
+    "englishgamematters",
+    "visitor-guide",
+    "stenarium"
+  ],
+  "listed": [
+    "jetron",
+    "andrianov",
+    "sparks",
+    "englishgamematters",
     "visitor-guide",
     "stenarium",
+    "neurochessai",
     "field-report",
-    "chess-tools",
-    "ux-audit",
-    "lookup",
-    "estimate",
+    "sales-assistant",
     "visibility",
+    "ux-audit",
+    "chess-tools",
     "sheymarket",
     "gglass",
+    "estimate",
     "inventory",
-    "analytics",
-    "editorial"
-  ]
+    "lookup",
+    "analytics"
+  ],
+  "directions": [
+    {
+      "id": "sites",
+      "label": "Сайты и SEO",
+      "works": [
+        "andrianov",
+        "visibility",
+        "visitor-guide",
+        "sheymarket",
+        "gglass",
+        "stenarium",
+        "ux-audit",
+        "analytics"
+      ]
+    },
+    {
+      "id": "builders",
+      "label": "Интернет-магазины",
+      "works": [
+        "jetron",
+        "stenarium",
+        "inventory",
+        "sparks",
+        "sales-assistant",
+        "estimate",
+        "analytics"
+      ]
+    },
+    {
+      "id": "ai",
+      "label": "AI и CRM",
+      "works": [
+        "sparks",
+        "sales-assistant",
+        "lookup",
+        "neurochessai"
+      ]
+    },
+    {
+      "id": "subscriptions",
+      "label": "Сервисы с подпиской",
+      "works": [
+        "englishgamematters"
+      ]
+    },
+    {
+      "id": "automation",
+      "label": "Приложения и автоматизация",
+      "works": [
+        "field-report",
+        "neurochessai",
+        "chess-tools",
+        "estimate",
+        "inventory",
+        "sparks",
+        "sales-assistant",
+        "lookup"
+      ]
+    },
+    {
+      "id": "audit",
+      "label": "Аудит и аналитика",
+      "works": [
+        "ux-audit",
+        "analytics",
+        "visibility",
+        "andrianov"
+      ]
+    },
+    {
+      "id": "landing",
+      "label": "Лендинги и заявки",
+      "works": [
+        "sheymarket",
+        "gglass"
+      ]
+    },
+    {
+      "id": "stock",
+      "label": "Проверка цен и остатков",
+      "works": [
+        "estimate",
+        "inventory"
+      ]
+    }
+  ],
+  "collections": {
+    "sheymarket": "Лендинги и заявки",
+    "estimate": "Проверка цен и остатков",
+    "lookup": "Интеграции и аналитика"
+  }
 }

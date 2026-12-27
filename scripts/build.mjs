@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { recentWork, clips } from './recent.mjs';
 import { fragments } from './fragments.mjs';
 import { studio, compare, mail } from './studio.mjs';
+import { outcome } from './outcomes.mjs';
 import { catalog } from './catalog.mjs';
 import { handoff } from './handoff.mjs';
 
@@ -180,10 +181,10 @@ export function validate(cases) {
     }
   }
   for (const c of cases) if (!slugs.has(c.next)) err.push(`${c.slug}: следующий кейс ${c.next} не найден`);
-  // кольцо «следующий кейс» обходит все кейсы ровно по разу
-  const seen = new Set();
-  for (let c = cases[0]; c && !seen.has(c.slug); c = cases.find((x) => x.slug === c.next)) seen.add(c.slug);
-  if (seen.size !== cases.length) err.push(`кольцо «следующий кейс» обходит ${seen.size} из ${cases.length}`);
+  for (const c of cases) {
+    if (c.slug === c.next || cases.find(item=>item.slug===c.next)?.unlisted) err.push(c.slug+': недопустимый переход');
+    if (!c.unlisted && !c.tip) err.push(c.slug+': добавьте подсказку перед обращением');
+  }
   if (err.length) throw new Error('content/cases.json:\n  ' + err.join('\n  '));
 }
 
@@ -213,6 +214,7 @@ export function renderMain(c, all, root) {
   </div>
   <div class="c-frag vt-${c.slug}">${frag}</div>
 </header>
+${outcome(c)}
 <section class="c-intro wrap" aria-label="Коротко о проекте">
   <div class="c-context">
     <p class="c-lead">${esc(c.lead)}</p>
@@ -227,6 +229,7 @@ ${renderScope(c.scope, esc)}
 ${c.blocks.map((b) => renderBlock(b, root)).join('\n')}
 <section class="c-cta wrap" aria-labelledby="cta-h">
   <h2 id="cta-h" class="c-cta-h">${esc(c.cta)}</h2>
+${c.tip ? '  <p class="case-tip">'+esc(c.tip)+'</p>' : ''}
   <div class="case-contact">
     <a class="btn btn-accent" data-magnet href="${TG}" target="_blank" rel="noopener">Написать в Telegram <span class="arr ne" aria-hidden="true">↗</span></a>
     <a class="btn btn-line" href="mailto:brycun@mail.ru?subject=${encodeURIComponent('Обсудить проект по примеру «'+c.row.t+'»')}">По почте <span aria-hidden="true">↗</span></a>
@@ -251,7 +254,7 @@ export function renderCase(c, all, parts) {
     image: `${SITE}assets/og/${c.slug}.png`, inLanguage: 'ru', dateModified: c.updated,
     creator: { '@type': 'Person', '@id': `${SITE}#person`, name: 'Андрей Брыкун' },
   };
-  const features = [];
+  const features = c.unlisted ? [] : ['outcomes'];
   const fragmentStyle = ['room','chat'].includes(c.fragment.type)
     ? '<link rel="stylesheet" href="' + root + 'assets/css/' + c.fragment.type + '.css?v=4">'
     : '';
@@ -263,6 +266,7 @@ export function renderCase(c, all, parts) {
     styles: features.map(name => `<link rel="stylesheet" href="${root}assets/css/${name}.css?v=4">`).join('\n'),
     modules: features.filter(name => name !== 'story').map(name => `<script type="module" src="${root}assets/js/${name}.js?v=4"></script>`).join('\n'),
     root, url, fragmentStyle,
+    indexing: c.unlisted ? '<meta name="robots" content="noindex,follow">' : '',
     pageTitle: esc(`${c.title} | Андрей Брыкун`),
     description: esc(c.description),
     ogImage: `${SITE}assets/og/${c.slug}.png`,
@@ -306,8 +310,8 @@ function renderSection(key, parts, body) {
     image: SITE + 'assets/og/' + section.image + '.png', jsonld: JSON.stringify(meta),
     nav: fill(parts.nav,{root}).replace('href="../'+key+'/"', 'href="../'+key+'/" aria-current="page"'),
     footer: fill(parts.footer,{root}),
-    styles:section.styles.map(n=>`<link rel="stylesheet" href="../assets/css/${n}.css?v=${n === 'catalog' ? 5 : 2}">`).join('\n'),
-    modules:section.scripts.map(n=>`<script type="module" src="../assets/js/${n}.js${n === 'catalog' ? '?v=3' : ''}"></script>`).join('\n')
+    styles:section.styles.map(n=>`<link rel="stylesheet" href="../assets/css/${n}.css?v=${n === 'catalog' ? 6 : 2}">`).join('\n'),
+    modules:section.scripts.map(n=>`<script type="module" src="../assets/js/${n}.js${n === 'catalog' ? '?v=4' : ''}"></script>`).join('\n')
   });
 }
 
@@ -359,6 +363,7 @@ export function build({ write = true, cases = loadCases() } = {}) {
   home = inject(home, 'footer', fill(parts.footer, { root: './' }));
   home = inject(home, 'contact', read('partials/contact.html'));
   const index = loadIndex();
+  if (cases.some(c=>index.listed.includes(c.slug) === !!c.unlisted)) throw new Error('Проверьте видимость работ в каталоге');
   home = inject(home, 'recent', recentWork(cases, index, img, esc));
 
   out['index.html'] = home;
@@ -379,7 +384,7 @@ export function build({ write = true, cases = loadCases() } = {}) {
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>${SITE}</loc><lastmod>${last}</lastmod></url>
 ${Object.keys(sections).map(k=>`  <url><loc>${SITE}${k}/</loc><lastmod>${last}</lastmod></url>`).join('\n')}
-${cases.map((c) => `  <url><loc>${SITE}cases/${c.slug}/</loc><lastmod>${c.updated}</lastmod></url>`).join('\n')}
+${cases.filter(c=>!c.unlisted).map((c) => `  <url><loc>${SITE}cases/${c.slug}/</loc><lastmod>${c.updated}</lastmod></url>`).join('\n')}
 </urlset>
 `;
   if (write) {

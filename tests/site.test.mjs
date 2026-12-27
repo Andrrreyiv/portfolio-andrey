@@ -69,12 +69,12 @@ test('меню, логотип, контакты и подвал ведут к �
   }
 });
 
-test('карта сайта и канонические URL покрывают главную, разделы и все кейсы ровно по разу', () => {
-  const urls = ['', 'cases/', 'demo/', 'services/', ...loadCases().map(c => 'cases/' + c.slug + '/')];
+test('карта сайта и канонические URL покрывают главную, разделы и открытые кейсы ровно по разу', () => {
+  const urls = ['', 'cases/', 'demo/', 'services/', ...loadCases().filter(c=>!c.unlisted).map(c => 'cases/' + c.slug + '/')];
   const expected = urls.map(path => SITE + path).sort();
   const sitemap = [...out['sitemap.xml'].matchAll(/<loc>(.*?)<\/loc>/g)].map(m => m[1]);
   assert.deepEqual(sitemap.sort(), expected);
-  assert.deepEqual(pages.map(([p]) => SITE + p.replace(/index\.html$/, '')).sort(), expected);
+  assert.deepEqual(pages.filter(([,html])=>!html.includes('content="noindex,follow"')).map(([p]) => SITE + p.replace(/index\.html$/, '')).sort(), expected);
   for (const path of urls) {
     const html = out[path + 'index.html'];
     const canonical = [...html.matchAll(/<link rel="canonical" href="([^"]+)"/g)].map(m => m[1]);
