@@ -1,3 +1,4 @@
+import { moments } from '../assets/js/moments.js';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, statSync } from 'node:fs';
@@ -21,14 +22,14 @@ test('общая витрина, каталог и персональные по
 test('каждый кейс имеет самостоятельную демонстрацию в каталоге и на своей странице, у шести есть видео на главной', () => {
   const recorded = works.filter(c => c.clips.length);
   const reels = recorded.map(c=>c.clips[0].name);
-  assert.equal(recorded.length,10);
+  assert.equal(recorded.length,15);
   assert.ok(reels.every(name=>!name.startsWith('story-')));
   assert.equal(new Set(reels).size, recorded.length);
   assert.deepEqual([...catalog.matchAll(/class="catalog-film" href="\.\.\/assets\/video\/([\w-]+)\.mp4"/g)].map(m=>m[1]),reels);
   assert.doesNotMatch(catalog, /<video\b/);
-  for (const c of all.filter(c=>!c.clips.length)) {
+  for (const c of all.filter(c=>!c.clips.length || c.clips[0].walkthrough)) {
     const html = pages['cases/'+c.slug+'/index.html'];
-    assert.doesNotMatch(html, /data-film=|<video\b/);
+    if (!c.clips.length) assert.doesNotMatch(html, /data-film=|<video\b/);
     if (c.slug==='sales-assistant') assert.match(html,/id="handoff"/);
     else if (c.slug==='chess-tools') {
       assert.equal(html.match(/class="study" data-study/g)?.length,1);
@@ -67,4 +68,25 @@ test('увеличенные оригиналы карточек не потер
   assert.match(pages['cases/analytics/index.html'],/analytics-1600\.webp/);
   assert.match(pages['cases/editorial/index.html'],/editorial-1440\.webp/);
   assert.doesNotMatch(pages['index.html'],/class="more-examples"/);
+});
+
+test('Записи на тестовых данных и веб-примеры обозначены, каждый шаг открывает нужное место', () => {
+  const demos = all.filter(c=>c.clips[0]?.walkthrough);
+  assert.deepEqual(demos.map(c=>c.slug).sort(), ['chess-tools','field-report','inventory','lookup','sales-assistant']);
+  assert.deepEqual(all.filter(c=>!c.clips.length).map(c=>c.slug).sort(), ['analytics','editorial','ux-audit','visibility']);
+  for (const {slug, clips:[clip]} of demos) {
+    const html = pages['cases/'+slug+'/index.html'];
+    const steps = moments[clip.name];
+    assert.equal(steps.length,3);
+    assert.ok(clip.source && clip.description && clip.walkthrough.heading);
+    assert.ok(html.includes(clip.description));
+    assert.ok(catalog.includes('data-source="'+clip.source+'"'));
+    assert.equal((html.match(/data-start="/g)||[]).length,3);
+    assert.equal((html.match(/data-source="/g)||[]).length,4);
+    for(const [i,[start,,,caption]] of steps.entries()){
+      assert.ok(html.includes(clip.name+'.mp4#t='+start+'"') && html.includes(clip.walkthrough.labels[i]),slug);
+      assert.ok(caption.length<=110,caption);
+    }
+    assert.ok(statSync(join(ROOT, 'assets/video', clip.name+'.mp4')).size < 1000000);
+  }
 });

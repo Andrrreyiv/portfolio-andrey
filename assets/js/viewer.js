@@ -1,6 +1,6 @@
 // Снимки внутри кейса. Кадр и его исходное изображение остаются на месте:
 // их появлением по-прежнему управляют core.js и case.js.
-import { moments } from './moments.js?v=15';
+import { moments } from './moments.js?v=16';
 import { lenis, reduce } from './core.js?v=2';
 
 const photos = [...document.querySelectorAll(
@@ -285,7 +285,13 @@ if (document.querySelector('[data-film]') && window.HTMLDialogElement?.prototype
   }
   let opener, resumeScroll, paused, playlist, position;
   function showClip(link) {
-    film.querySelector('strong').textContent = link.dataset.film;
+    const name = film.querySelector('strong');
+    name.textContent = link.dataset.film;
+    if (link.dataset.source) {
+      const byline = document.createElement('small');
+      byline.textContent = link.dataset.source;
+      name.append(byline);
+    }
     fallback.href = link.href;
     fallback.hidden = true;
     const entry = link.closest('.reel-story, .latest-story');

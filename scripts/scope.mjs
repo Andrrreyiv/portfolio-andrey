@@ -5,9 +5,11 @@ function episode(clip, index, title, root, esc) {
   const [start, label] = chapters[index];
   const end = chapters[index+1]?.[0] ?? clip.seconds;
   const name = esc(clip.name);
-  return `      <a class="module-art" href="${root}assets/video/${name}.mp4#t=${start}" data-film="${esc(clip.title)}" data-explain="${esc(clip.description)}" data-start="${start}" data-end="${end}" aria-label="Смотреть видео с главы «${esc(title)}», ${start} с">
-        <div class="episode"><img src="${root}assets/img/${name}-${index+1}.webp" width="1280" height="720" alt="" loading="lazy" decoding="async"></div>
-        <span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M3 2 14 8 3 14Z"/></svg>${esc(label)} <time datetime="PT${start}S">0:${String(Math.floor(start)).padStart(2,'0')}</time></span>
+  const frame = clip.walkthrough?.frame === index + 1 ? 1280 : index + 1;
+  const source = clip.source ? ' data-source="' + esc(clip.source) + '"' : '';
+  return `      <a class="module-art" href="${root}assets/video/${name}.mp4#t=${start}" data-film="${esc(clip.title)}" data-explain="${esc(clip.description)}"${source} data-start="${start}" data-end="${end}" aria-label="Смотреть видео с главы «${esc(title)}», ${start} с">
+        <div class="episode"><img src="${root}assets/img/${name}-${frame}.webp" width="1280" height="720" alt="" loading="lazy" decoding="async"></div>
+        <span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M3 2 14 8 3 14Z"/></svg>${esc(clip.walkthrough ? title : label)} <time datetime="PT${start}S">0:${String(Math.floor(start)).padStart(2,'0')}</time></span>
       </a>
 `;
 }
@@ -48,4 +50,20 @@ ${clip?.recorded ? episode(clip, index, title, root, esc) : image ? `      <a cl
   }).join('')}
   </ul>
 </section>`;
+}
+
+// Короткий технический показ дополняет интерактивный пример в начале кейса.
+export function walkthrough(clip, root, esc) {
+  const guide = clip?.walkthrough;
+  if (!guide) return '';
+  const cards = guide.labels.map((label, index) => episode(clip, index, label, root, esc)).join('');
+  return `<section class="walkthrough wrap" aria-labelledby="walkthrough-h">
+  <div class="walkthrough-info">
+    <h2 id="walkthrough-h">${esc(guide.heading)}</h2>
+    <p>${esc(clip.description)}</p>
+  </div>
+  <div class="walkthrough-scenes">
+${cards}  </div>
+</section>
+`;
 }

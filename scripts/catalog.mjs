@@ -69,8 +69,8 @@ export function catalog(cases, index, esc) {
         </a>
         <div class="project-tools">${stage ? '<strong>'+stage+' · </strong>' : ''}${esc(row.stack)}</div>${film ? `
         <a class="catalog-film" href="../assets/video/${esc(film.name)}.mp4" data-film="${esc(film.title)}"
-           data-project="${esc(row.t)}" data-explain="${esc(film.description)}"
-           aria-label="Смотреть видео. ${esc(row.t)}, ${film.seconds} с">
+           data-project="${esc(row.t)}" data-explain="${esc(film.description)}"${film.source ? ' data-source="'+esc(film.source)+'"' : ''}
+           aria-label="Смотреть видео. ${esc(row.t)}${film.source ? ', '+esc(film.source) : ''}, ${film.seconds} с">
           <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 3q0-2 2-1l9 5q1.6 1 0 2l-9 5q-2 1-2-1Z"/></svg>
           <span>${film.seconds} с</span>
         </a>` : ''}

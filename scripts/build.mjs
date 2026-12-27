@@ -219,7 +219,7 @@ export function validate(cases) {
   if (err.length) throw new Error('content/cases.json:\n  ' + err.join('\n  '));
 }
 
-import { renderScope } from './scope.mjs';
+import { renderScope, walkthrough } from './scope.mjs';
 
 export function renderMain(c, all, root) {
   const next = all.find((x) => x.slug === c.next);
@@ -248,7 +248,7 @@ export function renderMain(c, all, root) {
   </div>
   <div class="c-frag vt-${c.slug}">${frag}</div>
 </header>
-${inlineCheck ? '' : outcome(c)}
+${walkthrough(c.clips?.[0], root, esc)}${inlineCheck ? '' : outcome(c)}
 <section class="c-intro wrap" aria-label="Коротко о проекте">
   <div class="c-context">
     <p class="c-lead">${esc(c.lead)}</p>
