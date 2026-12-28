@@ -44,7 +44,9 @@ all('dialog').forEach(d=>d.addEventListener('click',e=>{
  const b=d.getBoundingClientRect();
  if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)d.close();
 }));
-const film=$('#mg-film'),video=$('video',film);
+const film=$('#mg-film');
+if(film){
+const video=$('video',film);
 const filmStatus=$('[role=status]',film);
 let playback=0,awaiting;
 function playerNote(note){
@@ -68,13 +70,19 @@ all('[data-film]').forEach(a=>a.addEventListener('click',e=>{
  video.play().catch(e=>{if(run===playback)playerNote(e.name==='NotAllowedError'?'Нажмите кнопку воспроизведения.':'Не удалось запустить видео. Откройте видео в отдельной вкладке.')});
 }));
 film.addEventListener('close',()=>{++playback;clearTimeout(awaiting);video.pause();video.removeAttribute('src');video.removeAttribute('poster');video.load();});
-function pressed(key,value){all('[data-'+key+']').forEach(el=>el.setAttribute('aria-pressed',el.dataset[key]===value));}
-function city(k){
- pressed('pin',k);pressed('station',k);
- all('[data-address]').forEach(el=>el.hidden=el.dataset.address!==k);
- if($('.mg-map').dataset.near){const place=$('[data-address]:not([hidden])');mount($('template',place));const photo=$('img',place);if(photo)photo.loading='eager'}
 }
-on('[data-pin],[data-station]',el=>city(el.dataset.pin||el.dataset.station));
+function pressed(key,value){all('[data-'+key+']').forEach(el=>el.setAttribute('aria-pressed',el.dataset[key]===value));}
+function loadPlace(el){
+ if(el)mount($('template',el));
+}
+function city(k,userSelection=false){
+ pressed('pin',k);pressed('station',k);
+ all('[data-address]').forEach(el=>{
+  el.hidden=el.dataset.address!==k;
+  if(userSelection&&!el.hidden)loadPlace(el);
+ });
+}
+on('[data-pin],[data-station]',el=>city(el.dataset.pin||el.dataset.station,true));
 let generation=0;
 root.addEventListener('nx:flavor',e=>{
  const pictures=[['r11-cup','Под шапкой сливок'],['cafe-05-144','Ягодный напиток с мятой'],['disk-14-005','Напиток и десерт в кофейне'],['cafe-27-020','Чай и пряности']];
@@ -102,7 +110,19 @@ async function change(filename,alt){
  setTimeout(()=>{if(img===all('img',box).at(-1))all('img',box).slice(0,-1).forEach(x=>x.remove());},still?0:600);
 }
 function mount(t){
- if(t)t.replaceWith(t.content.cloneNode(true));
+ if(!t)return;
+ const fragment=t.content.cloneNode(true),host=t.parentElement;
+ const photo=fragment.querySelector('img');
+ if(photo)photo.loading='eager';
+ t.replaceWith(fragment);
+ if(photo&&host.matches('.mg-slide')){
+  // The navigation uses this same small file. Keep it behind the large image
+  // while async decoding completes, including when jumping from the header.
+  const mini=photo.src.replace(/[^/]+$/,name=>'mini-'+name);
+  host.style.backgroundImage='url("'+mini+'")';
+  host.style.backgroundSize='cover';
+  host.style.backgroundPosition=getComputedStyle(photo).objectPosition;
+ }
 }
 function near(el,load){
  if(!('IntersectionObserver' in window)){load();return;}
@@ -113,17 +133,25 @@ function near(el,load){
 }
 const slides=all('.mg-slide');
 near($('.mg-gallery'),()=>{mount($('template',slides[0]));root.dataset.nxNear=1;root.dispatchEvent(new Event('nx:near'))});
-near($('.mg-map'),()=>{$('.mg-map').dataset.near='1';mount($('.mg-city template'));mount($('[data-address]:not([hidden]) template'));});
+near($('.mg-map'),()=>{
+ mount($('.mg-city template'));
+ all('.mg-map [data-address]').forEach(loadPlace);
+});
 let index=0,spin=0;
 if(page==='event'){
- const sets={"dynamo": [["room-17-000.webp", "В красной гостиной. Дом Гарри. Здесь собираются гости праздника.", "fire", "Зажечь огни", "В красной гостиной", "Соберитесь у камина перед началом приключения."], ["r5-event-wands.webp", "Первые чары. Соберите друзей за одним столом и попробуйте заклинание вместе.", "wands", "Взмахнуть палочками", "Первые чары", "Занятие за общим столом входит в программы с мастер-классом."], ["disk-hall3738.webp", "Тайное послание. В синей гостиной команда ищет ответ в записке.", "letter", "Проявить строчки", "Тайное послание", "В синей гостиной Дома Гарри команда разбирает записку."], ["room-10-023.webp", "За праздничным столом. После приключений можно собраться за угощениями.", "wish", "Загадать желание", "За праздничным столом", "После квеста гости собираются за праздничным столом."]], "museum": [["r11-library.webp", "Лестница у книжных полок в музее", "fire", "Зажечь огни", "За лестницей", "Посмотрите, какие книги стоят на верхней полке."], ["r11-ink.webp", "Фигура в очках за печатной машинкой", "books", "Проявить строчки", "За печатной машинкой", "О чём пишет этот волшебник? Загляните в его кабинет."], ["r11-chest.webp", "Старинный сундук под портретами в музее", "box", "Найти тайный знак", "У старого сундука", "Рассмотрите стену над сундуком. Кто притаился среди портретов?"], ["r11-case.webp", "Коллекция необычных растений в витринах музея", "glass", "Подсветить витрины", "Ботанический уголок", "Загляните в шкафчики с растениями и стеклянными банками."]], "slytherin": [["r11-greens.webp", "Зелёные диваны под гобеленом в Подземелье", "green", "Зажечь огни", "У гобелена", "Присмотритесь к гобелену над диваном. Видите единорога?"], ["r11-vault.webp", "Каменный кабинет с полками и столом для опытов", "stone", "Зажечь огни", "За каменной аркой", "Отыщите знамя со змеёй над столом для опытов."], ["r11-study.webp", "Круглый стол с письменными принадлежностями у стены писем", "wish", "Загадать желание", "За круглым столом", "Решите, кому вы отправите первое волшебное письмо."], ["r11-wall.webp", "Рисунки рам и зеркала на стене Подземелья", "mirror", "Поймать отражение", "Секрет зеркала", "Присмотритесь к рисункам на стене. Какой из них похож на зеркало?"]]}, panels=all('button[data-album]'),album=$('.mg-gallery');
+ const responsiveShot=(img,file)=>{
+  if(!file.startsWith('g15-'))return;
+  img.sizes='(max-width:680px) 100vw, 1180px';
+  img.srcset=new URL(file.replace('.webp','-sm.webp'),assets).href+' 960w, '+new URL(file,assets).href+' 1800w';
+ };
+ const sets={"dynamo": [["g15-17-044.webp", "Длинный стол и подвесные свечи в жёлтой гостиной Дома Гарри", "floatlights", "Зажечь свечи", "В жёлтой гостиной", "За длинным столом хватит места для друзей и праздничного торта."], ["r5-event-wands.webp", "Первые чары. Соберите друзей за одним столом и попробуйте заклинание вместе.", "wands", "Взмахнуть палочками", "Первые чары", "Занятие за общим столом входит в программы с мастер-классом."], ["disk-hall3738.webp", "Тайное послание. В синей гостиной команда ищет ответ в записке.", "letter", "Проявить строчки", "Тайное послание", "В синей гостиной Дома Гарри команда разбирает записку."], ["room-10-023.webp", "За праздничным столом. После приключений можно собраться за угощениями.", "wish", "Загадать желание", "За праздничным столом", "После квеста гости собираются за праздничным столом."]], "museum": [["r11-library.webp", "Лестница у книжных полок в музее", "fire", "Зажечь огни", "За лестницей", "Посмотрите, какие книги стоят на верхней полке."], ["r11-ink.webp", "Фигура в очках за печатной машинкой", "books", "Проявить строчки", "За печатной машинкой", "О чём пишет этот волшебник? Загляните в его кабинет."], ["r11-chest.webp", "Старинный сундук под портретами в музее", "box", "Найти тайный знак", "У старого сундука", "Рассмотрите стену над сундуком. Кто притаился среди портретов?"], ["r11-case.webp", "Коллекция необычных растений в витринах музея", "glass", "Подсветить витрины", "Ботанический уголок", "Загляните в шкафчики с растениями и стеклянными банками."]], "slytherin": [["r11-greens.webp", "Зелёные диваны под гобеленом в Подземелье", "green", "Зажечь огни", "У гобелена", "Присмотритесь к гобелену над диваном. Видите единорога?"], ["r11-vault.webp", "Каменный кабинет с полками и столом для опытов", "stone", "Зажечь огни", "За каменной аркой", "Отыщите знамя со змеёй над столом для опытов."], ["r11-study.webp", "Круглый стол с письменными принадлежностями у стены писем", "wish", "Загадать желание", "За круглым столом", "Решите, кому вы отправите первое волшебное письмо."], ["r11-wall.webp", "Рисунки рам и зеркала на стене Подземелья", "mirror", "Поймать отражение", "Секрет зеркала", "Присмотритесь к рисункам на стене. Какой из них похож на зеркало?"]]}, panels=all('button[data-album]'),album=$('.mg-gallery');
  let active='dynamo',desired=active,token=0;
  function preview(key){
   desired=key;
   const id=++token;
   if(!root.dataset.nxNear||active===desired)return;
   const records=sets[key],main=new Image();
-  main.src=new URL(records[0][0],assets).href;
+  responsiveShot(main,records[0][0]);main.src=new URL(records[0][0],assets).href;
   main.decode().then(()=>{
    if(id!==token)return;
    spin++; active=key;
@@ -132,7 +160,7 @@ if(page==='event'){
     const t=$('template',s),old=$('img',s);
     const fresh=document.createElement('template');
     const pic=document.createElement('img');pic.alt=alt;pic.decoding='async';pic.loading='lazy';
-    fresh.content.append(pic);pic.setAttribute('src',new URL(file,assets).href);
+    fresh.content.append(pic);responsiveShot(pic,file);pic.setAttribute('src',new URL(file,assets).href);
     if(t||old)(t||old).replaceWith(fresh);else s.prepend(fresh);
     s.dataset.fx=fx;s.dataset.action=action;
     $('h3',s).textContent=label;$('p',s).textContent=copy;
@@ -153,7 +181,7 @@ if(page==='event'){
 
 async function turn(dir){
  const next=(index+dir+slides.length)%slides.length, token=++spin;
- mount($('template',slides[next]));const img=$('img',slides[next]);img.loading='eager';
+ mount($('template',slides[next]));const img=$('img',slides[next]);
  try{await img.decode()}catch{if(token===spin)frame.dispatchEvent(new CustomEvent('albumerror',{detail:next}));return}
  if(token!==spin)return;
  index=next;slides.forEach((s,i)=>s.setAttribute('aria-hidden',i!==index));pressed('frame',String(index));
@@ -168,6 +196,12 @@ slides.forEach((s,i)=>{
  b.onclick=()=>turn(i-index);galleryNav.append(b);
 });
 $('.mg-frame').after(galleryNav);
+const sorting=$('[data-sorting]');
+if(sorting)sorting.addEventListener('click',e=>{
+ if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+ const shot=slides.findIndex(s=>s.dataset.fx==='throne');
+ if(shot>=0)turn(shot-index);
+});
 const frame=$('.mg-frame');let x,y;
 frame.addEventListener('touchstart',e=>{x=e.touches[0].clientX;y=e.touches[0].clientY;},{passive:true});
 frame.addEventListener('touchend',e=>{let dx=x-e.changedTouches[0].clientX,dy=y-e.changedTouches[0].clientY;if(Math.abs(dx)>55&&Math.abs(dy)<Math.abs(dx)*.65)turn(Math.sign(dx));},{passive:true});
@@ -333,7 +367,7 @@ if(page==='kvest'){
   const active=matches.find(x=>$('details',x).open)||matches[0];
   
   const endings=['игр','игра','игры','игры','игры','игр'];
-  $('#mg-results').textContent=active?matches.length+' '+endings[matches.length]+' · до 60 минут':($('#mg-age').value==='0'?'Квесты с 6 лет. Малышам доступна прогулка по музею со взрослым.':n>10?'Для такой команды проверьте игры в Доме Гарри или программу для класса.':'Попробуйте другую площадку или измените число игроков.');
+  $('#mg-results').textContent=active?matches.length+' '+endings[matches.length]+' · до 60 минут':($('#mg-age').value==='0'?'Наши квесты имеют возрастное ограничение 6+.':n>10?'Для такой команды проверьте игры в Доме Гарри или программу для класса.':'Попробуйте другую площадку или измените число игроков.');
   $('.mg-quests').classList.toggle('v-empty',!active);
   $('[data-recover]').hidden=!!active||where==='all'||$('#mg-age').value==='0';$('#r8-young').hidden=$('#mg-age').value!=='0';
   if(active)reveal(active);
@@ -424,7 +458,7 @@ on('[data-copy]',async()=>{
  const title=i=>q('h3',slides[i]).textContent;
  const mountTiles=()=>tiles.forEach((b,i)=>{
   b.setAttribute('aria-label',title(i));
-  const img=media[i].cloneNode();img.removeAttribute('srcset');img.src=media[i].src.replace(/[^/]+$/,n=>'mini-'+n);img.alt='';img.loading='lazy';img.decoding='async';img.draggable=false;
+  const img=media[i].cloneNode();img.removeAttribute('srcset');img.src=media[i].src.replace(/[^/]+$/,n=>'mini-'+n);img.alt='';img.loading='eager';img.decoding='async';img.draggable=false;
   const span=document.createElement('span');span.textContent=title(i);
   b.replaceChildren(img,span);
  });
@@ -706,15 +740,22 @@ if(page==='cafe'){
  const coffee='<g class="sp-pot"><path fill="url(#sp-copper)" d="M52 30H119L103 51L108 85H50L60 51ZM52 32L43 22H30L26 61L35 60L39 32L59 48"/><path d="M60 50L60 31L80 26L91 32L90 49M60 52H102M65 55L60 82M91 55L97 83M47 28L78 16L110 28Z"/><circle cx="78" cy="14" r="4"/></g>';
  const steam='<g class="sp-wisps"><path pathLength="1" d="M168 92C189 76 147 65 173 45"/><path pathLength="1" d="M182 90C202 66 161 61 189 32"/></g>';
  const cup='<g><path fill="#35202a" d="M132 100Q135 143 160 145H192Q217 142 218 100ZM218 106Q247 96 233 116Q224 124 211 125"/><ellipse cx="175" cy="100" rx="43" ry="6" fill="#21131a"/><ellipse class="sp-pool" cx="175" cy="100" rx="37" ry="4" fill="currentColor"/><path d="M119 145Q177 161 235 145M113 145H243M144 120Q176 131 206 120M149 130Q178 142 200 130"/><path d="M175 110L179 120L187 124L178 128L175 138L172 128L163 124L172 120Z"/></g>';
- tea.innerHTML='<div class="sp-sip"><h3>Кофе или чай?</h3><div role="group" aria-label="Выберите напиток"><button type="button" aria-pressed="true">Кофе</button><button type="button" aria-pressed="false">Чай</button></div></div><svg aria-hidden="true" viewBox="0 0 300 170" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="sp-copper"><stop stop-color="#542e20"/><stop offset=".4" stop-color="#bc7942"/><stop offset=".7" stop-color="#74402a"/><stop offset="1" stop-color="#261c23"/></linearGradient></defs>'+cup+steam+'<g class="sp-pouring"></g></svg>';
- const buttons=many('button',tea);
- function many(sel,el){return Array.from(el.querySelectorAll(sel))}
+ tea.innerHTML='<svg aria-hidden="true" viewBox="0 0 300 170" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="sp-copper"><stop stop-color="#542e20"/><stop offset=".4" stop-color="#bc7942"/><stop offset=".7" stop-color="#74402a"/><stop offset="1" stop-color="#261c23"/></linearGradient></defs>'+cup+steam+'<g class="sp-pouring"></g></svg>';
+ const finder=q('.r8-find');
+ const label=q('label',finder);
+ const heading=document.createElement('header');
+ heading.className='dg-drink-heading';
+ finder.prepend(heading);heading.append(label,tea);
+ tea.setAttribute('aria-hidden','true');
  const brew=i=>{
-  buttons.forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
   tea.dataset.brew=i?'tea':'coffee';
   q('.sp-drinks .sp-pouring').innerHTML=(i?pot:coffee)+'<path class="sp-stream" pathLength="1" d="'+(i?'M139 60Q155 70 170 100':'M121 49Q149 63 170 100')+'"/>';
  };
- q('.mg-taste').after(tea);buttons.forEach((b,i)=>b.onclick=()=>brew(i));brew(0);
+ brew(0);
+ finder.addEventListener('dg:drink',event=>{
+  const term=event.detail;
+  if(term==='кофе'||term==='чай')brew(term==='чай');
+ });
 }
 })();
 
@@ -1306,12 +1347,136 @@ function draw(c,box,scene,t){
  }
  case 'potion':boil(p(.5,.51),pink);break;
  case 'bubbles':boil(p(.482,.61),jade);cascade([[.479,.225],[.499,.41],[.56,.589]],ice,.55);break;
+ /* Light cues measured in source coordinates, before cover cropping. */
+ case 'floatlights':{
+  const wicks=[[.353,.192],[.391,.136],[.421,.187],[.549,.256],[.575,.233],[.591,.237],[.608,.237],[.690,.275],[.712,.285],[.731,.268]];
+  const start=p(.335,.555);
+  trail(curl(start,p(...wicks[0]),p(.46,.51),p(.30,.325)),(t-.06)/.83,gold,.42,.8);
+  const pts=wicks.map(pair=>p(...pair));
+  pts.forEach((pt,i)=>{
+   const age=t-.89-i*.265;
+   if(age>-.265&&i)trail(curl(pts[i-1],pt,plus(pts[i-1],9,-14),plus(pt,-10,-12)),1+age/.265,amber,.8,.58);
+   if(age<0)return;
+   const wave=.84+.1*sin(age*12+i)+.05*cos(age*17);
+   glow(pt,(18+12*exp(-age*3))*wave,amber,.94,1.3);
+   const tip=plus(pt,1.2*sin(8*t+i),-10*wave);
+   line([plus(pt,-2,2),tip,plus(pt,2,2),plus(pt,0,4)],gold,.95,1,true);
+   star(pt,9*exp(-age*2.7),pearl,.92,t*.54);
+  });
+  const lamps=[[.395,.034],[.58,.143],[.706,.218]];
+  lamps.forEach(([u,v],i)=>{
+    const a=progress(.95+i*.94,.46);
+    glow(p(u,v),65+sin(4*t+i)*3,amber,a*.56);
+    glow(p(u,.534),61,gold,a*.45,.18)
+  });
+  particles(p(.515,.523),22,gold,87,180,1.3);break
+ }
+ case 'bowlkey':{
+  const rim=p(.544,.735),rise=ease(progress(.23,1.85)),drift=ease(progress(4.35,1.64)),a=rise*(1-drift);
+  glow(rim,47,gold,.86,.27);
+  for(let i=0;i<3;i++){const f=(.58*t+i/3)%1;arc(rim,9+25*f,pearl,(1-f)*.7,0,tau,.16)}
+  const center=lin(rim,p(.52,.397),a);
+  const middle=plus(center,13*sin(t*2.8)*(1-a)*a*4,-4*a*cos(t*3));
+  const angle=-.8+.23*sin(2*t)+.43*(1-a),cs=cos(angle),sn=sin(angle);
+  const key=(x,y)=>plus(middle,(x*cs-y*sn)*a,(x*sn+y*cs)*a);
+  glow(middle,51,amber,.45*a);arc(key(-19,0),10*a,gold,a);arc(key(-19,0),7*a,pearl,.98*a);
+  for(const s of [-1,1])arc(key(-22,8*s),4.6*a,pearl,a);
+  const shaft=[[-9,-1.7],[23,-1.7],[23,9],[19,9],[19,4],[15,4],[15,7],[11,7],[11,1.7],[-9,1.7],[-9,-1.7]].map(v=>key(...v));
+  line(shaft,amber,a*.44,1,true);line(shaft,pearl,a,1.45);
+  star(key(-26,-6),5+sin(t*5)*3,gold,a,t*.8);star(key(22,0),3.7,pearl,a);
+  particles(rim,16,amber,100,63,.18);
+  trail(curl(key(21,0),p(.257,.53),p(.443,.18),p(.345,.565)),(t-2.38)/1.44,amber,.29,.8);
+  if(t>3.78)cascade([[.254,.526],[.219,.398],[.203,.258]],gold,.23);
+  break
+ }
+ case 'giltframes':{
+  const frames=[
+   [[.32,.314],[.39,.33],[.388,.39],[.318,.383]],
+   [[.26,.28],[.323,.266],[.321,.337],[.26,.343]],
+   [[.346,.197],[.38,.2],[.38,.268],[.345,.264]],
+   [[.272,.173],[.333,.16],[.331,.22],[.268,.232]],
+   [[.354,.118],[.381,.114],[.373,.18],[.346,.18]]
+  ];
+  const owl=p(.324,.562);
+  glow(owl,38,gold,.57);trail(curl(owl,p(.32,.314),p(.223,.514),p(.442,.422)),(t-.03)/.98,amber,.47,.77);
+  frames.forEach((points,i)=>{
+   const dt=t-.97-i*.49;if(dt<0)return;
+   const pts=points.map(v=>p(...v));pts.push(pts[0]);
+   const edge=u=>{const z=u*4,k=min(3,Math.floor(z));return lin(pts[k],pts[k+1],z-k)};
+   const opacity=1-.77*clamp((dt-.62)/.7);
+   line(path(edge,0,clamp(dt/.58)),gold,.77*opacity,1.35);
+   trail(edge,dt/.58,gold,.46,.58);glow(lin(pts[0],pts[2],.5),39,amber,.29*opacity);
+   star(pts[2],6,gold,exp(-2*Math.abs(dt-.35)),t*.45)
+  });
+  trail(curl(p(.353,.119),p(.498,.469),p(.54,.025),p(.439,.53)),(t-3.54)/1.65,gold,.36,.83);
+  particles(p(.355,.442),17,gold,100,100,.37);break
+ }
+ case 'stairsong':{
+  const steps=[[.74,.772],[.77,.714],[.796,.659],[.822,.596],[.858,.547],[.878,.498],[.897,.447],[.922,.404]];
+  const point=([x0,y0])=>p(x0,y0);
+  const bends=[p(.649,.702),p(.657,.531),p(.798,.331),p(.965,.197)];
+  const hand=curl(bends[0],bends[3],bends[1],bends[2]);
+  trail(hand,(t-.2)/3.2,gold,.34,.92);
+  steps.forEach((v,i)=>{
+    const dt=t-.38-.315*i;if(dt<0)return;
+    const power=clamp(dt*4)*(.22+.78*exp(-dt*1.1)),s=point(v);
+    glow(s,64,amber,.72*power,.18);
+    const left=p(v[0]-.071,v[1]-.036),right=p(v[0]+.079,v[1]+.035);
+    line([left,lin(left,right,clamp(dt*3.4))],pearl,power*.85,1.05);
+    star(plus(s,0,-13*clamp(dt)),8*power,gold,power,t*.67)
+  });
+  trail(curl(p(.962,.196),p(.479,.212),p(.825,.22),p(.835,.003)),(t-3.33)/1.75,amber,.45,.82);
+  particles(p(.745,.606),21,gold,119,96,.58);break
+ }
+ case 'coldlantern':{
+  const lamp=p(.484,.106),eye=p(.545,.451),finish=p(.413,.375);
+  glow(lamp,68,ice,.61+.17*sin(5*t),1.25);
+  for(let i=0;i<2;i++){
+    const f=(t-.36-i*.15)/1.65;
+    trail(z=>{const v=lin(lamp,eye,z);return plus(v,(i?1:-1)*36*sin(PI*z)*sin(z*tau+.6),0)},f,i?ice:jade,.35,.72)
+  }
+  const a=progress(1.69,.55);
+  glow(eye,57,jade,.65*a);star(eye,8+sin(t*4)*3,jade,a,.65*t);
+  trail(curl(eye,finish,p(.58,.258),p(.375,.594)),(t-2.15)/1.23,jade,.45,.78);
+  const k=progress(3.21,.85);
+  arc(finish,27,ice,.64,0,tau*k);arc(finish,23,pearl,.57,-tau*k,0);
+  const runes=[[-11,0],[0,-17],[11,0],[0,17],[-11,0],[11,0]].map(o=>plus(finish,...o));
+  const f=k*5,j=min(4,Math.floor(f));line([...runes.slice(0,j+1),lin(runes[j],runes[j+1],f-j)],jade,.94,1.4);
+  star(finish,9*k,pearl,k,.32*t);glow(finish,51,jade,k*.34);particles(eye,20,ice,86,120,1.55);break
+ }
+ case 'redbooth':{
+  const bell=p(.761,.388),dst=p(.639,.728);
+  const ring=sin(t*7.4),on=.76+.24*ring;
+  glow(bell,44,gold,.7*on);
+  for(let i=0;i<4;i++){
+   const age=(t*.84+i*.25)%1,rad=22+age*45;
+   for(const side of [0,PI])arc(bell,rad,pearl,(1-age)*.92,side-.56,side+.56,1,ring*.07);
+  }
+  const fn=curl(bell,dst,p(.618,.3),p(.495,.592));
+  const phase=ease(progress(1.45,3.38)),fly=fn(phase);
+  trail(fn,(t-1.42)/3.38,amber,.23,.69);
+  const env=(x,y)=>{const a=.25*sin(phase*tau)-.13,l=sin(PI*phase)**.5;return plus(fly,l*(x*cos(a)-y*sin(a)),l*(y*cos(a)+x*sin(a)))};
+  if(phase>0&&phase<1){
+   const edges=[[-17,-10],[17,-10],[17,10],[-17,10],[-17,-10]].map(v=>env(...v));
+   glow(fly,36,amber,.6);c.save();c.globalCompositeOperation="source-over";line(edges,"#fff0c8",.98,1,true);line(edges,"#784724",.98,1.2);
+   line([edges[0],env(0,3),edges[1]],"#7d4524",1,1.15);line(path(z=>env(3*cos(z*tau),2+3*sin(z*tau)),0,1,16),"#9f301f",1,1,true);c.restore();
+  }
+  star(dst,10,gold,progress(4.62,.35),t*.5);particles(dst,13,amber,54,76,4.7);break
+ }
+
+
  case 'throne':{
-  const a=p(.493,.372),points=[[-39,4],[-44,-29],[-20,-10],[0,-43],[20,-10],[44,-29],[39,4],[-39,4],[-39,11],[39,11],[39,4]].map(([i,j])=>plus(a,i,j));
-  const fn=z=>{let f=z*10,i=min(9,Math.floor(f));return lin(points[i],points[i+1],f-i)};
-  trail(fn,(t-.2)/3.04,gold,.34);line(path(fn,0,progress(.2,3.04),120),gold,.86,1.48);
-  for(const [j,l] of [[1,.6],[3,1.18],[5,1.72]])star(points[j],7,gold,progress(l,.3),t*.6);
-  particles(p(.5,.55),32,gold,149,115,.43);break
+  const a=p(.497,.345);
+  const contour=[[-55,8],[-31,1],[-20,-21],[-11,-45],[2,-61],[35,-64],[15,-52],[21,-34],[18,-22],[33,0],[56,7],[30,14],[-4,16],[-36,13],[-55,8]];
+  const points=contour.map(([x,y])=>plus(a,x,y));
+  const trace=z=>{const s=z*(points.length-1),j=min(points.length-2,Math.floor(s));return lin(points[j],points[j+1],s-j)};
+  trail(trace,(t-.15)/2.1,gold,.3);line(path(trace,0,progress(.15,2.1),110),gold,.93,1.6);
+  if(t>1.8)line([plus(a,-31,1),plus(a,-4,5),plus(a,33,0)],gold,progress(1.8,.4),1.25);
+  for(const [j,color] of [gold,ice,jade,pink].entries()){
+   const at=plus(a,[-68,-41,47,69][j],[-21,-63,-65,-20][j]),v=progress(1.65+j*.17,.7);
+   star(at,9*v,color,v,t*.43);glow(at,14,color,v*.62);
+  }
+  particles(p(.5,.53),20,gold,134,85,.43);break
  }
  case 'glass':{
   cascade([[.233,.264],[.441,.248],[.58,.22],[.611,.438],[.502,.54],[.322,.65]],amber,.53);
@@ -1380,7 +1545,7 @@ function direct(el,isAlbum){
  function end(reset){
   seq++;cancelAnimationFrame(raf);raf=0;
   if(reset){clock=0;canvas.width=1;canvas.height=1;box=null}
-  canvas.dataset.active='0'
+  canvas.dataset.active='0';if(isAlbum)delete el.dataset.unveil
  }
  function layout(){
   if(!img||!img.naturalWidth)return;
@@ -1397,7 +1562,7 @@ function direct(el,isAlbum){
   if(now-stamp>=1000/32||!stamp){
    clock+=stamp?min(80,now-stamp)/1000:0;stamp=now;
    if(clock>=6.3){end(true);return}
-   draw(c,box,scene,clock)
+   if(isAlbum&&clock>5.72&&el.dataset.unveil)delete el.dataset.unveil;draw(c,box,scene,clock)
   }
   raf=requestAnimationFrame(tick)
  }
@@ -1409,7 +1574,10 @@ function direct(el,isAlbum){
  }
  function again(){end(true);describe();run()}
  function update(){describe();if(still())end(true);else run()}
- replay.addEventListener('click',again);
+ replay.addEventListener('click',()=>{
+  again();
+  if(isAlbum&&raf&&!still()&&['giltframes','stairsong','floatlights','bowlkey','coldlantern','redbooth'].includes(scene))el.dataset.unveil=scene;
+ });
  if(!isAlbum)app.querySelector('.w-rerun')?.addEventListener('click',again);
  if(isAlbum)el.addEventListener('albumchange',again);
  else new MutationObserver(()=>{if(img!==photo())again()}).observe(el,{childList:true});
@@ -1589,21 +1757,26 @@ direct(app.querySelector('.mg-frame'),true);
   let day=0;
   function calc(){
     const idx=choice?.selectedIndex||0,extra=tour&&idx===0;
-    if(tour)steps[1].hidden=!extra;
+    if(tour){
+      steps[1].hidden=!extra;
+      const companions=q('output',steps[1]);
+      const participants=Number(q('output',steps[0]).textContent);
+      if(Number(companions.textContent)>participants)companions.textContent=participants;
+    }
     const units=steps.map(s=>s.hidden?0:+q('output',s).textContent);
     const [a,b=0]=units,rate=rows[idx].day[day],supp=family?rows[1].day[day]:extra?500:0;
     const sum=a*rate+b*supp;
     const note=(tour&&!extra?'В расчёте только участники. Уточните тариф сопровождающего для программы с занятием. ':tour&&a>=5?'От пяти участников уточните групповой тариф. ':family&&b?'До 14 лет нужен взрослый с билетом. ':'');
     q('.r8-sum span',box).textContent=(a?a+' × '+rub(rate):'')+(b?' + '+b+' × '+rub(supp):'');
     q('.r8-sum output',box).textContent=rub(sum);
-    q('p',box).textContent=note;
+    q('p',box).textContent=(extra?'Не более одного сопровождающего на ребёнка. ':'')+note;
     const members=family?'Взрослых: '+a+', детских билетов: '+b:tour?'Участников: '+a+(extra?', сопровождающих: '+b:''):'Гостей: '+a;
     box.dataset.selection=days[day].textContent+'. '+(several?rows[idx].name+'. ':'')+members+'. Расчёт '+rub(sum)+'.'+(tour&&!extra?' Сколько стоит сопровождение?':'');
     days.forEach((b,j)=>b.setAttribute('aria-pressed',String(day===j)));
     steps.forEach((s,j)=>{
      const btns=all('button',s);
      btns[0].disabled=units[j]<=(j===0?1:0);
-     btns[1].disabled=units[j]>=99;
+     btns[1].disabled=units[j]>=(tour&&j===1?a:99);
     });
     lift(q('.r8-sum output',box));
     if(motion())stamp.animate([{opacity:0,transform:'scale(1.35) rotate(-23deg)'},{opacity:1,transform:'scale(1) rotate(-8deg)'}],{duration:380,easing:'ease-out'});
@@ -1630,6 +1803,7 @@ direct(app.querySelector('.mg-frame'),true);
   const rank=g=>({'Магловский кофе':0,'Авторский кофе':1,'Зимнее меню':2}[q('summary',g).textContent.trim()]??3);
   function search(){
    const keyword=normal(input.value);
+   input.dispatchEvent(new CustomEvent('dg:drink',{bubbles:true,detail:keyword}));
    if(coffeeFirst!==(keyword==='кофе')){
     coffeeFirst=keyword==='кофе';
     const order=coffeeFirst?[...groups].sort((a,b)=>rank(a)-rank(b)):groups;
@@ -1882,35 +2056,6 @@ direct(app.querySelector('.mg-frame'),true);
   }
  }
  if(page==='cafe'){
-  // Keep the index across cup choices. Each jump opens an actual row in the menu.
-  const box=q('.sp-sip');
-  const pair=document.createElement('div');pair.className='nx-pair';
-  const notice=document.createElement('p');notice.setAttribute('aria-live','polite');
-  const see=document.createElement('button');see.className='mg-more';see.type='button';see.textContent='Найти в меню';
-  pair.append(notice,see);box.append(pair);
-  const groups=all('.tm-group details');
-  const byName=term=>all('li strong').find(e=>e.textContent.trim()===term)?.closest('li');
-  const picks=[byName('Тыквенный латте Рона'),byName('Феликс Фелицис')];
-  let selected;
-  function pour(i){
-   selected=picks[i];if(!selected)return;
-   const cost=q('b',selected)||q('.tm-vol',selected.closest('details'));
-   const strong=q('strong',selected).textContent;
-   notice.textContent=strong+' · '+(cost?.innerText||cost?.textContent||'').trim().replace(/\s*\n\s*/g,' / ');
-  }
-  all('.sp-sip [aria-pressed]').forEach((b,i)=>b.addEventListener('click',()=>pour(i)));
-  pour(0);
-  see.onclick=()=>{
-   if(!selected)return;
-   q('[data-clear]').click();
-   const target=selected.closest('details');groups.forEach(g=>g.open=g===target);
-   all('.r-choice').forEach(e=>e.classList.remove('r-choice'));
-   selected.classList.add('r-choice');
-   requestAnimationFrame(()=>scroll(selected));
-  };
-  const tea=q('.sp-drinks');
-  q('.mg-taste').after(tea);
-  const title=q('.sp-sip h3');title.textContent='Кофе или чай?';
   const flavorMap=['Сливочное пиво','Ягодный чай','Горячий шоколад','Пряный раф'];
   all('[data-flavor]').forEach((b,i)=>b.setAttribute('aria-label',b.textContent.trim()+'. '+flavorMap[i]));
  }
@@ -1945,7 +2090,7 @@ direct(app.querySelector('.mg-frame'),true);
  // Show actual location on each clue without disclosing its answer.
  if(page==='kvest')all('.mg-slide').forEach((s,i)=>{
    const p=q('p',s);
-   p.textContent=['Дом Гарри. Что связывает камни и знаки на ларце?','Дом Гарри. Сравните предметы на столе с узором на стекле.','Подземелье. Поищите знаки среди конвертов.','Подземелье. Успейте пройти до того, как погаснет свет.'][i]
+   p.textContent=['Дом Гарри. Что появится над чашей на столе?','Дом Гарри. Сравните предметы на столе с узором на стекле.','Подземелье. Поищите знаки среди конвертов.','Подземелье. Успейте пройти до того, как погаснет свет.'][i]
  });
  const meter=q('.nx-reading i');
  let tick;
@@ -2202,3 +2347,14 @@ direct(app.querySelector('.mg-frame'),true);
 
 })();
 
+
+(()=>{
+ const diary=document.getElementById('mg5').querySelector('.dg-journal');
+ if(!diary||!window.IntersectionObserver||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const io=new IntersectionObserver(([entry])=>{
+   if(!entry.isIntersecting)return;
+   if(!diary.closest('.mg-still,.still')&&!document.documentElement.classList.contains('still'))diary.classList.add('dg-turned');
+   io.disconnect()
+ },{threshold:.28});
+ io.observe(diary)
+})();

@@ -743,22 +743,22 @@
  81%{opacity:1;left:81%;transform:translate(-50%,calc(var(--y) - 35%)) scale(var(--scale)) rotate(1deg)}
  100%{left:100%;opacity:0;transform:translate(20%,calc(var(--y) - 78%)) scale(var(--scale)) rotate(-17deg)}
 }
-#mg5 .sp-drinks{position:relative;display:flex;align-items:center;justify-content:center;gap:clamp(15px,6vw,90px);width:min(810px,100%);margin:56px auto 0;padding:16px 0 12px;color:#ffdd9c}
-#mg5 .sp-drinks:before,#mg5 .sp-drinks:after{content:'';position:absolute;top:0;width:100%;height:1px;background:linear-gradient(90deg,transparent,#dfa969ad,transparent)}
-#mg5 .sp-drinks:after{top:auto;bottom:0}
-#mg5 .sp-drinks>svg{width:40%;max-width:304px;overflow:visible}
-#mg5 .sp-sip h3{font:650 clamp(30px,3vw,46px)/1.1 var(--serif);margin-bottom:12px}
-#mg5 .sp-sip>div{display:flex;gap:14px}
-#mg5 .sp-sip button{min-height:46px;min-width:76px;padding:8px 14px;color:var(--dim);font-weight:700;border-bottom:1px solid var(--line)}
-#mg5 .sp-sip [aria-pressed=true]{color:var(--gold);border-color:currentColor}
+
+
+
+
+
+
+
+
 #mg5 .sp-wisps path{stroke-dasharray:.43 1;animation:sp-aroma 2.7s ease-in-out infinite}
 #mg5 .sp-wisps path+path{animation-delay:-1.3s}
 #mg5 .sp-pouring{color:#ffcb90}
 #mg5 [data-brew=tea] .sp-pouring{color:var(--gold)}
 #mg5 .sp-pot{transform-origin:80px 55px;animation:sp-pour 2.9s cubic-bezier(.24,.62,.3,1) both}
 #mg5 .sp-stream{stroke-width:3;stroke-linecap:round;stroke-dasharray:1.1;stroke-dashoffset:1.1;animation:sp-stream 2.9s ease both}
-#mg5 .sp-drinks[data-brew=tea] .sp-pool{color:#db932c}
-#mg5 .sp-drinks[data-brew=coffee] .sp-pool{color:#945232}
+
+
 @keyframes sp-pour{0%,100%{transform:translate(-2px,0)}24%,68%{transform:translateY(-7px) rotate(23deg)}}
 @keyframes sp-stream{0%,23%{stroke-dashoffset:1.1}36%,63%{stroke-dashoffset:0}78%,100%{stroke-dashoffset:-1.1}}
 @keyframes sp-aroma{from{stroke-dashoffset:.5;opacity:0}44%{opacity:.92}to{stroke-dashoffset:-1;opacity:0}}
@@ -766,11 +766,11 @@
  #mg5 .mg-hero>.spell-stage{width:100%;top:8%;height:26%}
  #mg5 .spell-cast{top:5%;left:6%;font-size:12px;gap:5px;padding:4px 12px 4px 7px}
  #mg5 .spell-cast svg{width:32px}
- #mg5 .sp-drinks{margin-top:32px;gap:0;justify-content:space-between}
- #mg5 .sp-drinks>svg{width:48%}
- #mg5 .sp-sip h3{font-size:clamp(21px,5.5vw,29px);margin-bottom:5px}
- #mg5 .sp-sip button{font-size:14px;min-width:51px;padding:8px 6px}
- #mg5 .sp-sip>div{gap:9px}
+
+
+
+
+
  #mg5 .sp-stars{transform:scale(1.5)}
 }
 @media(max-width:370px){#mg5 .spell-cast{font-size:11px;padding-right:9px}}
@@ -1579,11 +1579,11 @@
 #mg5 .nx-places button{min-height:44px;padding:8px 0;border-bottom:1px solid transparent;color:var(--fg);font-size:clamp(14px,1.18vw,19px);font-weight:650}
 #mg5 .nx-places button[aria-pressed=true]{color:var(--nx-ink);border-color:currentColor}
 #mg5 .nx-game-note{font-size:clamp(14px,1.02vw,17px);color:var(--nx-ink);margin:14px 0 0;line-height:1.45}
-#mg5 .sp-sip>.nx-pair{display:block;margin-top:16px;max-width:34ch;min-height:96px}
-#mg5 .nx-pair p{font-size:clamp(15px,1.16vw,18px);font-weight:600;line-height:1.5;text-wrap:balance}
-#mg5 .sp-sip .nx-pair .mg-more{color:var(--gold);padding:10px 0;font-size:15px}
-#mg5 .sp-drinks{gap:5%;padding-inline:6%}
-#mg5 .sp-drinks .sp-sip{width:min(420px,50%)}
+
+
+
+
+
 #mg5 .mg-taste .mg-preview .mg-arch>div img{object-position:center 55%}
 #mg5 .mg-wrap .mg-title h2{line-height:1.025}
 #mg5 .mg-rates summary{min-height:66px}
@@ -1665,12 +1665,12 @@
  #mg5 .mg-gallery .w-gallery-nav{gap:8px}
  #mg5 .mg-gallery .w-gallery-nav button img{aspect-ratio:1.3}
  #mg5 .nx-tail{margin-top:10px}
- #mg5 .sp-drinks{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:28px;padding:22px 0}
- #mg5 .sp-drinks .sp-sip{display:contents}
- #mg5 .sp-drinks h3{grid-area:1/1}
- #mg5 .sp-drinks .sp-sip>div:first-of-type{grid-area:2/1}
- #mg5 .sp-drinks .nx-pair{grid-area:3/1/4/-1;min-height:78px;text-align:center;margin:12px auto 0}
- #mg5 .sp-drinks>svg{grid-area:1/2/3/3;width:100%}
+
+
+
+
+
+
 }
 @media(max-width:365px){
  #mg5 .mg-head>div{gap:0}
@@ -2178,7 +2178,7 @@
 #mg5[data-page] #mg-pick .r8-paper .r8-step button{min-width:44px;min-height:44px}
 #mg5[data-page=event] #xs-title{font-size:clamp(34px,3.8vw,64px)!important;letter-spacing:-.02em}
 #mg5[data-page=event] #mg-pick .p6-controls .mg-step label,#mg5[data-page=kvest] #r-class .r-class-price label{font-size:16px;line-height:1.35}
-#mg5[data-page=cafe] .sp-sip button{font-size:16px}
+
 #mg5[data-page=cafe] #r8-query::placeholder{color:#c1c6cb;opacity:1}
 @media(min-width:761px) and (max-width:1060px) {
  #mg5[data-page] .mg-map .mg-switch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -2200,3 +2200,91 @@
  #mg5[data-page=kvest] #mg-top .mg-intro .mg-cta{gap:5px;padding-inline:12px}
  #mg5[data-page=event] #mg-pick .mg-venues [data-spot] :is(.w-estimate,.p6-price){font-size:14.5px!important}
 }
+
+#mg5[data-page=cafe] .r8-find .dg-drink-heading{display:flex;align-items:center;gap:12px;justify-content:space-between;margin:0 0 12px}
+#mg5[data-page=cafe] .r8-find .dg-drink-heading label{margin:0;line-height:1.13;text-wrap:balance}
+#mg5 .dg-drink-heading .sp-drinks{flex:none;color:#ffdd9c;width:clamp(110px,10.6vw,150px)}
+#mg5 .dg-drink-heading svg{display:block;width:100%;height:auto;overflow:visible}
+#mg5 .sp-drinks[data-brew=tea] .sp-pool{color:#db932c}
+#mg5 .sp-drinks[data-brew=coffee] .sp-pool{color:#945232}
+#mg5 .dg-drink-heading .sp-wisps path{animation-iteration-count:2}
+#mg5.mg-still .dg-drink-heading :is(.sp-pot,.sp-stream,.sp-wisps path){animation:none}
+#mg5 .mg-rim .dg-sorting{color:var(--gold);line-height:1.3}
+#mg5 .mg-rim .dg-sorting svg{width:24px;flex:none;stroke-width:1.3}
+#mg5 .mg-rim .dg-sorting:hover{text-decoration:underline;text-underline-offset:5px}
+#mg5[data-page=museum] .mg-gallery .mg-slide[data-fx=throne] h3{text-wrap:balance;line-height:1.07}
+#mg5[data-page=museum] .mg-gallery .mg-slide[data-fx=throne] p{max-width:45ch}
+#mg5 .mg-address img[src$="r15-museum-hall.jpg"]{object-position:center center}
+@media(max-width:600px){
+ #mg5 .dg-drink-heading .sp-drinks{width:clamp(85px,27vw,110px)}
+ #mg5[data-page=cafe] .r8-find .dg-drink-heading label{font-size:clamp(23px,6.6vw,28px)}
+ #mg5 .mg-rim .dg-sorting{max-width:52%;text-wrap:balance}
+}
+@media(prefers-reduced-motion:reduce){#mg5 .dg-drink-heading :is(.sp-pot,.sp-stream,.sp-wisps path){animation:none}}
+#mg5 .dg-journal{box-sizing:border-box;display:grid;grid-template-columns:minmax(170px,27%) minmax(0,540px);gap:clamp(22px,4vw,70px);align-items:center;justify-content:center;max-width:1076px;width:calc(100% - 2 * var(--gap,6vw));margin:18px auto;padding:26px 0 29px;border-block:1px solid #dcb77169;text-align:left;color:#fff4df}
+#mg5 .dg-journal .dg-journal-etch{width:100%;height:auto;max-width:275px;display:block;justify-self:center;overflow:visible}
+#mg5 .dg-journal #dg-journal-title{max-width:none;letter-spacing:-.02em;color:#ffdf97;text-align:inherit;text-transform:none;font:650 clamp(32px,3.55vw,52px)/1.08 var(--serif,Georgia,serif);margin:0 0 13px;text-wrap:balance}
+#mg5 .dg-journal p{font:inherit;font-size:clamp(17px,1.34vw,20px);line-height:1.55;text-wrap:pretty;margin:0;max-width:49ch;color:inherit}
+@media (max-width:700px){#mg5 .dg-journal{grid-template-columns:1fr;text-align:center;gap:12px;padding:22px 0 26px;margin-block:8px}#mg5 .dg-journal .dg-journal-etch{width:min(52vw,180px)}#mg5 .dg-journal #dg-journal-title{font-size:clamp(29px,7vw,36px);margin-bottom:10px}#mg5 .dg-journal p{margin-inline:auto;font-size:16px;text-wrap:balance}}
+@media(prefers-reduced-motion:no-preference){#mg5 .dg-journal.dg-turned .dg-wheel{animation:dg-lucky-turn 2.45s cubic-bezier(.16,.68,.22,1) both;transform-origin:0 0}}
+@keyframes dg-lucky-turn{from{transform:rotate(-255deg)}to{transform:rotate(0)}}
+
+/* r15-map-photos */
+#mg5 .mg-map .mg-address img {
+  width: min(45%, 240px);
+  flex: none;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: contain;
+  outline: 1px solid var(--ornament, #e4c18557);
+  outline-offset: -1px;
+  filter: brightness(1.04) contrast(1.025);
+}
+#mg5 .mg-map [data-address="slytherin"] .mg-address img {
+  filter: brightness(1.03) contrast(1.045);
+}
+#mg5 .mg-map [data-address="cafe"] .mg-address img {
+  filter: brightness(1.06) contrast(1.015);
+}
+@media (max-width: 600px) {
+  #mg5 .mg-map .mg-address {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+  #mg5 .mg-map .mg-address img {
+    width: 100%;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #mg5:not(.mg-still) .mg-map [data-address]:not([hidden]) .mg-address img {
+    animation: mg-map-photo-in .42s ease-out both;
+  }
+}
+@keyframes mg-map-photo-in {
+  from { opacity: .35; }
+  to { opacity: 1; }
+}
+/* end r15-map-photos */
+
+/* Focus and tone per supplied room photo. */
+
+#mg5[data-page=cafe] .mg-gallery .mg-frame .fx-light[data-scene=redbooth]{mix-blend-mode:normal}
+@media (prefers-reduced-motion:no-preference) {
+ #mg5[data-page] .mg-gallery .mg-frame .mg-slide[aria-hidden=false] figcaption{animation-fill-mode:backwards;transition:opacity .32s ease,transform .52s ease}
+ #mg5[data-page] .mg-gallery .mg-frame .mg-slide:after{transition:opacity .36s ease}
+ #mg5[data-page]:not(.mg-still) .mg-gallery .mg-frame[data-unveil] .mg-slide[aria-hidden=false] figcaption{opacity:0;transform:translateY(7px)}
+ #mg5[data-page]:not(.mg-still) .mg-gallery .mg-frame[data-unveil] .mg-slide[aria-hidden=false]:after{opacity:.13}
+}
+#mg5[data-page=event] .mg-gallery .mg-frame .mg-slide[data-fx=floatlights] img{object-position:48% 0%}
+#mg5[data-page=event] .mg-gallery .mg-frame .mg-slide[data-fx=floatlights] img,#mg5[data-page=event] .v-view img[src*="g15-17-044"]{filter:brightness(1.028) contrast(1.016) saturate(0.98)}
+#mg5[data-page=kvest] .mg-gallery .mg-frame .mg-slide[data-fx=bowlkey] img{object-position:53% 56%}
+#mg5[data-page=kvest] .mg-gallery .mg-frame .mg-slide[data-fx=bowlkey] img,#mg5[data-page=kvest] .v-view img[src*="g15-17-050"]{filter:brightness(1.087) contrast(1.014) saturate(0.98)}
+#mg5[data-page=museum] .mg-gallery .mg-frame .mg-slide[data-fx=giltframes] img{object-position:0% 5%}
+#mg5[data-page=museum] .mg-gallery .mg-frame .mg-slide[data-fx=giltframes] img,#mg5[data-page=museum] .v-view img[src*="g15-18-031"]{filter:brightness(1.042) contrast(1.005) saturate(0.97)}
+#mg5[data-page=museum] .mg-gallery .mg-frame .mg-slide[data-fx=stairsong] img{object-position:84% 47%}
+#mg5[data-page=museum] .mg-gallery .mg-frame .mg-slide[data-fx=stairsong] img,#mg5[data-page=museum] .v-view img[src*="g15-18-065"]{filter:brightness(1.012) contrast(1.008) saturate(0.98)}
+#mg5[data-page=slytherin] .mg-gallery .mg-frame .mg-slide[data-fx=coldlantern] img{object-position:28% 0%}
+#mg5[data-page=slytherin] .mg-gallery .mg-frame .mg-slide[data-fx=coldlantern] img,#mg5[data-page=slytherin] .v-view img[src*="g15-19-015"]{filter:brightness(1.085) contrast(1.009) saturate(1.01)}
+#mg5[data-page=cafe] .mg-gallery .mg-frame .mg-slide[data-fx=redbooth] img{object-position:72% 45%}
+#mg5[data-page=cafe] .mg-gallery .mg-frame .mg-slide[data-fx=redbooth] img,#mg5[data-page=cafe] .v-view img[src*="g15-20-041"]{filter:brightness(1.015) contrast(1.008) saturate(0.965)}
