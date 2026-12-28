@@ -1,0 +1,101 @@
+/* Comparisons sit in the existing tariff list and inherit the venue palette. */
+#mg5 #mg-pick .mg-choices:has(.dg-pair) { container-type:inline-size }
+#mg5 #mg-pick .dg-pair {
+  width:100%;
+  table-layout:fixed;
+  border-collapse:separate;
+  border-spacing:0;
+  border-bottom:1px solid var(--line);
+  font:550 clamp(15px,1.08vw,18px)/1.4 MGManrope,sans-serif;
+  color:var(--fg);
+  font-variant-numeric:lining-nums tabular-nums;
+}
+#mg5 #mg-pick .dg-pair caption {
+  padding:15px 4px 11px;
+  color:var(--fg);
+  text-align:center;
+  text-wrap:balance;
+}
+#mg5 #mg-pick .dg-pair .dg-limit {display:inline-block;color:var(--dim)}
+#mg5 #mg-pick .dg-pair .dg-limit:before {content:"·";padding-inline:7px}
+#mg5 #mg-pick .dg-pair :is(th,td) {
+  padding:3px 6px;
+  text-align:center;
+  vertical-align:middle;
+  overflow-wrap:anywhere;
+  text-wrap:balance;
+}
+#mg5 #mg-pick .dg-pair th {
+  font:700 clamp(24px,1.9vw,31px)/1.15 var(--serif);
+  color:var(--gold);
+}
+#mg5 #mg-pick .dg-pair th span {
+  display:inline-block;
+  margin-left:10px;
+  font:650 clamp(15px,1.1vw,18px)/1.3 MGManrope,sans-serif;
+  color:var(--fg);
+}
+#mg5 #mg-pick .dg-pair :is(th,td)+:is(th,td) {border-left:1px solid var(--line)}
+#mg5 #mg-pick .dg-pair .dg-surcharge {color:var(--dim)}
+#mg5 #mg-pick .dg-pair .dg-actions td {padding:8px 10px 0}
+#mg5 #mg-pick .dg-pair .dg-actions td:first-child {padding-left:0}
+#mg5 #mg-pick .dg-pair .dg-actions td:last-child {padding-right:0}
+#mg5[data-page=event] #mg-pick .dg-pair button.mg-choice:not([hidden]) {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:center;
+  gap:2px 12px;
+  padding:10px 5px;
+  min-height:48px;
+  background:transparent;
+  color:var(--fg);
+  border:1px solid var(--control-line);
+  border-radius:var(--detail);
+  box-shadow:none;
+  line-height:1.35;
+}
+#mg5 #mg-pick .dg-pair button.mg-choice:before,
+#mg5 #mg-pick .dg-pair button.mg-choice>span:first-child {display:none}
+#mg5 #mg-pick .dg-pair button.mg-choice>b {
+  max-width:none;
+  text-align:center;
+  color:inherit;
+}
+#mg5 #mg-pick .dg-pair button.mg-choice .dg-choice-label {
+  display:block;
+  flex:none;
+  color:inherit;
+  font-weight:650;
+}
+#mg5[data-page=event] #mg-pick .dg-pair button.mg-choice[aria-pressed=true]:not([hidden]) {
+  background:var(--selected);
+  border-color:var(--selected);
+  color:var(--action-ink);
+}
+#mg5[data-page=event] #mg-pick .dg-pair button.mg-choice[aria-pressed=false]:hover {
+  background:var(--gold-wash);
+  border-color:var(--gold);
+}
+#mg5 #mg-pick .dg-pair button.mg-choice:focus-visible {outline:2px solid var(--fg);outline-offset:3px}
+#mg5 #mg-pick .dg-pair tfoot td {padding:12px 0 16px}
+#mg5 #mg-pick .dg-difference {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  color:var(--gold);
+}
+#mg5 #mg-pick .dg-difference b {white-space:nowrap;font-weight:800}
+@container (max-width:510px) {
+  #mg5 #mg-pick .dg-pair th span {display:block;margin:4px 0 0}
+  #mg5[data-page=event] #mg-pick .dg-pair button.mg-choice:not([hidden]) {flex-direction:column;padding:7px 2px}
+  #mg5 #mg-pick .dg-pair .dg-limit {display:block;margin-top:3px}
+  #mg5 #mg-pick .dg-pair .dg-limit:before {content:none}
+  #mg5 #mg-pick .dg-pair .dg-actions td {padding-inline:6px}
+}
+@container (max-width:400px) {
+  #mg5 #mg-pick .dg-pair[data-pair=avada] th {font-size:clamp(17px,6cqw,23px)}
+  #mg5 #mg-pick .dg-pair :is(th,td) {padding-inline:3px}
+  #mg5 #mg-pick .dg-difference {justify-content:space-between;text-align:left}
+}
