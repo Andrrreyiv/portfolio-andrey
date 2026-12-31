@@ -1,0 +1,145 @@
+<a href="#popup:dgrequest" id="mg32-open" tabindex="-1" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)">Оставить заявку</a>
+<style>
+/* design from the home T702 popup */
+.t-rec.mg32-native .t-popup__container{background:#fffcf6!important;border-radius:8px;max-width:min(500px,100%)}
+.t-rec.mg32-native .t702__wrapper{padding:26px 30px 22px!important}
+.t-rec.mg32-native .t702__text-wrapper{margin:0 0 12px!important}
+.t-rec.mg32-native .t702__title{font:600 32px/1.12 Georgia,serif!important;color:#492319!important;margin-bottom:6px!important}
+.t-rec.mg32-native :is(.t-text,.t-descr,.t-input,.t-input-title,.t-submit,.t-btnflex__text,.t-checkbox__labeltext,.dg-extra){font-family:Arial,sans-serif!important;letter-spacing:normal!important}
+.t-rec.mg32-native :is(.t-text,.t-descr,.t-input-title,.dg-extra){font-size:15px!important;line-height:1.35!important;color:#35241e!important}
+.t-rec.mg32-native .t702__descr{margin-top:0!important}
+.t-rec.mg32-native .t-input-group{margin-bottom:12px!important}
+.t-rec.mg32-native .t-input-title{padding:0 0 5px!important}
+.t-rec.mg32-native :is(input.t-input,.t-input-phonemask__wrap,.dg-date){height:46px!important;font-size:16px!important}
+.t-rec.mg32-native :is(.t-input-phonemask,.t-input-phonemask__select){height:44px!important}
+.t-rec.mg32-native :is(.t-input:not(.t-input-phonemask),.dg-date){box-sizing:border-box!important;background:#fff!important;border:1px solid #938478!important;border-radius:4px!important;color:#241e1a!important}
+.t-rec.mg32-native .t-input::placeholder{color:#675d58!important;opacity:1!important}
+.t-rec.mg32-native textarea.t-input{height:64px!important;min-height:60px!important;padding:10px 12px!important;font-size:16px!important;line-height:1.3!important;resize:vertical}
+.t-rec.mg32-native .t-submit{min-height:48px!important;height:auto!important;padding:14px 18px!important;font-size:17px!important;color:#fff!important;background:#73221e!important;border-radius:5px!important}
+.t-rec.mg32-native .t-btnflex__bg{background:#73221e!important}
+.t-rec.mg32-native .t-submit .t-btnflex__text{color:white!important}
+.t-rec.mg32-native .t702__form-bottom-text{margin-top:10px!important;font-size:14px!important}
+.t-rec.mg32-native a[href*="/policy"]{color:#76281e!important;text-decoration:underline!important}
+.t-rec.mg32-native :is(button,input,textarea,select,a):focus-visible{outline:2px solid #8e3b2a!important;outline-offset:2px}
+.t-rec.mg32-native .dg-recap{margin:0 0 12px;padding:10px 12px;border-left:3px solid #a87d45;background:#f3ecdf;overflow-wrap:anywhere}
+.t-rec.mg32-native .dg-recap b{color:#62241c}
+.t-rec.mg32-native .dg-recap span,.t-rec.mg32-native .dg-date{display:block}
+.t-rec.mg32-native .dg-date{margin:5px 0 12px;padding:9px 12px;width:100%;min-width:0;max-width:100%;font-family:Arial,sans-serif}
+.t-rec.mg32-native .dg-issue{color:#8e1c14;font-weight:bold;margin-bottom:8px}
+@media(max-width:540px){.t-rec.mg32-native .t702__wrapper{padding:24px 16px max(18px,env(safe-area-inset-bottom))!important}.t-rec.mg32-native .t702__title{font-size:26px!important}.t-rec.mg32-native .t-input-group{margin-bottom:10px!important}}
+@media(max-width:360px){.t-rec.mg32-native .t702__title{font-size:22px!important}.t-rec.mg32-native .t702__wrapper{padding:18px 14px!important}.t-rec.mg32-native .dg-recap{margin-bottom:10px;padding:8px 10px}.t-rec.mg32-native .t-input-group{margin-bottom:8px!important}.t-rec.mg32-native .t702__text-wrapper{margin-bottom:10px!important}}
+.t-rec.mg32-native .dg-recap summary{min-height:44px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;font-weight:700;color:#5e261c;line-height:1.35}
+.t-rec.mg32-native .dg-recap summary:after{content:"+";font:22px/1 Georgia,serif;padding-left:12px}
+.t-rec.mg32-native .dg-recap[open] summary:after{content:"−"}
+.t-rec.mg32-native .dg-recap summary::-webkit-details-marker{display:none}
+.t-rec.mg32-native .dg-recap .mg32-text{white-space:pre-line;overflow-wrap:anywhere;line-height:1.45}
+.t-rec.mg32-native .dg-recap{padding-block:3px}
+.t-rec.mg32-native .mg32-tools{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 14px}
+.t-rec.mg32-native .mg32-tools :is(a,button){border:0;background:transparent;min-height:44px;color:#71251c!important;font:600 15px/1.35 Arial,sans-serif;cursor:pointer;display:inline-flex;align-items:center;text-decoration:underline;text-underline-offset:3px;padding:0}
+.t-rec.mg32-native summary:focus-visible{outline:2px solid #71251c;outline-offset:2px}
+.t-rec.mg32-native .t-checkbox__labeltext{font-size:14px!important;line-height:1.45!important}
+.t-rec.mg32-native .t702__title{line-height:1.17!important;text-wrap:balance}
+.t-rec.mg32-native .t702__descr:empty{display:none}
+.t-rec.mg32-native .dg-date{width:100%;display:block}
+#mg5 footer .mg32-ask{font:inherit;font-weight:600;min-height:48px;color:var(--gold);padding:10px 8px;display:inline-flex;align-items:center;cursor:pointer;text-decoration:underline;text-underline-offset:5px}
+</style>
+<script>
+(function(){
+'use strict';
+function init(){
+ const root=document.querySelector('#mg5'),popup=document.querySelector('.t-popup[data-tooltip-hook="#popup:dgrequest"]');
+ const form=popup?.querySelector('form.js-form-proccess'),trigger=document.getElementById('mg32-open');
+ if(!root||!form||!trigger||form.dataset.mg32||!form.querySelector('input[name="formservices[]"]'))return;
+ const find=s=>root.querySelector(s), get=s=>form.querySelector(s), dialog=find('#mg-request'), source=dialog?.querySelector('.mg-summary'), page=root.dataset.page;
+ const pages={event:'Праздники',museum:'Музей',slytherin:'Подземелье',cafe:'Три метлы',kvest:'Квесты'}, label=pages[page];
+ if(!label||!source||!get('input[type=tel]')||!get('input[name=Checkbox]')||!get('.t-form__inputsbox'))return;
+ form.dataset.mg32='1';popup.closest('.t-rec').classList.add('mg32-native');
+ form.classList.add('ym-hide-content');
+ const make=(tag,cls,txt)=>{const a=document.createElement(tag);if(cls)a.className=cls;if(txt)a.textContent=txt;return a};
+ const title=popup.querySelector('.t702__title'),intro=popup.querySelector('.t702__descr');
+ const habit='миргарри.рф · '+label;
+ const box=get('.t-form__inputsbox'),meta=make('div','dg-extra'),rec=make('details','dg-recap'),sum=make('summary'),text=make('div','mg32-text'),tools=make('div','mg32-tools');
+ const copy=make('button','','Скопировать'),call=make('a','','Позвонить'),copyStatus=make('div');
+ const labelDate=make('label','','Желаемая дата (необязательно)'),date=make('input','dg-date'),error=make('p','dg-issue');
+ const fields={};
+ for(const k of ['SourcePage','Venue','Service','RequestDetails']){
+  const input=make('input');input.name=k;input.type='hidden';meta.append(input);fields[k]=input;
+ }
+ fields.SourcePage.value=habit;
+ copy.type='button';call.href=find('a[href^="tel:"]').href;tools.append(copy,call);copyStatus.setAttribute('role','status');
+ rec.append(sum,text,tools,copyStatus);
+ labelDate.htmlFor='mg32date';date.id='mg32date';date.name='VisitDate';date.type='date';date.setAttribute('aria-describedby','mg32issue');error.id='mg32issue';error.setAttribute('role','status');error.hidden=true;
+ meta.append(rec);if(page!=='cafe')meta.append(labelDate,date,error);
+ const notes=get('textarea[name="Message"]'),tel=get('input[type=tel]');
+ notes?.classList.add('ym-disable-keys');
+ const before=notes?.closest('.t-input-group')||box.querySelector('.t-input-group_cb');
+ if(before)before.before(meta);else box.prepend(meta);
+ if(tel.placeholder.startsWith('+1('))tel.placeholder='+7 (___) ___-__-__';
+ if(page==='cafe'){
+   const bottom=popup.querySelector('.t702__form-bottom-text'),caption=get('.t-submit .t-btnflex__text');
+   if(bottom)bottom.textContent='Менеджер свяжется с вами по указанному номеру.';
+   if(caption)caption.textContent='Задать вопрос';
+ }
+ const name=get('input[name="Name"]');if(name){name.autocomplete='given-name';name.setAttribute('aria-label','Ваше имя (необязательно)')}
+ const today=()=>new Date(Date.now()+10800000).toISOString().slice(0,10);
+ let selection='',previous='',display='',kind='',venue='',mode='',sourceButton=null;
+ function dateCheck(){
+  error.hidden=true;error.textContent='';
+  if(date.value&&date.value<today()){
+   date.value='';error.textContent='Выберите сегодняшнюю или будущую дату.';error.hidden=false;
+  }
+  if(date.value&&/(Будни|Выходные|В будни|В выходные)/i.test(selection)){
+   const weekend=[0,6].includes(new Date(date.value+'T12:00Z').getUTCDay());
+   if(weekend!==/выходн/i.test(selection)){
+    error.textContent='Дата отличается от тарифа расчёта. Менеджер уточнит стоимость.';error.hidden=false;
+   }
+  }
+  fields.RequestDetails.value=selection+(date.value&&!error.hidden?' Нужно уточнить тариф на выбранную дату.':'');
+ }
+ date.addEventListener('change',dateCheck);
+ date.addEventListener('input',dateCheck);
+ copy.addEventListener('click',async()=>{
+   const value=selection+(date.value?'\nЖелаемая дата: '+date.value.split('-').reverse().join('.'):'');
+   try{await navigator.clipboard.writeText(value);copyStatus.textContent='Скопировано.'}catch{getSelection()?.selectAllChildren(text);copyStatus.textContent='Текст выделен. Выберите «Копировать».'}
+ });
+ const venueOf=t=>page==='cafe'?'Три метлы':page==='museum'?'Музей Гарри Поттера':page==='slytherin'?'Подземелье Слизерин':mode==='dates'?'Выбор площадки':/подземел|слизерин/i.test(t)?'Подземелье Слизерин':/музе[йеяю]/i.test(t)?'Музей Гарри Поттера':/дом(?:е|а)? гарри|динамо/i.test(t)?'Дом Гарри':'Выбор площадки';
+ function paint(){
+   fields.SourcePage.value=habit;
+   fields.Venue.value=venue;
+   fields.Service.value=kind;
+   date.min=today();
+   text.textContent=selection;
+   sum.textContent=display;dateCheck();
+   if(title)title.textContent=mode==='contact'&&page!=='cafe'?'Заказать звонок':mode==='dates'?'Узнать свободные даты':page==='cafe'?'Вопрос о кофейне':page==='event'?'Получить предложение':page==='kvest'?'Заявка на квест':page==='museum'?'Заявка в музей':'Заявка в Подземелье';
+   if(intro)intro.textContent=page==='cafe'?'Оставьте телефон и напишите вопрос. Столики без брони.':'Оставьте телефон, чтобы менеджер уточнил детали.';
+ }
+ function open(generic){
+   if(!generic&&typeof window.t_popup__showPopup!=='function')return;
+   mode=generic?'contact':page==='event'?dialog.dataset.mode||'offer':'choice';
+   selection=generic?(page==='cafe'?'Перезвоните, пожалуйста, по вопросу о кофейне «Три метлы».':'Прошу связаться со мной. Раздел «'+label+'».'):source.textContent.trim();
+   kind=generic?'Обратный звонок':mode==='dates'?'Свободные даты':page==='event'?'Расчёт праздника':sourceButton?.dataset.request||label;
+   venue=venueOf(selection);
+   display=generic?label:mode==='dates'?'Запрос свободных дат':page==='event'?'Программа и расчёт':kind;
+   if(selection!==previous){date.value='';if(notes)notes.value='';const ok=get('input[name=Checkbox]');if(ok)ok.checked=false}
+   previous=selection;rec.open=false;copyStatus.textContent='';paint();
+   if(dialog.open)dialog.close();
+   trigger.click();
+ }
+ document.addEventListener('click',e=>{
+   const b=e.target.closest('#mg5 [data-request],#mg5 [data-dates]');
+   if(b)sourceButton=b;
+ },true);
+ new MutationObserver(()=>{if(dialog.open)requestAnimationFrame(()=>{if(dialog.open)open(false)})}).observe(dialog,{attributes:true,attributeFilter:['open']});
+ const foot=find('footer small');
+ if(foot){
+   const ask=make('button','mg32-ask',page==='cafe'?'Задать вопрос о кофейне':'Заказать звонок');ask.type='button';
+   ask.addEventListener('click',()=>open(true));foot.replaceChildren(ask);
+ }
+ const fine=dialog.querySelector('.mg-fine');if(fine)fine.textContent='Отправка заявки не бронирует время.';
+ for(const b of root.querySelectorAll('button[data-request]')){if(b.textContent.trim()==='Подготовить сообщение')b.textContent='Оставить заявку'}
+ selection='Прошу связаться со мной. Раздел «'+label+'».';kind='Обратный звонок';venue=venueOf(selection);display=label;paint();
+ form.addEventListener('reset',()=>{setTimeout(paint,0)});
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+})();
+</script>

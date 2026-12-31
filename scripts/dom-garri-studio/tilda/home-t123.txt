@@ -294,7 +294,7 @@ const rec=make('div','dg-recap');
 rec.append(make('b','',[d.Service,d.Program].filter(Boolean).join(' · ')));
 if(d.DayType)rec.append(make('span','',recap(d)),make('span','','Расчёт · '+d.Estimate.replace(/ /g,'\u00a0')));
 extra.replaceChildren(rec);
-for(const [name,value] of Object.entries({...d,Venue:'Дом Гарри на Динамо',SourcePage:'Мир Гарри / Главная'})){
+for(const [name,value] of Object.entries({...d,Venue:'Дом Гарри на Динамо',SourcePage:'миргарри.рф · Главная'})){
 if(value==='')continue;
 const field=document.createElement('input');field.type='hidden';field.name=name;field.value=value;extra.append(field);
 }
@@ -316,6 +316,7 @@ const name=form.querySelector('input[name="Name"]');
 if(name){name.autocomplete='given-name';name.setAttribute('aria-label','Ваше имя (необязательно)')}
 form.querySelector('textarea[name="Message"]').classList.add('ym-disable-keys');
 form.classList.add('ym-hide-content');
+const tel=form.querySelector('input[type=tel]');if(tel?.placeholder?.startsWith('+1('))tel.placeholder='+7 (___) ___-__-__';
 }
 function request(a){
 active=selection(a);
