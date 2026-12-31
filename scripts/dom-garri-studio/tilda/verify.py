@@ -1,5 +1,6 @@
 """Validate the Tilda release locally without loading the site."""
-from hashlib import sha256
+from base64 import b64encode
+from hashlib import sha256, sha384
 from pathlib import Path
 from html.parser import HTMLParser
 import json
@@ -27,6 +28,33 @@ def read(name):
     return (BASE / name).read_text(encoding="utf-8-sig").strip()
 
 
+def check_assets(page, body):
+    # A release export keeps assets next to source. Git keeps them at the repository root.
+    files = BASE.parent / "assets"
+    if not files.is_dir():
+        files = BASE.parents[2] if BASE.parent.name == "dom-garri-studio" else None
+    tags = re.findall(r"<(?:script|link)\b[^>]*-r40-[^>]*>", body)
+    if len(tags) != (2 if page in {"event", "home"} else 1):
+        raise ValueError(f"Check bundled files on {page}")
+    if page != "home" and not re.search(r'<img [^>]*loading="lazy"[^>]*class="?mg-emblem\b', body):
+        raise ValueError(f"Check decorative emblem on {page}")
+    urls = []
+    for tag in tags:
+        url = re.search(r'(?:src|href)="https://andrrreyiv\.github\.io/portfolio-andrey/([\w./-]+)"', tag)
+        sri = re.search(r'integrity="sha384-([A-Za-z0-9+/]{64})"', tag)
+        if not url or not sri or "crossorigin" not in tag or ".." in url[1]:
+            raise ValueError(f"Check asset tag on {page}")
+        urls.append(url[1])
+        if files is not None:
+            data = (files / url[1]).read_bytes()
+            if b64encode(sha384(data).digest()).decode() != sri[1]:
+                raise ValueError(f"Check SRI for {url[1]} and line endings")
+    if page == "home" and (len(set(urls)) != 1 or 'rel="preload"' not in tags[0]):
+        raise ValueError("Check preload and runtime URL")
+    if page == "event" and sorted(Path(url).suffix for url in urls) != [".css", ".js"]:
+        raise ValueError("Check party script and stylesheet")
+
+
 def check_release():
     meta = json.loads(read("seo.json"))
     if set(meta) != set(ROUTES):
@@ -43,6 +71,7 @@ def check_release():
         if not all(tags[key].strip() for key in ("title", "description", "h1", "og:image", "og:title", "og:description")):
             raise ValueError(f"Missing SEO field for {page}")
         body = read(f"{page}-t123.txt")
+        check_assets(page, body)
         routes = set(re.findall(r'href="(/[^"?#]*)', body))
         if "/page" in body or not (set(ROUTES.values()) - {"/", path}) <= routes:
             raise ValueError(f"Check navigation for {page}")

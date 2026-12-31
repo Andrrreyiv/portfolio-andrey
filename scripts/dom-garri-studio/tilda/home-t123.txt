@@ -5,7 +5,7 @@
 <link rel="preload" as="image" fetchpriority="low" href="https://andrrreyiv.github.io/portfolio-andrey/dom-garri-studio/assets/mark.webp">
 <link rel="preload" as="image" fetchpriority="low" href="https://andrrreyiv.github.io/portfolio-andrey/dom-garri-studio/assets/invitation.webp">
 <link rel="preload" fetchpriority="low" as="style" crossorigin="anonymous" integrity="sha384-xs+FLxZ9aw7lLUID2uIUpZa+Y4LSQutTYlRKRTYwLe2JVzog0a8pBa5VUwDnmxs5" href="https://andrrreyiv.github.io/portfolio-andrey/dom-garri-studio/r41-e970401a9da9.css">
-<link rel="preload" href="https://andrrreyiv.github.io/portfolio-andrey/dom-garri-studio/mir-r22-51701391bdbc.js" integrity="sha384-F0Ey5/Qdi0dqoH6jJfvk6WVfnvvYf/K2dscj3B99lcG788dtG2DRBy0NOtVkvPvR" crossorigin="anonymous" as="script" fetchpriority="low">
+<link rel="preload" href="https://andrrreyiv.github.io/portfolio-andrey/dom-garri-studio/mir-r40-4a22e25de27d.js" integrity="sha384-9MF/IA5xcKQDIB44ahsjagVFd0WeNw8irNuX1ZYOMtosNytqYtqdP2NjGbw814vz" crossorigin="anonymous" as="script" fetchpriority="low">
 <div id="dom-garri-live" lang="ru" style="display:block;width:100%;margin:0;padding:0">
 <section class="dg-basic">
 <h1>Дом Гарри Поттера на Динамо</h1>
@@ -352,4 +352,4 @@ ready.observe(host,{attributes:true,attributeFilter:['data-dg-ready']});
 init();
 })();
 </script>
-<script async id="dg-runtime-r4" src="https://andrrreyiv.github.io/portfolio-andrey/dom-garri-studio/mir-r22-51701391bdbc.js" integrity="sha384-F0Ey5/Qdi0dqoH6jJfvk6WVfnvvYf/K2dscj3B99lcG788dtG2DRBy0NOtVkvPvR" crossorigin="anonymous"></script>
+<script async id="dg-runtime-r4" src="https://andrrreyiv.github.io/portfolio-andrey/dom-garri-studio/mir-r40-4a22e25de27d.js" integrity="sha384-9MF/IA5xcKQDIB44ahsjagVFd0WeNw8irNuX1ZYOMtosNytqYtqdP2NjGbw814vz" crossorigin="anonymous"></script>
