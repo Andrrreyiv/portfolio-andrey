@@ -9,11 +9,11 @@ import { shapeNames } from '../assets/js/gl.js';
 const pages = build({ write: false });
 const jobs = loadCases();
 
-test('all six featured projects and NeuroChessAI have paired screenshots and seekable chapters', () => {
+test('all six featured projects and Stenarium have paired screenshots and seekable chapters', () => {
   const featured = loadIndex().recent;
   assert.equal(featured.length,6);
   const highlights = jobs.filter(c=>c.blocks.some(b=>b.type==='venues'));
-  assert.deepEqual(highlights.map(c=>c.slug).sort(),[...featured, 'neurochessai'].sort());
+  assert.deepEqual(highlights.map(c=>c.slug).sort(),[...featured, 'stenarium'].sort());
   for (const c of highlights) {
     const item = c.blocks.find(b=>b.type==='venues');
     const page = pages['cases/'+c.slug+'/index.html'];

@@ -31,7 +31,8 @@ export function loadCases() {
   return JSON.parse(read('content/cases.json')).cases;
 }
 export function loadIndex() {
-  return JSON.parse(read('content/index.json'));
+  const index = JSON.parse(read('content/index.json'));
+  return { ...index, recent: index.listed.slice(0, 6) };
 }
 
 /* ── картинка: WebP нескольких ширин, размеры заданы — без скачков вёрстки ── */

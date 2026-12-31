@@ -1,32 +1,24 @@
 {
-  "_rule": "Главная использует recent. Общий каталог следует порядку listed. В каждой подборке порядок определяется задачей клиента. Страницы вне listed доступны по прямым адресам.",
+  "_rule": "На главной первые шесть работ из listed. У каждого направления свой порядок по задаче клиента. Страницы вне listed доступны только по прямым адресам.",
   "items": [],
-  "recent": [
-    "jetron",
-    "andrianov",
-    "sparks",
-    "englishgamematters",
-    "visitor-guide",
-    "stenarium"
-  ],
   "listed": [
     "jetron",
-    "andrianov",
-    "sparks",
-    "englishgamematters",
     "visitor-guide",
-    "stenarium",
-    "chess-tools",
+    "sparks",
     "neurochessai",
-    "field-report",
+    "englishgamematters",
+    "andrianov",
+    "stenarium",
     "sales-assistant",
-    "visibility",
+    "chess-tools",
+    "field-report",
+    "lookup",
     "ux-audit",
     "sheymarket",
     "gglass",
-    "estimate",
     "inventory",
-    "lookup",
+    "estimate",
+    "visibility",
     "analytics"
   ],
   "directions": [
@@ -34,12 +26,13 @@
       "id": "sites",
       "label": "Сайты и SEO",
       "works": [
-        "andrianov",
-        "visibility",
         "visitor-guide",
+        "andrianov",
         "sheymarket",
-        "gglass",
         "stenarium",
+        "neurochessai",
+        "gglass",
+        "visibility",
         "ux-audit",
         "analytics"
       ]
@@ -50,8 +43,8 @@
       "works": [
         "jetron",
         "stenarium",
-        "inventory",
         "sparks",
+        "inventory",
         "sales-assistant",
         "estimate",
         "analytics"
@@ -62,17 +55,18 @@
       "label": "AI и CRM",
       "works": [
         "sparks",
+        "neurochessai",
         "sales-assistant",
         "chess-tools",
-        "lookup",
-        "neurochessai"
+        "lookup"
       ]
     },
     {
       "id": "subscriptions",
-      "label": "Сервисы с подпиской",
+      "label": "Подписки и оплата",
       "works": [
-        "englishgamematters"
+        "englishgamematters",
+        "neurochessai"
       ]
     },
     {
@@ -82,11 +76,11 @@
         "chess-tools",
         "field-report",
         "neurochessai",
-        "estimate",
-        "inventory",
         "sparks",
         "sales-assistant",
-        "lookup"
+        "lookup",
+        "inventory",
+        "estimate"
       ]
     },
     {
@@ -94,9 +88,9 @@
       "label": "Аудит и аналитика",
       "works": [
         "ux-audit",
-        "analytics",
+        "andrianov",
         "visibility",
-        "andrianov"
+        "analytics"
       ]
     },
     {
@@ -111,14 +105,14 @@
       "id": "stock",
       "label": "Проверка цен и остатков",
       "works": [
-        "estimate",
-        "inventory"
+        "inventory",
+        "estimate"
       ]
     }
   ],
   "collections": {
     "sheymarket": "Лендинги и заявки",
-    "estimate": "Проверка цен и остатков",
-    "lookup": "Интеграции и аналитика"
+    "inventory": "Проверка цен и остатков",
+    "visibility": "SEO и аналитика"
   }
 }

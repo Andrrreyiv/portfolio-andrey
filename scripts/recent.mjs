@@ -1,7 +1,7 @@
 export function recentWork(cases, index, image, esc) {
-  if (index.recent.some(slug=>!index.listed.includes(slug))) throw new Error('На главной разрешены только работы из каталога');
+  if (index.recent.length !== 6) throw new Error('Для главной нужны шесть проектов из каталога');
   const featured = index.recent.map(slug => cases.find(c => c.slug === slug));
-  if (new Set(featured).size !== featured.length || featured.some(c => !c?.recent || c.nda)) {
+  if (new Set(featured).size !== featured.length || featured.some(c => !c?.recent || !c.clips?.length || c.nda || c.unlisted)) {
     throw new Error('Проверьте порядок, доступность и тексты свежих работ');
   }
   const tabs = featured.map(({slug,cover,recent: r,row}) => `

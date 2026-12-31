@@ -23,7 +23,7 @@ test('по кнопке видео доступен тот же MP4 без JavaS
       assert.ok(statSync(file + '.webp').size > 500, v.name);
     }
   }
-  for (const name of ['visit-event','jetron-order','sparks-match','andrianov','game-membership','viz']) {
+  for (const name of ['visit-event','jetron-order','sparks-match','andrianov','game-membership','screen-neurochessai']) {
     assert.ok(pages['index.html'].includes(`href="assets/video/${name}.mp4" data-film=`));
   }
 });

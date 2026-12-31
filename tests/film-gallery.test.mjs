@@ -12,7 +12,7 @@ const order = works.map(c => c.slug);
 const catalog = pages['cases/index.html'];
 
 test('общая витрина, каталог и персональные подборки решают разные задачи', () => {
-  assert.deepEqual(order.slice(0,6), ['jetron','andrianov','sparks','englishgamematters','visitor-guide','stenarium']);
+  assert.deepEqual(order.slice(0,6), ['jetron','visitor-guide','sparks','neurochessai','englishgamematters','andrianov']);
   assert.deepEqual(loadIndex().recent, order.slice(0,6));
   assert.equal(order.length,18);
   assert.deepEqual([...catalog.matchAll(/class="catalog-link" href="\.\/([^/]+)\//g)].map(m=>m[1]),order);

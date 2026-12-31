@@ -20,7 +20,10 @@ test('направления, подсказки для обсуждения и 
   }
   const route=key=>index.directions.find(d=>d.id===key).works;
   assert.deepEqual(route('landing'),['sheymarket','gglass']);
-  assert.deepEqual(route('stock'),['estimate','inventory']);
+  assert.deepEqual(route('stock'),['inventory','estimate']);
+  assert.deepEqual(route('subscriptions'),['englishgamematters','neurochessai']);
+  assert.deepEqual(route('sites').slice(0,2),['visitor-guide','andrianov']);
+  assert.deepEqual(route('ai').slice(0,2),['sparks','neurochessai']);
   assert.ok(route('automation').includes('sparks')&&route('ai').includes('sparks'));
   for(const c of loadCases().filter(c=>!c.unlisted)){
     const page=pages['cases/'+c.slug+'/index.html'];
