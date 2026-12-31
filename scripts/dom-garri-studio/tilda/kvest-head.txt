@@ -1,0 +1,36 @@
+<!-- mirgarry R38 early assets -->
+<link rel="preconnect" href="https://andrrreyiv.github.io">
+<link rel="preconnect" href="https://andrrreyiv.github.io" crossorigin>
+<link as="image" fetchpriority="high" imagesizes="(max-width: 760px) 100vw, 73vw" imagesrcset="https://andrrreyiv.github.io/portfolio-andrey/dom-garri-five/assets/disk-22-102-sm.webp 780w, https://andrrreyiv.github.io/portfolio-andrey/dom-garri-five/assets/disk-22-102.webp 1850w" rel="preload">
+<link as="font" crossorigin href="https://andrrreyiv.github.io/portfolio-andrey/dom-garri-five/assets/brand.woff" rel="preload" type="font/woff">
+<link as="style" crossorigin href="https://andrrreyiv.github.io/portfolio-andrey/dom-garri-five/assets/site.css?v=r15-1a1be5ce7100" integrity="sha384-H+yWVr3BJVkfY9m4hoyWrUpszExiJ6dVOVeaVkukRU/HoWHClXtv+/wElDM40X0v" rel="preload">
+<link as="style" crossorigin href="https://andrrreyiv.github.io/portfolio-andrey/dom-garri-five/assets/show-r22-0212de58ce19.css" integrity="sha384-WwFWZYAdkA5lGyr/d+H/wWIO0GJ8fO3kQnRJ/H9oOZD0SdhKmSm/UTdHDThUtzHs" rel="preload">
+<link as="font" crossorigin href="https://andrrreyiv.github.io/portfolio-andrey/dom-garri-five/assets/manrope.woff2" rel="preload">
+<script>
+/* MG39 desktop */
+(function(){
+if(!matchMedia('(min-width:980px) and (hover:hover) and (pointer:fine)').matches)return;
+const n=navigator.connection,seen=new Set();
+if(n&&(n.saveData||/2g/.test(n.effectiveType)))return;
+let timer;
+function cancel(){clearTimeout(timer)}
+function warm(e){
+cancel();
+if(!e.isTrusted||document.readyState!=='complete'||document.hidden||seen.size>=2)return;
+const a=e.composedPath().find(v=>v instanceof HTMLAnchorElement);
+if(!a||a.origin!==location.origin||a.target||a.hasAttribute('download')||a.search||a.pathname===location.pathname)return;
+const path=a.pathname;
+if(!['/','/event','/museum','/slytherin','/cafe','/kvest'].includes(path)||seen.has(path))return;
+timer=setTimeout(function(){
+if(document.hidden||!a.isConnected||!a.matches(':hover,:focus-visible'))return;
+const link=document.createElement('link');
+if(!link.relList.supports('prefetch'))return;
+seen.add(path);
+link.rel='prefetch';link.as='document';link.href=path;link.fetchPriority='low';
+document.head.append(link)
+},140)
+}
+for(const t of ['pointerover','focusin'])document.addEventListener(t,warm,true);
+for(const t of ['pointerout','focusout','pagehide'])window.addEventListener(t,cancel,true)
+})();
+</script>

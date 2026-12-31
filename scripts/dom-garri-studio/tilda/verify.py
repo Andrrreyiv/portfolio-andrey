@@ -1,4 +1,4 @@
-"""Validate the T123 source snapshot locally without loading the site."""
+"""Validate the Tilda release locally without loading the site."""
 from hashlib import sha256
 from pathlib import Path
 from html.parser import HTMLParser
@@ -20,15 +20,61 @@ class PageMarker(HTMLParser):
             self.pages.append(values.get("data-page"))
 
 
+ROUTES = {name: "/" + ("" if name == "home" else name) for name in PAGES if name not in ("request", "summary")}
+
+
+def read(name):
+    return (BASE / name).read_text(encoding="utf-8-sig").strip()
+
+
+def check_release():
+    meta = json.loads(read("seo.json"))
+    if set(meta) != set(ROUTES):
+        raise ValueError("Check page list")
+    for field in ("title", "description", "h1"):
+        if len({page[field].strip() for page in meta.values()}) != len(ROUTES):
+            raise ValueError(f"Duplicated SEO field: {field}")
+    desktop = set()
+    for page, path in ROUTES.items():
+        tags = meta[page]
+        canonical = "https://xn--80afocqzca.xn--p1ai" + path
+        if tags["canonical"] != canonical or tags["og:url"].rstrip("/") != canonical.rstrip("/"):
+            raise ValueError(f"Wrong canonical or OG URL for {page}")
+        if not all(tags[key].strip() for key in ("title", "description", "h1", "og:image", "og:title", "og:description")):
+            raise ValueError(f"Missing SEO field for {page}")
+        body = read(f"{page}-t123.txt")
+        routes = set(re.findall(r'href="(/[^"?#]*)', body))
+        if "/page" in body or not (set(ROUTES.values()) - {"/", path}) <= routes:
+            raise ValueError(f"Check navigation for {page}")
+        if page != "home" and not re.search(r'<a class="?mg-brand"? href="/"', body):
+            raise ValueError(f"Check home link for {page}")
+        head = read(f"{page}-head.txt")
+        assets, start, script = head.partition("<script>")
+        if not start or head.count("<script>") != 1 or not script.endswith("</script>"):
+            raise ValueError(f"Check HEAD script for {page}")
+        if assets.count('as="image"') != (2 if page == "home" else 1):
+            raise ValueError(f"Check hero preload for {page}")
+        if not all(x in script for x in ("saveData", "pointer:fine", "focusin", "prefetch", "seen.size>=2")):
+            raise ValueError(f"Check prefetch controls for {page}")
+        desktop.add(script)
+    if len(desktop) != 1:
+        raise ValueError("Desktop script differs between pages")
+
+
 def check():
     expected = json.loads((BASE / "sha256.json").read_text(encoding="utf-8"))
-    if set(expected) != {f"{p}-t123.txt" for p in PAGES}:
+    names = {f"{p}-t123.txt" for p in PAGES}
+    names.update(f"{p}-head.txt" for p in ROUTES)
+    if set(expected) != names | {"seo.json"}:
         raise ValueError("Unexpected manifest")
-    for page in PAGES:
-        name = f"{page}-t123.txt"
-        code = (BASE / name).read_text(encoding="utf-8-sig").strip()
+    for name in sorted(expected):
+        code = read(name)
         if sha256(code.encode()).hexdigest() != expected[name]:
             raise ValueError(f"{name} has changed")
+    check_release()
+    for page in PAGES:
+        name = f"{page}-t123.txt"
+        code = read(name)
         if page == "summary":
             markers = ("Желаемая дата", "Отправить совой", "10:00", "19:00", "Message", "SourcePage")
         elif page in {"request", "home"}:
@@ -62,7 +108,7 @@ def check():
                    'data-timetable-path="/api/v4/quests/', 'class="mk34-retry"'):
         if quests.count(marker) != 1:
             raise ValueError("Missing or repeated booking widget")
-    print("OK: 6 pages, request adapter, form summary and 5 quest calendars")
+    print("OK: 6 pages, HEAD, SEO, navigation, request adapter, form summary and 5 quest calendars")
 
 
 if __name__ == "__main__":
