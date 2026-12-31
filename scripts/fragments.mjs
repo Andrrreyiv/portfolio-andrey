@@ -1,3 +1,5 @@
+import { domainToUnicode } from 'node:url';
+
 // Живые фрагменты первого экрана кейса («Живой фрагмент первым», владелец 24.10).
 // Сборка печатает ФИНАЛЬНОЕ состояние: без JS и при reduced-motion фрагмент виден целиком,
 // а case.js разыгрывает действие продукта поверх (начальные состояния ставит сам скрипт).
@@ -17,7 +19,7 @@ const r1 = (v) => Math.round(v * 10) / 10;
 /* ── видео работы в окне браузера (старые кейсы: их видео и есть живой фрагмент) ── */
 export function videoFrag(f, c, root, { esc, video }) {
   const host = (c.links.find((l) => l.primary) || {}).href;
-  const label = /^https?:\/\//i.test(host) ? new URL(host).hostname : '';
+  const label = /^https?:\/\//i.test(host) ? domainToUnicode(new URL(host).hostname) : '';
   // второй предмет той же работы (ревью 25.10): мобильная версия в телефоне или второе окно — колонка не пустует
   const gallery = c.blocks.find(block => block.type === "venues");
   const s = f.sub;
@@ -171,7 +173,7 @@ export const fragments = {
   folio: (f,c,root,{ esc }) => `<figure class="folio-shot">
     ${c.slug === 'field-report'
       ? `<img class="device" src="${root}assets/img/report-empty.png" width="390" height="844" alt="Разделы отчёта на Android. Люди, техника, выполненные работы">`
-      : `<a href="../../dom-garri-five/cafe/" target="_blank" rel="noopener"><img src="${root}assets/img/visit-1360.webp" width="1360" height="750" alt="${esc(c.cover.alt)}. Открыть страницу кофейни"></a>`}
+      : `<a href="${esc(c.links[0].href)}" target="_blank" rel="noopener"><img src="${root}assets/img/visit-1360.webp" width="1360" height="750" alt="${esc(c.cover.alt)}. Открыть сайт"></a>`}
     <figcaption class="mono">${esc(f.caption)}</figcaption>
   </figure>`,
   audit: (_f, c, root) => auditFragment(c, root),

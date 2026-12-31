@@ -81,7 +81,7 @@ test('схемы: встроенный SVG без внешних шрифтов,
 
 test('бот: показана запись веб-демо на учебной партии без фото учеников', () => {
   const html = out['cases/neurochessai/index.html'];
-  assert.match(html, /Запись веб-демо[\s\S]*учебная партия/);
+  assert.match(html, /Учебная партия на сайте/i);
   assert.ok(html.includes('screen-neurochessai.mp4') && !html.includes('story-neurochessai.mp4'));
   assert.doesNotMatch(html, /foto\/|vidframes\/|\.jpe?g"/, 'в кейсе бота не должно быть снимков бланков');
 });

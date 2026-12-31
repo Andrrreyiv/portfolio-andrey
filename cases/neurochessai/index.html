@@ -4,14 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<title>NeuroChessAI. Бот и веб-сервис для разбора партий | Андрей Брыкун</title>
-<meta name="description" content="Разработал Telegram-бота для распознавания рукописных шахматных бланков. Игрок проверяет спорные ходы и открывает разбор в веб-кабинете.">
+<title>NeuroChessAI. Сайт для разбора шахматных партий | Андрей Брыкун</title>
+<meta name="description" content="Создал сайт и Telegram-бота для разбора шахматных партий. Игрок загружает фото бланка, файл PGN или ссылку, сверяет ходы и сравнивает варианты на доске.">
 <link rel="canonical" href="https://andrrreyiv.github.io/portfolio-andrey/cases/neurochessai/">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="ru_RU">
 <meta property="og:url" content="https://andrrreyiv.github.io/portfolio-andrey/cases/neurochessai/">
-<meta property="og:title" content="NeuroChessAI. Бот и веб-сервис для разбора партий | Андрей Брыкун">
-<meta property="og:description" content="Разработал Telegram-бота для распознавания рукописных шахматных бланков. Игрок проверяет спорные ходы и открывает разбор в веб-кабинете.">
+<meta property="og:title" content="NeuroChessAI. Сайт для разбора шахматных партий | Андрей Брыкун">
+<meta property="og:description" content="Создал сайт и Telegram-бота для разбора шахматных партий. Игрок загружает фото бланка, файл PGN или ссылку, сверяет ходы и сравнивает варианты на доске.">
 <meta property="og:image" content="https://andrrreyiv.github.io/portfolio-andrey/assets/og/neurochessai.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -27,6 +27,7 @@
 <link rel="stylesheet" href="../../assets/css/case.css?v=14">
 <link rel="stylesheet" href="../../assets/css/viewer.css?v=13">
 <link rel="stylesheet" href="../../assets/css/outcomes.css?v=12">
+<link rel="stylesheet" href="../../assets/css/visit.css?v=14">
 <link rel="stylesheet" href="../../assets/css/story.css?v=12">
 <link rel="stylesheet" href="../../assets/css/tryout.css?v=14">
 <link rel="stylesheet" href="../../assets/css/play-studio.css?v=14">
@@ -35,7 +36,7 @@
 try{if(localStorage.getItem('theme')==='light')d.dataset.theme='light';}catch(e){}
 setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
 </script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"NeuroChessAI. Бот и веб-сервис для разбора партий","description":"Разработал Telegram-бота для распознавания рукописных шахматных бланков. Игрок проверяет спорные ходы и открывает разбор в веб-кабинете.","url":"https://andrrreyiv.github.io/portfolio-andrey/cases/neurochessai/","image":"https://andrrreyiv.github.io/portfolio-andrey/assets/og/neurochessai.png","inLanguage":"ru","dateModified":"2026-12-27","creator":{"@type":"Person","@id":"https://andrrreyiv.github.io/portfolio-andrey/#person","name":"Андрей Брыкун"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"NeuroChessAI. Сайт для разбора шахматных партий","description":"Создал сайт и Telegram-бота для разбора шахматных партий. Игрок загружает фото бланка, файл PGN или ссылку, сверяет ходы и сравнивает варианты на доске.","url":"https://andrrreyiv.github.io/portfolio-andrey/cases/neurochessai/","image":"https://andrrreyiv.github.io/portfolio-andrey/assets/og/neurochessai.png","inLanguage":"ru","dateModified":"2026-12-31","creator":{"@type":"Person","@id":"https://andrrreyiv.github.io/portfolio-andrey/#person","name":"Андрей Брыкун"}}</script>
 <link rel="stylesheet" href="../../assets/css/draw.css?v=3">
 </head>
 <body class="case-body">
@@ -67,23 +68,24 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
 <header class="c-hero wrap">
   <div class="c-hero-txt">
     <a class="c-back mono" href="../../cases/"><span aria-hidden="true">←</span> Работы</a>
-    <p class="c-kicker mono">NeuroChessAI · 2026</p>
-    <h1 class="c-title">Шахматный <em>тренер по фото</em></h1>
-    <p class="c-task">Разработал Telegram-бота и веб-кабинет для разбора шахматных партий. Игрок фотографирует бланк, уточняет спорные ходы и разбирает свои ошибки на доске.</p>
-    <a class="work-tools" href="#implementation">Telegram · Python · Stockfish<span aria-hidden="true">↓</span></a>
+    <p class="c-kicker mono">Веб-сервис · 2026</p>
+    <h1 class="c-title">NeuroChessAI. <em>От бланка до разбора</em></h1>
+    <p class="c-task">Разработал сайт и Telegram-бота. Игрок добавляет фото бланка, файл PGN или ссылку на партию. В кабинете он сверяет ходы и пробует на доске другой вариант игры.</p>
+    <a class="work-tools" href="#implementation">Python · FastAPI · Stockfish<span aria-hidden="true">↓</span></a>
     <p class="c-num"><span class="c-num-v">352 <span class="ar">→</span> 652</span><span class="c-num-k">полухода без ошибок в начале партий. Суммарный результат на 13 бланках</span></p>
     <div class="c-acts">
-      <div class="try-other"><a class="btn btn-accent" data-magnet href="https://andrrreyiv.github.io/neurochessai-demo/" target="_blank" rel="noopener">Открыть веб-демо <span class="arr ne" aria-hidden="true">↗</span></a></div>
+      <div class="try-other"><a class="btn btn-accent" data-magnet href="https://neurochessai.ru/" target="_blank" rel="noopener">Открыть сайт <span class="arr ne" aria-hidden="true">↗</span></a>
+      <a class="chip" href="https://neurochessai.ru/example" target="_blank" rel="noopener">Пример разбора <span aria-hidden="true">↗</span></a></div>
       <a class="try-link" href="#example"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M7 7l14 6-6 2-2 6z"/><path d="M8 1v2M1 8h2m0-5 1.5 1.5m7-1 1-1m-9 9-1 1"/></svg>Выбрать ход<span aria-hidden="true">↓</span></a>
     </div>
-    <div class="watch" id="recordings" tabindex="-1"><a href="../../assets/video/screen-neurochessai.mp4" data-film="Разбор на доске" data-explain="Запись веб-демо. В одной и той же позиции показываю мат на f7 и ход, который спасает чёрных. В демо доступна учебная партия." aria-label="Смотреть видео. Разбор на доске, 15 с">
+    <div class="watch" id="recordings" tabindex="-1"><a href="../../assets/video/screen-neurochessai.mp4" data-film="Разбор на доске" data-explain="Учебная партия на сайте. Сравните два хода чёрных и посмотрите, какой из них защищает от мата." aria-label="Смотреть видео. Разбор на доске, 15 с">
         <span aria-hidden="true" class="watch-thumb"><img width="96" height="54" src="../../assets/video/screen-neurochessai.webp" alt=""><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 2.8c0-1 .9-1.6 1.8-1.1L14 7c.8.5.8 1.5 0 2l-9.2 5.3c-.9.5-1.8-.1-1.8-1.1Z"/></svg></span>
         Разбор на доске <span>15 с</span>
       </a></div>
   </div>
   <div class="c-frag vt-neurochessai"><figure class="frag frag--video frag--story" data-frag="video" style="--ar:1.7778">
-    <div class="frag-stage"><div class="frag-win shot"><div class="frag-bar" aria-hidden="true"><i></i><i></i><i></i><span>andrrreyiv.github.io</span></div><video class="loop" muted loop playsinline preload="none" poster="../../assets/video/screen-neurochessai.webp" width="1280" height="720" aria-label="Шахматная доска и выбор продолжения после хода ферзя на h5" controls><source src="../../assets/video/screen-neurochessai.mp4" type="video/mp4"><source src="../../assets/video/screen-neurochessai.webm" type="video/webm"></video></div></div>
-    <figcaption class="frag-cap mono">Запись веб-демо. В одной и той же позиции показываю мат на f7 и ход, который спасает чёрных. В демо доступна учебная партия.</figcaption>
+    <div class="frag-stage"><div class="frag-win shot"><div class="frag-bar" aria-hidden="true"><i></i><i></i><i></i><span>neurochessai.ru</span></div><video class="loop" muted loop playsinline preload="none" poster="../../assets/video/screen-neurochessai.webp" width="1280" height="720" aria-label="Разбор на сайте NeuroChessAI. Мат на f7 и защита ходом пешки на g6" controls><source src="../../assets/video/screen-neurochessai.mp4" type="video/mp4"><source src="../../assets/video/screen-neurochessai.webm" type="video/webm"></video></div></div>
+    <figcaption class="frag-cap mono">Учебная партия на сайте. Сравните два хода чёрных и посмотрите, какой из них защищает от мата.<a class="visit-open visit-jump" href="#screens">Сравнить экраны <span aria-hidden="true">↓</span></a></figcaption>
   </figure></div>
 </header>
 <section class="tryout wrap" id="example" tabindex="-1" aria-labelledby="try-title" data-module="studio">
@@ -169,60 +171,129 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
   </section>
 <section class="c-intro wrap" aria-label="Коротко о проекте">
   <div class="c-context">
-    <p class="c-lead">Одна неверная буква в бланке может переместить фигуру на другую клетку. Чтобы разбор опирался на сыгранную партию, сначала игрок проверяет запись.</p>
+    <p class="c-lead">Чтобы разобрать партию с турнира, игроку приходилось вручную переносить ходы с бумаги на доску. Я связал распознавание записи, проверку спорных ходов и шахматный анализ. Игрок может вернуться к готовому отчёту из истории без повторной оплаты.</p>
     <div class="c-implementation" id="implementation">
-      <h2>Два прочтения бланка</h2>
-      <p>В боте на aiogram настроил сравнение двух независимых прочтений бланка. Библиотека python-chess проверяет допустимость хода. Расхождения уточняет игрок.</p>
+      <h2>Как проверяю запись</h2>
+      <p>Распознавание даёт два варианта прочтения бланка. Если они расходятся, игрок уточняет ход. Библиотека python-chess проверяет, можно ли так сыграть в текущей позиции. Это помогает поймать ошибку до запуска анализа.</p>
     </div>
   </div>
-  <dl class="c-meta" data-reveal><div><dt>Клиент</dt><dd>частный заказ, без названия по договорённости</dd></div><div><dt>Год</dt><dd>2026</dd></div><div><dt>Роль</dt><dd>Бот, распознавание, подключение шахматных движков, веб-кабинет и отдельный демонстрационный сайт</dd></div><div><dt>Стек</dt><dd>Python 3.11, aiogram 3, PostgreSQL, Docker, python-chess, Stockfish, Maia-2</dd></div></dl>
+  <dl class="c-meta" data-reveal><div><dt>Моя работа</dt><dd>Сайт, личный кабинет, Telegram-бот, распознавание бланков, анализ партий и оплата</dd></div><div><dt>Стек</dt><dd>Python, FastAPI, Jinja2, Telegram, aiogram, PostgreSQL, Docker, ЮKassa, python-chess, Stockfish и Maia-2</dd></div></dl>
 </section>
-<section class="scope wrap" aria-labelledby="scope-h">
+<div class="c-band tone-paper">
+<section class="c-block c-block--wide visit-showcase wrap" id="screens">
+  <h2 class="c-h">Как устроен NeuroChessAI</h2>
+  <div class="visit-tabs" aria-label="Этапы работы" hidden><button id="tab-position" type="button" aria-controls="visit-position">Главная</button><button id="tab-import" type="button" aria-controls="visit-import">Загрузка</button><button id="tab-example" type="button" aria-controls="visit-example">Разбор</button><button id="tab-packages" type="button" aria-controls="visit-packages">Оплата</button>
+  </div>
+  <article id="visit-position" class="visit-scene">
+    <div class="visit-media">
+      <a href="../../assets/img/nc-flow-position-desk.webp" class="visit-screen" aria-label="Увеличить снимок. Главная NeuroChessAI с трёхмерной шахматной доской">
+        <img src="../../assets/img/nc-flow-position-desk.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Главная NeuroChessAI с трёхмерной шахматной доской">
+      </a>
+      <a href="../../assets/img/nc-flow-position-phone.webp" class="visit-mobile" aria-label="Увеличить мобильный экран. Мобильная главная с кнопкой воспроизведения хода">
+        <img src="../../assets/img/nc-flow-position-phone.webp" width="390" height="844" loading="lazy" decoding="async" alt="Мобильная главная с кнопкой воспроизведения хода">
+      </a>
+      <span class="visit-hint" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6m-3-3v6"/></svg> Нажмите на снимок, чтобы увеличить</span>
+    </div>
+    <div class="visit-detail">
+      <h3>Знакомство с разбором</h3>
+      <p>На главной я показал ключевой момент партии на объёмной доске. Посетитель может воспроизвести ход, а затем открыть полный учебный разбор без регистрации.</p>
+      <a class="visit-open" href="https://neurochessai.ru/" target="_blank" rel="noopener">Открыть сайт <span aria-hidden="true">↗</span></a>
+    </div>
+  </article><article id="visit-import" class="visit-scene">
+    <div class="visit-media">
+      <a href="../../assets/img/nc-flow-import-desk.webp" class="visit-screen" aria-label="Увеличить снимок. Инструкция по загрузке и сверке на примере бланка с ходами">
+        <img src="../../assets/img/nc-flow-import-desk.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Инструкция по загрузке и сверке на примере бланка с ходами">
+      </a>
+      <a href="../../assets/img/nc-flow-import-phone.webp" class="visit-mobile" aria-label="Увеличить мобильный экран. Выбор источника партии на телефоне. Ссылка, фото или запись PGN">
+        <img src="../../assets/img/nc-flow-import-phone.webp" width="390" height="844" loading="lazy" decoding="async" alt="Выбор источника партии на телефоне. Ссылка, фото или запись PGN">
+      </a>
+      <span class="visit-hint" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6m-3-3v6"/></svg> Нажмите на снимок, чтобы увеличить</span>
+    </div>
+    <div class="visit-detail">
+      <h3>Бумажная и онлайн-партия в одном кабинете</h3>
+      <p>Для записи с турнира сделал загрузку фото с выделением области ходов. Для онлайн-игр подключил импорт по ссылке с Lichess и Chess.com. Файл PGN можно проверить без входа, для фото нужен оплаченный разбор.</p>
+      <a class="visit-open" href="https://neurochessai.ru/analyze" target="_blank" rel="noopener">Выбрать способ загрузки <span aria-hidden="true">↗</span></a>
+    </div>
+  </article><article id="visit-example" class="visit-scene">
+    <div class="visit-media">
+      <a href="../../assets/img/nc-flow-example-desk.webp" class="visit-screen" aria-label="Увеличить снимок. Вариант с защитой пешкой g6 и пояснением рядом с доской">
+        <img src="../../assets/img/nc-flow-example-desk.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Вариант с защитой пешкой g6 и пояснением рядом с доской">
+      </a>
+      <a href="../../assets/img/nc-flow-example-phone.webp" class="visit-mobile" aria-label="Увеличить мобильный экран. Позиция после хода коня на f6 в учебном примере">
+        <img src="../../assets/img/nc-flow-example-phone.webp" width="390" height="844" loading="lazy" decoding="async" alt="Позиция после хода коня на f6 в учебном примере">
+      </a>
+      <span class="visit-hint" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6m-3-3v6"/></svg> Нажмите на снимок, чтобы увеличить</span>
+    </div>
+    <div class="visit-detail">
+      <h3>Почему один ход решает партию</h3>
+      <p>В комментарии игрок выбирает ход и сразу видит его на доске. После ошибки он может проверить другое продолжение. На мобильном снимке виден ошибочный ход конём. На большом экране показана защита пешкой.</p>
+      <a class="visit-open" href="https://neurochessai.ru/example" target="_blank" rel="noopener">Сравнить ходы <span aria-hidden="true">↗</span></a>
+    </div>
+  </article><article id="visit-packages" class="visit-scene">
+    <div class="visit-media">
+      <a href="../../assets/img/nc-flow-packages-desk.webp" class="visit-screen" aria-label="Увеличить снимок. Пакеты разборов и стоимость одной партии на сайте">
+        <img src="../../assets/img/nc-flow-packages-desk.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Пакеты разборов и стоимость одной партии на сайте">
+      </a>
+      <a href="../../assets/img/nc-flow-packages-phone.webp" class="visit-mobile" aria-label="Увеличить мобильный экран. Сравнение пакетов на телефоне">
+        <img src="../../assets/img/nc-flow-packages-phone.webp" width="390" height="844" loading="lazy" decoding="async" alt="Сравнение пакетов на телефоне">
+      </a>
+      <span class="visit-hint" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6m-3-3v6"/></svg> Нажмите на снимок, чтобы увеличить</span>
+    </div>
+    <div class="visit-detail">
+      <h3>Как оплачивается разбор</h3>
+      <p>Подключил ЮKassa и учёт разборов в кабинете. Игрок выбирает одну партию или пакет без автопродления. После подтверждения оплаты пополняется баланс, готовый отчёт можно открыть повторно без списания.</p>
+      <a class="visit-open" href="https://neurochessai.ru/#pricing" target="_blank" rel="noopener">Посмотреть тарифы <span aria-hidden="true">↗</span></a>
+    </div>
+  </article>
+  <dialog class="visit-zoom" aria-label="Увеличенный снимок" data-lenis-prevent>
+    <form method="dialog"><button class="chip" autofocus>Закрыть <span aria-hidden="true">×</span></button></form>
+  </dialog>
+</section></div><section class="scope wrap" aria-labelledby="scope-h">
   <h2 id="scope-h">Что я <em>сделал</em></h2>
   <ul class="scope-flow">
     <li>
       <span class="scope-symbol" aria-hidden="true">
         <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l1-5L17 3l4 4L8 20z M14 6l4 4 M14 21h7"/></svg>
       </span>
-      <a class="module-art" href="../../assets/video/screen-neurochessai.mp4#t=0" data-film="Разбор на доске" data-explain="Запись веб-демо. В одной и той же позиции показываю мат на f7 и ход, который спасает чёрных. В демо доступна учебная партия." data-start="0" data-end="5.25" aria-label="Смотреть видео с главы «От бланка к позиции», 0 с">
+      <a class="module-art" href="../../assets/video/screen-neurochessai.mp4#t=0" data-film="Разбор на доске" data-explain="Учебная партия на сайте. Сравните два хода чёрных и посмотрите, какой из них защищает от мата." data-start="0" data-end="5.25" aria-label="Смотреть видео с главы «Угроза на доске», 0 с">
         <div class="episode"><img src="../../assets/img/screen-neurochessai-1.webp" width="1280" height="720" alt="" loading="lazy" decoding="async"></div>
         <span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M3 2 14 8 3 14Z"/></svg>Угроза <time datetime="PT0S">0:00</time></span>
       </a>
-      <h3>От бланка к позиции</h3>
-      <p>Связал Telegram-бота с веб-кабинетом. Бот принимает фото, текст или файл. Если ход вызывает сомнения, игрок уточняет запись до разбора.</p>
+      <h3>Угроза на доске</h3>
+      <p>Связал запись партии с доской. При выборе хода игрок видит точную позицию. Здесь белые одновременно атакуют пешку f7 слоном и ферзём.</p>
     </li>
     <li>
       <span class="scope-symbol" aria-hidden="true">
         <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0 M16 16l5 5"/></svg>
       </span>
-      <a class="module-art" href="../../assets/video/screen-neurochessai.mp4#t=5.25" data-film="Разбор на доске" data-explain="Запись веб-демо. В одной и той же позиции показываю мат на f7 и ход, который спасает чёрных. В демо доступна учебная партия." data-start="5.25" data-end="9.5" aria-label="Смотреть видео с главы «Увидеть ошибку», 5.25 с">
+      <a class="module-art" href="../../assets/video/screen-neurochessai.mp4#t=5.25" data-film="Разбор на доске" data-explain="Учебная партия на сайте. Сравните два хода чёрных и посмотрите, какой из них защищает от мата." data-start="5.25" data-end="9.5" aria-label="Смотреть видео с главы «Причина ошибки», 5.25 с">
         <div class="episode"><img src="../../assets/img/screen-neurochessai-2.webp" width="1280" height="720" alt="" loading="lazy" decoding="async"></div>
         <span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M3 2 14 8 3 14Z"/></svg>Мат <time datetime="PT5.25S">0:05</time></span>
       </a>
-      <h3>Увидеть ошибку</h3>
-      <p>В комментарии можно выбрать ход и увидеть его последствия на доске. В примере за естественным на вид выходом коня следует мат в один ход.</p>
+      <h3>Причина ошибки</h3>
+      <p>Добавил пояснение к ключевому моменту. Конь нападает на ферзя, но оставляет короля без защиты. Игрок может проверить мат следующим ходом.</p>
     </li>
     <li>
       <span class="scope-symbol" aria-hidden="true">
         <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12l6 6L21 5"/></svg>
       </span>
-      <a class="module-art" href="../../assets/video/screen-neurochessai.mp4#t=9.5" data-film="Разбор на доске" data-explain="Запись веб-демо. В одной и той же позиции показываю мат на f7 и ход, который спасает чёрных. В демо доступна учебная партия." data-start="9.5" data-end="15" aria-label="Смотреть видео с главы «Сравнить продолжения», 9.5 с">
+      <a class="module-art" href="../../assets/video/screen-neurochessai.mp4#t=9.5" data-film="Разбор на доске" data-explain="Учебная партия на сайте. Сравните два хода чёрных и посмотрите, какой из них защищает от мата." data-start="9.5" data-end="15" aria-label="Смотреть видео с главы «Проверка альтернативы», 9.5 с">
         <div class="episode"><img src="../../assets/img/screen-neurochessai-3.webp" width="1280" height="720" alt="" loading="lazy" decoding="async"></div>
         <span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M3 2 14 8 3 14Z"/></svg>Защита <time datetime="PT9.5S">0:09</time></span>
       </a>
-      <h3>Сравнить продолжения</h3>
-      <p>Связал оценки Stockfish с подсказками Maia. В веб-разборе игрок возвращается к решающему моменту и сравнивает свой ход с защитой.</p>
+      <h3>Проверка альтернативы</h3>
+      <p>Дал возможность вернуться к той же позиции и разыграть защиту. Ход пешки на g6 перекрывает диагональ и спасает от мата.</p>
     </li>
   </ul>
 </section>
 
 <section class="c-block wrap">
-  <h2 class="c-h">Что можно попробовать</h2>
-  <div class="c-body"><p data-reveal>Для портфолио подготовил отдельный сайт с учебной партией. Можно пройти разбор за чёрных и посмотреть ходы на доске без входа в Telegram и загрузки документов.</p><p data-reveal>В основной веб-версии можно проверить готовую запись партии. Загрузка фото на сайте пока доступна только участникам тестирования.</p></div>
+  <h2 class="c-h">Что происходит после загрузки</h2>
+  <div class="c-body"><p data-reveal>В кабинете игрок уточняет спорные ходы и выбирает, за какой цвет нужен разбор. Stockfish оценивает позиции, а модель Maia помогает учесть, какие ходы характерны для человека.</p><p data-reveal>Для партий на бумаге можно загрузить до четырёх страниц или сопоставить бланки обоих игроков. В рамку для распознавания достаточно включить только ходы, без имён и подписей.</p></div>
 </section>
 
 <section class="c-block c-block--wide wrap">
-  <h2 class="c-h">Как бот читает бланк</h2>
+  <h2 class="c-h">Как Telegram-бот проверяет запись</h2>
   <figure class="c-dg">
     <div class="dg dg--wide"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 424" class="dg dg-wide" aria-labelledby="bot-title bot-desc" role="img" aria-label="Бот читает бланк двумя способами, задаёт вопрос при расхождении, проверяет допустимость ходов и оценивает позиции с помощью Stockfish и Maia. Затем отправляет разбор в Telegram.">
 <title id="bot-title">Конвейер бота разбора шахматной партии</title>
@@ -398,18 +469,9 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
   <h2 class="c-h">Проверка на тех же бланках</h2>
   <div class="c-measure"><p>По 13 бланкам с 1 328 полуходами я сравнил две версии распознавания. Для каждой партии посчитал полуходы от начала до первой ошибки и сложил результаты. Отдельно проверил, сколько раз приходится спрашивать игрока.</p><dl class="c-metrics"><div data-reveal><dt>454 <span class="ar">→</span> 264</dt><dd>вопроса игроку на том же наборе из 13 бланков</dd></div><div data-reveal><dt>59 <span class="ar">→</span> 48</dt><dd>ошибок, которые прошли бы без вопроса</dd></div><div data-reveal><dt>615</dt><dd>автотестов</dd></div></dl></div>
 </section></div>
-
-<section class="c-block c-block--wide wrap">
-  <h2 class="c-h">Разбор партии в веб-демо</h2>
-  <div class="c-screens">
-    <figure class="shot" data-reveal><img src="../../assets/img/chess-web-800.webp" srcset="../../assets/img/chess-web-800.webp 800w, ../../assets/img/chess-web-1440.webp 1440w" sizes="(min-width:1024px) 62vw, 92vw" width="1440" height="950" alt="Веб-демо NeuroChessAI. Шахматная доска и переход к примеру разбора" loading="lazy" decoding="async"></figure>
-    <figure class="shot shot--tall" data-reveal><img src="../../assets/img/chess-mobile-390.webp" width="390" height="844" alt="Стартовый экран демонстрации на телефоне" loading="lazy" decoding="async"></figure>
-    <figure class="shot shot--tall" data-reveal><img src="../../assets/img/chess-line-390.webp" width="390" height="950" alt="Доска, ходы и комментарий к позиции в мобильной версии" loading="lazy" decoding="async"></figure>
-  </div>
-</section>
 <section class="c-cta wrap" id="contact" tabindex="-1" data-sketch="knight" aria-labelledby="cta-h">
-  <h2 id="cta-h" class="c-cta-h">Нужен сервис с распознаванием документов?</h2>
-  <p class="case-tip">Пришлите обезличенный образец документа. Выделите пару записей, которые сложно прочесть даже вручную.</p>
+  <h2 id="cta-h" class="c-cta-h">Нужен веб-сервис с личным кабинетом?</h2>
+  <p class="case-tip">Расскажите, что пользователь загружает в начале и какой результат должен получить. Можно приложить обезличенный пример.</p>
   <div class="case-contact">
     <a class="btn btn-accent" data-magnet href="https://t.me/Guru_Blockchain" target="_blank" rel="noopener">Написать в Telegram <span class="arr ne" aria-hidden="true">↗</span></a>
     <a class="btn btn-line" href="mailto:brycun@mail.ru?subject=%D0%9E%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82%20%D0%BF%D0%BE%20%D0%BF%D1%80%D0%B8%D0%BC%D0%B5%D1%80%D1%83%20%C2%ABNeuroChessAI%C2%BB">По почте <span aria-hidden="true">↗</span></a>
@@ -445,6 +507,7 @@ setTimeout(function(){if(!window.__siteOk)d.classList.remove('js');},4000);})();
 <script type="module" src="../../assets/js/case.js?v=6"></script>
 <script type="module" src="../../assets/js/viewer.js?v=16"></script>
 <script type="module" src="../../assets/js/outcomes.js?v=4"></script>
+<script type="module" src="../../assets/js/visit.js?v=5"></script>
 <script type="module" src="../../assets/js/tryout.js?v=6"></script>
 <script type="module" src="../../assets/js/events.js?v=1"></script>
 <script type="module" src="../../assets/js/draw.js?v=1"></script>

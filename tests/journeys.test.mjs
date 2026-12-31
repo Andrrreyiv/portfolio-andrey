@@ -2,20 +2,22 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
-import { build, loadCases, ROOT } from '../scripts/build.mjs';
+import { build, loadCases, loadIndex, ROOT } from '../scripts/build.mjs';
 import { moments } from '../assets/js/moments.js';
 import { shapeNames } from '../assets/js/gl.js';
 
 const pages = build({ write: false });
 const jobs = loadCases();
 
-test('six featured journeys have chapter cues and paired full-size screenshots', () => {
+test('all six featured projects and NeuroChessAI have paired screenshots and seekable chapters', () => {
+  const featured = loadIndex().recent;
+  assert.equal(featured.length,6);
   const highlights = jobs.filter(c=>c.blocks.some(b=>b.type==='venues'));
-  assert.equal(highlights.length,6);
+  assert.deepEqual(highlights.map(c=>c.slug).sort(),[...featured, 'neurochessai'].sort());
   for (const c of highlights) {
     const item = c.blocks.find(b=>b.type==='venues');
     const page = pages['cases/'+c.slug+'/index.html'];
-    assert.ok(pages['index.html'].includes('id="pick-'+c.slug+'"'));
+    assert.equal(pages['index.html'].includes('id="pick-'+c.slug+'"'), featured.includes(c.slug));
     assert.equal(new Set(item.items.map(v=>v.key)).size,item.items.length);
     assert.ok(item.items.length>=3);
     assert.ok(page.includes('href="#'+item.id+'"'));
@@ -30,7 +32,8 @@ test('six featured journeys have chapter cues and paired full-size screenshots',
       }
     }
     const film = c.clips[0];
-    assert.ok(moments[film.name].length>=4);
+    if (film.recorded) assert.equal(moments[film.name].length,c.scope.length);
+    else assert.ok(moments[film.name].length>=4);
     const bytes=readFileSync(join(ROOT,'assets/video/'+film.name+'.mp4'));
     assert.ok(bytes.indexOf('moov')>0 && bytes.indexOf('moov')<bytes.indexOf('mdat'),film.name);
   }

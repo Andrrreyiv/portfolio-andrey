@@ -102,7 +102,7 @@ const blocks = {
         <img ${src} width="1280" height="720" loading="lazy" decoding="async" alt="${esc(alt)}">
       </a>
       <a href="${file}-phone.webp" class="visit-mobile" aria-label="Увеличить мобильный экран. ${esc(phoneAlt)}">
-        <img src="${file}-phone.webp" width="540" height="1168" loading="lazy" decoding="async" alt="${esc(phoneAlt)}">
+        <img src="${file}-phone.webp" width="${b.phoneWidth || 540}" height="${b.phoneHeight || 1168}" loading="lazy" decoding="async" alt="${esc(phoneAlt)}">
       </a>
       <span class="visit-hint" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6m-3-3v6"/></svg> Нажмите на снимок, чтобы увеличить</span>
     </div>
@@ -305,7 +305,7 @@ export function renderCase(c, all, parts) {
   if (family) features.push('tryout', 'play-' + family);
   if (c.fragment.type === 'study' || c.blocks.some(b => ['compare', 'mail', 'study'].includes(b.type))) features.push('studio');
   return fill(parts.tpl, {
-    styles: features.map(name => `<link rel="stylesheet" href="${root}assets/css/${name}.css?v=${name === 'visit' ? 13 : ['audit','examples','tryout'].includes(name) || name.startsWith('play-') ? 14 : 12}">`).join('\n'),
+    styles: features.map(name => `<link rel="stylesheet" href="${root}assets/css/${name}.css?v=${name === 'visit' ? (['visitor-guide','neurochessai'].includes(c.slug) ? 14 : 13) : ['audit','examples','tryout'].includes(name) || name.startsWith('play-') ? 14 : 12}">`).join('\n'),
     modules: features.filter(name => name !== 'story' && !name.startsWith('play-')).map(name => `<script type="module" src="${root}assets/js/${name}.js?v=${name === 'visit' ? 5 : ['audit','examples','tryout'].includes(name) ? 6 : 4}"></script>`).join('\n'),
     root, url, fragmentStyle,
     indexing: c.unlisted ? '<meta name="robots" content="noindex,follow">' : '',

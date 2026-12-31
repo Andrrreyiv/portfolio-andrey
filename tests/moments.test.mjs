@@ -40,13 +40,13 @@ test('клиент может управлять превью без автоз�
   assert.ok(readFileSync(new URL('../assets/js/viewer.js',import.meta.url),'utf8').includes('film-chapters'));
 });
 
-test('У всех пяти страниц Дома Гарри есть парные снимки и прямая ссылка', () => {
+test('Все шесть страниц «Мира Гарри» показаны на двух экранах со ссылкой на рабочий сайт', () => {
   const page = html['cases/visitor-guide/index.html'];
-  const screens = ['event', 'museum', 'slytherin', 'kvest', 'cafe'];
+  const screens = ['home', 'event', 'museum', 'slytherin', 'kvest', 'cafe'];
   assert.equal((page.match(/class="visit-scene"/g) || []).length, screens.length);
   assert.match(page, /visit-plan.mp4/);
   for (const screen of screens) {
-    assert.ok(page.includes('href="../../dom-garri-five/' + screen + '/"'));
+    assert.ok(page.includes('href="https://миргарри.рф/' + (screen === 'home' ? '' : screen) + '"'));
     for (const size of ['800', '1280', 'phone']) {
       const file = 'assets/img/visit-' + screen + '-' + size + '.webp';
       assert.ok(page.includes(file), file);

@@ -43,7 +43,14 @@ test('проверка хода, почта, передача диалога и 
   assert.match(story('chess-tools'), /Письма не отправляются/);
   assert.match(story('sales-assistant'), /[Дд]емонстрационных данных/);
   assert.match(story('ux-audit'), /Рекомендация/);
-  assert.match(story('neurochessai'), /neurochessai-demo\//);
+  const neuro = story('neurochessai');
+  for (const path of ['', 'analyze', 'example', '#pricing']) {
+    assert.ok(neuro.includes('href="https://neurochessai.ru/'+path+'"'));
+  }
+  assert.doesNotMatch(neuro, /neurochessai-demo|только участникам тестирования/i);
+  assert.equal((neuro.match(/class="visit-scene"/g)||[]).length,4);
+  assert.ok(story('visitor-guide').includes('миргарри.рф'));
+  assert.doesNotMatch(story('visitor-guide'), /href="[^"]*dom-garri-(five|studio)|тестовую главную/i);
 });
 
 test('все карточки для публикации размером 1200 на 630, старшие версии снимков на месте', () => {

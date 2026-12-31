@@ -35,9 +35,10 @@ test('свежие работы ведут на доступные страни�
 
 test('гостям доступны последняя главная и пять разделов', () => {
   const page = pages['cases/visitor-guide/index.html'];
-  for (const p of ['dom-garri-studio/',...['event','museum','cafe','kvest','slytherin'].map(s=>'dom-garri-five/'+s+'/')]) {
-    assert.ok(page.includes(`href="../../${p}"`));
-    assert.match(readFileSync(join(ROOT, p, 'index.html'), 'utf8'), /<h1/);
+  for (const section of ['', 'event','museum','cafe','kvest','slytherin']) {
+    assert.ok(page.includes('href="https://миргарри.рф/'+section+'"'));
+    const snapshot = section ? 'dom-garri-five/' + section : 'dom-garri-studio';
+    assert.match(readFileSync(join(ROOT, snapshot, 'index.html'), 'utf8'), /<h1/);
   }
 });
 test('новые описания сохраняют статус работ и первоисточники', () => {

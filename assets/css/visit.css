@@ -73,3 +73,13 @@ html:has(.visit-zoom[open]){overflow:hidden}
  .case-body .c-hero .c-frag:has(.frag--story){max-height:none}
  .c-frag .frag--story .frag-stage{width:min(100%,calc(76svh*var(--ar)))}
 }
+
+@media(max-width:640px){
+  .visit-tabs:not([hidden]):has(:nth-child(6):last-child){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .visit-tabs:has(:nth-child(6):last-child) button{padding-inline:6px}
+  .c-hero:has(.vt-visitor-guide,.vt-neurochessai) .c-title em{display:block}
+  .c-hero:has(.vt-visitor-guide,.vt-neurochessai) .try-other{order:0;display:grid;grid-template-columns:1fr 1.2fr;gap:8px}
+  .c-hero:has(.vt-visitor-guide,.vt-neurochessai) .try-other a{padding:10px 6px;min-height:46px;justify-content:center;gap:4px;text-align:center;font-size:clamp(13px,3.8vw,16px);line-height:1.35;white-space:normal}
+  .c-hero:has(.vt-visitor-guide,.vt-neurochessai) .try-link{background:transparent;color:var(--accent);border:1px solid var(--line-2)}
+  .c-hero:has(.vt-visitor-guide,.vt-neurochessai) .try-link:is(:hover,:focus-visible){background:var(--bg-2)}
+}
