@@ -121,3 +121,106 @@
 <button class="mg-cta" data-copy>Скопировать текст</button><button class="mg-more" data-close>Вернуться к выбору</button><p role=status></p></dialog>
 <dialog aria-label="Видео площадки" id="mg-film"><button aria-label="Закрыть" class="mg-close" data-close><svg aria-hidden=true class="mg-i" viewbox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button><video aria-label="Интерьер Дома Гарри. Видеофрагмент без звука" controls playsinline preload="none"></video><p class="mg-fine" role=status></p>
 <a class="mg-more" href="https://andrrreyiv.github.io/portfolio-andrey/dom-garri-five/assets/hall.mp4" rel="noopener" target="_blank">Открыть видео отдельно</a></dialog></div><script>(()=>{const r=document.getElementById('allrecords');if(r&&innerWidth>=980&&getComputedStyle(r).opacity==='0'){if(!matchMedia('(prefers-reduced-motion:reduce)').matches)r.classList.add('t-records_animated');r.classList.add('t-records_visible')}if(location.hash||scrollY||!('IntersectionObserver'in window))return;const a=[...document.querySelectorAll('#mg5 img[loading=lazy]:not([srcset])')].filter(i=>i.getBoundingClientRect().top>innerHeight+290);if(!a.length)return;const p='data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';let o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)go(e.target)}),{rootMargin:'290px'});function go(i){o.unobserve(i);if(i.srcset===p)i.removeAttribute('srcset')}function all(){a.forEach(go);o.disconnect();for(let t of events)removeEventListener(t,all)}const events=['wheel','touchstart','scroll','keydown','pointerdown','beforeprint','hashchange'];for(let t of events)addEventListener(t,all,{passive:true});for(let i of a){o.observe(i);i.srcset=p}})();</script><script defer crossorigin integrity="sha384-owFmHSO8N15xDrDb3SJ5fBjWdXLARJmt/nTV7iXROoSFxkjjJRAVSz74iGEpe9ej" src="https://andrrreyiv.github.io/portfolio-andrey/dom-garri-five/assets/site-r22-37cfc40447e8.js"></script>
+<style>
+#mg5[data-page=kvest] #mg-pick .q10-card .q10-total{flex-wrap:wrap;row-gap:10px}
+#mg5 #mg-pick .q10-card .q34-ask,#mg5 #mg-pick .q10-card details{grid-area:4/2;align-self:start}
+#mg5 #mg-pick .q10-card .q34-ask{position:relative;justify-self:end;z-index:1;min-height:44px;background:transparent;border:0;padding:4px 0;color:var(--gold);font:650 15px/1.35 MGManrope,sans-serif;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+#mg5 #mg-pick .q10-card .q34-ask:focus-visible,#mk34 button:focus-visible{outline:2px solid #ffdc91;outline-offset:3px}
+#mg5 #mg-pick .q10-card .q10-choose{white-space:nowrap;min-height:48px}
+@media(max-width:760px){
+ #mg5 #mg-pick .q10-card .q34-ask,#mg5 #mg-pick .q10-card details{grid-area:4/1/5/-1;margin-top:0}
+ #mg5 #mg-pick .q10-card .q10-choose{padding-inline:13px;font-size:15px}
+}
+@media(max-width:375px){
+ #mg5 #mg-pick .q10-card .q34-ask{font-size:14px}
+ #mg5 #mg-pick .q10-card .q10-choose{font-size:14px;padding-inline:10px}
+}
+@media(max-width:345px){
+ #mg5 #mg-pick .q10-card .q34-ask{grid-row:5;justify-self:start;margin-top:-10px}
+}
+@media(max-height:520px){#mk34 .mk34-head{padding-block:3px!important}#mk34 .mk34-name{font-size:20px!important}#mk34 .mk34-place{margin:0!important}#mk34 .mk34-foot{padding-block:0!important}#mk34 .mk34-foot span{display:none}}
+html:has(#mk34[open]),body:has(#mk34[open]){overflow:hidden}
+#mk34{position:fixed;inset:0;box-sizing:border-box;margin:auto;padding:0;width:min(960px,94vw);height:min(820px,93vh);height:min(820px,93dvh);max-width:100%;max-height:100%;border:1px solid #95794a;border-radius:12px;background:#0b1524;color:#fff4da;overflow:hidden;font:500 16px/1.45 MGManrope,sans-serif}
+#mk34:not([open]){display:none!important}
+#mk34[open]{display:flex;flex-direction:column}
+#mk34::backdrop{background:rgba(1,6,14,.82)}
+#mk34 button{background:none;border:none;cursor:pointer;padding:0;color:#ffdc91;font:inherit;min-height:44px}
+#mk34 .mk34-head{flex:none;padding:17px 24px;display:flex;gap:14px;align-items:center;justify-content:space-between;border-bottom:1px solid #49515d}
+#mk34 .mk34-name{font:700 clamp(25px,3vw,34px)/1.07 MGCormorant,'Times New Roman',serif;color:#ffde9a;margin:0}
+#mk34 .mk34-place{font-size:15px;margin-top:5px;color:#f5eede}
+#mk34 .mk34-close{display:grid;place-items:center;flex:none;width:44px;border:1px solid #bca371;border-radius:50%}
+#mk34 .mk34-close:hover{background:#26324a}
+#mk34 .mk34-body{min-height:0;flex:auto;position:relative;overflow:hidden}
+#mk34 iframe{display:block;width:100%;height:100%;border:0;background:#0b1524}
+#mk34 .mk34-status:not([hidden]){position:absolute;inset:0;background:#0b1524;display:grid;place-content:center;justify-items:center;text-align:center;padding:20px;gap:12px}
+#mk34 .mk34-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;flex:none;border-top:1px solid #49515d;padding:7px 24px;color:#ecdfc7;font-size:15px}
+#mk34 .mk34-ask,#mk34 .mk34-retry{text-decoration:underline;text-underline-offset:4px;font-weight:700;white-space:nowrap}
+@media(max-width:680px){
+ #mk34{width:100%;height:100vh;height:100dvh;border:0;border-radius:0;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+ #mk34 .mk34-head{padding:14px 15px;gap:8px}
+ #mk34 .mk34-name{font-size:24px}
+ #mk34 .mk34-place{font-size:14px}
+ #mk34 .mk34-foot{flex-wrap:wrap;justify-content:center;gap:0;padding:8px 12px 3px;text-align:center;font-size:14px}
+}
+</style>
+<dialog id="mk34" aria-labelledby="mk34-title" aria-describedby="mk34-location">
+ <div class="mk34-head">
+  <div><h2 class="mk34-name" id="mk34-title"></h2><div class="mk34-place" id="mk34-location"></div></div>
+  <button type="button" class="mk34-close" aria-label="Закрыть расписание" autofocus><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7"><path d="M4 4l16 16M4 20L20 4"/></svg></button>
+ </div>
+ <div class="mk34-body"><div class="mk34-status" role="status"><span>Загружаем расписание…</span><button type="button" class="mk34-retry" hidden>Попробовать ещё раз</button></div></div>
+ <div class="mk34-foot"><span>Расписание и бронирование в «Мире квестов»</span><button type="button" class="mk34-ask">Спросить менеджера</button></div>
+</dialog>
+<script>
+(function(){
+ 'use strict';
+ const dlg=document.getElementById('mk34');
+ if(!dlg||!dlg.showModal)return;
+ document.body.append(dlg);
+ const get=s=>dlg.querySelector(s),box=get('.mk34-body'),status=get('.mk34-status'),retry=get('.mk34-retry');
+ const ids={'Для юных волшебников':3048,'Битва за Хогвартс':5745,'Гарри и тёмное подземелье':3052,'Гарри. Знакомство с магией':3051,'Тайна Беллатрисы':5747};
+ let frame,wait,active;
+ function clear(){clearTimeout(wait);frame?.remove();frame=null}
+ function stop(){
+  if(!dlg.open)return;
+  clear();status.hidden=false;status.querySelector('span').textContent='Расписание пока недоступно. Попробуйте ещё раз или напишите менеджеру.';retry.hidden=false;
+ }
+ function load(){
+  clear();status.hidden=false;retry.hidden=true;status.querySelector('span').textContent='Загружаем расписание…';
+  const id=ids[active.title];
+  frame=document.createElement('iframe');
+  frame.title='Расписание и бронирование. '+active.title;
+  frame.setAttribute('sandbox','allow-scripts allow-forms allow-popups');
+  frame.referrerPolicy='strict-origin-when-cross-origin';
+  frame.srcdoc='<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><base href="https://api-mir-kvestov.ru/">'+
+  '<style>html,body{background:#0b1524;color:#fff5e3;margin:0;font:16px/1.45 Arial,sans-serif}body{padding:12px 18px 22px;overscroll-behavior:contain}body .mir-kvestov-booking-widget{background:#0b1524;color:#fff5e3;font:15px/1.5 Arial,sans-serif}body .mir-kvestov-booking-widget *{box-sizing:border-box}body .mir-kvestov-booking-widget .woq-bw{padding:10px 0}body .mir-kvestov-booking-widget .woq-bw__legend{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:15px;margin-bottom:12px}body .mir-kvestov-booking-widget .woq-bw__label-price{color:#09121f;padding:6px 7px;font-size:14px;line-height:1.2;border-radius:4px}body .mir-kvestov-booking-widget .woq-bw__label-price.price-1{background:#77c6fa}body .mir-kvestov-booking-widget .woq-bw__label-price.price-2{background:#87d398}body .mir-kvestov-booking-widget .woq-bw__timetable-row{width:100%;margin-bottom:5px;border-top:solid 1px #334156}body .mir-kvestov-booking-widget .woq-bw__timetable-row>*{border-top:none}body .mir-kvestov-booking-widget .woq-bw__slots{flex:1;padding-block:4px}body .mir-kvestov-booking-widget .woq-bw__slot-time--open{min-height:44px}body .mir-kvestov-booking-widget .woq-bw__slot-time--closed{color:#c3ceda}body .mir-kvestov-booking-widget .woq-bw__slot-price{font-size:13px;color:#f5eede}body .mir-kvestov-booking-widget .woq-bw__timetable-date{padding:17px 0 4px;min-width:139px}body .woq-bw__buttons-row{gap:6px;justify-content:center}body .mir-kvestov-booking-widget .woq-bw__buttons-row button{min-height:44px;margin:0}body .mir-kvestov-booking-widget .woq-bw__order-form{margin:0 auto}@media(max-width:375px){body .mir-kvestov-booking-widget .woq-bw__label-price{font-size:13px;padding:5px 4px}body .mir-kvestov-booking-widget .woq-bw__legend{gap:4px;font-size:13px}}@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}body .mir-kvestov-booking-widget .woq-bw__timetable-date{color:#fff3dd}body .mir-kvestov-booking-widget .woq-bw__timetable-date--we{color:#ffcb78}body .mir-kvestov-booking-widget .woq-bw__slot-time{padding:11px 9px;font-size:15px}body .mir-kvestov-booking-widget .woq-bw__slot-time--closed{opacity:.6}body :focus-visible{outline:2px solid #ffdc91;outline-offset:2px}@media(max-width:660px){body{padding:5px 10px 24px}body .mir-kvestov-booking-widget .woq-bw__order-form{padding:10px 6px}body .mir-kvestov-booking-widget .woq-bw__row{flex-wrap:wrap}body .mir-kvestov-booking-widget .woq-bw__timetable-row{display:block}body .mir-kvestov-booking-widget .woq-bw__timetable-date{width:100%;padding:10px 4px 4px;box-sizing:border-box}body .mir-kvestov-booking-widget .woq-bw__slots{border:0;padding-top:0}body .mir-kvestov-booking-widget .woq-bw__slot{padding:4px 3px}}</style></head>'+
+  '<body><div class="mir-kvestov-booking-widget" data-city-id="1" data-timetable-path="/api/v4/quests/'+id+'" data-host="https://api-mir-kvestov.ru"></div>'+
+  '<script>const tell=s=>parent.postMessage("mk34:"+s,"*");const watch=new MutationObserver(()=>{if(document.querySelector(".js-timetable .woq-bw__timetable")){watch.disconnect();tell("ready")}});watch.observe(document.body,{childList:true,subtree:true});document.addEventListener("keydown",e=>{if(e.key==="Escape"){e.preventDefault();tell("close")}});<\/script>'+
+  '<script src="https://api-mir-kvestov.ru/api/v4/widget.js" onerror="tell(\'failed\')"><\/script></body></html>';
+  wait=setTimeout(stop,16000);
+  box.append(frame);
+ }
+ window.addEventListener('message',e=>{
+  if(!dlg.open||!frame||e.source!==frame.contentWindow)return;
+  if(e.data==='mk34:close')dlg.close();
+  if(e.data==='mk34:failed')stop();
+  if(e.data==='mk34:ready'){clearTimeout(wait);status.hidden=true}
+ });
+ get('.mk34-close').onclick=()=>dlg.close();
+ dlg.addEventListener('close',()=>{if(!dlg.open)clear()});
+ get('.mk34-ask').onclick=()=>{const ask=active.ask;dlg.close();ask.click()};
+ retry.onclick=load;
+ for(const card of document.querySelectorAll('#mg5[data-page="kvest"] #mg-pick [data-game]')){
+  const ask=card.querySelector('.q10-total button[data-request]'),title=ask?.dataset.request;
+  if(!ask||!Object.prototype.hasOwnProperty.call(ids,title))continue;
+  const btn=document.createElement('button');btn.type='button';btn.className='q10-choose';btn.dataset.mkOpen=ids[title];btn.textContent='Забронировать';btn.setAttribute('aria-haspopup','dialog');btn.setAttribute('aria-label','Забронировать квест «'+title+'»');
+  ask.before(btn);ask.textContent='Спросить менеджера';ask.className='q34-ask';ask.setAttribute('aria-label','Спросить менеджера о квесте «'+title+'»');card.append(ask);
+  btn.onclick=()=>{
+   active={ask,title};
+   get('.mk34-name').textContent=title;
+   get('.mk34-place').textContent=card.querySelector('.q10-place').textContent.trim();
+   dlg.showModal();load();
+  };
+ }
+})();
+</script>

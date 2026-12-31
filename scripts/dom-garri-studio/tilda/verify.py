@@ -3,6 +3,7 @@ from hashlib import sha256
 from pathlib import Path
 from html.parser import HTMLParser
 import json
+import re
 
 BASE = Path(__file__).resolve().parent
 PAGES = ("home", "event", "museum", "slytherin", "cafe", "kvest", "request", "summary")
@@ -43,7 +44,25 @@ def check():
     museum = (BASE / "museum-t123.txt").read_text(encoding="utf-8")
     if museum.count(">Купить билет <svg") != 2 or "телескоп" in museum.lower():
         raise ValueError("Check museum CTAs or imagery")
-    print("OK: 6 pages, request adapter and native form summary")
+    quests = (BASE / "kvest-t123.txt").read_text(encoding="utf-8")
+    schedules = {
+        "Для юных волшебников": 3048,
+        "Битва за Хогвартс": 5745,
+        "Гарри и тёмное подземелье": 3052,
+        "Гарри. Знакомство с магией": 3051,
+        "Тайна Беллатрисы": 5747,
+    }
+    names = re.findall(r'data-request="([^"]+)"', quests)
+    if sorted(names) != sorted([*schedules, "Тайна домика эльфов"]):
+        raise ValueError("Check quest cards and the class request")
+    mappings = re.findall(r"const ids=({[^}]+});", quests)
+    if len(mappings) != 1 or json.loads(mappings[0].replace("'", '"')) != schedules:
+        raise ValueError("Check the mapping of quest titles to calendars")
+    for marker in ('<dialog id="mk34"', 'https://api-mir-kvestov.ru/api/v4/widget.js',
+                   'data-timetable-path="/api/v4/quests/', 'class="mk34-retry"'):
+        if quests.count(marker) != 1:
+            raise ValueError("Missing or repeated booking widget")
+    print("OK: 6 pages, request adapter, form summary and 5 quest calendars")
 
 
 if __name__ == "__main__":
