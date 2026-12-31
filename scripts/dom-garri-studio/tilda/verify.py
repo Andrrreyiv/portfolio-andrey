@@ -5,7 +5,7 @@ from html.parser import HTMLParser
 import json
 
 BASE = Path(__file__).resolve().parent
-PAGES = ("home", "event", "museum", "slytherin", "cafe", "kvest", "request")
+PAGES = ("home", "event", "museum", "slytherin", "cafe", "kvest", "request", "summary")
 
 
 class PageMarker(HTMLParser):
@@ -28,7 +28,9 @@ def check():
         code = (BASE / name).read_text(encoding="utf-8-sig").strip()
         if sha256(code.encode()).hexdigest() != expected[name]:
             raise ValueError(f"{name} has changed")
-        if page in {"request", "home"}:
+        if page == "summary":
+            markers = ("Желаемая дата", "Отправить совой", "10:00", "19:00", "Message", "SourcePage")
+        elif page in {"request", "home"}:
             markers = ("SourcePage", "миргарри.рф", "#popup:dgrequest")
         else:
             parser = PageMarker()
@@ -38,7 +40,10 @@ def check():
             markers = ("mg-request",)
         if not all(marker in code for marker in markers):
             raise ValueError(f"{name} is missing the expected identifiers")
-    print("OK: 6 pages and 1 common form adapter")
+    museum = (BASE / "museum-t123.txt").read_text(encoding="utf-8")
+    if museum.count(">Купить билет <svg") != 2 or "телескоп" in museum.lower():
+        raise ValueError("Check museum CTAs or imagery")
+    print("OK: 6 pages, request adapter and native form summary")
 
 
 if __name__ == "__main__":

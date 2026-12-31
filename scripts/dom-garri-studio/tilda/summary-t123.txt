@@ -1,0 +1,64 @@
+<script>
+(function(){
+ 'use strict';
+ function init(){
+  const form=document.querySelector('#rec7228498001 form.js-form-proccess,.t-popup[data-tooltip-hook="#popup:dgrequest"] form.js-form-proccess');
+  const message=form?.querySelector('textarea[name="Message"]');
+  if(!message||form.querySelector('[data-dg-comment]'))return;
+  const submit=form.querySelector('button.t-submit[type="submit"] .t-btnflex__text');
+  if(submit)submit.textContent='Отправить совой';
+  const success=form.querySelector('.js-successbox');
+  if(success){
+   success.dataset.successTitle='Ваше письмо улетело к нам!';
+   success.dataset.successMessage='Менеджер ответит звонком или сообщением с 10:00 до 19:00 по Москве.';
+  }
+  const comment=message.cloneNode(false);
+  comment.removeAttribute('name');
+  comment.removeAttribute('data-tilda-rule');
+  comment.removeAttribute('data-tilda-req');
+  comment.removeAttribute('required');
+  comment.classList.remove('js-tilda-rule');
+  comment.classList.add('ym-disable-keys');
+  comment.id=(message.id||'dg-message')+'-guest';
+  comment.dataset.dgComment='1';
+  comment.value=message.value;
+  const title=message.labels?.[0];
+  if(title)title.htmlFor=comment.id;
+  else comment.setAttribute('aria-label','Пожелания');
+  message.before(comment);
+  message.hidden=true;
+  message.style.setProperty('display','none','important');
+  message.classList.add('ym-disable-keys');
+  const field=k=>form.querySelector('.dg-extra [name="'+k+'"]')?.value.trim()||'';
+  let previous='';
+  function sync(){
+   const source=field('SourcePage');
+   if(!source){message.value=comment.value;return}
+   const service=field('Service'),venue=field('Venue'),date=field('VisitDate');
+   const details=field('RequestDetails'),program=field('Program');
+   const context=[source,service,venue,program,field('DayType'),field('Children'),field('Adults'),field('Estimate'),form.querySelector('.mg32-text')?.textContent].join('|');
+   if(previous&&context!==previous)comment.value='';
+   previous=context;
+   const lines=[source];
+   if(/^\d{4}-\d{2}-\d{2}$/.test(date))lines.push('Желаемая дата: '+date.split('-').reverse().join('.'));
+   if(service)lines.push('Услуга: '+service);
+   if(venue&&venue!=='Выбор площадки')lines.push('Площадка: '+venue);
+   if(details)lines.push(details);
+   else for(const [key,label] of [['Program','Программа'],['DayType','Тариф'],['Children','Детей'],['Adults','Взрослых'],['Estimate','Расчёт']]){
+    const value=field(key);if(value)lines.push(label+': '+value);
+   }
+   if(comment.value.trim())lines.push('Пожелания: '+comment.value.trim());
+   const text=lines.join('\n');
+   if(message.value!==text)message.value=text;
+  }
+  new MutationObserver(sync).observe(form,{subtree:true,childList:true,attributes:true,attributeFilter:['value']});
+  form.addEventListener('input',sync);
+  form.addEventListener('change',sync);
+  form.addEventListener('click',sync,true);
+  form.addEventListener('submit',sync,true);
+  form.addEventListener('reset',()=>setTimeout(sync,0));
+  sync();
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+})();
+</script>
