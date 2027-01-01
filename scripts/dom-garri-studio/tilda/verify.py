@@ -33,7 +33,7 @@ def check_assets(page, body):
     files = BASE.parent / "assets"
     if not files.is_dir():
         files = BASE.parents[2] if BASE.parent.name == "dom-garri-studio" else None
-    tags = re.findall(r"<(?:script|link)\b[^>]*-r40-[^>]*>", body)
+    tags = re.findall(r"<(?:script|link)\b[^>]*-r(?:40|48)-[^>]*>", body)
     if len(tags) != (2 if page in {"event", "home"} else 1):
         raise ValueError(f"Check bundled files on {page}")
     if page != "home" and not re.search(r'<img [^>]*loading="lazy"[^>]*class="?mg-emblem\b', body):
