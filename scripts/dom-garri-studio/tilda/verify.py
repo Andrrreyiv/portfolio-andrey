@@ -1,4 +1,4 @@
-"""Validate the Tilda release locally without loading the site."""
+"""Verify the Tilda release offline by default. Optionally compare live keywords."""
 from base64 import b64encode
 from hashlib import sha256, sha384
 from pathlib import Path
@@ -55,6 +55,48 @@ def check_assets(page, body):
         raise ValueError("Check party script and stylesheet")
 
 
+class KeywordParser(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.in_head = False
+        self.values = []
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "head":
+            self.in_head = True
+        if self.in_head and tag == "meta":
+            a = dict(attrs)
+            if (a.get("name") or "").strip().lower() == "keywords":
+                self.values.append(a.get("content"))
+
+    def handle_endtag(self, tag):
+        if tag == "head":
+            self.in_head = False
+
+
+def check_published_keywords():
+    '''Compare only public HTML. Do not follow redirects or modify the backup.'''
+    from http.client import HTTPSConnection
+
+    meta = json.loads(read("seo.json"))
+    for page, path in ROUTES.items():
+        expected = meta[page].get("keywords_published", meta[page]["keywords"])
+        conn = HTTPSConnection("xn--80afocqzca.xn--p1ai", timeout=20)
+        try:
+            conn.request("GET", path, headers={"Accept": "text/html", "User-Agent": "Mozilla/5.0 (compatible; MirGarriSeoCheck/1.0)"})
+            response = conn.getresponse()
+            if response.status != 200:
+                raise ValueError(f"{path}: HTTP {response.status}")
+            parser = KeywordParser()
+            parser.feed(response.read().decode("utf-8-sig"))
+            parser.close()
+        finally:
+            conn.close()
+        if parser.values != [expected]:
+            raise ValueError(f"{path}: expected one matching keywords tag, found {len(parser.values)}. Check Tilda before editing.")
+        print(f"OK: {path} keywords ({len(expected)} characters)")
+
+
 def check_release():
     meta = json.loads(read("seo.json"))
     if set(meta) != set(ROUTES):
@@ -65,6 +107,11 @@ def check_release():
     desktop = set()
     for page, path in ROUTES.items():
         tags = meta[page]
+        keywords = tags.get("keywords")
+        if not isinstance(keywords, str) or not keywords.strip():
+            raise ValueError(f"Missing keywords for {page}")
+        if "keywords_published" in tags and " ".join(tags["keywords_published"].split()) != " ".join(keywords.split()):
+            raise ValueError(f"Published keywords differ by more than whitespace for {page}")
         canonical = "https://xn--80afocqzca.xn--p1ai" + path
         if tags["canonical"] != canonical or tags["og:url"].rstrip("/") != canonical.rstrip("/"):
             raise ValueError(f"Wrong canonical or OG URL for {page}")
@@ -141,4 +188,10 @@ def check():
 
 
 if __name__ == "__main__":
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--live-keywords", action="store_true", help="Also compare keywords on all six published pages")
+    args = parser.parse_args()
     check()
+    if args.live_keywords:
+        check_published_keywords()
