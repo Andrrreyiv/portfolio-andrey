@@ -1,0 +1,346 @@
+<style>#mg5 .event54-section{display:contents!important}
+#mg5 .event54-section>[data-event54-source]{display:none!important}
+#mg5[data-page] main>.event54-section>[data-reader]{--x-note:clamp(16px,1.17vw,20px);--x-copy:clamp(18px,1.32vw,21px)}
+</style><script>/* R54. Read native Zero Block atoms once, before the existing event controller runs. */
+(()=>{
+'use strict';
+const layout=document.getElementById('event54-layout');
+const root=layout?.content?.querySelector('#mg5');
+if(!root||document.getElementById('mg5'))return;
+const groups=[["rec@@MG248@@","@@MG249@@ @@MG250@@ @@MG251@@ @@MG252@@ @@MG253@@ @@MG254@@ @@MG255@@ @@MG256@@ @@MG257@@ @@MG258@@ @@MG259@@ @@MG260@@ @@MG261@@ @@MG262@@ @@MG263@@ @@MG264@@ @@MG265@@ @@MG266@@ @@MG267@@ @@MG267@@ @@MG268@@ @@MG268@@ @@MG269@@ @@MG270@@ @@MG271@@ @@MG272@@ @@MG273@@ @@MG274@@ @@MG275@@ @@MG276@@ @@MG277@@ @@MG278@@"],["rec@@MG279@@","@@MG280@@ @@MG281@@ @@MG282@@ @@MG283@@ @@MG284@@ @@MG285@@ @@MG286@@ @@MG287@@ @@MG288@@ @@MG289@@ @@MG290@@ @@MG291@@ @@MG292@@ @@MG293@@ @@MG294@@ @@MG295@@ @@MG296@@ @@MG297@@ @@MG298@@"],["rec@@MG299@@","@@MG300@@ @@MG301@@ @@MG302@@ @@MG303@@ @@MG304@@ @@MG305@@ @@MG306@@ @@MG307@@ @@MG308@@ @@MG309@@ @@MG310@@ @@MG311@@ @@MG312@@ @@MG313@@ @@MG314@@ @@MG315@@ @@MG316@@ @@MG317@@ @@MG318@@ @@MG319@@ @@MG320@@ @@MG321@@ @@MG322@@ @@MG323@@ @@MG324@@ @@MG325@@ @@MG326@@ @@MG327@@ @@MG328@@ @@MG329@@ @@MG330@@ @@MG331@@ @@MG332@@ @@MG333@@ @@MG334@@ @@MG335@@ @@MG336@@ @@MG337@@ @@MG338@@ @@MG339@@"],["rec@@MG340@@","@@MG341@@ @@MG342@@ @@MG343@@ @@MG344@@ @@MG345@@ @@MG346@@ @@MG347@@ @@MG348@@ @@MG349@@ @@MG350@@ @@MG351@@ @@MG352@@ @@MG353@@ @@MG354@@ @@MG355@@ @@MG356@@ @@MG357@@ @@MG358@@ @@MG359@@ @@MG360@@ @@MG361@@ @@MG362@@ @@MG363@@ @@MG364@@ @@MG365@@ @@MG366@@ @@MG367@@ @@MG368@@ @@MG369@@ @@MG370@@ @@MG371@@ @@MG372@@ @@MG373@@ @@MG374@@ @@MG375@@ @@MG376@@ @@MG377@@ @@MG378@@ @@MG379@@ @@MG380@@ @@MG381@@ @@MG382@@ @@MG383@@ @@MG384@@ @@MG385@@ @@MG386@@ @@MG387@@ @@MG388@@ @@MG389@@ @@MG390@@ @@MG391@@ @@MG392@@ @@MG393@@ @@MG394@@ @@MG395@@ @@MG396@@ @@MG397@@ @@MG398@@ @@MG399@@ @@MG400@@ @@MG401@@ @@MG402@@ @@MG403@@ @@MG404@@ @@MG405@@ @@MG406@@ @@MG407@@ @@MG408@@ @@MG409@@ @@MG410@@ @@MG411@@ @@MG412@@ @@MG413@@ @@MG414@@ @@MG415@@ @@MG416@@ @@MG417@@ @@MG418@@ @@MG419@@ @@MG420@@ @@MG421@@ @@MG422@@ @@MG423@@ @@MG424@@ @@MG425@@ @@MG426@@ @@MG427@@ @@MG428@@ @@MG429@@ @@MG430@@ @@MG431@@ @@MG432@@ @@MG433@@ @@MG434@@ @@MG435@@ @@MG436@@ @@MG437@@ @@MG438@@ @@MG439@@ @@MG440@@ @@MG441@@ @@MG442@@ @@MG443@@ @@MG444@@ @@MG445@@ @@MG446@@ @@MG447@@ @@MG448@@ @@MG449@@ @@MG450@@ @@MG451@@ @@MG452@@ @@MG453@@ @@MG454@@ @@MG455@@ @@MG456@@ @@MG457@@ @@MG458@@ @@MG459@@ @@MG460@@ @@MG461@@ @@MG462@@ @@MG463@@ @@MG464@@ @@MG465@@ @@MG466@@ @@MG467@@ @@MG468@@ @@MG469@@ @@MG470@@ @@MG471@@ @@MG472@@ @@MG473@@ @@MG474@@ @@MG475@@ @@MG476@@ @@MG477@@ @@MG478@@ @@MG479@@ @@MG480@@ @@MG481@@ @@MG482@@ @@MG483@@ @@MG484@@ @@MG485@@ @@MG486@@ @@MG487@@ @@MG488@@ @@MG489@@ @@MG490@@ @@MG491@@ @@MG492@@ @@MG493@@ @@MG494@@ @@MG495@@"],["rec@@MG496@@","@@MG497@@ @@MG498@@ @@MG499@@ @@MG500@@ @@MG501@@ @@MG501@@ @@MG502@@ @@MG503@@ @@MG503@@ @@MG504@@ @@MG505@@ @@MG505@@ @@MG506@@ @@MG507@@ @@MG507@@ @@MG508@@ @@MG509@@ @@MG509@@ @@MG510@@ @@MG511@@ @@MG512@@ @@MG512@@ @@MG513@@ @@MG514@@ @@MG514@@ @@MG515@@ @@MG516@@ @@MG516@@ @@MG517@@ @@MG518@@ @@MG519@@ @@MG519@@ @@MG520@@ @@MG521@@ @@MG521@@ @@MG522@@ @@MG523@@ @@MG523@@ @@MG524@@ @@MG525@@ @@MG526@@ @@MG526@@ @@MG527@@ @@MG528@@ @@MG528@@ @@MG529@@"],["rec@@MG530@@","@@MG531@@ @@MG532@@ @@MG533@@ @@MG534@@ @@MG535@@ @@MG536@@ @@MG537@@ @@MG537@@ @@MG538@@"],["rec@@MG539@@","@@MG540@@ @@MG541@@ @@MG542@@ @@MG543@@ @@MG544@@ @@MG545@@ @@MG546@@ @@MG547@@ @@MG548@@ @@MG549@@ @@MG550@@ @@MG551@@ @@MG552@@ @@MG553@@ @@MG554@@ @@MG555@@ @@MG556@@ @@MG557@@ @@MG558@@ @@MG559@@ @@MG560@@ @@MG561@@ @@MG562@@ @@MG563@@ @@MG564@@ @@MG565@@ @@MG566@@ @@MG567@@ @@MG568@@ @@MG569@@ @@MG570@@ @@MG571@@ @@MG572@@ @@MG573@@ @@MG574@@ @@MG575@@ @@MG576@@ @@MG577@@ @@MG578@@ @@MG579@@ @@MG580@@ @@MG581@@ @@MG582@@ @@MG583@@"],["rec@@MG584@@","@@MG585@@ @@MG586@@ @@MG587@@ @@MG588@@ @@MG589@@ @@MG590@@ @@MG591@@ @@MG592@@ @@MG593@@ @@MG594@@ @@MG595@@ @@MG596@@ @@MG597@@ @@MG598@@"],["rec@@MG599@@","@@MG600@@ @@MG601@@"],["rec@@MG602@@","@@MG603@@ @@MG604@@ @@MG605@@ @@MG606@@ @@MG607@@ @@MG608@@ @@MG609@@ @@MG610@@ @@MG611@@ @@MG612@@ @@MG613@@ @@MG614@@ @@MG615@@ @@MG616@@ @@MG617@@ @@MG618@@ @@MG619@@ @@MG620@@ @@MG621@@ @@MG622@@ @@MG623@@ @@MG624@@ @@MG625@@ @@MG626@@ @@MG627@@ @@MG628@@ @@MG629@@ @@MG630@@ @@MG631@@ @@MG632@@ @@MG633@@ @@MG634@@ @@MG635@@ @@MG636@@ @@MG637@@ @@MG638@@ @@MG639@@ @@MG640@@ @@MG641@@ @@MG642@@ @@MG643@@ @@MG644@@ @@MG645@@ @@MG646@@ @@MG647@@ @@MG648@@ @@MG649@@ @@MG650@@ @@MG651@@ @@MG652@@"],["rec@@MG653@@","@@MG654@@ @@MG655@@ @@MG656@@ @@MG657@@ @@MG658@@ @@MG659@@ @@MG660@@"]];
+const keys=[4,5,7,8,9,10,11,12,17,18,49,61,63,67,70,75,78,"hero:dynamo",80,"hero:museum",82,"hero:slytherin",84,87,93,94,95,96,97,98,99,100,103,111,114,115,116,117,120,121,122,123,126,127,128,129,132,133,134,135,136,144,146,"gallery:dynamo:0:img","gallery:dynamo:0:title","gallery:dynamo:0:desc","gallery:dynamo:1:img","gallery:dynamo:1:title","gallery:dynamo:1:desc","gallery:dynamo:2:img","gallery:dynamo:2:title","gallery:dynamo:2:desc","gallery:dynamo:3:img","gallery:dynamo:3:title","gallery:dynamo:3:desc",147,"gallery:museum:0:img","gallery:museum:0:title","gallery:museum:0:desc","gallery:museum:1:img","gallery:museum:1:title","gallery:museum:1:desc","gallery:museum:2:img","gallery:museum:2:title","gallery:museum:2:desc","gallery:museum:3:img","gallery:museum:3:title","gallery:museum:3:desc",148,"gallery:slytherin:0:img","gallery:slytherin:0:title","gallery:slytherin:0:desc","gallery:slytherin:1:img","gallery:slytherin:1:title","gallery:slytherin:1:desc","gallery:slytherin:2:img","gallery:slytherin:2:title","gallery:slytherin:2:desc","gallery:slytherin:3:img","gallery:slytherin:3:title","gallery:slytherin:3:desc",186,187,"cover:dynamo:img","cover:dynamo:caption","cover:dynamo:link",369,370,212,"rate:dynamo:mini:title",239,"rate:dynamo:mini:weekday",238,"rate:dynamo:mini:includes","rate:dynamo:mini:note","rate:dynamo:accio:title",245,"rate:dynamo:accio:weekday","rate:dynamo:accio:weekend","rate:dynamo:accio:extra",244,"rate:dynamo:accio:includes","rate:dynamo:accio:note","rate:dynamo:lumus:title",251,"rate:dynamo:lumus:weekday","rate:dynamo:lumus:weekend","rate:dynamo:lumus:extra",250,"rate:dynamo:lumus:includes","rate:dynamo:lumus:note","rate:dynamo:max:title",257,"rate:dynamo:max:weekday","rate:dynamo:max:weekend","rate:dynamo:max:extra",256,"rate:dynamo:max:includes","rate:dynamo:max:note","rate:dynamo:graduation:title",263,"rate:dynamo:graduation:weekday","rate:dynamo:graduation:weekend",262,"rate:dynamo:graduation:includes","rate:dynamo:graduation:note","cover:museum:img","cover:museum:caption","cover:museum:link",372,373,215,"rate:museum:mini:title",269,"rate:museum:mini:weekday",268,"rate:museum:mini:includes","rate:museum:mini:note","rate:museum:leviosa:title",275,"rate:museum:leviosa:weekday","rate:museum:leviosa:weekend","rate:museum:leviosa:extra",274,"rate:museum:leviosa:includes","rate:museum:leviosa:note","rate:museum:accio:title",281,"rate:museum:accio:weekday","rate:museum:accio:weekend","rate:museum:accio:extra",280,"rate:museum:accio:includes","rate:museum:accio:note","rate:museum:leviosa-plus:title",287,"rate:museum:leviosa-plus:weekday","rate:museum:leviosa-plus:weekend","rate:museum:leviosa-plus:extra",286,"rate:museum:leviosa-plus:includes","rate:museum:leviosa-plus:note","rate:museum:lumus:title",293,"rate:museum:lumus:weekday","rate:museum:lumus:weekend","rate:museum:lumus:extra",292,"rate:museum:lumus:includes","rate:museum:lumus:note","rate:museum:graduation:title",299,"rate:museum:graduation:weekday","rate:museum:graduation:weekend",298,"rate:museum:graduation:includes","rate:museum:graduation:note","cover:slytherin:img","cover:slytherin:caption","cover:slytherin:link",375,376,218,"rate:slytherin:mini:title",305,"rate:slytherin:mini:weekday",304,"rate:slytherin:mini:includes","rate:slytherin:mini:note","rate:slytherin:accio:title",311,"rate:slytherin:accio:weekday","rate:slytherin:accio:weekend","rate:slytherin:accio:extra",310,"rate:slytherin:accio:includes","rate:slytherin:accio:note","rate:slytherin:lumus:title",317,"rate:slytherin:lumus:weekday","rate:slytherin:lumus:weekend","rate:slytherin:lumus:extra",316,"rate:slytherin:lumus:includes","rate:slytherin:lumus:note","rate:slytherin:max:title",323,"rate:slytherin:max:weekday","rate:slytherin:max:weekend","rate:slytherin:max:extra",322,"rate:slytherin:max:includes","rate:slytherin:max:note","rate:slytherin:avada:title",329,"rate:slytherin:avada:weekday","rate:slytherin:avada:weekend",328,"rate:slytherin:avada:includes","rate:slytherin:avada:note","rate:slytherin:expelliarmus:title",335,"rate:slytherin:expelliarmus:weekday","rate:slytherin:expelliarmus:weekend",334,"rate:slytherin:expelliarmus:includes","rate:slytherin:expelliarmus:note","rate:slytherin:lumos-maxima:title",341,"rate:slytherin:lumos-maxima:weekday","rate:slytherin:lumos-maxima:weekend",340,"rate:slytherin:lumos-maxima:includes","rate:slytherin:lumos-maxima:note",363,366,383,384,385,388,394,395,396,400,401,402,406,407,408,412,413,414,418,419,420,422,428,429,430,434,435,436,440,441,442,444,450,451,452,456,457,458,462,463,464,466,472,473,474,478,479,480,"cake:0",493,"cake:1",494,490,491,"pastry:0","pastry:1",496,498,501,503,504,508,509,518,521,523,525,526,527,529,532,534,535,537,538,539,541,544,546,548,549,550,552,555,557,559,560,561,563,566,568,570,571,572,574,577,579,580,582,583,584,592,594,595,597,598,600,601,603,604,606,607,609,610,611,702,703,710,892,727,731,732,734,735,737,738,739,740,742,745,748,752,756,757,759,760,762,763,764,765,770,773,776,780,784,785,787,788,790,791,792,793,795,798,801,805,809,810,819,821,822,823,824,827,830,833,836,844,845,846,847,848,849,850];
+const stock={"4":"header-mir.webp","49":"r5-event-feast-sm.webp","103":"r11-potions.webp","114":"loc-17-129.webp","120":"loc-17-060.webp","126":"loc-19-057.webp","132":"loc-19-083.webp","gallery:dynamo:0:img":"mini-room-17-000.webp","gallery:dynamo:1:img":"mini-r5-event-wands.webp","gallery:dynamo:2:img":"mini-disk-hall3738.webp","gallery:dynamo:3:img":"g15-17-044-sm.webp","gallery:museum:0:img":"mini-room-18-040.webp","gallery:museum:1:img":"mini-r11-case.webp","gallery:museum:2:img":"m22-shelf.webp","gallery:museum:3:img":"r11-column-tile.webp","gallery:slytherin:0:img":"mini-r11-greens.webp","gallery:slytherin:1:img":"mini-r11-vault.webp","gallery:slytherin:2:img":"mini-r11-study.webp","gallery:slytherin:3:img":"mini-r11-wall.webp","cover:dynamo:img":"r5-event-table.webp","cover:museum:img":"mini-m22-gallery.webp","cover:slytherin:img":"slytherin-1-sm.webp","cake:0":"r5-event-cake.webp","cake:1":"r5-event-green-cake.webp","503":"yandex-2022.webp","508":"2gis-2022.webp","892":"moscow.svg","731":"r22-home-entrance.webp","734":"r22-home-map.webp","756":"r22-museum-entrance.webp","759":"r22-museum-map.webp","784":"r22-slytherin-entrance.webp","787":"r22-slytherin-map.webp","809":"r22-cafe-entrance.webp"};
+const base='https://andrrreyiv.github.io/portfolio-andrey/dom-garri-five/assets/';
+const q=(sel,n=root)=>n?.querySelector(sel);
+const all=(sel,n=root)=>Array.from(n?.querySelectorAll(sel)||[]);
+const blocks=[],fields=new Map();
+const norm=s=>(s||'').replace(/\s+/g,' ').trim();
+const read=n=>{
+ if(!n)return '';
+ const copy=n.cloneNode(true);
+ for(const br of all('br',copy))br.replaceWith('\n');
+ for(const part of all('div,p',copy))part.append('\n');
+ return copy.textContent.trim();
+};
+const parts=new Map();
+const text=k=>parts.has(k)?parts.get(k):read(fields.get(k));
+function splitPairs(){
+ for(const [a,b,left,right] of [[80,"hero:museum","Музей","от 24 990 ₽"],[82,"hero:slytherin","Подземелье","от 19 900 ₽"],[394,395,"Шоу ученика Теслы","Электрическое шоу"],[400,401,"Дискотека с героем","Танцы с любимым персонажем"],[406,407,"Квиз по Гарри Поттеру","Викторина о волшебном мире"],[412,413,"Супер-квест","Четыре героя на выбор"],[418,419,"Мафия с ведущим","Классическая или по Гарри Поттеру"],[428,429,"Фотограф","Репортаж с праздника"],[434,435,"Фотосессия с сипухой","Фото с птицей"],[440,441,"Фотосессия с полярной совой","Фото с птицей"],[450,451,"Торт из лавки Хагрида","Муссовый от 1 кг, бисквитный от 2 кг"],[456,457,"Кейтеринг","Угощения к праздничному столу"],[462,463,"Сувениры","Мантии, шарфы, галстуки и палочки"],[472,473,"Выездной Хогвартс","Квест или мастер-класс в кафе, парке или у вас"],[478,479,"Индивидуальная программа","Сценарий по вашей идее"],["pastry:0","pastry:1","Муссовый торт от 4 700 ₽/кг, минимум 1 кг.","Бисквитный от 6 500 ₽/кг, минимум 2 кг."]]){
+   const raw=read(fields.get(a)),compact=v=>v.replace(/\s+/g,'');
+   let pair;
+   if(compact(raw)===compact(left+right))pair=[left,right];
+   else if(raw.includes('\n'))pair=raw.split(/\n+/);
+   else if(String(b).startsWith('hero:')){
+     const m=raw.match(/^(.+?)\s*((?:от\s*)?\d[\d\s]*₽?)$/i);
+     if(m)pair=m.slice(1);
+   }else if(a==='pastry:0'){
+     const m=raw.match(/^(.+?кг\.)\s*(.+)$/i);
+     if(m)pair=m.slice(1);
+   }
+   if(!pair&&raw.startsWith(left))pair=[left,raw.slice(left.length)];
+   if(!pair&&raw.endsWith(right))pair=[raw.slice(0,-right.length),right];
+   if(!pair)pair=raw.split(/\s*[|]\s*|(?<=[а-яё])(?=[А-ЯЁ])/u);
+   parts.set(a,pair[0].trim());
+   parts.set(b,pair.length>1?pair.slice(1).join(' ').trim():right);
+ }
+}
+const anchor=n=>n?.closest('a')||q('a',n);
+const link=k=>{
+ const h=anchor(fields.get(k))?.getAttribute('href')||'';
+ if(!/^(https:\/\/|#[\w-]+$|\/(?!\/)|tel:\+\d+$)/i.test(h)||/^https:\/\/tilda\.(cc|ru)\@@MG4@@(h)||/[\s<>"\\]/.test(h))return '';
+ return h.replace(/^https:\/\/(?:xn--80afocqzca\.xn--p1ai|миргарри\.рф)(?=\/)/i,'');
+};
+const changedPhoto=k=>{
+ const f=fields.get(k), img=q('img',f);
+ const s=img?.getAttribute('data-original')||f?.getAttribute('data-original')||img?.getAttribute('src');
+ if(!s||s===base+stock[k]||!/^(?:https:\/\/|\/(?!\/))[^"'\s()<>\\]+$/i.test(s))return '';
+ return new URL(s,location.href).href;
+};
+function photo(n,src,k){
+ if(!n||!src)return;
+ if(n.tagName==='I'){n.style.background='center/contain no-repeat url("'+src+'")';return}
+ n.removeAttribute('srcset');n.removeAttribute('sizes');
+ if(n.getAttribute('src')!==src)n.src=src;
+ const alt=q('img',fields.get(k))?.alt;
+ if(alt)n.alt=alt;
+ const zoom=n.closest('[data-r22-photo]');
+ if(zoom)zoom.href=src;
+}
+function lines(n,s){
+ n.replaceChildren();
+ s.split(/\n+/).forEach((line,i)=>{if(i)n.append(document.createElement('br'));n.append(line.trim())});
+}
+function label(n,k,keepHref=false){
+ const raw=text(k), a=n.closest('a'), h=link(k);
+ if(!keepHref&&a&&h&&!a.matches('[data-r22-photo]'))a.setAttribute('href',h);
+ if(!raw)return;
+ if(a?.matches('a[href^="tel:"]')){
+   const num=raw.replace(/\D/g,'');
+   if(num.length===11){
+    a.href='tel:+'+num;
+    if(a.hasAttribute('aria-label'))a.setAttribute('aria-label','Позвонить по номеру '+norm(raw));
+   }
+ }
+ if(k===836){
+  const osm=q('a',n);
+  if(h&&/^https:\/\/(?:www\.)?openstreetmap\.org\@@MG4@@(h))osm.href=h;
+  if(norm(read(n))!==norm(raw)){
+   if(raw.endsWith('OpenStreetMap'))n.firstChild.textContent=raw.slice(0,-13)+' ';
+   else{n.firstChild.textContent='';osm.textContent=raw}
+  }
+  return;
+ }
+ if(norm(read(n))===norm(raw))return;
+ if(k===63){
+   const parts=raw.match(/^([\s\S]*?)\s+и\s+выпускные([\s\S]*)$/i);
+   if(parts){
+    const grad=q('[data-graduation]',n);
+    n.replaceChildren(parts[1],grad);
+    if(parts[2]){if(parts[2].startsWith('\n'))n.append(document.createElement('br'));n.append(parts[2].replace(/^\n+/,''))}
+    return;
+   }
+ }
+ const holiday=q('[data-holidays]',n);
+ if(holiday){
+   const parts=raw.match(/^([\s\S]*?)(1 января \d{4}[\s\S]*)$/i);
+   n.replaceChildren((parts?parts[1]:raw).trim(),holiday);
+   holiday.replaceChildren();
+   if(parts)for(const l of parts[2].split(/\n+/))holiday.append(document.createElement('br'),l.trim());
+   return;
+ }
+ if(n.matches('.dg48-mark div')){
+   const [title,...rest]=raw.split('\n'),strong=document.createElement('strong');
+   strong.textContent=title;n.replaceChildren(strong,document.createElement('br'),rest.join(' '));return;
+ }
+ if(a?.matches('[data-r22-photo]')){
+   a.dataset.r22Photo=a.dataset.r22Photo.split(' · ')[0]+' · '+norm(raw).replace(/\s*↗$/,'');
+   a.setAttribute('aria-label','Увеличить. '+a.dataset.r22Photo);
+ }
+ if(n.children.length&&q('svg,span:empty',n)){
+   const t=[...n.childNodes].find(t=>t.nodeType===3&&norm(t.data));
+   if(t){t.data=' '+norm(raw)+' ';return}
+ }
+ lines(n,raw);
+}
+const amount=raw=>{
+ if(!/^(?:от\s*)?\d[\d\s]*(?:₽|руб\.?)?(?:\s*\/\s*(?:кг|час))?$/i.test(raw))return null;
+ const n=Number(raw.replace(/\D/g,''));
+ return Number.isSafeInteger(n)&&n>0&&n<=@@MG661@@?n:null;
+};
+const money=v=>v.toLocaleString('ru-RU').replace(/\s/g,'\u00a0')+'\u00a0₽';
+const safeCopy=s=>s&&!/[<>]/.test(s);
+function programs(){
+ const data=q('#mg-fees'),fees=JSON.parse(data.textContent);
+ for(const [place,list] of Object.entries(fees)){
+   for(const fee of list){
+     const key='rate:'+place+':'+fee.id+':';
+     const item=q('[data-venue="'+place+'"][data-pkg="'+fee.id+'"]');
+     for(const name of ['title','includes','note']){
+       const s=text(key+name);
+       // Original party script renders these three strings in the recap with innerHTML.
+       if(safeCopy(s))fee[name]=s;
+     }
+     q('strong',item).textContent=fee.title;
+     const small=read(q('small',item));
+     const capacity=small.match(/до\s*(\d+)\s*(?:дет|чел)/i);
+     const length=small.match(/(\d+(?:[,.]\d+)?)\s*ч(?:\s|$)/i);
+     if(capacity&&+capacity[1]>=1&&+capacity[1]<=60){
+       fee.base=+capacity[1];
+       if(fee.capacity!=null)fee.capacity=fee.base;
+     }
+     if(fee.minutes&&length){
+       const mins=Math.round(60*Number(length[1].replace(',','.')));
+       if(mins>=30&&mins<=1440)fee.minutes=mins;
+     }
+     const starting=fee.weekday;
+     for(const name of ['weekday','weekend','extra']){
+       const raw=text(key+name),n=amount(raw);
+       if(n&&fee[name]!=null)fee[name]=n;
+     }
+     if(fee.id==='mini'){
+       const hero=q('[data-hero-spot="'+place+'"]');
+       const promo=amount(text('hero:'+place));
+       if(promo&&fee.weekday===starting)fee.weekday=promo;
+       hero.lastChild.textContent='от '+money(fee.weekday);
+     }
+     q('b',item).textContent=(fee.from?'от ':'')+money(fee.weekday);
+   }
+ }
+ data.textContent=JSON.stringify(fees);
+}
+function syncServiceNames(){
+ const names=new Map();
+ for(const input of all('[data-extra11]')){
+  if(input.hasAttribute('data-sponge'))continue;
+  const title=norm(q('b',input.closest('label'))?.textContent);
+  if(title&&title!==input.value)names.set(input.value,title);
+ }
+ if(!names.size)return;
+ const attach=()=>{
+   const bill=q('#x16-bill'), api=window.MGExtras;
+   if(!bill||!api||api.dg55)return;
+   api.dg55=true;
+   const fix=()=>{
+     for(const dt of all('dt',bill)){
+      const node=dt.firstChild;
+      if(node?.nodeType===3&&names.has(node.data))node.data=names.get(node.data);
+     }
+   };
+   const observer=new MutationObserver(fix);
+   observer.observe(bill,{subtree:true,childList:true});
+   const original=api.request;
+   api.request=function(...args){
+    const value=original.apply(this,args);
+    return value.replace(/(^|\. )([^.\n]+?)(?= · | \()/g,(match,lead,label)=>names.has(label)?lead+names.get(label):match);
+   };
+   fix();
+ };
+ document.addEventListener('load',e=>{if(e.target?.tagName==='SCRIPT')attach()},true);
+ document.addEventListener('DOMContentLoaded',attach,{once:true});
+ attach();
+}
+function extras(){
+ syncServiceNames();
+ for(const input of all('[data-extra11]')){
+   const box=input.closest('label'),cost=q('em',box);
+   const raw=read(cost),n=amount(raw);
+   if(n){
+    input.dataset.rate=n;
+    input.dataset.from=String(/^от/i.test(raw));
+   }else if(/^по\s+запросу$/i.test(raw)){
+    delete input.dataset.rate;
+   }else if(input.dataset.rate){
+    cost.textContent=(input.dataset.from==='true'?'от ':'')+money(+input.dataset.rate);
+   }
+ }
+ const cake=q('[data-extra11][data-sponge]'),em=q('em',cake.closest('label'));
+ const costs=[text('pastry:0'),text('pastry:1')];
+ const perKg=s=>amount(s.match(/(\d[\d\s]*)\s*₽\s*\/\s*кг/i)?.[1]||'');
+ const mousse=perKg(costs[0]),sponge=perKg(costs[1]);
+ if(mousse&&(+cake.dataset.rate===4700||mousse!==4700))cake.dataset.rate=mousse;
+ if(sponge)cake.dataset.sponge=sponge;
+ if(mousse&&mousse!==+cake.dataset.rate)costs[0]=costs[0].replace(/\d[\d\s]*₽/,money(+cake.dataset.rate));
+ if(amount(read(em))!==+cake.dataset.rate)em.textContent='от '+money(+cake.dataset.rate)+'/кг';
+ if(costs.every(Boolean))all('#r8-cake .r5-note')[1].textContent=costs.join(' ');
+ all('[data-pastry]').forEach((btn,i)=>{
+   const key='cake:'+i,url=changedPhoto(key);
+   if(url){btn.dataset.pastry=url;if(!i)photo(q('#r8-cake img'),url,key)}
+ });
+}
+function covers(){
+ const frame=q('#mg-pick .mg-arch'),caption=q('figcaption',frame),placeLink=q('#mg-place');
+ const key=()=>'cover:'+q('[data-spot][aria-pressed=true]').dataset.spot+':';
+ const refreshLink=()=>{
+   const k=key();
+   label(placeLink,k+'link');
+ };
+ const refreshImage=()=>{
+   const k=key(),src=changedPhoto(k+'img'),title=text(k+'caption');
+   if(title&&title!==caption.textContent)caption.textContent=title;
+   if(src)photo(all('img',frame).at(-1),src,k+'img');
+   watch.takeRecords();
+ };
+ const watch=new MutationObserver(refreshImage);
+ watch.observe(caption,{childList:true});
+ new MutationObserver(refreshLink).observe(q('.mg-venues'),{attributes:true,subtree:true,attributeFilter:['aria-pressed']});
+ refreshLink();refreshImage();
+}
+function gallery(){
+ const album=q('#r8-album'),frame=q('.mg-frame',album),slides=all('.mg-slide',album);
+ const place=()=>album.dataset.venue||'dynamo';
+ function update(){
+   slides.forEach((card,i)=>{
+      const key='gallery:'+place()+':'+i+':';
+      label(q('h3',card),key+'title');label(q('p',card),key+'desc');
+      const url=changedPhoto(key+'img');
+      if(!url)return;
+      const img=q('img',q('template',card)?.content||card);
+      // The unmodified gallery generates thumbnails by rewriting the last path
+      // segment. A trailing fragment slash leaves replacement URLs intact.
+      photo(img,url.split('#')[0]+'#/',key+'img');
+   });
+ }
+ function repair(){
+   slides.forEach((card,i)=>{
+     const key='gallery:'+place()+':'+i+':img',src=changedPhoto(key);
+     if(!src)return;
+     const tile=q('[data-frame="'+i+'"] img',album);
+     if(tile&&tile.getAttribute('src')!==src)tile.src=src;
+     if(card.style.backgroundImage&&card.style.backgroundImage!=='url("'+src+'")')card.style.backgroundImage='url("'+src+'")';
+   });
+ }
+ frame.addEventListener('nx:images',update);
+ update();
+ if(keys.some(k=>typeof k==='string'&&k.startsWith('gallery:')&&k.endsWith(':img')&&changedPhoto(k))){
+  new MutationObserver(repair).observe(album,{subtree:true,childList:true,attributes:true,attributeFilter:['src']});
+ }
+}
+try{
+ for(const [rec,ids] of groups){
+   const host=document.getElementById(rec);
+   if(!host)throw Error('Missing '+rec);
+   blocks.push(host);
+   for(const id of ids.split(' ')){
+     const atom=q('[data-elem-id="'+id+'"] .tn-atom',host);
+     if(!atom)throw Error('Missing '+rec+' / '+id);
+     fields.set(keys[fields.size],atom);
+   }
+ }
+ splitPairs();
+ const list=all('*');
+ for(const t of all('template'))list.push(...all('*',t.content));
+ if(fields.size!==keys.length||!text(61)||!list[61]?.matches('[data-event-title]'))throw Error('Incorrect field map');
+ const heading=document.createElement('h1');
+ heading.append(...list[61].childNodes);
+ list[61].replaceWith(heading);
+ list[61]=heading;
+ for(const key of keys){
+   if(typeof key!=='number')continue;
+   const node=list[key];
+   if(!node)throw Error('Missing node '+key);
+   if(stock[key]){
+    if(!node.matches('img,.dg48-mark i'))throw Error('Unexpected image node '+key);
+    photo(node,changedPhoto(key),key);
+   }else label(node,key);
+ }
+ all('#mg-menu nav:not(.r8-short) a').forEach((a,i)=>label(a,7+i,i===1));
+ all('#mg-menu .r8-short a').forEach((a,i)=>label(a,93+i));
+ programs();extras();covers();gallery();
+ const main=q('main'),rail=q('.r8-rail');
+ const sections=['#mg-top','#activities','#r8-album','#mg-pick','#extras','#r8-cake',
+                 '#guest-reviews','#r8-faq','.dg-journal','#mg-map','footer'].map(sel=>q(sel));
+ if(!main||!rail||sections.some(node=>!node)||sections.length!==blocks.length)throw Error('Missing section');
+ const order=blocks.slice(1,-1).sort((a,b)=>a.compareDocumentPosition(b)&4?-1:1);
+ // The original native heading stays visible if any step above fails.
+ for(const host of blocks){
+   for(const h of all('h1',host)){
+     const mirror=document.createElement('div');
+     for(const a of h.attributes)mirror.setAttribute(a.name,a.value);
+     mirror.append(...h.childNodes);h.replaceWith(mirror);
+   }
+ }
+ blocks.forEach((host,i)=>{
+   for(const source of [...host.children]){
+     if(source.matches('script,style,link'))continue;
+     source.dataset.event54Source='';
+     source.inert=true;source.setAttribute('aria-hidden','true');
+   }
+   host.classList.add('event54-section');
+   host.prepend(sections[i]);
+ });
+ main.prepend(blocks[0]);
+ rail.after(...order);
+ main.after(blocks.at(-1));
+ root.dataset.eventFields=fields.size;
+ root.dataset.eventAtoms=new Set(fields.values()).size;
+ layout.replaceWith(root);
+}catch(e){console.warn('Event: check Zero Block IDs',e)}
+})();
+</script><script>(()=>{if(innerWidth>=980||location.hash||scrollY||!('IntersectionObserver'in window))return;const a=[...document.querySelectorAll('#mg5 img[loading=lazy]:not([srcset])')].filter(i=>i.getBoundingClientRect().top>innerHeight+290);if(!a.length)return;const p='data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP/@@MG233@@';let o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)go(e.target)}),{rootMargin:'290px'});function go(i){o.unobserve(i);if(i.srcset===p)i.removeAttribute('srcset')}function all(){a.forEach(go);o.disconnect();for(let t of events)removeEventListener(t,all)}const events=['wheel','touchstart','scroll','keydown','pointerdown','beforeprint','hashchange'];for(let t of events)addEventListener(t,all,{passive:true});for(let i of a){o.observe(i);i.srcset=p}})();</script><template id="event54-controller"><script defer crossorigin integrity="sha384-tcWeQVdTlue8xIrG5sitKYrdozH3EVHu6Tgfx+QOVemUm8YTU0zJsL3m5Uud4+E7" src="https://andrrreyiv.github.io/portfolio-andrey/dom-garri-five/assets/party-r48-bf896fc81f54.js"></script></template><script>(()=>{
+const holder=document.getElementById('event54-controller');
+if(!document.querySelector('#mg5[data-event-fields]')||!holder)return;
+const script=document.createElement('script');
+for(const a of holder.content.querySelector('script').attributes)script.setAttribute(a.name,a.value);
+script.async=false;
+holder.replaceWith(script);
+})();</script>

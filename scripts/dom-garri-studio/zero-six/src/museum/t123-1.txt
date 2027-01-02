@@ -1,0 +1,362 @@
+<link rel=preconnect href="https://andrrreyiv.github.io" crossorigin><link rel=preload as=image fetchpriority=high imagesrcset="https://andrrreyiv.github.io/portfolio-andrey/dom-garri-five/assets/m22-throne-sm.webp 810w, https://andrrreyiv.github.io/portfolio-andrey/dom-garri-five/assets/m22-throne.webp 2200w" imagesizes="(max-width: 760px) 100vw, 73vw"><style>html:has(#mg5){scroll-padding-top:80px}body:has(#mg5){margin:0;background:#070f1c}.t123:has(#mg5) :is(.t-container_100,.t-width_100){width:100%;max-width:none;padding:0;margin:0}#mg5 :where(p,h1,h2,h3,h4,button,label,input,textarea,select,dialog,table,summary,figure){font:revert;text-transform:revert;letter-spacing:revert}#mg5 :is(ul,ol,li){margin:revert;padding:revert;list-style:revert}</style>
+<link as="font" crossorigin href="https://andrrreyiv.github.io/portfolio-andrey/dom-garri-five/assets/brand.woff" rel="preload" type="font/woff"/>
+<link crossorigin integrity="sha384-H+yWVr3BJVkfY9m4hoyWrUpszExiJ6dVOVeaVkukRU/HoWHClXtv+/wElDM40X0v" href="https://andrrreyiv.github.io/portfolio-andrey/dom-garri-five/assets/site.css?v=r15-1a1be5ce7100" rel="stylesheet"/><style>
+#mg5[data-page=museum] .mg-hero button.fx-main:focus-visible { color: #fff; background: #382d1a; }
+</style><style>
+#mg5 #mg-pick .qt-actions{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 22px;margin:18px 0 22px}
+#mg5 #mg-pick .qt-actions .mg-cta{margin:0;max-width:100%;text-align:center;line-height:1.35;padding-inline:20px}
+#mg5 .qt-link .mg-i{width:18px;height:18px;flex:none}
+#mg5 .qt-link:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#mg5 .mg-cta.qt-link:focus-visible:after{box-shadow:inset 0 0 0 3px #@@MG1182@@}
+@media(max-width:760px){#mg5 #mg-pick .qt-actions .mg-cta{width:100%;padding-inline:14px}}
+#mg5[data-page=museum] #mg-top .mg-intro .qt-link{gap:6px;min-height:46px;font-size:clamp(16px,1.18vw,18px)}
+#mg5[data-page=museum] #mg-top .mg-intro .qt-link .mg-i{color:var(--gold)}
+@media(max-width:540px){#mg5[data-page=museum] #mg-top .mg-intro .qt-link{margin:4px 0 0}}
+</style><link crossorigin integrity="sha384-WwFWZYAdkA5lGyr/d+H/wWIO0GJ8fO3kQnRJ/H9oOZD0SdhKmSm/UTdHDThUtzHs" href="https://andrrreyiv.github.io/portfolio-andrey/dom-garri-five/assets/show-r22-0212de58ce19.css" rel="stylesheet">
+<link rel=preload as=font crossorigin href="https://andrrreyiv.github.io/portfolio-andrey/dom-garri-five/assets/manrope.woff2"><link rel=preload as=font crossorigin href="https://andrrreyiv.github.io/portfolio-andrey/dom-garri-five/assets/cormorantgaramond.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin fetchpriority="low" media="(min-width:980px)" href="https://andrrreyiv.github.io/portfolio-andrey/dom-garri-five/assets/ink.woff2"><style>@media(min-width:980px) and (prefers-reduced-motion:no-preference){#mg5:not(.mg-still) .mg-hero .mg-intro h1{animation-duration:.76s}#mg5:not(.mg-still) .mg-hero .mg-intro p,#mg5:not(.mg-still) .mg-hero .mg-intro .mg-cta{animation-duration:.54s;animation-delay:.045s;animation-timing-function:cubic-bezier(.16,.76,.25,1)}}</style><script>(()=>{const r=document.getElementById('allrecords');if(r&&innerWidth>=980&&getComputedStyle(r).opacity==='0'){if(!matchMedia('(prefers-reduced-motion:reduce)').matches)r.classList.add('t-records_animated');r.classList.add('t-records_visible')}})();</script><style>
+#mg5 .mg50-section{display:contents!important}
+#mg5 .mg50-section>[data-mg50-source]{display:none!important}
+#mg5[data-page] main>.mg50-section>[data-reader]{--x-note:clamp(16px,1.17vw,20px);--x-copy:clamp(18px,1.32vw,21px)}
+</style><template id="mg49-layout"><div data-event="/event" data-home="/" data-museum="/museum" data-page="museum" data-slytherin="/slytherin" id="mg5" lang="ru"><a class="mg-skip" href="#mg-pick">Перейти к выбору</a>
+<header class="mg-head"><div class="mg-container">
+<a class="mg-brand" href="/"><img alt="" decoding=async height=140 src="https://andrrreyiv.github.io/portfolio-andrey/dom-garri-five/assets/header-museum.webp" width="137"/><span>Музей Гарри Поттера</span></a>
+<nav aria-label="Страницы"><a href="/">Дом Гарри</a><a href="/event">Праздники</a><a aria-current="page" href="/museum">Музей</a><a href="/slytherin">Подземелье</a><a href="/cafe">Три метлы</a><a href="/kvest">Квесты</a></nav>
+<button class="nx-pause" data-motion type=button>Остановить анимацию</button><a aria-label="Позвонить по номеру @@MG5@@" class="mg-phone" href="tel:@@MG6@@"><svg aria-hidden=true class="mg-i" viewbox="0 0 24 24"><path d="M6 2l4 5-3 4a18 18 0 0 0 6 6l4-3 5 4-2 4C10 22 2 14 2 4z"/></svg><span>@@MG5@@</span></a>
+<button aria-label="Открыть меню" class="mg-toggle" data-open="mg-menu"><svg aria-hidden=true class="mg-i" viewbox="0 0 24 24"><path d="M2 6h20M6 12h16M2 18h20"/></svg></button><div aria-hidden=true class="nx-reading"><i></i></div></div></header>
+<dialog aria-label="Меню" id="mg-menu"><button aria-label="Закрыть" class="mg-close" data-close><svg aria-hidden=true class="mg-i" viewbox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button><nav aria-label="На этой странице" class="r8-short"><a href="#mg-pick">Билеты</a><a href="#r8-art">Экспонаты</a><a href="#r8-album">Залы музея</a><a href="#r8-faq">Вопросы</a><a href="#mg-map">Как добраться</a><a href="#guest-reviews">Отзывы</a></nav><nav><a href="/">Дом Гарри</a><a href="/event">Праздники</a><a aria-current="page" href="#mg-pick">Музей</a><a href="/slytherin">Подземелье</a><a href="/cafe">Три метлы</a><a href="/kvest">Квесты</a></nav>
+<button data-motion>Остановить анимацию</button></dialog>
+<main><section class="mg-hero" data-reader="Обложка" id="mg-top">
+<div class="r-window"><div class="mg-scene"><img alt="Распределяющая шляпа над золотым троном и гербы факультетов в Музее на ВДНХ" fetchpriority=high height=1001 sizes="(max-width: 760px) 100vw, 73vw" src="https://andrrreyiv.github.io/portfolio-andrey/dom-garri-five/assets/m22-throne.webp" srcset="https://andrrreyiv.github.io/portfolio-andrey/dom-garri-five/assets/m22-throne-sm.webp 810w, https://andrrreyiv.github.io/portfolio-andrey/dom-garri-five/assets/m22-throne.webp 2200w" width="1500"/></div><svg aria-hidden=true class="r-vault" fill="none" preserveaspectratio="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.25" viewbox="0 0 360 425"><path d="M17 423V167Q17 64 126 36L180 8L234 36Q343 64 343 167V423M25 403V167Q25 72 128 43L180 16L232 43Q335 72 335 167V403" pathlength="1"/><path d="M0 -16Q1 -2 11 0Q1 2 0 16Q-1 2 -11 0Q-1 -2 0 -16" fill="currentColor" stroke="none" transform="translate(180 12) scale(0.@@MG1183@@33334)"/><path d="M0 -16Q1 -2 11 0Q1 2 0 16Q-1 2 -11 0Q-1 -2 0 -16" fill="currentColor" stroke="none" transform="translate(17 183) scale(0.5)"/><path d="M0 -16Q1 -2 11 0Q1 2 0 16Q-1 2 -11 0Q-1 -2 0 -16" fill="currentColor" stroke="none" transform="translate(343 183) scale(0.5)"/><defs><clippath clippathunits="objectBoundingBox" id="mg6-arch"><path d="M.047 1V.393Q.047 .15 .35 .085L.5 .019L.65 .085Q.953 .15 .953 .393V1Z"/></clippath></defs></svg><div class="r-exhibit"><button aria-label="Предыдущий зал" data-room="-1" type=button>‹</button><span aria-live="polite">Золотой трон</span><button aria-label="Следующий зал" data-room="1" type=button>›</button></div></div>
+<div class="mg-hero-inner mg-container"><div class="mg-intro"><div class="r-signet"><img loading="lazy" alt="" class="mg-emblem" height=100 src="https://andrrreyiv.github.io/portfolio-andrey/dom-garri-five/assets/r5-museum.webp" width="100"/><svg aria-hidden=true class="r-filigree" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.25" viewbox="0 0 320 60"><path d="M155 30C118 -10 88 64 41 22C53 17 70 17 85 25S101 45 94 49C86 54 81 45 86 41 M155 30Q133 18 105 30M44 24Q30 27 15 18M121 22Q114 12 103 12Q104 22 121 22"/><g transform="translate(320 0) scale(-1 1)"><path d="M155 30C118 -10 88 64 41 22C53 17 70 17 85 25S101 45 94 49C86 54 81 45 86 41 M155 30Q133 18 105 30M44 24Q30 27 15 18M121 22Q114 12 103 12Q104 22 121 22"/></g><path d="M0 -16Q1 -2 11 0Q1 2 0 16Q-1 2 -11 0Q-1 -2 0 -16" fill="currentColor" stroke="none" transform="translate(160 29) scale(1.@@MG7@@)"/><path d="M0 -16Q1 -2 11 0Q1 2 0 16Q-1 2 -11 0Q-1 -2 0 -16" fill="currentColor" stroke="none" transform="translate(27 35) scale(0.@@MG8@@)"/><path d="M0 -16Q1 -2 11 0Q1 2 0 16Q-1 2 -11 0Q-1 -2 0 -16" fill="currentColor" stroke="none" transform="translate(293 35) scale(0.@@MG8@@)"/></svg></div>
+<div data-mg-title></div><p>Распределение по факультетам,<br/>живые портреты и платформа 9¾</p><a class="mg-cta" href="#mg-pick">Рассчитать билеты <svg aria-hidden=true class="mg-i" viewbox="0 0 24 24"><path d="M2 12h19m-7-7q1 4 8 7-7 3-8 7"/></svg></a>
+<a class="r-alt qt-link" href="@@MG1184@@" target="_blank" rel="noopener noreferrer" aria-label="Купить билет в музей на Qtickets (в новой вкладке)">Купить билет <svg aria-hidden="true" class="mg-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="nx-hint" data-family href="#mg-pick">Взрослый и ребёнок в будни <b>2 380 ₽</b></a></div><div class="mg-rim"><a href="#mg-map"><svg aria-hidden=true class="mg-i" viewbox="0 0 24 24"><path d="M12 22S4 14 4 9a8 8 0 0 1 16 0c0 5-8 13-8 13M15 9a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg>Вход в музей</a><a class="dg-sorting" data-sorting href="#r8-album"><svg class="mg-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden=true><rect x="2" y="4" width=20 height=16 rx="2"/><circle cx="8" cy="9" r="1.7"/><path d="M3 18l5-5 4 3 5-6 5 6"/></svg>Фото зала</a><button class="v-pause" data-motion>Остановить анимацию</button></div></div></section><nav aria-label="На этой странице" class="r8-rail mg-wrap"><a href="#mg-pick">Билеты</a><a href="#r8-art">Экспонаты</a><a href="#r8-album">Залы музея</a><a href="#r8-faq">Вопросы</a><a href="#mg-map">Как добраться</a><a href="#guest-reviews">Отзывы</a></nav><section class="mg-section mg-wrap" data-reader="Билеты" id="mg-pick" tabindex=-1><div class="mg-title"><div class="mg-deco"><svg aria-hidden=true class="mg-star" viewbox="0 0 42 42"><path d="M21 1 24 16 35 7 26 18 41 21 26 24 35 35 24 26 21 41 18 26 7 35 16 24 1 21 16 18 7 7 18 16Z"/><circle cx="21" cy="21" r="3"/></svg></div><h2>Билеты в музей</h2></div>
+<div class="mg-pair"><div class="mg-preview"><figure class="mg-arch"><div><img fetchpriority="low" alt="Шахматный стол в зале музея с колоннами" decoding=async height=1000 loading=lazy sizes="(max-width: 760px) 92vw, 495px" src="https://andrrreyiv.github.io/portfolio-andrey/dom-garri-five/assets/m22-hall.webp" width="1500"/></div><span><svg aria-hidden=true class="mg-star" viewbox="0 0 42 42"><path d="M21 1 24 16 35 7 26 18 41 21 26 24 35 35 24 26 21 41 18 26 7 35 16 24 1 21 16 18 7 7 18 16Z"/><circle cx="21" cy="21" r="3"/></svg></span><figcaption>Шахматы в зале с колоннами</figcaption></figure></div>
+<div class="mg-sheet mg-rates"><div class="r22-info">До 14 лет нужен взрослый с билетом. <button type=button aria-controls="r22-extra" aria-expanded="false">Детские билеты <b aria-hidden=true>+</b></button><span hidden id="r22-extra">Детям до трёх лет вход бесплатный. Если ребёнку три года, уточните тариф при записи.</span></div><details class="r22-program"><summary><img fetchpriority="low" class="r22-photo" decoding=async loading=lazy src="https://andrrreyiv.github.io/portfolio-andrey/dom-garri-five/assets/mini-m22-hall.webp" alt=""><span>Самостоятельный визит</span><small class="v-min">от 1 090 ₽<em>40–60 мин</em></small></summary><p>Примерьте мантию и найдите волшебника среди летящих книг. В залах можно задержаться подольше.</p><table aria-label="Самостоятельный визит"><thead><tr><th>Билет</th><th>Будни</th><th>Выходные</th></tr></thead><tbody><tr><th scope="row">Взрослый</th><td>1 090 ₽</td><td>1 290 ₽</td></tr><tr><th scope="row">Детский</th><td>1 290 ₽</td><td>1 490 ₽</td></tr></tbody></table>
+<div class="r8-bill" data-bill="0"></div><button class="mg-more" data-request="Самостоятельный визит" type=button>Подготовить сообщение</button></details><details class="r22-program"><summary><img class="r22-photo" decoding=async loading=lazy src="https://andrrreyiv.github.io/portfolio-andrey/dom-garri-five/assets/m22-hat.webp" alt=""><span>Экскурсия с волшебником</span><small class="v-min">от 1 590 ₽<em>С распределением</em></small></summary><p>Пусть шляпа выберет ваш факультет. Затем волшебник проведёт урок магии. Мантия и палочка входят в билет.</p><table aria-label="Экскурсия с волшебником"><thead><tr><th>Билет</th><th>Будни</th><th>Выходные</th></tr></thead><tbody><tr><th scope="row">За гостя</th><td>1 590 ₽</td><td>1 890 ₽</td></tr></tbody></table>
+<div class="r8-bill" data-bill="1"></div><button class="mg-more" data-request="Экскурсия с волшебником" type=button>Подготовить сообщение</button></details><details class="r22-program"><summary><img class="r22-photo" decoding=async loading=lazy src="https://andrrreyiv.github.io/portfolio-andrey/dom-garri-five/assets/m22-workshop.webp" alt=""><span>Мини-мастер-класс</span><small class="v-min">от 1 590 ₽<em>30 мин</em></small></summary><p>Занятия для детей от четырёх лет. В будни запишитесь минимум за два дня.</p><table aria-label="Мини-мастер-класс"><thead><tr><th>Билет</th><th>Будни</th><th>Выходные</th></tr></thead><tbody><tr><th scope="row">С посещением</th><td>1 590 ₽</td><td>1 890 ₽</td></tr><tr><th scope="row">С экскурсией</th><td>1 990 ₽</td><td>2 380 ₽</td></tr></tbody></table>
+<div class="r8-bill" data-bill="2"></div><button class="mg-more" data-request="Мини-мастер-класс" type=button>Подготовить сообщение</button></details><div class="qt-actions"><a class="mg-cta qt-link" href="@@MG1184@@" target="_blank" rel="noopener noreferrer" aria-label="Купить билет в музей на Qtickets (в новой вкладке)">Купить билет <svg aria-hidden="true" class="mg-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div><nav aria-label="Праздники на этой площадке" class="v-occasions"><a class="mg-more" href="/event?venue=museum#mg-pick">День рождения <svg aria-hidden=true class="mg-i" viewbox="0 0 24 24"><path d="M2 12h19m-7-7q1 4 8 7-7 3-8 7"/></svg></a><a class="mg-more" href="/event?venue=museum&amp;occasion=graduation#mg-pick">Выпускной <svg aria-hidden=true class="mg-i" viewbox="0 0 24 24"><path d="M2 12h19m-7-7q1 4 8 7-7 3-8 7"/></svg></a></nav></div></div></section><section aria-labelledby="vn-title" class="mg-section vn-objects" data-reader="Экспонаты" data-vn id="r8-art">
+<div class="mg-wrap vn-collection">
+<h2 id="vn-title">Музей в деталях</h2>
+<div aria-label="Рассмотреть экспонат" class="vn-options" role=group><button aria-pressed=true data-vn-pick type=button>Снитч</button><button aria-pressed=false data-vn-pick type=button>Сундук</button><button aria-pressed=false data-vn-pick type=button>Портреты</button></div>
+<div aria-live="polite" class="vn-exhibits"><figure style="--target:41% 52%">
+<div class="vn-photo"><img alt="Золотой снитч" decoding=async loading=lazy sizes="(max-width:760px) 96vw, 56vw" src="https://andrrreyiv.github.io/portfolio-andrey/dom-garri-five/assets/disk-18-072.webp" srcset="https://andrrreyiv.github.io/portfolio-andrey/dom-garri-five/assets/disk-18-072-sm.webp 780w, https://andrrreyiv.github.io/portfolio-andrey/dom-garri-five/assets/disk-18-072.webp 1240w"/></div>
+<figcaption><h3>Золотой снитч</h3><p>За этим крылатым мячом охотятся ловцы в квиддиче. Приблизьте фото и рассмотрите узор на золотом шаре.</p></figcaption>
+</figure><figure hidden style="--target:51% 73%"><div class="vn-photo"><img alt="Старинный сундук под галереей портретов" decoding=async loading=lazy width="1500" height="1000" src="https://andrrreyiv.github.io/portfolio-andrey/dom-garri-five/assets/m22-portraits.webp"/></div><figcaption><h3>Сундук под портретами</h3><p>Кто охраняет сундук? Приблизьте фотографию и рассмотрите фигуру над крышкой.</p></figcaption></figure><figure hidden style="--target:44% 22%">
+<div class="vn-photo"><img alt="Галерея под потолком" decoding=async loading=lazy sizes="(max-width:760px) 96vw, 56vw" src="https://andrrreyiv.github.io/portfolio-andrey/dom-garri-five/assets/m22-letters.webp"/></div>
+<figcaption><h3>Галерея под потолком</h3><p>Поднимите голову. Портреты в золотых рамах висят прямо над вами.</p></figcaption>
+</figure></div>
+<button aria-pressed=false class="vn-zoom mg-more" type=button>
+<svg aria-hidden=true class="mg-i" viewbox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22M7 10H13M10 7V13"/></svg>
+<span>Рассмотреть ближе</span>
+</button>
+</div>
+</section><section aria-label="За дверями музея" class="mg-gallery mg-section" data-reader="Галерея" id="r8-album"><div class="mg-wrap"><div class="mg-title"><div class="mg-deco"><svg aria-hidden=true class="mg-star" viewbox="0 0 42 42"><path d="M21 1 24 16 35 7 26 18 41 21 26 24 35 35 24 26 21 41 18 26 7 35 16 24 1 21 16 18 7 7 18 16Z"/><circle cx="21" cy="21" r="3"/></svg></div><h2>За дверями музея</h2></div>
+<div class="mg-frame"><figure aria-hidden=false class="mg-slide" data-action="Зажечь свечи" data-fx="botanics"><template><img alt="Растения и свечи у камина в зале музея" loading=lazy decoding=async width="1500" height="1000" src="https://andrrreyiv.github.io/portfolio-andrey/dom-garri-five/assets/m22-botany.webp"/></template><figcaption><h3>У камина</h3><p>Присмотритесь к горшкам на столе. В каком из них прячется мандрагора?</p></figcaption></figure><figure aria-hidden=true class="mg-slide" data-action="Зажечь фонарь" data-fx="plantlamp"><template><img alt="Печатная машинка и фонарь среди летящих книг" loading=lazy decoding=async src="https://andrrreyiv.github.io/portfolio-andrey/dom-garri-five/assets/r11-ink.webp"/></template><figcaption><h3>Кабинет писателя</h3><p>Зажгите фонарь у печатной машинки. С какой строчки начнётся ваша история?</p></figcaption></figure><figure aria-hidden=true class="mg-slide" data-action="Проявить шляпу" data-fx="throne"><template><img alt="Золотой трон и шляпа для распределения по факультетам." decoding=async height=1056 loading=lazy src="https://andrrreyiv.github.io/portfolio-andrey/dom-garri-five/assets/room-18-020.webp" width="1584"/></template><figcaption><h3>Распределение по факультетам</h3><p>Садитесь на золотой трон. Какой факультет выберет для вас шляпа?</p></figcaption></figure><figure aria-hidden=true class="mg-slide" data-action="Разбудить сад" data-fx="leaves"><template><img alt="Волшебная ботаника. Разглядите листья необычных растений." decoding=async height=1234 loading=lazy src="https://andrrreyiv.github.io/portfolio-andrey/dom-garri-five/assets/disk-18-096.webp" width="1850"/></template><figcaption><h3>Волшебная ботаника</h3><p>Разглядите листья необычных растений.</p></figcaption></figure><div class="mg-turn"><button aria-label="Предыдущее фото" data-dir="-1"><svg aria-hidden=true class="mg-i" viewbox="0 0 24 24"><path d="M2 12h19m-7-7q1 4 8 7-7 3-8 7"/></svg></button><span aria-live="polite">01 / 04</span><button aria-label="Следующее фото" data-dir="1"><svg aria-hidden=true class="mg-i" viewbox="0 0 24 24"><path d="M2 12h19m-7-7q1 4 8 7-7 3-8 7"/></svg></button></div></div><div class="nx-tail"><a class="mg-more" href="#mg-pick"></a></div></div></section><section aria-labelledby="xg-title" class="mg-wrap x-letters" data-reader="Отзывы" id="guest-reviews"><h2 id="xg-title">Отзывы гостей</h2><style>.dg48-awards{box-sizing:border-box;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;gap:14px 0;max-width:540px;margin:32px auto;padding:20px 10px 24px;background:#0d192b;color:#fff4db;text-align:center;border-block:1px solid #977b48;line-height:1.35}.dg48-awards .dg48-head{grid-column:1/-1;color:#ffdf98;font:600 clamp(21px,2.1vw,28px)/1.22 Georgia,serif;text-wrap:balance}.dg48-awards .dg48-mark{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:7px;min-width:0;font:500 clamp(15px,1.45vw,18px)/1.4 Arial,sans-serif;color:#fff4db}.dg48-awards .dg48-mark+.dg48-mark{border-left:1px solid #@@MG9@@}.dg48-awards .dg48-mark strong{color:inherit;font-weight:700}.dg48-awards .dg48-mark i{display:block;width:52px;height:52px;margin:2px auto;border-radius:50%;background:url(https://andrrreyiv.github.io/portfolio-andrey/dom-garri-five/assets/yandex-2022.webp) center 6%/111% auto no-repeat}.dg48-awards .dg48-mark+.dg48-mark i{width:44px;height:56px;margin:0 auto;border-radius:45% 45% 42% 42%;background:url(https://andrrreyiv.github.io/portfolio-andrey/dom-garri-five/assets/2gis-2022.webp) 98% 19%/247% auto no-repeat}@media(max-width:400px){.dg48-awards{padding-inline:3px}.dg48-awards .dg48-mark{font-size:15px}}</style><aside class="dg48-awards" aria-label="Награды наших площадок"><div class="dg48-head">Награды наших площадок</div><div class="dg48-mark"><i aria-hidden="true"></i><div><strong>Хорошее место</strong><br>Яндекс</div></div><div class="dg48-mark"><i aria-hidden="true"></i><div><strong>Премия</strong><br>2ГИС</div></div></aside><div><figure><blockquote>«Всё можно потрогать, подержать в руках, полистать волшебные книги.»</blockquote>
+<figcaption><strong>Елена</strong><span>Музей Гарри Поттера</span>
+<a href="@@MG1185@@" rel="noopener noreferrer" target="_blank">Яндекс Карты ↗</a></figcaption></figure><figure><blockquote>«Выдали карту локаций и загадок.»</blockquote>
+<figcaption><strong>Маргарита</strong><span>Музей Гарри Поттера</span>
+<a href="@@MG1186@@" rel="noopener noreferrer" target="_blank">Яндекс Карты ↗</a></figcaption></figure></div></section><section class="mg-section mg-wrap mg-faq" data-reader="Вопросы" id="r8-faq"><div class="mg-title"><div class="mg-deco"><svg aria-hidden=true class="mg-star" viewbox="0 0 42 42"><path d="M21 1 24 16 35 7 26 18 41 21 26 24 35 35 24 26 21 41 18 26 7 35 16 24 1 21 16 18 7 7 18 16Z"/><circle cx="21" cy="21" r="3"/></svg></div><h2>Перед визитом</h2></div><details><summary>Когда открыт музей?</summary><p>Ежедневно с 10:30 до 21:00.<span data-holidays>1 января 2027 года с 15:00 до 22:00. Со 2 по 10 января с 10:30 до 22:00.</span></p></details><details><summary>Сколько времени оставить на музей?</summary><p>Запланируйте около часа на экспозицию и ещё полчаса, если хотите сделать что-то своими руками.</p></details><details><summary>Как записаться на мастер-класс?</summary><p>Билет с занятием продаётся на сайте музея и у менеджера. В будни нужна запись за два дня. Здесь можно подготовить запрос.</p></details><details><summary>Можно прийти без детей?</summary><p>Да, на экскурсию или самостоятельную прогулку можно прийти одному, вдвоём или с друзьями.</p></details><details><summary>Что можно сделать своими руками?</summary><p>Можно сделать кулон с сухоцветами или создать аромат. Темы зависят от даты.</p></details><details><summary>Как дойти от главного входа ВДНХ?</summary><p>Идите по правой стороне центральной аллеи. За павильоном русской кухни поверните направо. В музей заходите через правое крыло павильона.</p></details><details><summary>Где купить сувениры?</summary><p>На всех четырёх локациях «Мира Гарри» можно купить мантии, шарфы, палочки и другие атрибуты волшебника.</p></details>
+<a class="mg-more" href="/event?venue=museum#mg-pick">Сравнить праздники <svg aria-hidden=true class="mg-i" viewbox="0 0 24 24"><path d="M2 12h19m-7-7q1 4 8 7-7 3-8 7"/></svg></a></section>
+<aside class="dg-journal" aria-labelledby="dg-journal-title"><svg class="dg-journal-etch" aria-hidden=true focusable="false" viewBox="0 0 282 190" fill="none" stroke-linecap="round" stroke-linejoin="round">
+ <defs>
+ <linearGradient id="dg-leather" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#863e40"/><stop offset=".45" stop-color="#@@MG12@@"/><stop offset="1" stop-color="#311f2c"/></linearGradient>
+ <linearGradient id="dg-metal" x1="0" y1="1" x2=".8" y2="0"><stop stop-color="#@@MG13@@"/><stop offset=".35" stop-color="#f8cd7c"/><stop offset=".74" stop-color="#ae793f"/><stop offset="1" stop-color="#ffe4a6"/></linearGradient>
+ </defs>
+ <g transform="translate(42 25) rotate(-12 56 70)" stroke="#eac276">
+ <path fill="#381c24" d="M8 6H113V142H9Q0 142 0 133V14Q0 6 8 6Z"/>
+ <path fill="#fae1ac" d="M111 128H10Q2 128 3 133Q3 139 10 139H111Z"/>
+ <path d="M9 132H111M9 136H111" stroke="#99643c"/>
+ <path fill="#ac4345" stroke="#e3b46e" d="M25 133L23 160L31 154L37 160L39 133Z"/>
+ <path fill="url(#dg-leather)" d="M0 133V8Q0 0 9 0H114V128H9Q2 128 0 133Z"/>
+ <path stroke="url(#dg-metal)" stroke-width="2.6" d="M14 1V127M5 5V125"/>
+ <path d="M20 6H108V122H20Z M24 20Q35 19 35 10H93Q94 20 104 20V108Q94 109 93 118H35Q35 109 24 108Z"/>
+ <path fill="url(#dg-metal)" stroke="none" d="M1 12H14V16H1ZM1 26H14V29H1ZM1 100H14V103H1ZM1 112H14V116H1ZM24 10H32L24 17ZM104 10V17L96 10ZM24 118V111L32 118Z"/>
+ <g transform="translate(64 64)" stroke="url(#dg-metal)">
+ <ellipse rx="25" ry="33"/><ellipse rx="28" ry="36" stroke-dasharray="1 3"/>
+ <path d="M0 -42L5 -8L16 -17L9 -4L32 0L9 4L16 17L5 8L0 42L-5 8L-16 17L-9 4L-32 0L-9 -4L-16 -17L-5 -8Z"/>
+ <path fill="#f3c67d" d="M0 -24L4 -4L18 0L4 4L0 24L-4 4L-18 0L-4 -4Z"/>
+ <circle r="4" fill="#6d323d" stroke="#f8d69e"/>
+ </g></g>
+ <g transform="translate(188 111)">
+ <circle r="62" fill="#@@MG14@@" stroke="#f9d998" stroke-width="1.5"/>
+ <circle r="59" stroke="url(#dg-metal)" stroke-width="4"/>
+ <g class="dg-wheel"><g transform="rotate(0)"><path fill="#612c35" stroke="#d7a860" stroke-width=".85" d="M0 0L-12.94 -48.3A50 50 0 0 1 12.94 -48.3Z"/><path transform="translate(0 -35)" stroke="#ffdf98" stroke-width="1.25" d="M0 -7L2 -2 6 0 2 2 0 7 -2 2 -6 0 -2 -2Z"/><circle fill="#ffda8d" cy="-54" r="1.65"/></g><g transform="rotate(30)"><path fill="#103e43" stroke="#d7a860" stroke-width=".85" d="M0 0L-12.94 -48.3A50 50 0 0 1 12.94 -48.3Z"/><path transform="translate(0 -35)" stroke="#ffdf98" stroke-width="1.25" d="M-1 -6A6 6 0 1 0 5 4A7 7 0 0 1 -1 -6Z"/><circle fill="#ffda8d" cy="-54" r="1.65"/></g><g transform="rotate(60)"><path fill="#@@MG15@@" stroke="#d7a860" stroke-width=".85" d="M0 0L-12.94 -48.3A50 50 0 0 1 12.94 -48.3Z"/><path transform="translate(0 -35)" stroke="#ffdf98" stroke-width="1.25" d="M0 -6L5 0 0 6 -5 0Z M0 -2V2"/><circle fill="#ffda8d" cy="-54" r="1.65"/></g><g transform="rotate(90)"><path fill="#@@MG16@@" stroke="#d7a860" stroke-width=".85" d="M0 0L-12.94 -48.3A50 50 0 0 1 12.94 -48.3Z"/><path transform="translate(0 -35)" stroke="#ffdf98" stroke-width="1.25" d="M-4 -1a4 4 0 1 1 8 0a4 4 0 1 1 -8 0M0 3V8M-2 6H2"/><circle fill="#ffda8d" cy="-54" r="1.65"/></g><g transform="rotate(120)"><path fill="#612c35" stroke="#d7a860" stroke-width=".85" d="M0 0L-12.94 -48.3A50 50 0 0 1 12.94 -48.3Z"/><path transform="translate(0 -35)" stroke="#ffdf98" stroke-width="1.25" d="M0 -7L2 -2 6 0 2 2 0 7 -2 2 -6 0 -2 -2Z"/><circle fill="#ffda8d" cy="-54" r="1.65"/></g><g transform="rotate(150)"><path fill="#103e43" stroke="#d7a860" stroke-width=".85" d="M0 0L-12.94 -48.3A50 50 0 0 1 12.94 -48.3Z"/><path transform="translate(0 -35)" stroke="#ffdf98" stroke-width="1.25" d="M-1 -6A6 6 0 1 0 5 4A7 7 0 0 1 -1 -6Z"/><circle fill="#ffda8d" cy="-54" r="1.65"/></g><g transform="rotate(180)"><path fill="#@@MG15@@" stroke="#d7a860" stroke-width=".85" d="M0 0L-12.94 -48.3A50 50 0 0 1 12.94 -48.3Z"/><path transform="translate(0 -35)" stroke="#ffdf98" stroke-width="1.25" d="M0 -6L5 0 0 6 -5 0Z M0 -2V2"/><circle fill="#ffda8d" cy="-54" r="1.65"/></g><g transform="rotate(210)"><path fill="#@@MG16@@" stroke="#d7a860" stroke-width=".85" d="M0 0L-12.94 -48.3A50 50 0 0 1 12.94 -48.3Z"/><path transform="translate(0 -35)" stroke="#ffdf98" stroke-width="1.25" d="M-4 -1a4 4 0 1 1 8 0a4 4 0 1 1 -8 0M0 3V8M-2 6H2"/><circle fill="#ffda8d" cy="-54" r="1.65"/></g><g transform="rotate(240)"><path fill="#612c35" stroke="#d7a860" stroke-width=".85" d="M0 0L-12.94 -48.3A50 50 0 0 1 12.94 -48.3Z"/><path transform="translate(0 -35)" stroke="#ffdf98" stroke-width="1.25" d="M0 -7L2 -2 6 0 2 2 0 7 -2 2 -6 0 -2 -2Z"/><circle fill="#ffda8d" cy="-54" r="1.65"/></g><g transform="rotate(270)"><path fill="#103e43" stroke="#d7a860" stroke-width=".85" d="M0 0L-12.94 -48.3A50 50 0 0 1 12.94 -48.3Z"/><path transform="translate(0 -35)" stroke="#ffdf98" stroke-width="1.25" d="M-1 -6A6 6 0 1 0 5 4A7 7 0 0 1 -1 -6Z"/><circle fill="#ffda8d" cy="-54" r="1.65"/></g><g transform="rotate(300)"><path fill="#@@MG15@@" stroke="#d7a860" stroke-width=".85" d="M0 0L-12.94 -48.3A50 50 0 0 1 12.94 -48.3Z"/><path transform="translate(0 -35)" stroke="#ffdf98" stroke-width="1.25" d="M0 -6L5 0 0 6 -5 0Z M0 -2V2"/><circle fill="#ffda8d" cy="-54" r="1.65"/></g><g transform="rotate(330)"><path fill="#@@MG16@@" stroke="#d7a860" stroke-width=".85" d="M0 0L-12.94 -48.3A50 50 0 0 1 12.94 -48.3Z"/><path transform="translate(0 -35)" stroke="#ffdf98" stroke-width="1.25" d="M-4 -1a4 4 0 1 1 8 0a4 4 0 1 1 -8 0M0 3V8M-2 6H2"/><circle fill="#ffda8d" cy="-54" r="1.65"/></g><circle r="17" stroke="#e5b973" fill="#@@MG17@@"/><circle r="13" stroke="#be8b51"/>
+ <path fill="url(#dg-metal)" d="M0 -12L3 -4L9 -8L4 -2L12 0L4 2L9 8L3 4L0 12L-3 4L-9 8L-4 2L-12 0L-4 -2L-9 -8L-3 -4Z"/></g>
+ <path fill="url(#dg-metal)" stroke="#ffdc93" d="M0 -72L8 -63L0 -47L-8 -63Z"/><circle cy="-62" r="2.6" fill="#@@MG18@@"/>
+ </g>
+ <g stroke="#ffdf97"><path d="M30 46q0 11 -9 11q9 0 9 11q0 -11 9 -11q-9 0 -9 -11ZM226 23q0 13 -10 13q10 0 10 13q0 -13 10 -13q-10 0 -10 -13ZM259 116v10m-5 -5h10M174 11v9m-4 -4h8"/>
+ <path d="M38 151h8m-4 -4v8M248 67h6m-3 -3v6"/></g></svg><div><h2 id="dg-journal-title">Дневник волшебника</h2><p>Получите дневник на первой локации «Мира Гарри». Когда побываете с ним на всех четырёх площадках, сможете покрутить колесо фортуны и выиграть приз.</p></div></aside>
+<section class="mg-map mg-section mg-wrap" data-reader="Адреса" id="mg-map"><div class="mg-title"><div class="mg-deco"><svg aria-hidden=true class="mg-star" viewbox="0 0 42 42"><path d="M21 1 24 16 35 7 26 18 41 21 26 24 35 35 24 26 21 41 18 26 7 35 16 24 1 21 16 18 7 7 18 16Z"/><circle cx="21" cy="21" r="3"/></svg></div><h2>Как добраться</h2></div>
+<div class="mg-pair"><div class="mg-city"><template><img alt="Площадки на карте Москвы" height=1000 loading=lazy src="https://andrrreyiv.github.io/portfolio-andrey/dom-garri-five/assets/moscow.svg" width="1000"/></template>
+<svg aria-hidden=true class="mg-route" viewbox="0 0 1000 1000"><path d="M341 351Q335 172 548 158T591 435Q422 612 607 847"/></svg><button aria-controls="mg-address-dynamo" aria-label="Дом Гарри" aria-pressed=false class="mg-pin" data-pin="dynamo" style="left:34.1%;top:35.1%" title="Дом Гарри">1</button><button aria-controls="mg-address-museum" aria-label="Музей" aria-pressed=true class="mg-pin" data-pin="museum" style="left:54.84%;top:15.83%" title="Музей">2</button><button aria-controls="mg-address-slytherin" aria-label="Подземелье" aria-pressed=false class="mg-pin" data-pin="slytherin" style="left:59.08%;top:43.5%" title="Подземелье">3</button><button aria-controls="mg-address-cafe" aria-label="Три метлы" aria-pressed=false class="mg-pin" data-pin="cafe" style="left:60.73%;top:84.68%" title="Три метлы">4</button></div>
+<div><div aria-label="Выберите площадку на карте" class="mg-switch" role=group><button aria-controls="mg-address-dynamo" aria-pressed=false data-station="dynamo">Дом Гарри</button><button aria-controls="mg-address-museum" aria-pressed=true data-station="museum">Музей</button><button aria-controls="mg-address-slytherin" aria-pressed=false data-station="slytherin">Подземелье</button><button aria-controls="mg-address-cafe" aria-pressed=false data-station="cafe">Три метлы</button></div><article data-address="dynamo" hidden id="mg-address-dynamo"><h3>Дом Гарри</h3>
+<div class="mg-address"><div class="r22-way" data-route="home"><a data-r22-photo="Дом Гарри · Фото входа" href="https://andrrreyiv.github.io/portfolio-andrey/dom-garri-five/assets/r22-home-entrance.webp" target="_blank" rel="noopener" aria-label="Увеличить. Дом Гарри · Фото входа"><img class="r22-entrance" decoding=async loading=lazy src="https://andrrreyiv.github.io/portfolio-andrey/dom-garri-five/assets/r22-home-entrance.webp" alt="Красная дверь под тёмным козырьком на Верхней Масловке"><span>Фото входа ↗</span></a><a data-r22-photo="Дом Гарри · Схема прохода" href="https://andrrreyiv.github.io/portfolio-andrey/dom-garri-five/assets/r22-home-map.webp" target="_blank" rel="noopener" aria-label="Увеличить. Дом Гарри · Схема прохода"><img class="r22-map" decoding=async loading=lazy src="https://andrrreyiv.github.io/portfolio-andrey/dom-garri-five/assets/r22-home-map.webp" alt="Дом Гарри. Схема пешего маршрута"><span>Схема прохода ↗</span></a></div><div><b>м. Динамо</b><p>ул. Верхняя Масловка, 21</p></div></div>
+<p>Во дворе между вторым и третьим подъездами спуститесь к красной двери под навесом.</p><p>Будни 12:00–22:00 · Выходные 10:00–21:00</p><div class="mg-links"><a aria-label="Открыть на Яндекс Картах · Дом Гарри" class="mg-more" href="@@MG19@@" rel="noopener" target="_blank">На Яндекс Картах <svg aria-hidden=true class="mg-i" viewbox="0 0 24 24"><path d="M2 12h19m-7-7q1 4 8 7-7 3-8 7"/></svg></a>
+<a aria-label="Отзывы гостей · Дом Гарри" class="mg-more" href="@@MG20@@" rel="noopener" target="_blank">Отзывы гостей <svg aria-hidden=true class="mg-i" viewbox="0 0 24 24"><path d="M2 12h19m-7-7q1 4 8 7-7 3-8 7"/></svg></a></div>
+<a class="mg-more" href="/">На страницу площадки <svg aria-hidden=true class="mg-i" viewbox="0 0 24 24"><path d="M2 12h19m-7-7q1 4 8 7-7 3-8 7"/></svg></a></article><article data-address="museum" id="mg-address-museum"><h3>Музей Гарри Поттера</h3>
+<div class="mg-address"><div class="r22-way" data-route="museum"><a data-r22-photo="Музей · Фасад музея" href="https://andrrreyiv.github.io/portfolio-andrey/dom-garri-five/assets/r22-museum-entrance.webp" target="_blank" rel="noopener" aria-label="Увеличить. Музей · Фасад музея"><img class="r22-entrance" decoding=async loading=lazy src="https://andrrreyiv.github.io/portfolio-andrey/dom-garri-five/assets/r22-museum-entrance.webp" alt="Фасад музея на ВДНХ"><span>Фасад музея ↗</span></a><a data-r22-photo="Музей · Схема прохода" href="https://andrrreyiv.github.io/portfolio-andrey/dom-garri-five/assets/r22-museum-map.webp" target="_blank" rel="noopener" aria-label="Увеличить. Музей · Схема прохода"><img class="r22-map" decoding=async loading=lazy src="https://andrrreyiv.github.io/portfolio-andrey/dom-garri-five/assets/r22-museum-map.webp" alt="Музей. Схема пешего маршрута"><span>Схема прохода ↗</span></a></div><div><b>м. ВДНХ</b><p>проспект Мира, 119, стр. 519</p></div></div>
+<p>От главного входа ВДНХ идите по центральной аллее. За павильоном русской кухни поверните направо к «Дому бабочек».</p><p>Ежедневно с 10:30 до 21:00<span data-holidays><br/>1 января 2027 с 15:00 до 22:00<br/>2–10 января с 10:30 до 22:00</span></p><div class="mg-links"><a aria-label="Открыть на Яндекс Картах · Музей" class="mg-more" href="@@MG21@@" rel="noopener" target="_blank">На Яндекс Картах <svg aria-hidden=true class="mg-i" viewbox="0 0 24 24"><path d="M2 12h19m-7-7q1 4 8 7-7 3-8 7"/></svg></a>
+<a aria-label="Отзывы гостей · Музей" class="mg-more" href="@@MG22@@" rel="noopener" target="_blank">Отзывы гостей <svg aria-hidden=true class="mg-i" viewbox="0 0 24 24"><path d="M2 12h19m-7-7q1 4 8 7-7 3-8 7"/></svg></a></div>
+<a class="mg-more" href="#mg-pick">К билетам <svg aria-hidden=true class="mg-i" viewbox="0 0 24 24"><path d="M2 12h19m-7-7q1 4 8 7-7 3-8 7"/></svg></a></article><article data-address="slytherin" hidden id="mg-address-slytherin"><h3>Подземелье Слизерин</h3>
+<div class="mg-address"><div class="r22-way" data-route="slytherin"><a data-r22-photo="Подземелье · Фото входа" href="https://andrrreyiv.github.io/portfolio-andrey/dom-garri-five/assets/r22-slytherin-entrance.webp" target="_blank" rel="noopener" aria-label="Увеличить. Подземелье · Фото входа"><img class="r22-entrance" decoding=async loading=lazy src="https://andrrreyiv.github.io/portfolio-andrey/dom-garri-five/assets/r22-slytherin-entrance.webp" alt="Чёрные двойные двери в светлой кирпичной стене"><span>Фото входа ↗</span></a><a data-r22-photo="Подземелье · Схема прохода" href="https://andrrreyiv.github.io/portfolio-andrey/dom-garri-five/assets/r22-slytherin-map.webp" target="_blank" rel="noopener" aria-label="Увеличить. Подземелье · Схема прохода"><img class="r22-map" decoding=async loading=lazy src="https://andrrreyiv.github.io/portfolio-andrey/dom-garri-five/assets/r22-slytherin-map.webp" alt="Подземелье. Схема пешего маршрута"><span>Схема прохода ↗</span></a></div><div><b>м. Проспект Мира</b><p>ул. Каланчёвская, 32</p></div></div>
+<p>9 минут пешком от метро. Зайдите во двор, у третьего подъезда ищите домофон со змеёй.</p><p>Будни 12:00–22:00 · Выходные 10:00–21:00</p><div class="mg-links"><a aria-label="Открыть на Яндекс Картах · Подземелье" class="mg-more" href="@@MG23@@" rel="noopener" target="_blank">На Яндекс Картах <svg aria-hidden=true class="mg-i" viewbox="0 0 24 24"><path d="M2 12h19m-7-7q1 4 8 7-7 3-8 7"/></svg></a>
+<a aria-label="Отзывы гостей · Подземелье" class="mg-more" href="@@MG24@@" rel="noopener" target="_blank">Отзывы гостей <svg aria-hidden=true class="mg-i" viewbox="0 0 24 24"><path d="M2 12h19m-7-7q1 4 8 7-7 3-8 7"/></svg></a></div>
+<a class="mg-more" href="/slytherin">На страницу площадки <svg aria-hidden=true class="mg-i" viewbox="0 0 24 24"><path d="M2 12h19m-7-7q1 4 8 7-7 3-8 7"/></svg></a></article><article data-address="cafe" hidden id="mg-address-cafe"><h3>Три метлы</h3>
+<div class="mg-address"><div class="r22-way" data-route="cafe"><a data-r22-photo="Три метлы · Фото входа" href="https://andrrreyiv.github.io/portfolio-andrey/dom-garri-five/assets/r22-cafe-entrance.webp" target="_blank" rel="noopener" aria-label="Увеличить. Три метлы · Фото входа"><img class="r22-entrance" decoding=async loading=lazy src="https://andrrreyiv.github.io/portfolio-andrey/dom-garri-five/assets/r22-cafe-entrance.webp" alt="Вход в кофейню с вывеской «Три метлы» и знаком 9¾"><span>Фото входа ↗</span></a><a class="r22-walk" target="_blank" rel="noopener" href="@@MG25@@" aria-label="Построить пеший маршрут до кофейни в Яндекс Картах"><span><svg aria-hidden=true viewBox="0 0 100 100"><path d="M12 27 36 18 64 28 88 19V73L64 82 36 72 12 81ZM36 18V72M64 60V82" opacity=".55"/><path d="M24 64C24 39 42 63 48 51S65 57 70 48" stroke-dasharray="3 4" stroke-width="2.5"/><circle cx="24" cy="64" r="4"/><path d="M70 48Q55 34 55 25A15 15 0 1 1 85 25Q85 34 70 48Z" fill="#ffdf97"/><circle cx="70" cy="25" r="6" fill="#@@MG26@@"/></svg></span><span>Как пройти ↗</span></a></div><div><b>МЦК ЗИЛ</b><p>ул. Автозаводская, 23Б, корп. 2</p></div></div>
+<p>От второго выхода идите к углу дома с вывеской «9¾». От Автозаводской около 9 минут пешком.</p><p>Пн–чт 9:00–20:00 · Пт–вс 10:00–21:00<br/>Перерыв каждый день с 14:30 до 15:00</p><div class="mg-links"><a aria-label="Открыть на Яндекс Картах · Три метлы" class="mg-more" href="@@MG27@@" rel="noopener" target="_blank">На Яндекс Картах <svg aria-hidden=true class="mg-i" viewbox="0 0 24 24"><path d="M2 12h19m-7-7q1 4 8 7-7 3-8 7"/></svg></a>
+<a aria-label="Отзывы гостей · Три метлы" class="mg-more" href="@@MG28@@" rel="noopener" target="_blank">Отзывы гостей <svg aria-hidden=true class="mg-i" viewbox="0 0 24 24"><path d="M2 12h19m-7-7q1 4 8 7-7 3-8 7"/></svg></a></div>
+<a class="mg-more" href="/cafe">На страницу площадки <svg aria-hidden=true class="mg-i" viewbox="0 0 24 24"><path d="M2 12h19m-7-7q1 4 8 7-7 3-8 7"/></svg></a></article></div></div>
+<small>© Участники <a href="@@MG29@@" rel="noopener" target="_blank">OpenStreetMap</a></small></section></main>
+<footer class="mg-wrap"><div class="mg-deco"><svg aria-hidden=true class="mg-star" viewbox="0 0 42 42"><path d="M21 1 24 16 35 7 26 18 41 21 26 24 35 35 24 26 21 41 18 26 7 35 16 24 1 21 16 18 7 7 18 16Z"/><circle cx="21" cy="21" r="3"/></svg></div><nav><a href="/">Дом Гарри</a><a href="/event">Праздники</a><a aria-current="page" href="/museum">Музей</a><a href="/slytherin">Подземелье</a><a href="/cafe">Три метлы</a><a href="/kvest">Квесты</a></nav>
+<a href="tel:@@MG6@@">@@MG5@@</a><button data-motion>Остановить анимацию</button>
+<small>Демоверсия · Заявки не отправляются</small></footer>
+<dialog aria-labelledby="mg-rt" id="mg-request"><button aria-label="Закрыть" class="mg-close" data-close><svg aria-hidden=true class="mg-i" viewbox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button><div class="mg-deco"><svg aria-hidden=true class="mg-star" viewbox="0 0 42 42"><path d="M21 1 24 16 35 7 26 18 41 21 26 24 35 35 24 26 21 41 18 26 7 35 16 24 1 21 16 18 7 7 18 16Z"/><circle cx="21" cy="21" r="3"/></svg></div><h3 id="mg-rt">Ваш выбор</h3><label class="r8-date">Желаемая дата <input aria-label="Желаемая дата, необязательно" type="date"/></label><p class="mg-summary"></p>
+<p class="mg-fine">Скопируйте текст и передайте менеджеру. Это демо. Сообщение не отправляется, время не бронируется.</p>
+<button class="mg-cta" data-copy>Скопировать текст</button><button class="mg-more" data-close>Вернуться к выбору</button><p role=status></p></dialog>
+</div></template><script>/* Museum: editable Zero Block content -> responsive interactive layout, before initialization. */
+(()=>{
+'use strict';
+const layout=document.getElementById('mg49-layout');
+if(!layout||!layout.content)return;
+const r=layout.content.querySelector('#mg5'), records=[], fields=[];
+if(!r)return;
+const groups=[["rec@@MG1187@@","@@MG1188@@ @@MG1189@@ @@MG1190@@ @@MG1191@@ @@MG1192@@ @@MG1193@@ @@MG1194@@ @@MG1195@@ @@MG1196@@ @@MG1197@@ @@MG1198@@ @@MG1199@@ @@MG1200@@ @@MG1201@@ @@MG1202@@ @@MG1203@@ @@MG1204@@ @@MG1205@@ @@MG1206@@ @@MG1207@@ @@MG1208@@ @@MG1209@@ @@MG1210@@ @@MG1211@@ @@MG1212@@ @@MG1213@@ @@MG1214@@ @@MG1215@@ @@MG1216@@ @@MG1217@@ @@MG1218@@"],["rec@@MG1219@@","@@MG1220@@ @@MG1221@@ @@MG1222@@ @@MG1223@@ @@MG1224@@ @@MG1225@@ @@MG1226@@ @@MG1227@@ @@MG1228@@ @@MG1229@@ @@MG1230@@ @@MG1231@@ @@MG1232@@ @@MG1233@@ @@MG1234@@ @@MG1235@@ @@MG1236@@ @@MG1237@@ @@MG1238@@ @@MG1239@@ @@MG1240@@ @@MG1241@@ @@MG1242@@ @@MG1243@@ @@MG1244@@ @@MG1245@@ @@MG1246@@ @@MG1247@@ @@MG1248@@ @@MG1249@@ @@MG1250@@ @@MG1251@@ @@MG1252@@ @@MG1253@@ @@MG1254@@ @@MG1255@@ @@MG1256@@ @@MG1257@@ @@MG1258@@ @@MG1259@@ @@MG1260@@ @@MG1261@@ @@MG1262@@ @@MG1263@@ @@MG1264@@ @@MG1265@@ @@MG1266@@"],["rec@@MG1267@@","@@MG1268@@ @@MG1269@@ @@MG1270@@ @@MG1271@@ @@MG1272@@ @@MG1273@@ @@MG1274@@ @@MG1275@@ @@MG1276@@ @@MG1277@@"],["rec@@MG1278@@","@@MG1279@@ @@MG1280@@ @@MG1281@@ @@MG1282@@ @@MG1283@@ @@MG1284@@ @@MG1285@@ @@MG1286@@ @@MG1287@@ @@MG1288@@ @@MG1289@@ @@MG1290@@ @@MG1291@@"],["rec@@MG1292@@","@@MG1293@@ @@MG1294@@ @@MG1295@@ @@MG1296@@ @@MG1297@@ @@MG1298@@ @@MG1299@@ @@MG1300@@ @@MG1301@@ @@MG1302@@ @@MG1303@@ @@MG1304@@ @@MG1305@@ @@MG1306@@"],["rec@@MG1307@@","@@MG1308@@ @@MG1309@@ @@MG1310@@ @@MG1311@@ @@MG1312@@ @@MG1313@@ @@MG1314@@ @@MG1315@@ @@MG1316@@ @@MG1317@@ @@MG1318@@ @@MG1319@@ @@MG1320@@ @@MG1321@@ @@MG1322@@ @@MG1323@@"],["rec@@MG1324@@","@@MG1325@@ @@MG1326@@"],["rec@@MG1327@@","@@MG1328@@ @@MG1329@@ @@MG1330@@ @@MG1331@@ @@MG1332@@ @@MG1333@@ @@MG1334@@ @@MG1335@@ @@MG1336@@ @@MG1337@@ @@MG1338@@ @@MG1339@@ @@MG1340@@ @@MG1341@@ @@MG1342@@ @@MG1343@@"],["rec@@MG1344@@","@@MG1345@@ @@MG1346@@ @@MG1347@@ @@MG1348@@ @@MG1349@@ @@MG1350@@ @@MG1351@@"]];
+for(const [rec,ids] of groups){
+ const block=document.getElementById(rec);
+ if(block)records.push(block);
+ for(const id of ids.split(' '))fields.push(block?.querySelector('[data-elem-id="'+id+'"] .tn-atom'));
+}
+if(records.length!==groups.length||fields.some(f=>!f)){console.warn('Museum: check Zero Block IDs');return}
+const q=(sel,n=r)=>n?.querySelector(sel),all=(sel,n=r)=>Array.from(n?.querySelectorAll(sel)||[]);
+const norm=s=>(s||'').replace(/\s+/g,' ').trim();
+const read=n=>{
+ if(!n)return '';
+ const c=n.cloneNode(true);
+ for(const b of all('br',c))b.replaceWith('\n');
+ for(const b of all('p,div',c))b.append('\n');
+ return c.textContent.trim();
+};
+const value=i=>read(fields[i]);
+function bind(el,i){
+ const n=typeof el==='string'?q(el):el, raw=value(i);
+ if(!n||!raw)return;
+ const a=fields[i].closest('a')||q('a',fields[i]),h=a?.getAttribute('href');
+ if(n.matches('a')&&h&&/^(https:\/\/|#[\w-]+$|\/(?!\/)|tel:\+)/i.test(h)&&!/^https:\/\/tilda\.(cc|ru)\@@MG4@@(h)){
+   const relative=h.replace(/^https:\/\/(?:xn--80afocqzca\.xn--p1ai|миргарри\.рф)(?=\/)/i,'');
+   if(relative!==n.getAttribute('href')&&!(i===4&&n.closest('#mg-menu')))n.setAttribute('href',relative);
+   if(n.matches('.qt-link')&&(norm(raw)!==norm(read(n))||!/^https:\/\/qtickets\.ru\@@MG4@@(relative))){
+     n.setAttribute('aria-label',norm(raw)+(n.target==='_blank'?' (в новой вкладке)':''));
+   }
+ }
+ if(n.matches('a[href^="tel:"]')||n.closest('a[href^="tel:"]')){
+   const p=n.closest('a'),num=raw.replace(/\D/g,'');
+   if(num.length===11&&p.getAttribute('href')!=='tel:+'+num){p.href='tel:+'+num;if(p.hasAttribute('aria-label'))p.setAttribute('aria-label','Позвонить по номеру '+norm(raw))}
+ }
+ if(i===121&&norm(raw)+' Здесь можно подготовить запрос.'===norm(read(n)))return;
+ if(i===148){
+   const link=q('a',n);
+   if(link&&/^https:\/\/(www\.)?openstreetmap\.org\@@MG4@@(h||''))link.href=h;
+   if(link&&norm(raw)!==norm(read(n))){let title=norm(raw);if(title.endsWith('OpenStreetMap'))n.firstChild.textContent=title.slice(0,-13)+' ';else link.textContent=title}
+   return;
+ }
+ if(norm(raw)===norm(read(n)))return;
+ if(n.matches('td')){
+   if(!/^[\d\s]+(?:₽|руб\.?)?$/i.test(raw))return;
+   const cost=Number(raw.replace(/\D/g,''));
+   if(!Number.isSafeInteger(cost)||cost<1||cost>@@MG232@@)return;
+   n.textContent=money(cost);return;
+ }
+ if(n.matches('.r22-info,.nx-hint,.mg-more,a:has(svg),.mg-cta')){
+   const t=Array.from(n.childNodes).find(t=>t.nodeType===3&&norm(t.data));
+   if(t){if(norm(t.data)!==norm(raw))t.data=' '+norm(raw)+' ';return}
+ }
+ const seasonal=q('[data-holidays]',n);
+ if(seasonal){
+   const tail=norm(read(seasonal)),s=norm(raw);
+   if(s.endsWith(tail)){n.firstChild.textContent=s.slice(0,-tail.length).trim();return}
+   const parts=raw.match(/^([\s\S]*?)(1 января \d{4}[\s\S]*)$/i);
+   n.firstChild.textContent=parts?parts[1].trim():raw;
+   seasonal.replaceChildren();
+   if(parts)for(const l of parts[2].split(/\n+/)){if(i===144||seasonal.childNodes.length)seasonal.append(document.createElement('br'));seasonal.append(l.trim())}
+   return;
+ }
+ if(n.matches('.dg48-mark div')){
+   const [label,...rest]=raw.split('\n'),strong=document.createElement('strong');
+   strong.textContent=label;n.replaceChildren(strong,document.createElement('br'),rest.join(' '));return;
+ }
+ if(n.children.length&&!n.matches('h1,p,summary,blockquote'))return;
+ n.replaceChildren();
+ raw.split(/\n+/).forEach((part,j)=>{if(j)n.append(document.createElement('br'));n.append(part.trim())});
+}
+function photo(el,i){
+ const n=typeof el==='string'?q(el):el,f=fields[i],p=q('img',f);
+ const url=p?.getAttribute('data-original')||f?.getAttribute('data-original')||p?.getAttribute('src');
+ if(!n||!url||!/^https:\/\/[^"\s()]+$/i.test(url))return;
+ if(n.matches('i')){
+   if(!url.endsWith(i===103?'yandex-2022.webp':'2gis-2022.webp'))n.style.background='center/contain no-repeat url("'+url+'")';
+   return;
+ }
+ if(url===n.getAttribute('src'))return;
+ n.removeAttribute('srcset');n.removeAttribute('sizes');
+ n.src=url;
+ if(p?.alt)n.alt=p.alt;
+ const zoom=n.closest('[data-r22-photo]');
+ if(zoom)zoom.href=url;
+}
+function money(n){return n.toLocaleString('ru-RU').replace(/(\d)(?=(?:\d{3})+$)/g,'$1\u00a0')+'\u00a0₽'}
+const price=n=>Number(n?.textContent.replace(/\D/g,''));
+try{
+ photo('.mg-brand img',0);bind('.mg-brand span',1);
+ for(const nav of ['.mg-head nav','#mg-menu nav:not(.r8-short)','footer nav','.r8-short','.r8-rail']){
+   all(nav+' a').forEach((a,j)=>bind(a,nav==='footer nav'?149+j:nav.startsWith('.r8-')?19+2*j:2+j));
+ }
+ bind('.mg-phone span',8);photo('.mg-scene img',9);bind('.r-exhibit span',10);
+ const titleSlot=q('#mg-top [data-mg-title]');
+ if(!titleSlot||!value(11))return;
+ titleSlot.replaceWith(document.createElement('h1'));
+ bind('#mg-top h1',11);bind('.mg-intro p',12);
+ all('#mg-top a').forEach((a,j)=>bind(a,[13,14,15,17,18][j]));
+ bind('#mg-pick h2',31);photo('#mg-pick .mg-arch img',32);bind('.mg-arch figcaption',33);
+ bind('.r22-info',34);bind('#r22-extra',35);
+ all('#mg-pick .r22-program').forEach((row,j)=>{
+  const k=[36,50,61][j],title=q('summary span',row);
+  photo(q('summary img',row),k);bind(title,k+1);
+  bind(q('em',row),k+3);bind(q('p',row),k+4);
+  all('th,td',row).forEach((cell,l)=>bind(cell,k+5+l));
+  const table=q('table',row),ask=q('[data-request]',row);
+  if(title&&table&&ask){table.setAttribute('aria-label',title.textContent);ask.dataset.request=title.textContent}
+  const min=Math.min(...all('td',row).map(price));
+  if(min>0&&Number.isFinite(min))q('small',row).firstChild.textContent='от '+money(min);
+ });
+ const fares=all('.r22-program tbody tr:first-child td:first-of-type, .r22-program tbody tr:nth-child(2) td:first-of-type');
+ const paired=price(fares[0])+price(fares[1]);
+ if(paired>0)q('[data-family] b').textContent=money(paired);
+ all('#mg-pick a').forEach((a,j)=>bind(a,75+j));
+ for(const [section,k,selector] of [['#r8-art',78,'.vn-exhibits figure'],['#r8-album',88,'.mg-slide']]){
+  bind(section+' h2',k);
+  all(section+' '+selector).forEach((fig,j)=>{
+   const x=k+j*3, t=q('template',fig);
+   photo(q('img',t?t.content:fig),x+1);bind(q('h3',fig),x+2);bind(q('p',fig),x+3);
+  });
+ }
+ bind('#guest-reviews h2',101);bind('.dg48-head',102);
+ all('.dg48-mark').forEach((e,j)=>{photo(q('i',e),103+2*j);bind(q('div',e),104+2*j)});
+ all('#guest-reviews figure').forEach((e,j)=>['blockquote','strong','span','a'].forEach((sel,k)=>bind(q(sel,e),107+4*j+k)));
+ bind('#r8-faq h2',115);
+ all('#r8-faq details').forEach((e,j)=>{bind(q('summary',e),116+j*2);bind(q('p',e),117+j*2)});
+ bind('#r8-faq .mg-more',130);bind('#dg-journal-title',131);bind('#dg-journal-title + p',132);
+ bind('#mg-map h2',133);photo(q('img',q('.mg-city template')?.content),134);
+ bind('.mg-switch [data-station="museum"]',135);
+ const address=q('#mg-address-museum');
+ bind(q('h3',address),136);
+ all('[data-r22-photo]',address).forEach((a,j)=>{
+   const label=q('span',a),initial=norm(read(label));
+   photo(q('img',a),137+2*j);bind(label,138+2*j);
+   if(norm(read(label))!==initial){
+    a.dataset.r22Photo='Музей · '+norm(read(label)).replace(/\s*↗$/,'');
+    a.setAttribute('aria-label','Увеличить. '+a.dataset.r22Photo)
+   }
+ });
+ bind(q('b',address),141);
+ all('p',address).forEach((n,j)=>bind(n,142+j));
+ all('.mg-links a',address).forEach((n,j)=>bind(n,145+j));
+ bind('footer a[href^="tel:"]',155);
+ bind('#mg-address-museum > a.mg-more',147);
+ bind('#mg-map > small',148);
+}catch(e){console.warn('Museum: incomplete field import',e);return}
+// Each content section stays inside its own Tilda record. Keep the editor data
+// intact for Tilda's resize and lazy-load handlers, outside the reading order.
+const main=q('main'),rail=q('.r8-rail');
+const blocks=['#mg-top','#mg-pick','#r8-art','#r8-album','#guest-reviews','#r8-faq','.dg-journal','#mg-map','footer'].map(s=>q(s));
+if(!main||!rail||blocks.some(n=>!n))return;
+const order=records.slice(1,8).sort((a,b)=>a.compareDocumentPosition(b)&4?-1:1);
+// Keep the native heading until the interactive layout is ready.
+if(fields[11].matches('h1')){
+ const src=fields[11],mirror=document.createElement('div');
+ for(const a of src.attributes)mirror.setAttribute(a.name,a.value);
+ mirror.append(...src.childNodes);
+ src.replaceWith(mirror);
+ fields[11]=mirror;
+}
+records.forEach((host,i)=>{
+  for(const src of [...host.children]){
+    if(src.matches('script,style,link'))continue;
+    src.dataset.mg50Source='';src.inert=true;
+    for(const heading of all('h1,h2,h3',src))heading.setAttribute('aria-hidden','true');
+  }
+  host.classList.add('mg50-section');
+  host.prepend(blocks[i]);
+});
+main.prepend(records[0]);rail.after(...order);main.after(records[8]);
+
+r.dataset.museumFields=fields.filter(Boolean).length;
+const stockHero=q('.mg-scene img'),stockUrl=stockHero?.getAttribute('src');
+if(stockUrl?.endsWith('/m22-throne.webp')&&stockHero.hasAttribute('srcset')){
+ const set=stockHero.srcset,small=stockUrl.replace('m22-throne.webp','m22-throne-sm.webp');
+ const chooseCover=()=>{
+  const narrow=innerWidth<=760&&innerWidth*(devicePixelRatio||1)<=810;
+  if(narrow){
+   if(stockHero.getAttribute('src')===stockUrl){stockHero.removeAttribute('srcset');stockHero.src=small}
+  }else if(stockHero.getAttribute('src')===small){
+   stockHero.srcset=set;stockHero.src=stockUrl;
+  }
+ };
+ chooseCover();
+ addEventListener('resize',chooseCover,{passive:true});
+}
+layout.replaceWith(r);
+
+(()=>{
+ const base='https://andrrreyiv.github.io/portfolio-andrey/dom-garri-five/assets/';
+ const changed=(img,file)=>{
+  const src=img?.getAttribute('src');
+  return src&&src!==base+file+'.webp'&&src!=='assets/'+file+'.webp'?src:'';
+ };
+ // R48 writes the stock caption synchronously with each successful transition.
+ function keep(label,select,choices){
+  if(!label||!choices.some(([key,url,name])=>url||key!==name))return;
+  const watch=new MutationObserver(()=>{
+   const entry=choices.find(([key])=>key===label.textContent);
+   if(!entry)return;
+   const [key,url,name,alt]=entry,img=select();
+   if(!img||(!url&&key===name))return;
+   if(url&&img.src!==url){img.removeAttribute('srcset');img.src=url}
+   img.alt=alt||name;
+   if(name!==key){label.textContent=name;watch.takeRecords()}
+  });
+  watch.observe(label,{childList:true});
+ }
+ const alt=i=>q('img',fields[i])?.alt;
+ const hero=q('.r-exhibit span'),arch=q('#mg-pick .mg-arch figcaption');
+ const scene=()=>q('.mg-scene img:not(.r-under)');
+ const programs=all('#mg-pick .r22-program summary img');
+ keep(hero,scene,[['Золотой трон',changed(scene(),'m22-throne'),norm(read(hero)),alt(9)]]);
+ keep(arch,()=>all('#mg-pick .mg-arch div img').at(-1),[
+  ['Шахматы в зале с колоннами',changed(q('#mg-pick .mg-arch img'),'m22-hall'),norm(read(arch)),alt(32)],
+  ['Шляпа на спинке трона',changed(programs[1],'m22-hat'),'Шляпа на спинке трона',alt(50)],
+  ['Резной кубок и шахматы',changed(programs[2],'m22-workshop'),'Резной кубок и шахматы',alt(61)]
+ ]);
+ const album=q('#r8-album'),slides=all('.mg-slide',album);
+ const files=['m22-botany','r11-ink','room-18-020','disk-18-096'];
+ const images=slides.map(slide=>q('img',q('template',slide)?.content||slide));
+ const photos=images.map((img,i)=>changed(img,files[i]));
+ if(photos.some(Boolean)){
+  // R48 builds tile URLs by prefixing the last path segment with "mini-".
+  // An empty final fragment segment keeps that substitution off the CDN path.
+  photos.forEach((url,i)=>{
+   if(url){images[i].srcset=url;images[i].src=url.split('#')[0]+'#/'}
+  });
+  const repair=()=>photos.forEach((url,i)=>{
+   if(!url)return;
+   const tile=q('[data-frame="'+i+'"] img',album),slide=slides[i];
+   const img=q('img',slide);
+   if(tile&&tile.getAttribute('src')!==url)tile.src=url;
+   if(tile&&img&&images[i].getAttribute('src')!==url)images[i].src=url;
+   if(img&&img.getAttribute('src')!==url)img.src=url;
+   if(slide.style.backgroundImage&&slide.style.backgroundImage!==`url("${url}")`)slide.style.backgroundImage=`url("${url}")`;
+  });
+  new MutationObserver(repair).observe(album,{childList:true,subtree:true,attributes:true,attributeFilter:['src']});
+ }
+})();
+
+})();</script><script>(()=>{if(location.hash||scrollY||!('IntersectionObserver'in window))return;const a=[...document.querySelectorAll('#mg5 img[loading=lazy]:not([srcset])')].filter(i=>i.getBoundingClientRect().top>innerHeight+290);if(!a.length)return;const p='data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP/@@MG233@@';let o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)go(e.target)}),{rootMargin:'290px'});function go(i){o.unobserve(i);if(i.srcset===p)i.removeAttribute('srcset')}function all(){a.forEach(go);o.disconnect();for(let t of events)removeEventListener(t,all)}const events=['wheel','touchstart','scroll','keydown','pointerdown','beforeprint','hashchange'];for(let t of events)addEventListener(t,all,{passive:true});for(let i of a){o.observe(i);i.srcset=p}})();</script><script defer crossorigin integrity="sha384-o2rPjYoBEI/f53FvsxeZQF2EQftjOuRBDO9/Q/9W2RhOnZo2mpNxBV3rq9UHhmb5" src="https://andrrreyiv.github.io/portfolio-andrey/dom-garri-five/assets/museum-r48-58cf6a3de40e.js"></script>

@@ -1,0 +1,563 @@
+<link rel="preconnect" href="https://andrrreyiv.github.io" crossorigin> <link rel="preload" href="https://andrrreyiv.github.io/portfolio-andrey/dom-garri-studio/assets/fire-sm.avif" type="image/avif" as="image" media="(max-width: 680px)" fetchpriority="high"> <link rel="preload" href="https://andrrreyiv.github.io/portfolio-andrey/dom-garri-studio/assets/fire.avif" type="image/avif" as="image" media="not all and (max-width: 680px)" fetchpriority="high"> <link rel="preload" as="image" fetchpriority="low" href="https://andrrreyiv.github.io/portfolio-andrey/dom-garri-studio/assets/mark.webp"> <link rel="preload" as="image" fetchpriority="low" href="https://andrrreyiv.github.io/portfolio-andrey/dom-garri-studio/assets/invitation.webp"> <link rel="preload" fetchpriority="low" as="style" crossorigin="anonymous" integrity="sha384-xs+FLxZ9aw7lLUID2uIUpZa+Y4LSQutTYlRKRTYwLe2JVzog0a8pBa5VUwDnmxs5" href="https://andrrreyiv.github.io/portfolio-andrey/dom-garri-studio/r41-e@@MG663@@a9da9.css">  <div id="dom-garri-live" lang="ru" style="display:block;width:100%;margin:0;padding:0">  </div> <style>@font-face{font-family:DomGarriLiveHouseDisplay;src:url(data:font/woff2;base64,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) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0020,U+0410,U+0413,U+0414,U+0415,U+0418,U+041C,U+041E,U+041F,U+0420,U+0422}</style> <script>
+(function(){
+const sheet=document.createElement('link');
+sheet.rel='stylesheet';sheet.media='print';sheet.crossOrigin='anonymous';
+sheet.href="https://andrrreyiv.github.io/portfolio-andrey/dom-garri-studio/r41-e@@MG663@@a9da9.css";sheet.integrity="sha384-xs+FLxZ9aw7lLUID2uIUpZa+Y4LSQutTYlRKRTYwLe2JVzog0a8pBa5VUwDnmxs5";
+sheet.onload=()=>{sheet.media='all'};
+sheet.onerror=()=>{const f=document.createElement('style');f.textContent="@font-face{font-family:DomGarriLiveHouseDisplay;src:url(\"https://andrrreyiv.github.io/portfolio-andrey/dom-garri-studio/assets/brand.woff\") format(\"woff\");font-weight:400;font-display:swap}\n@font-face{font-family:DomGarriLiveHouseReading;src:url(\"https://andrrreyiv.github.io/portfolio-andrey/dom-garri-studio/assets/reading-cyrillic.woff2\") format(\"woff2\");font-weight:400;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}\n@font-face{font-family:DomGarriLiveHouseReading;src:url(\"https://andrrreyiv.github.io/portfolio-andrey/dom-garri-studio/assets/reading-latin.woff2\") format(\"woff2\");font-weight:400;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212}\n@font-face{font-family:DomGarriLiveManrope;src:url(\"https://andrrreyiv.github.io/portfolio-andrey/dom-garri-studio/assets/manrope.woff2\") format(\"woff2\");font-weight:200 800;font-display:swap}\n@font-face{font-family:DomGarriLiveManor;src:url(\"https://andrrreyiv.github.io/portfolio-andrey/dom-garri-studio/assets/cormorantgaramond.woff2\") format(\"woff2\");font-weight:300 700;font-display:swap}\n@font-face{font-family:DomGarriLiveInk;src:url(\"https://andrrreyiv.github.io/portfolio-andrey/dom-garri-studio/assets/ink.woff2\") format(\"woff2\");font-display:swap}\nhtml:has(#dom-garri-live[data-dg-modal]){overflow:hidden}@font-face{font-family:DomGarriLiveHouseDisplay;src:url(\"https://andrrreyiv.github.io/portfolio-andrey/dom-garri-studio/r4-brand-df88f9122c.woff2\") format(\"woff2\");font-weight:400;font-display:swap;unicode-range:U+0020-0023,U+0025-0026,U+0028-003B,U+003D,U+003F,U+005B,U+005D,U+00A0,U+0410-044F}\n@font-face{font-family:DomGarriLiveHouseReading;src:url(\"https://andrrreyiv.github.io/portfolio-andrey/dom-garri-studio/r4-reading-cyrillic-@@MG665@@b1.woff2\") format(\"woff2\");font-weight:400;font-display:swap;unicode-range:U+0301,U+0401,U+0410-044F,U+0451}\n@font-face{font-family:DomGarriLiveHouseReading;src:url(\"https://andrrreyiv.github.io/portfolio-andrey/dom-garri-studio/r4-reading-latin-@@MG666@@.woff2\") format(\"woff2\");font-weight:400;font-display:swap;unicode-range:U+0020-0023,U+0025-0026,U+0028-003B,U+003D,U+003F,U+005B,U+005D,U+007B-007D,U+00A0,U+00AB,U+00B0,U+00B7,U+00BB,U+00D7,U+2013-2014,U+2019,U+201C-201E,U+2026,U+2191,U+2193,U+2212}\n@font-face{font-family:DomGarriLiveManor;src:url(\"https://andrrreyiv.github.io/portfolio-andrey/dom-garri-studio/r4-cormorantgaramond-@@MG667@@.woff2\") format(\"woff2\");font-weight:300 700;font-display:swap;unicode-range:U+0020-0023,U+0025-0026,U+0028-003B,U+003D,U+003F,U+005B,U+005D,U+007B-007D,U+00A0,U+00AB,U+00B0,U+00B7,U+00BB,U+00D7,U+0301,U+0401,U+0410-044F,U+0451,U+2013-2014,U+2019,U+201C-201E,U+2026,U+202F,U+20BD,U+2116,U+2191-2193,U+2212}\n@font-face{font-family:DomGarriLiveInk;src:url(\"https://andrrreyiv.github.io/portfolio-andrey/dom-garri-studio/r4-ink-3dfaedbad2.woff2\") format(\"woff2\");font-display:swap;unicode-range:U+0020-0023,U+0025-0026,U+0028-003B,U+003D,U+003F,U+005B,U+005D,U+007B-007D,U+00AB,U+00B0,U+00B7,U+00BB,U+00D7,U+0401,U+0410-044F,U+0451,U+2013-2014,U+2019,U+201C-201E,U+2026}\n";document.head.append(f)};
+document.head.append(sheet);
+})();
+(function(){
+
+const host=document.getElementById('dom-garri-live');
+if(!host||host.shadowRoot||!host.attachShadow)return;
+const r=host.attachShadow({mode:'open'});
+host.dataset.dgStage='first';
+r.innerHTML="<style></style><div lang=\"ru\" class=\"dg-page\"><div class=\"dg-document\">\n<svg class=\"defs\" aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\"><defs>\n<symbol id=\"i-spark\" viewBox=\"0 0 24 24\"><path fill=\"currentColor\" stroke=\"none\" d=\"M12 0C13 10 14 11 22 12 14 13 13 14 12 24 11 14 10 13 2 12 10 11 11 10 12 0Z\"/></symbol>\n<symbol id=\"i-watch\" viewBox=\"0 0 64 68\"><g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\"><path d=\"M25 10a7 7 0 1 1 14 0m-9 2V7h4v5M27 7h10M4 39H0m60 0h4M32 63v4\"/><circle cx=\"32\" cy=\"38\" r=\"26\"/><circle cx=\"32\" cy=\"38\" r=\"23\" stroke-width=\".65\"/><circle cx=\"32\" cy=\"38\" r=\"19.8\" stroke-dasharray=\".1 5.08\" stroke-width=\"1.45\"/><path d=\"M32 18v4m0 32v4M12 38h4m32 0h4M32 35l-1-8 1-3 1 3-1 8m-2 2-7-5\"/><path d=\"M27 38l4-1 1-4 1 4 4 1-4 1-1 4-1-4Z\" fill=\"currentColor\"/></g></symbol>\n<symbol id=\"i-ticket\" viewBox=\"0 0 24 24\"><path d=\"M2 5h20v4a3 3 0 0 0 0 6v4H2v-4a3 3 0 0 0 0-6ZM15 5v2m0 3v1m0 2v1m0 3v2\"/><path d=\"m9 8 1 3 3 1-3 1-1 3-1-3-3-1 3-1Z\" stroke-width=\".8\" fill=\"currentColor\"/></symbol>\n<symbol id=\"i-pin\" viewBox=\"0 0 24 24\"><path d=\"M19.5 9.5c0 5-7.5 12.5-7.5 12.5S4.5 14.5 4.5 9.5a7.5 7.5 0 1 1 15 0Z\"/><circle cx=\"12\" cy=\"9.5\" r=\"2.7\"/></symbol>\n<symbol id=\"i-x\" viewBox=\"0 0 24 24\"><path d=\"M5 5l14 14m0-14L5 19\"/></symbol>\n<symbol id=\"i-arrow\" viewBox=\"0 0 24 24\"><path d=\"M2 12h20m-7-6q1 4 7 6-6 2-7 6\"/></symbol>\n<symbol id=\"i-menu\" viewBox=\"0 0 24 24\"><path d=\"M2 6h20M2 12h20M8 18h14\"/></symbol>\n<symbol id=\"i-star\" viewBox=\"0 0 24 24\"><path d=\"M12 0 14 9 23 12 14 15 12 24 10 15 1 12 10 9Z\" stroke-width=\"1\"/><path d=\"m4 4 16 16M4 20 20 4\" stroke-width=\".8\"/></symbol>\n<symbol id=\"i-book\" viewBox=\"0 0 24 24\"><path d=\"M12 7C9 4.5 6 4 2 4v14q7 0 10 3 3-3 10-3V4q-6 0-10 3v14M5 9l4 1m-4 3 4 1m6-4 4-1m-4 5 4-1\"/></symbol>\n<symbol id=\"i-key\" viewBox=\"0 0 24 24\"><path d=\"m10 14-8 8m2-2 2 2m1-5 2 2m2-6q-5-6 3-7 1-7 6-3t-2 7q-1 8-7 3Z\"/><circle cx=\"16\" cy=\"8\" r=\"1.5\"/></symbol>\n<symbol id=\"i-potion\" viewBox=\"0 0 24 24\"><path d=\"M8 3h8v3H8zM10 6v4a6.6 6.6 0 1 0 4 0V6M6 15q3-2 6 0t6 0M12 18v1m8-13v5m-2-2h4M4 5v3M2 7h4\"/></symbol>\n<symbol id=\"i-party\" viewBox=\"0 0 24 24\"><path d=\"M3 19V9h18v10l-18 0ZM2 22h20M3 12c0 5 6 5 6 0 0 5 6 5 6 0 0 5 6 5 6 0M8 9V6m4 3V5m4 4V6M8 3v.1M12 2v.1M16 3v.1\"/></symbol>\n</defs></svg>\n<a class=\"skip\" href=\"#programs\">Перейти к программам</a>\n<main>\n<section class=\"hero\" id=\"home\" tabindex=\"-1\" aria-label=\"Дом Гарри в Москве\">\n  <div class=\"landscape\" aria-hidden=\"true\">\n<picture><source type=\"image/avif\" media=\"(max-width: 680px)\" srcset=\"https://andrrreyiv.github.io/portfolio-andrey/dom-garri-studio/assets/fire-sm.avif\"><source media=\"(max-width: 680px)\" srcset=\"https://andrrreyiv.github.io/portfolio-andrey/dom-garri-studio/assets/fire-sm.webp\"><source type=\"image/avif\" srcset=\"https://andrrreyiv.github.io/portfolio-andrey/dom-garri-studio/assets/fire.avif\"><img id=\"castle\" src=\"https://andrrreyiv.github.io/portfolio-andrey/dom-garri-studio/assets/fire.webp\" alt=\"\" width=\"1680\" height=\"1120\" fetchpriority=\"high\"></picture>\n<div class=\"shade\"></div><div class=\"hearth\"></div><div class=\"coal\" aria-hidden=\"true\"><i></i><i></i><i></i><i></i><i></i></div>\n  </div>\n  <img fetchpriority=\"low\" id=\"courier\" decoding=\"async\" data-poster=\"https://andrrreyiv.github.io/portfolio-andrey/dom-garri-studio/assets/snow.webp\" width=\"1254\" height=\"1254\" alt=\"\" hidden>\n  <canvas id=\"sky\" aria-hidden=\"true\"></canvas>\n  <header class=\"mast\">\n    <a class=\"brand\" href=\"#home\" aria-label=\"Дом Гарри, в начало\"><img src=\"https://andrrreyiv.github.io/portfolio-andrey/dom-garri-studio/assets/mark.webp\" alt=\"\" width=\"62\" height=\"62\"><span>Дом&nbsp;Гарри</span></a>\n    <nav aria-label=\"Главное меню\">\n<a href=\"/event\">Праздники</a> <svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-spark\"/></svg> <a href=\"/museum\">Музей</a> <svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-spark\"/></svg> <a href=\"/slytherin\">Подземелье</a> <svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-spark\"/></svg> <a href=\"/cafe\">Три метлы</a> <svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-spark\"/></svg> <a href=\"/kvest\">Квесты</a> <svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-spark\"/></svg> <a href=\"#where\">Контакты</a>\n    </nav>\n    <div class=\"tools\"><a class=\"call-now\" href=\"tel:@@MG6@@\" aria-label=\"Позвонить в Дом Гарри, @@MG668@@\"><svg class=\"icon\" aria-hidden=\"true\" viewBox=\"0 0 24 24\"><path d=\"M7.6 3.2 10 8c.3.8-.1 1.4-.7 1.9l-1.6 1.3c1.2 2.4 3.1 4.3 5.5 5.5l1.5-1.9c.4-.6 1.1-.7 1.7-.4l4.6 2.2c.8.4.8 1.4.5 2.1-.5 1.7-2 2.9-3.8 2.8C10.8 21.1 3 13.2 2.6 6.3c0-1.5 1.2-3.3 3-3.7.7-.2 1.6-.2 2 .6Z\"/></svg>@@MG668@@</a>\n\n      <button class=\"hamburger\" data-open=\"menu\" aria-label=\"Открыть меню\"><svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-menu\"/></svg></button>\n    </div>\n  </header>\n  <div class=\"cover\">\n\u003ch1><span>Дом Гарри</span> <span>Поттера</span></h1><svg class=\"filigree\" viewBox=\"0 0 480 32\" width=\"480\" height=\"32\" fill=\"none\" aria-hidden=\"true\">\n<defs><linearGradient id=\"vellum\"><stop stop-color=\"#f0c482\" stop-opacity=\"0\"/><stop offset=\".34\" stop-color=\"#ecc88a\"/><stop offset=\".5\" stop-color=\"#fff3c6\"/><stop offset=\".66\" stop-color=\"#ecc88a\"/><stop offset=\"1\" stop-color=\"#f0c482\" stop-opacity=\"0\"/></linearGradient></defs>\n<path stroke=\"url(#vellum)\" d=\"M1 16H178C215 16 214 4 200 8C186 12 211 27 228 16M479 16H302C265 16 266 4 280 8C294 12 269 27 252 16M231 16L240 3 249 16 240 29Z\"/>\n<path fill=\"#f3cf86\" d=\"M240 7Q240 16 247 16Q240 16 240 25Q240 16 233 16Q240 16 240 7M184 12L186 16 184 20 182 16ZM296 12L298 16 296 20 294 16Z\"/></svg>\n<p>Экскурсии, праздники и&nbsp;квесты</p>\n<div class=\"live-actions\"><a href=\"#visit\" class=\"from visit-quick\">Самостоятельный\nвизит от 890&nbsp;₽</a><a class=\"gold\" href=\"#party\"><svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-party\"/></svg>Собрать праздник</a>\n</div>\n  </div>\n  <button id=\"letter\" aria-label=\"Открыть письмо из Дома Гарри\" data-open=\"letter\">\n    <span class=\"envelope\"><img src=\"https://andrrreyiv.github.io/portfolio-andrey/dom-garri-studio/assets/invitation.webp\" decoding=\"async\" alt=\"\" width=\"450\" height=\"250\"><i></i></span>\n<span class=\"script\">Открыть письмо</span>\n  </button>\n  <div class=\"bar\">\n    <button class=\"address\" data-open=\"where\"><svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-pin\"/></svg><span>Москва · м. Динамо</span></button>\n\n    <div class=\"switches\">\n      <button id=\"replay\" type=\"button\" aria-label=\"Повторить полёт совы\" title=\"Повторить полёт совы\" hidden><svg aria-hidden=\"true\" width=\"21\" height=\"21\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.55\"><path d=\"M3.3 10a9 9 0 1 1 1.8 7.7M3.3 4v6h6\"/><path d=\"m9.5 13 3.4-3.5 3.4 3.5-3.4 3.5z\" fill=\"currentColor\" stroke-width=\".5\"/></svg><span>Полёт совы</span></button>\n      <button id=\"sound\" aria-label=\"Включить музыку\" aria-pressed=\"false\"><span class=\"wave\"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class=\"word\">Включить музыку</span></button>\n      <button id=\"motion\" aria-label=\"Остановить анимацию\" aria-pressed=\"false\" title=\"Остановить анимацию\"><span></span><small>Эффекты</small></button>\n    </div>\n  </div>\n</section></main></div></div><slot hidden></slot>";
+if(matchMedia('(prefers-reduced-motion: reduce)').matches||navigator.connection?.saveData){
+ const still=r.querySelector('#courier');if(still?.dataset.poster)still.src=still.dataset.poster;
+}
+window.addEventListener('error',e=>{if(e.target?.id==='dg-runtime-r4')host.remove()},true);
+setTimeout(()=>{if(!host.dataset.homeFields)host.remove()},15000);
+})();
+</script> <a id="dg-request" href="#popup:dgrequest" tabindex="-1" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)">Оставить заявку</a> <style>
+#dom-garri-live:not([data-home-fields]),.dg54-native{display:none!important}
+.t-rec:has(.t-popup[data-tooltip-hook="#popup:dgrequest"]) .t-popup__container{background:#fffcf6!important;border-radius:8px;max-width:min(500px,100%)}
+.t-rec:has(.t-popup[data-tooltip-hook="#popup:dgrequest"]) .t702__wrapper{padding:26px 30px 22px!important}
+.t-rec:has(.t-popup[data-tooltip-hook="#popup:dgrequest"]) .t702__text-wrapper{margin:0 0 12px!important}
+.t-rec:has(.t-popup[data-tooltip-hook="#popup:dgrequest"]) .t702__title{font:600 32px/1.12 Georgia,serif!important;color:#@@MG669@@!important;margin-bottom:6px!important}
+.t-rec:has(.t-popup[data-tooltip-hook="#popup:dgrequest"]) :is(.t-text,.t-descr,.t-input,.t-input-title,.t-submit,.t-btnflex__text,.t-checkbox__labeltext,.dg-extra){font-family:Arial,sans-serif!important;letter-spacing:normal!important}
+.t-rec:has(.t-popup[data-tooltip-hook="#popup:dgrequest"]) :is(.t-text,.t-descr,.t-input-title,.dg-extra){font-size:15px!important;line-height:1.35!important;color:#35241e!important}
+.t-rec:has(.t-popup[data-tooltip-hook="#popup:dgrequest"]) .t702__descr{margin-top:0!important}
+.t-rec:has(.t-popup[data-tooltip-hook="#popup:dgrequest"]) .t-input-group{margin-bottom:12px!important}
+.t-rec:has(.t-popup[data-tooltip-hook="#popup:dgrequest"]) .t-input-title{padding:0 0 5px!important}
+.t-rec:has(.t-popup[data-tooltip-hook="#popup:dgrequest"]) :is(input.t-input,.t-input-phonemask__wrap,.dg-date){height:46px!important;font-size:16px!important}
+.t-rec:has(.t-popup[data-tooltip-hook="#popup:dgrequest"]) :is(.t-input-phonemask,.t-input-phonemask__select){height:44px!important}
+.t-rec:has(.t-popup[data-tooltip-hook="#popup:dgrequest"]) :is(.t-input:not(.t-input-phonemask),.dg-date){box-sizing:border-box!important;background:#fff!important;border:1px solid #@@MG670@@!important;border-radius:4px!important;color:#241e1a!important}
+.t-rec:has(.t-popup[data-tooltip-hook="#popup:dgrequest"]) .t-input::placeholder{color:#675d58!important;opacity:1!important}
+.t-rec:has(.t-popup[data-tooltip-hook="#popup:dgrequest"]) textarea.t-input{height:64px!important;min-height:60px!important;padding:10px 12px!important;font-size:16px!important;line-height:1.3!important;resize:vertical}
+.t-rec:has(.t-popup[data-tooltip-hook="#popup:dgrequest"]) .t-submit{min-height:48px!important;height:auto!important;padding:14px 18px!important;font-size:17px!important;color:#fff!important;background:#73221e!important;border-radius:5px!important}
+.t-rec:has(.t-popup[data-tooltip-hook="#popup:dgrequest"]) .t-btnflex__bg{background:#73221e!important}
+.t-rec:has(.t-popup[data-tooltip-hook="#popup:dgrequest"]) .t-submit .t-btnflex__text{color:white!important}
+.t-rec:has(.t-popup[data-tooltip-hook="#popup:dgrequest"]) .t702__form-bottom-text{margin-top:10px!important;font-size:14px!important}
+.t-rec:has(.t-popup[data-tooltip-hook="#popup:dgrequest"]) a[href*="/policy"]{color:#76281e!important;text-decoration:underline!important}
+.t-rec:has(.t-popup[data-tooltip-hook="#popup:dgrequest"]) :is(button,input,textarea,select,a):focus-visible{outline:2px solid #8e3b2a!important;outline-offset:2px}
+.t-rec:has(.t-popup[data-tooltip-hook="#popup:dgrequest"]) .dg-recap{margin:0 0 12px;padding:10px 12px;border-left:3px solid #a87d45;background:#f3ecdf;overflow-wrap:anywhere}
+.t-rec:has(.t-popup[data-tooltip-hook="#popup:dgrequest"]) .dg-recap b{color:#62241c}
+.t-rec:has(.t-popup[data-tooltip-hook="#popup:dgrequest"]) .dg-recap span,.t-rec:has(.t-popup[data-tooltip-hook="#popup:dgrequest"]) .dg-date{display:block}
+.t-rec:has(.t-popup[data-tooltip-hook="#popup:dgrequest"]) .dg-date{margin:5px 0 12px;padding:9px 12px;width:100%;min-width:0;max-width:100%;font-family:Arial,sans-serif}
+.t-rec:has(.t-popup[data-tooltip-hook="#popup:dgrequest"]) .dg-issue{color:#8e1c14;font-weight:bold;margin-bottom:8px}
+@media(max-width:540px){.t-rec:has(.t-popup[data-tooltip-hook="#popup:dgrequest"]) .t702__wrapper{padding:24px 16px max(18px,env(safe-area-inset-bottom))!important}.t-rec:has(.t-popup[data-tooltip-hook="#popup:dgrequest"]) .t702__title{font-size:26px!important}.t-rec:has(.t-popup[data-tooltip-hook="#popup:dgrequest"]) .t-input-group{margin-bottom:10px!important}}
+@media(max-width:360px){.t-rec:has(.t-popup[data-tooltip-hook="#popup:dgrequest"]) .t702__title{font-size:22px!important}.t-rec:has(.t-popup[data-tooltip-hook="#popup:dgrequest"]) .t702__wrapper{padding:18px 14px!important}.t-rec:has(.t-popup[data-tooltip-hook="#popup:dgrequest"]) .dg-recap{margin-bottom:10px;padding:8px 10px}.t-rec:has(.t-popup[data-tooltip-hook="#popup:dgrequest"]) .t-input-group{margin-bottom:8px!important}.t-rec:has(.t-popup[data-tooltip-hook="#popup:dgrequest"]) .t702__text-wrapper{margin-bottom:10px!important}}
+</style> <script>
+(function(){
+const host=document.getElementById('dom-garri-live'),open=document.getElementById('dg-request');
+const booking='#popup:dgrequest';
+function init(){
+const root=host.shadowRoot;
+if(!root||host.dataset.dgReady!=='true')return;
+ready.disconnect();
+try {
+const q=s=>root.querySelector(s);
+function route(a){
+if(!a||!a.hostname||a.hostname!=='xn--80afcsrlra.xn--p1ai')return;
+let path=a.pathname;
+if(path==='/halls'){
+path=a.closest('#halls')?'#guests':'#halls';
+if(path==='#guests')a.textContent='Фото гостей';
+}
+if(path==='/'){
+path=a.hash==='#bron'?booking:a.hash==='#phone'?'#where':'#home';
+if(path==='#home')a.textContent='Наверх';
+}
+const destination=path.replace(/\/$/,'');
+if(['/event','/museum','/slytherin','/cafe','/kvest','/policy','/oferta'].includes(destination)){
+path=destination+a.search+(a.hash.startsWith('#rec')?'':a.hash);
+}else if(!path.startsWith('#'))return;
+if(a.getAttribute('href')!==path)a.setAttribute('href',path);
+a.removeAttribute('target');
+if(a.hasAttribute('aria-label'))a.setAttribute('aria-label',a.getAttribute('aria-label').replace(' (в новой вкладке)',''));
+}
+function scan(el){
+if(el.nodeType===1&&el.matches('a[href]'))route(el);
+el.querySelectorAll?.('a[href]').forEach(route);
+}
+function menu(){
+const opt=q('#dialog[data-page=menu] .options:not(.ports)'),tools=q('#dialog .menu-tools');
+if(!opt||opt.closest('.within')||!tools)return;
+const nav=document.createElement('nav'),local=document.createElement('details');
+nav.className='ports options';
+nav.setAttribute('aria-label','Разделы сайта');
+const icon=d=>'<svg class="icon" aria-hidden="true">'+d+'</svg>';
+nav.innerHTML=[...root.querySelectorAll('.mast nav>a[href^="/"]:not([href^="//"])')].map((a,i)=>'<a href="'+safe(a.getAttribute('href'))+'">'+icon(i===3?'<path d="M3 9h14v4a7 6 0 0 1-14 0ZM17 10h2a3 3 0 0 1 0 6h-3M2 21h18M8 6q2-1 0-4m5 4q2-1 0-4"/>':'<use href="#i-'+['party','book','potion','','key'][i]+'"/>')+safe(a.textContent)+icon('<use href="#i-arrow"/>')+'</a>').join('');
+local.className='within';
+local.innerHTML='<summary>На этой странице</summary>';
+const venues=opt.querySelector('.dg-venues');
+venues.replaceWith(venues.querySelector('[href="#spot-0"]'),venues.querySelector('[href="#places"]'));
+opt.before(nav,local);
+local.append(opt);
+local.after(tools);
+}
+const skin26=document.createElement('style');
+skin26.textContent='#dialog[data-page=menu] .sheet{transform:none!important}#body .ports>a{font-size:clamp(16px,4.2vw,18px);min-height:50px;justify-content:flex-start;gap:12px}#body .ports .icon{flex:none;width:23px;height:23px}#body .ports .icon:last-child{margin-left:auto;width:18px}#body .within{text-align:left}#body .within summary{list-style:none;padding:16px 0;color:var(--gold);cursor:pointer}#body .within summary::-webkit-details-marker{display:none}#body .within summary:after{content:"+";float:right;font-size:20px;line-height:1.2}#body .within[open] summary:after{content:"−"}#body .within .options{margin:0}#body .within small,#body .within i{display:none}#body .ports>a:hover{color:var(--gold)}.mast nav>a{white-space:nowrap}';
+root.append(skin26);
+scan(root);menu();
+new MutationObserver(list=>{
+for(const m of list)if(m.type==='attributes')route(m.target);else m.addedNodes.forEach(scan);if(list.some(m=>m.target.id==="body"))menu();
+}).observe(root,{childList:true,subtree:true,attributes:true,attributeFilter:['href']});
+;(()=>{
+const visit=q('#home .visit-quick');
+if(visit){
+const price=q('#visit [data-ticket="1"] dd')?.textContent.trim();
+if(price){
+visit.textContent='Самостоятельный\nвизит от '+price;
+visit.setAttribute('aria-label','Самостоятельный визит от '+price+' за одного гостя. Посмотреть цены');
+}
+}
+for(const link of root.querySelectorAll('#home .mast .tools [aria-label]')){
+link.title=link.matches('.call-now')?'Позвонить '+link.textContent.trim():link.getAttribute('aria-label');
+}
+const more=q('#halls .hall-links a[href="#guests"]'),enlarge=q('#enlarge-room');
+const viewer=q('#dg-viewer'),stage=viewer?.querySelector('.dg-focus');
+if(more&&enlarge&&stage){
+const photos=document.createElement('button');
+photos.type='button';
+photos.id='dg-more-rooms';
+photos.textContent='Ещё фото залов';
+for(const el of [photos,enlarge]){
+el.setAttribute('aria-haspopup','dialog');
+el.setAttribute('aria-controls','dg-viewer');
+}
+const src=img=>img.dataset.src||img.currentSrc||img.src;
+const interiors=new MutationObserver(()=>{
+const img=stage.querySelector('img');
+if(!img)return;
+for(const room of root.querySelectorAll('#halls .room')){
+const alt=room.querySelector('.with-guests');
+if(alt&&img.src===src(room.querySelector('img'))){
+img.src=src(alt);
+break;
+}
+}
+});
+viewer.addEventListener('close',()=>interiors.disconnect());
+photos.onclick=()=>{
+interiors.observe(stage,{childList:true});
+enlarge.click();
+};
+more.replaceWith(photos);
+}
+const style=document.createElement('style');
+style.textContent=`
+#home .mast .brand,#home #letter,footer .brand,footer .legal a,#reviews .review-actions a,#places .route{min-height:44px}
+#home .live-actions .visit-quick{white-space:pre;text-align:center;text-underline-offset:3px}
+#home #letter .script{color:#fff3d3;text-shadow:none}
+#dialog[data-page="letter"] #body .options.wishes > button:is(:hover, :active, :focus-visible) {
+  color: #@@MG671@@;
+}
+#dialog[data-page="letter"] #body .options.wishes > button:focus-visible {
+  outline: 2px solid #341f0c;
+  outline-offset: 2px;
+}
+#dialog[data-page="letter"] #body .options.wishes > button .icon {
+  color: #78441b;
+}
+#home #letter .script::before{content:"";position:absolute;inset:0 -.35em;z-index:-1;background:#140a08ec;border-radius:35%;filter:blur(.18em)}
+#halls #dg-more-rooms{color:var(--warm);min-height:44px;font-size:max(14px,1.02vw)}
+#halls #dg-more-rooms:hover{text-decoration:underline}
+@media(max-width:1000px){
+#programs .offer small,#home .live-actions .visit-quick,#occasions .hire-prices td{font-size:14px}
+#home .mast .tools :is(.call-now,.hamburger):focus-visible::after{content:attr(title);position:absolute;right:0;top:100%;background:#130d12;color:#fff4db;font:600 14px/1.5 Manrope,sans-serif;padding:6px 10px;white-space:normal;max-width:84vw}
+}`;
+root.append(style);
+})();
+const actions=q('.party-actions'),letter=q('.party-letter'),kind=()=>q('[name="dg-party-kind"]:checked')?.value;
+const make=(tag,cls,label='')=>{const el=document.createElement(tag);el.className=cls;el.textContent=label;return el};
+const text=el=>(el?.textContent||'').trim().replace(/\s+/g,' ');
+function party(){
+const type=kind(),birthday=type==='birthday',grad=type==='graduation',amount=q('[data-party-amount]');
+const unavailable=birthday&&amount.classList.contains('dg-question');
+const chosen=q('[name="dg-pack"]:checked + span b');
+const interests=Array.from(root.querySelectorAll('.party-wishes input:checked'),el=>el.value).join(', ');
+return {Service:birthday?'День рождения':grad?'Выпускной':'Групповой праздник',
+Program:birthday?(unavailable?'Подобрать программу':text(chosen)):grad?(q('[name="dg-show"]:checked')?.value||'Шоу выберем позже'):(interests||'Подобрать программу'),
+DayType:q('[name="dg-party-day"]:checked').value,Children:q('#party-kids').value,Adults:q('#party-adults').value,
+Estimate:unavailable?'По запросу':text(amount)};
+}
+function recap(d){
+return [d.DayType,d.Children!==''?'детей '+d.Children:'',d.Adults!==''?'взрослых '+d.Adults:''].filter(Boolean).join(' · ');
+}
+if(actions&&letter){
+const details=make('details','dg-mail'),summary=make('summary','','Письмо для Telegram'),status=q('.party-status');
+const group=make('div','party-actions dg-secondary');
+group.append(...actions.children);
+details.append(summary,letter,group,status);
+const main=make('a','dg-primary','Оставить заявку на праздник'); main.href=booking;
+actions.append(main);
+actions.after(details);
+const head=q('.party-result h3'),guests=make('p','dg-count');
+head.after(guests);
+function refresh(){
+const d=party();
+head.textContent=d.Program;guests.textContent=recap(d)||d.DayType;
+}
+refresh();
+new MutationObserver(refresh).observe(letter,{childList:true,characterData:true,subtree:true});
+const skin=make('style','','#party .party-result{justify-content:center}#party .party-result>h3{margin:0;font:700 clamp(24px,2vw,32px)/1.14 Manor,Georgia,serif;text-align:center;text-wrap:balance}#party .dg-count{font:600 15px/1.45 Manrope,Arial,sans-serif;text-align:center;min-height:2.9em}#party .dg-primary{grid-column:1/-1;background:#70261c;color:white;font:700 16px/1.25 Manrope,Arial,sans-serif;min-height:50px;padding:12px;text-align:center}#party .dg-primary:hover{background:#@@MG672@@}#party .dg-mail{width:100%;text-align:center}#party .dg-mail summary{cursor:pointer;justify-content:center;gap:10px;min-height:44px;padding:11px 0;color:#@@MG673@@;font:700 15px/1.4 Manrope,Arial,sans-serif;text-decoration:underline;text-underline-offset:4px}#party .dg-mail summary:after{content:"";width:7px;height:7px;transform:rotate(45deg);border:solid currentColor;border-width:0 1.5px 1.5px 0}#party .dg-mail[open] summary:after{transform:rotate(225deg)}#party .dg-mail .party-letter{min-height:0}#party .dg-secondary>*{font-size:14px}#party .dg-mail .party-status{padding-top:8px}#party .dg-package small{font-size:14px}#party .party-note{font-size:14px}#party summary:focus-visible{outline:2px solid #70261c}');
+root.append(skin);
+}
+function selection(a){
+if(a?.closest('#party'))return party();
+const ticket=a?.closest('[data-ticket]'),dialog=a?.closest('dialog');
+let service='Консультация по посещению';
+if(a?.closest('.passport'))service='Пропуск в Хогвартс';
+else if(a?.id==='event-go')service=text(q('[data-occasion][aria-pressed="true"]'));
+else if(ticket)service=text(q('#'+ticket.getAttribute('aria-labelledby')));
+else if(dialog)service=text(a.querySelector('span')?.firstChild)||text(q('#dialog-name'));
+else if(a?.closest('#visit'))service='Групповой визит';
+else if(a?.closest('#answers'))service='Подбор визита или мастер-класса';
+return {Service:service||'Консультация по посещению'};
+}
+const getForm=()=>document.querySelector('.t-rec:has(.t-popup[data-tooltip-hook="#popup:dgrequest"]) textarea[name="Message"]')?.closest('form,.t-form');
+let active,lastForm,key='',observer,timer;
+const today=()=>new Date(Date.now()+@@MG674@@).toISOString().slice(0,10);
+function attach(){
+const form=getForm();
+if(!form||!active)return;
+const box=form.querySelector('.t-form__inputsbox')||form;
+let extra=box.querySelector('.dg-extra');
+if(extra&&form===lastForm&&key===JSON.stringify(active))return;
+const previousDate=extra?.querySelector('.dg-date')?.value;
+const keep=key===JSON.stringify(active);
+lastForm=form;key=JSON.stringify(active);
+if(!extra){
+extra=make('div','dg-extra');
+const before=box.querySelector('.t-input-group_ta')||form.querySelector('textarea[name="Message"]');
+(before&&box.contains(before)?before:box.firstElementChild)?.before(extra);
+}
+const d=active;
+const rec=make('div','dg-recap');
+rec.append(make('b','',[d.Service,d.Program].filter(Boolean).join(' · ')));
+if(d.DayType)rec.append(make('span','',recap(d)),make('span','','Расчёт · '+d.Estimate.replace(/ /g,'\u00a0')));
+extra.replaceChildren(rec);
+for(const [name,value] of Object.entries({...d,Venue:'Дом Гарри на Динамо',SourcePage:'миргарри.рф · Главная'})){
+if(value==='')continue;
+const field=document.createElement('input');field.type='hidden';field.name=name;field.value=value;extra.append(field);
+}
+const label=make('label','','Желаемая дата (необязательно)'),date=make('input','dg-date'),error=make('p','dg-issue');
+date.type='date';date.name='VisitDate';date.min=today();date.id='dg-visit-date';label.htmlFor=date.id;
+error.id='dg-date-hint';error.setAttribute('role','status');date.setAttribute('aria-describedby',error.id);
+if(keep&&previousDate)date.value=previousDate;
+error.hidden=true;
+date.onchange=()=>{
+const val=date.value;
+const weekend=[0,6].includes(new Date(val+'T12:00:00Z').getUTCDay());
+const wrong=d.DayType&&(weekend!==(d.DayType==='В выходные'));
+const msg=!val?'':val<today()?'Выберите сегодняшнюю или будущую дату.':wrong?'Для этого расчёта выберите дату '+d.DayType.toLowerCase()+' или измените тариф в конструкторе.':'';
+if(msg)date.value='';
+error.textContent=msg;error.hidden=!msg;
+};
+extra.append(label,date,error);
+const name=form.querySelector('input[name="Name"]');
+if(name){name.autocomplete='given-name';name.setAttribute('aria-label','Ваше имя (необязательно)')}
+form.querySelector('textarea[name="Message"]').classList.add('ym-disable-keys');
+form.classList.add('ym-hide-content');
+const tel=form.querySelector('input[type=tel]');if(tel?.placeholder?.startsWith('+1('))tel.placeholder='+7 (___) ___-__-__';
+}
+function request(a){
+active=selection(a);
+observer?.disconnect();clearTimeout(timer);
+q('dialog[open]')?.close();
+observer=new MutationObserver(attach);
+observer.observe(document.body,{childList:true,subtree:true});
+timer=setTimeout(()=>observer.disconnect(),8000);
+attach();
+if(document.readyState==='loading'){
+const pending=active;
+document.addEventListener('DOMContentLoaded',()=>{if(pending===active){attach();open.click()}},{once:true});
+}else open.click();
+requestAnimationFrame(attach);
+}
+root.addEventListener('click',e=>{
+const a=e.target.closest('a[href]');
+if(!a)return;
+route(a);
+if(a.getAttribute('href')!==booking)return;
+e.preventDefault();
+e.stopPropagation();
+request(a);
+},true);
+if(location.hash==='#bron' || location.hash===booking){
+if(document.readyState==='complete')request();
+else window.addEventListener('load',()=>request(),{once:true});
+}
+connectHome(root);
+} catch(e){fallback(e)}
+}
+const ready=new MutationObserver(startHome);
+// Inside the original, page-scoped popup/menu initializer.
+const groups=[["rec@@MG675@@","@@MG676@@ @@MG677@@ @@MG678@@ @@MG679@@ @@MG680@@ @@MG681@@ @@MG682@@ @@MG683@@ @@MG684@@ @@MG685@@ @@MG686@@ @@MG687@@ @@MG688@@ @@MG689@@ @@MG690@@ @@MG691@@ @@MG692@@"],["rec@@MG693@@","@@MG694@@ @@MG695@@ @@MG696@@ @@MG697@@ @@MG698@@ @@MG699@@ @@MG700@@ @@MG701@@ @@MG702@@ @@MG703@@ @@MG704@@ @@MG705@@ @@MG706@@ @@MG707@@ @@MG708@@ @@MG709@@ @@MG710@@ @@MG711@@ @@MG712@@ @@MG713@@ @@MG714@@ @@MG715@@ @@MG716@@ @@MG717@@ @@MG718@@ @@MG719@@ @@MG720@@ @@MG721@@ @@MG722@@ @@MG723@@ @@MG724@@ @@MG725@@ @@MG726@@ @@MG727@@ @@MG728@@ @@MG729@@ @@MG730@@"],["rec@@MG731@@","@@MG732@@ @@MG733@@ @@MG734@@ @@MG735@@ @@MG736@@ @@MG737@@ @@MG738@@ @@MG739@@ @@MG740@@ @@MG741@@ @@MG742@@ @@MG743@@ @@MG744@@ @@MG745@@ @@MG746@@ @@MG747@@ @@MG748@@ @@MG749@@ @@MG750@@ @@MG751@@ @@MG752@@ @@MG753@@ @@MG754@@ @@MG755@@ @@MG756@@ @@MG757@@ @@MG758@@ @@MG759@@"],["rec@@MG760@@","@@MG761@@ @@MG762@@ @@MG763@@ @@MG764@@ @@MG765@@ @@MG766@@ @@MG767@@ @@MG768@@ @@MG769@@ @@MG770@@ @@MG771@@ @@MG772@@ @@MG773@@ @@MG774@@ @@MG775@@ @@MG776@@ @@MG777@@ @@MG778@@ @@MG779@@ @@MG780@@ @@MG781@@ @@MG782@@ @@MG783@@ @@MG784@@ @@MG785@@ @@MG786@@ @@MG787@@ @@MG788@@ @@MG789@@ @@MG790@@ @@MG791@@ @@MG792@@ @@MG793@@ @@MG794@@ @@MG795@@ @@MG796@@ @@MG797@@ @@MG798@@ @@MG799@@ @@MG800@@ @@MG801@@ @@MG802@@"],["rec@@MG803@@","@@MG804@@ @@MG805@@ @@MG806@@ @@MG807@@ @@MG808@@ @@MG809@@ @@MG810@@ @@MG811@@ @@MG812@@ @@MG813@@ @@MG814@@ @@MG815@@ @@MG816@@ @@MG817@@ @@MG818@@ @@MG819@@ @@MG820@@ @@MG821@@ @@MG822@@ @@MG823@@ @@MG824@@ @@MG825@@ @@MG826@@ @@MG827@@ @@MG828@@ @@MG829@@ @@MG830@@ @@MG831@@ @@MG832@@ @@MG833@@ @@MG834@@ @@MG835@@ @@MG836@@ @@MG837@@ @@MG838@@ @@MG839@@"],["rec@@MG840@@","@@MG841@@ @@MG842@@ @@MG843@@ @@MG844@@ @@MG845@@ @@MG846@@ @@MG847@@ @@MG848@@ @@MG849@@ @@MG850@@ @@MG851@@ @@MG852@@ @@MG853@@ @@MG854@@ @@MG855@@ @@MG856@@ @@MG857@@ @@MG858@@ @@MG859@@ @@MG860@@ @@MG861@@ @@MG862@@ @@MG863@@ @@MG864@@ @@MG865@@ @@MG866@@ @@MG867@@ @@MG868@@ @@MG869@@ @@MG870@@ @@MG871@@ @@MG872@@"],["rec@@MG873@@","@@MG874@@ @@MG875@@ @@MG876@@ @@MG877@@ @@MG878@@ @@MG879@@ @@MG880@@ @@MG881@@ @@MG882@@ @@MG883@@ @@MG884@@ @@MG885@@ @@MG886@@ @@MG887@@ @@MG888@@ @@MG889@@ @@MG890@@ @@MG891@@ @@MG892@@ @@MG893@@"],["rec@@MG894@@","@@MG895@@ @@MG896@@ @@MG897@@ @@MG898@@ @@MG899@@ @@MG900@@ @@MG901@@ @@MG902@@ @@MG903@@ @@MG904@@ @@MG905@@ @@MG906@@ @@MG907@@ @@MG908@@ @@MG909@@ @@MG910@@ @@MG911@@ @@MG912@@ @@MG913@@ @@MG914@@ @@MG915@@ @@MG916@@ @@MG917@@ @@MG918@@ @@MG919@@ @@MG920@@ @@MG921@@ @@MG922@@ @@MG923@@ @@MG924@@ @@MG925@@ @@MG926@@ @@MG927@@ @@MG928@@ @@MG929@@ @@MG930@@ @@MG931@@ @@MG932@@ @@MG933@@ @@MG934@@ @@MG935@@ @@MG936@@ @@MG937@@ @@MG938@@ @@MG939@@ @@MG940@@ @@MG941@@ @@MG942@@ @@MG943@@ @@MG944@@ @@MG945@@ @@MG946@@ @@MG947@@"],["rec@@MG948@@","@@MG949@@ @@MG950@@ @@MG951@@ @@MG952@@ @@MG953@@ @@MG954@@ @@MG955@@ @@MG956@@ @@MG957@@ @@MG958@@ @@MG959@@ @@MG960@@ @@MG961@@ @@MG962@@ @@MG963@@ @@MG964@@ @@MG965@@ @@MG966@@ @@MG967@@ @@MG968@@ @@MG969@@ @@MG970@@"],["rec@@MG971@@","@@MG972@@ @@MG973@@ @@MG974@@ @@MG975@@ @@MG976@@ @@MG977@@ @@MG978@@ @@MG979@@ @@MG980@@ @@MG981@@ @@MG982@@ @@MG983@@ @@MG984@@ @@MG985@@ @@MG986@@ @@MG987@@ @@MG988@@ @@MG989@@ @@MG990@@ @@MG991@@ @@MG992@@ @@MG993@@ @@MG994@@ @@MG995@@ @@MG996@@ @@MG997@@ @@MG998@@ @@MG999@@"]],targets=[["#castle",0,"image","fire-sm.webp"],[".mast .brand img",0,"image","mark.webp"],[".mast .brand span",0],[".mast nav>a",0],[".mast nav>a",1],[".mast nav>a",2],[".mast nav>a",3],[".mast nav>a",4],[".mast nav>a",5],[".mast .call-now",0],["#home h1",0,"title"],[".cover p",0],[".visit-quick",0],[".cover .gold",0],["#letter img",0,"image","invitation.webp"],["#letter .script",0],[".bar .address span",0],["#heading",0],[".offer-detail img",0,"image","wand-thumb.webp"],[".offer span",0],[".offer small",0],[".offer-copy small",0],[".offer-copy p",0],[".offer-copy a",0],[".offer-detail img",1,"image","potions.webp"],[".offer span",1],[".offer small",1],[".offer-copy small",1],[".offer-copy p",1],[".offer-copy a",1],[".offer-detail img",2,"image","friends-thumb.webp"],[".offer span",2],[".offer small",2],[".offer-copy small",2],[".offer-copy p",2],[".offer-copy a",2],[".offer-detail img",3,"image","secret.webp"],[".offer span",3],[".offer small",3],[".offer-copy small",3],[".offer-copy p",3],[".offer-copy a",3],[".offer-detail img",4,"image","por-thumb.webp"],[".offer span",4],[".offer small",4],[".offer-copy small",4],[".offer-copy p",4],[".offer-copy a",4],[".offer-detail img",5,"image","disk-23-385-sm.webp"],[".offer span",5],[".offer small",5],[".offer-copy small",5],[".offer-copy p",5],[".offer-copy a",5],["#visit-title",0],["#visit > p",0],[".admit-name h3",0],[".admit-name span",0],[".admit dt",0],[".admit dd",0,"price"],[".admit dt",1],[".admit dd",1,"price"],[".admit-cut a",0],[".admit-name h3",1],[".admit-name span",1],[".admit dt",2],[".admit dd",2,"price"],[".admit dt",3],[".admit dd",3,"price"],[".admit-cut a",1],[".admit-name h3",2],[".admit-name span",2],[".admit dt",4],[".admit dd",4,"price"],[".admit dt",5],[".admit dd",5,"price"],[".admit-cut a",2],[".admit-notes > p",0],[".admit-notes summary",0],[".admit-notes details p",0],[".admit-notes summary",1],[".admit-notes details p",1,"inline"],["#party-title",0],["#party legend",0],[".party-kinds b",0],[".party-kinds b",1],[".party-kinds b",2],["#party legend",1],[".dg-days span",0],[".dg-days span",1],[".party-guests label",0],[".party-guests label",1],["#party legend",2],[".dg-package b",0],[".dg-package em",0],["@weekday",0],[".dg-package b",1],[".dg-package em",1],["@weekday",1],["@weekend",1],[".dg-package b",2],[".dg-package em",2],["@weekday",2],["@weekend",2],[".dg-package b",3],[".dg-package em",3],["@weekday",3],["@weekend",3],["#party legend",3],[".dg-shows span",0],[".dg-shows span",1],[".dg-shows span",2],[".dg-shows span",3],[".wish-help",0],["#party legend",4],[".party-wishes span",0],[".party-wishes span",1],[".party-wishes span",2],[".wish-help",1],[".party-note a",0],[".dg-primary",0],[".dg-mail summary",0],["[data-party-copy]",0],[".dg-mail a",0],["#halls-title",0],["#halls .room0 img",0,"image","redroom-thumb.webp"],["#halls .room0 img",1,"image","red-medium.webp"],["[data-hall]",0,"direct"],["@room",0],["#halls .room1 img",0,"image","disk-hall3817-sm.webp"],["#halls .room1 img",1,"image","emerald.webp"],["[data-hall]",1,"direct"],["@room",1],["#halls .room2 img",0,"image","blue-thumb.webp"],["#halls .room2 img",1,"image","bluehall.webp"],["[data-hall]",2,"direct"],["@room",2],["#halls .room3 img",0,"image","disk-banquet-sm.webp"],["[data-hall]",3,"direct"],["@room",3],["#enlarge-room",0],[".hall-links a",0],["#dg-more-rooms",0],["#reviews-title",0],[".dg48-head",0],["@award",0,"image","yandex-2022.webp"],[".dg48-mark div",0,"award"],["@award",1,"image","2gis-2022.webp"],[".dg48-mark div",1,"award"],[".quotes blockquote",0],[".quotes figcaption",0,"direct"],[".quotes small",0],[".quotes blockquote",1],[".quotes figcaption",1,"direct"],[".quotes small",1],[".quotes blockquote",2],[".quotes figcaption",2,"direct"],[".quotes small",2],[".review-actions a",0],[".more-reviews",0],["@eventPhoto",0,"image","cake-thumb.webp"],["[data-occasion]",0],["@eventInfo",0],["@eventCost",0],["@eventCta",0],["@eventPhoto",1,"image","r11-hearth.webp"],["[data-occasion]",1],["@eventInfo",1],["@eventCost",1],["@eventCta",1],["@eventPhoto",2,"image","table.webp"],["[data-occasion]",2],[".hire-prices th,.hire-prices td",0],[".hire-prices th,.hire-prices td",1],[".hire-prices th,.hire-prices td",2],[".hire-prices th,.hire-prices td",3],[".hire-prices th,.hire-prices td",4],[".hire-prices th,.hire-prices td",5],[".hire-prices th,.hire-prices td",6],[".hire-prices th,.hire-prices td",7],[".hire-prices th,.hire-prices td",8],[".hire-prices th,.hire-prices td",9],[".hire-prices th,.hire-prices td",10],[".hire-prices th,.hire-prices td",11],[".hire-prices small",0],["@eventCta",2],["@eventPhoto",3,"image","partytable.webp"],["[data-occasion]",3],["@eventInfo",3],["@eventCost",3],["@eventCta",3],[".event-contact",0],["#guest-heading",0],[".dg-print img",0,"image","owlgirl-thumb.webp"],[".dg-print span",0,"direct"],[".dg-print small",0],[".dg-print img",1,"image","keeper.webp"],[".dg-print span",1,"direct"],[".dg-print img",2,"image","room-17-091.webp"],[".dg-print span",2,"direct"],[".dg-print img",3,"image","wands.webp"],[".dg-print span",3,"direct"],[".dg-print img",4,"image","r15-map-house.webp"],[".dg-print span",4,"direct"],[".dg-print img",5,"image","entry.webp"],[".dg-print span",5,"direct"],[".dg-print img",6,"image","fire-alt.webp"],[".dg-print span",6,"direct"],[".guest-links a",0],[".guest-links a",1],["#dg-journal-title",0],["#dg-journal-title+p",0],["#places-title",0],[".map-hint",0],[".city-map img",0,"image","moscow.svg"],[".map-credit a",0],[".map-credit a",1],[".map-credit a",2],["#spot-0 .r22-way img",0,"image","r22-home-entrance.webp"],["#spot-0 .r22-way [data-r22-photo] span",0],["#spot-0 .r22-way img",1,"image","r22-home-map.webp"],["#spot-0 .r22-way [data-r22-photo] span",1],["#spot-0 h3",0],[".place-tabs small",0],["#spot-0 .route",0],["#spot-0 .spot-text p",0],["#spot-0 .gold-link",0],["#spot-0 .gold-link",1],["#spot-1 .r22-way img",0,"image","r22-museum-entrance.webp"],["#spot-1 .r22-way [data-r22-photo] span",0],["#spot-1 .r22-way img",1,"image","r22-museum-map.webp"],["#spot-1 .r22-way [data-r22-photo] span",1],["#spot-1 h3",0],[".place-tabs small",1],["#spot-1 .route",0],["#spot-1 .spot-text p",0],["#spot-1 .gold-link",0],["#spot-2 .r22-way img",0,"image","r22-slytherin-entrance.webp"],["#spot-2 .r22-way [data-r22-photo] span",0],["#spot-2 .r22-way img",1,"image","r22-slytherin-map.webp"],["#spot-2 .r22-way [data-r22-photo] span",1],["#spot-2 h3",0],[".place-tabs small",2],["#spot-2 .route",0],["#spot-2 .spot-text p",0],["#spot-2 .gold-link",0],["#spot-3 .r22-way img",0,"image","r22-cafe-entrance.webp"],["#spot-3 .r22-way [data-r22-photo] span",0],["#spot-3 h3",0],[".place-tabs small",3],["#spot-3 .route",0],["#spot-3 .spot-text p",0],["#spot-3 .gold-link",0],["#spot-3 .r22-walk",0],[".passport h3",0],[".passport p",0],[".passport a",0],["#friends-title",0],["#friends img",0,"image","friend-76.webp"],["#friends img",1,"image","friend-77.webp"],["#friends img",2,"image","friend-78.webp"],["#friends img",3,"image","friend-79.webp"],["#friends img",4,"image","friend-80.webp"],["#friends img",5,"image","friend-81.webp"],["#friends img",6,"image","friend-82.webp"],[".volume img",0,"image","book.webp"],["#answers-title",0],[".questions summary",0],[".questions details p",0,"inline"],[".questions summary",1],[".questions details p",1],[".questions summary",2],[".questions details p",2],[".questions summary",3],[".questions details p",3,"inline"],[".questions summary",4],[".questions details p",4,"inline"],[".questions summary",5],[".questions details p",5],[".questions summary",6],[".questions details p",6],[".questions summary",7],[".questions details p",7],[".questions summary",8],[".questions details p",8],[".questions summary",9],[".questions details p",9],["#address-title",0],[".directions > p",0],[".directions > p",1],[".times span",0,"direct"],[".times b",0],[".times span",1,"direct"],[".times b",1],[".directions .gold",0],[".direct a",0],[".direct a",1],["#where .r22-way img",0,"image","r22-home-entrance.webp"],["#where .r22-way [data-r22-photo] span",0],["#where .r22-way img",1,"image","r22-home-map.webp"],["#where .r22-way [data-r22-photo] span",1],[".way-card h3",0],[".way-card li div",0,"direct"],[".way-card li b",0],[".way-card li div",1,"direct"],[".way-card small",0],[".way-card li b",1],["footer .brand img",0,"image","mark.webp"],["footer .brand span",0],[".foot-top > div:nth-of-type(1) > a",8,"column"],[".foot-top > div:nth-of-type(2) > a",5,"column"],[".foot-top > div:nth-of-type(3) > a",5,"column"],["footer .legal a",0],["footer .legal a",1],["footer .end a",0]];
+const safe=s=>{const el=document.createElement('span');el.textContent=s;return el.innerHTML.replace(/"/g,'&quot;')};
+const norm=s=>(s||'').replace(/\s+/g,' ').trim();
+const read=n=>{
+ const copy=n.cloneNode(true);
+ copy.querySelectorAll('br').forEach(el=>el.replaceWith('\n'));
+ copy.querySelectorAll('p,div').forEach(el=>el.append('\n'));
+ return copy.textContent.trim();
+};
+function fallback(error){
+ ready.disconnect();
+ host.remove();
+ console.warn('DG54: native Zero Blocks',error);
+}
+function startHome(){
+ if(host.dataset.dgReady==='true'&&host.shadowRoot)init();
+}
+function connectHome(root){
+ const q=s=>root.querySelector(s),all=s=>[...root.querySelectorAll(s)];
+ const records=[],fields=[];
+ for(const [rec,ids] of groups){
+  const record=document.getElementById(rec);
+  if(!record||record.contains(host)||record.dataset.recordType!=='396')throw Error(rec);
+  records.push(record);
+  const byId=new Map([...record.querySelectorAll('[data-elem-id]')].map(e=>[e.dataset.elemId,e]));
+  for(const id of ids.split(' ')){
+   const el=byId.get(id)?.querySelector('.tn-atom');
+   if(!el)throw Error(rec+'/'+id);
+   fields.push(el);
+  }
+ }
+ if(fields.length!==targets.length)throw Error('fields');
+ const texts=[],photos=[],links=[],nodes=[];
+ const originalTitle=fields[10].closest('h1')||fields[10].querySelector('h1');
+ const heading=q('#home h1');
+ if(!heading||!originalTitle||!records[0].contains(originalTitle))throw Error('H1');
+ const urlPattern=/^(?:https:\/\/[^\s"'<>\\]+|\/(?!\/)[^\s"'<>\\]*|#[\w:-]+|tel:\+[\d()-]+|mailto:[^\s"'<>\\]+)$/i;
+ const amount=s=>Number((s||'').replace(/\D/g,''));
+ const currency=n=>n.toLocaleString('ru-RU').replace(/(\d)(?=(?:\d{3})+$)/g,'$1\u00a0')+'\u00a0₽';
+ const price=i=>{
+  const value=norm(texts[i]),n=amount(value);
+  if(!/^(?:от )?\d[\d ]*(?:₽|руб\.?)?$/i.test(value)||n<1||n>@@MG661@@)throw Error('price '+i);
+  return n;
+ };
+ function link(n,i,text=norm(texts[i]),url=links[i]){
+  if(!n)return;
+  if(n.matches('a[href^="tel:"]')&&text.replace(/\D/g,'').length===11){
+   url='tel:+'+text.replace(/\D/g,'');
+   if(n.hasAttribute('aria-label'))n.title=n.ariaLabel=(n.matches('.call-now')?'Позвонить в Дом Гарри, ':'Позвонить ')+text;
+  }
+  if(!url)return;
+  if(!/^https:\/\@@MG4@@(url))n.removeAttribute('target');
+  if(n.getAttribute('href')!==url)n.setAttribute('href',url);
+ }
+ function column(field,sel,count,i){
+  const dst=all(sel),src=[...field.querySelectorAll('a[href]')];
+  if(dst.length!==count)throw Error('footer '+i);
+  const rich=src.length===count;
+  const labels=rich?src.map(a=>norm(read(a))):texts[i].split(/[\n|]+/).map(norm).filter(Boolean);
+  const lines=labels.length===count&&labels.every(Boolean);
+  if(!lines&&norm(texts[i])!==norm(dst.map(a=>norm(read(a))).join('')))
+   console.warn('DG54 footer: separate '+count+' labels with line breaks');
+  dst.forEach((a,j)=>{
+   if(lines)plain(a,labels[j]);
+   const h=rich?src[j].getAttribute('href'):j===0?links[i]:'';
+   if(h&&urlPattern.test(h)&&!/^https:\/\/tilda\.(cc|ru)\@@MG4@@(h))
+    link(a,i,norm(read(a)),h.replace(/^https:\/\/(?:xn--80afocqzca\.xn--p1ai|миргарри\.рф)(?=\/)/i,''));
+  });
+ }
+ function plain(n,text){
+  if(n.textContent!==text)n.textContent=text;
+ }
+ function direct(n,text){
+  const t=[...n.childNodes].find(c=>c.nodeType===3&&norm(c.data));
+  if(t&&norm(t.data)!==text)t.data=t.data.replace(/\S[\s\S]*\S|\S/,()=>text);
+  else if(!t)n.prepend(text);
+ }
+ function write(n,i,mode){
+  const raw=texts[i],text=mode==='inline'?norm(raw).replace(/\s+([.,;:!?])/g,'$1'):norm(raw);
+  if(n.matches('a'))link(n,i);
+  if(mode==='direct'){direct(n,text);return}
+  if(mode==='inline'){
+   const a=n.querySelector('a');
+   if(!a)throw Error('inline '+i);
+   link(a,i);
+   if(norm(read(n))===text)return;
+   const label=norm(a.textContent),at=text.indexOf(label);
+   if(at>=0)n.replaceChildren(text.slice(0,at),a,text.slice(at+label.length));
+   else{plain(a,text);n.replaceChildren(a)}
+   return;
+  }
+  if(mode==='price'){plain(n,currency(price(i)));return}
+  if(mode==='title'){
+   const lines=raw.split(/\n+/).map(norm).filter(Boolean);
+   if(lines.length===1&&text===norm(read(n)))return;
+   if(lines.length===1&&text.includes(' ')){
+    const split=text.lastIndexOf(' ');
+    lines.splice(0,1,text.slice(0,split),text.slice(split+1));
+   }
+   n.replaceChildren();
+   for(const line of lines){
+    if(n.childNodes.length)n.append(' ');
+    const span=document.createElement('span');plain(span,line);n.append(span);
+   }
+   return;
+  }
+  if(norm(read(n))===text)return;
+  if(mode==='award'){
+   const label=n.querySelector('strong'),at=text.lastIndexOf(' ');
+   plain(label,at<0?text:text.slice(0,at));n.replaceChildren(label);
+   if(at>=0)n.append(document.createElement('br'),text.slice(at+1));
+   return;
+  }
+  if(n.matches('.visit-quick')){plain(n,text.replace(/ визит /i,'\nвизит '));n.ariaLabel=text;return}
+  if(n.matches('.admit-cut a'))n.ariaLabel=text;
+  if(n.matches('.dg-shows span,.party-wishes span')&&n.previousElementSibling?.value)n.previousElementSibling.value=text;
+  if(n.matches('[data-r22-photo] span')){
+   const a=n.closest('a');a.dataset.r22Photo=text;a.ariaLabel='Увеличить. '+text;
+  }
+  if(n.querySelector('svg,i')){direct(n,text);return}
+  n.replaceChildren();
+  raw.split(/\n+/).forEach((line,j)=>{if(j)n.append(document.createElement('br'));n.append(line.trim())});
+ }
+ function photo(n,i){
+  const url=photos[i],field=fields[i];
+  if(!url||!n)return;
+  if(n.matches('i')){n.style.background='center/contain no-repeat url("'+url+'")';return}
+  const alt=field.querySelector('img')?.alt;
+  if(alt)n.alt=alt;
+  n.closest('picture')?.querySelectorAll('source').forEach(e=>e.remove());
+  n.removeAttribute('srcset');n.removeAttribute('sizes');
+  if(n.dataset.full)n.dataset.full=url;
+  if(n.dataset.shot)n.dataset.shot=url;
+  if(n.dataset.src)n.dataset.src=url;
+  if(!n.dataset.src||n.hasAttribute('src'))n.src=url;
+  const zoom=n.closest('[data-r22-photo]');
+  if(zoom)zoom.href=url;
+ }
+ targets.forEach(([sel,index,mode,basename],i)=>{
+  const field=fields[i];
+  if(mode==='image'){
+   const image=field.querySelector('img');
+   const src=image?.getAttribute('data-original')||field.getAttribute('data-original')||image?.getAttribute('src');
+   if(!src||!/^https:\/\/[^"\s()<>\\]+$/i.test(src))throw Error('photo '+i);
+   const url=new URL(src);
+   if(url.hostname!=='andrrreyiv.github.io'||url.pathname.split('/').pop()!==basename)photos[i]=src;
+  }else{
+   const text=texts[i]=read(field);
+   if(!text)throw Error('empty '+i);
+   const a=field.closest('a')||field.querySelector('a'),h=a?.getAttribute('href');
+   if(h&&urlPattern.test(h)&&!/^https:\/\/tilda\.(cc|ru)\@@MG4@@(h)){
+    links[i]=h.replace(/^https:\/\/(?:xn--80afocqzca\.xn--p1ai|миргарри\.рф)(?=\/)/i,'');
+   }
+  }
+  if(mode==='column'){column(field,sel,index,i);return}
+  if(sel.startsWith('@')){
+   if(sel==='@award')photo(all('.dg48-mark i')[index],i);
+   return;
+  }
+  const n=nodes[i]=all(sel)[index];
+  if(!n)throw Error('target '+i+' '+sel);
+  if(mode==='image')photo(n,i);
+  else write(n,i,mode);
+ });
+ // Synchronize prices repeated on the cover and in the program chooser unless
+ // the editor explicitly replaced that label, too.
+ for(const [ticket,offer,initial] of [[59,20,890],[66,38,1390],[73,44,1890],[95,50,24900]]){
+  const sum=price(ticket);
+  if(sum!==initial&&amount(texts[offer])!==sum)
+   plain(nodes[offer],norm(texts[offer]).replace(/\d[\d\s]*₽/,currency(sum)));
+  if(ticket===59&&sum!==initial&&amount(texts[12])!==sum){
+   const a=nodes[12];plain(a,norm(texts[12]).replace(/ визит /i,'\nвизит ').replace(/\d[\d\s]*₽/,currency(sum)));
+   a.ariaLabel=norm(a.textContent)+' за одного гостя. Посмотреть цены';
+  }
+ }
+ const party=q('#party'),letter=q('.party-letter'),packs=all('[name="dg-pack"]');
+ const costs=[[95,null],[98,99],[102,103],[106,107]].map(pair=>pair.map(i=>i===null?null:price(i)));
+ const names=[93,96,100,104].map(i=>norm(texts[i]));
+ const originals=['Алохомора','Акцио','Люмус','Люмос Максимум'];
+ const rename=s=>s.replace(/«(Алохомора|Акцио|Люмус|Люмос Максимум)»/g,(_,name)=>'«'+names[originals.indexOf(name)]+'»');
+ function estimate(){
+  const day=Number(q('[name="dg-party-day"]:checked').value==='В выходные');
+  const birthday=q('[name="dg-party-kind"]:checked').value==='birthday';
+  const result=q('[data-party-amount]'),formula=q('[data-party-formula]');
+  packs.forEach((pack,index)=>{
+   const label=pack.nextElementSibling.querySelector('small'),cost=costs[index][day];
+   if(cost===null)return;
+   const old=amount(label.textContent);
+   if(pack.checked&&birthday&&old!==cost&&!result.classList.contains('dg-question')){
+    // Keep the native extra-child surcharge computed for this precise selection.
+    const diff=amount(result.textContent)-old;
+    plain(result,(/^от /i.test(result.textContent)?'от ':'')+currency(cost+diff));
+    plain(formula,formula.textContent.replace(currency(old),currency(cost)));
+   }
+   plain(label,([0,3].includes(index)?'от ':'')+currency(cost));
+  });
+  if(birthday){
+   plain(letter,rename(letter.textContent));
+   plain(formula,rename(formula.textContent));
+  }
+ }
+ party.addEventListener('input',estimate);
+ party.addEventListener('partytype',estimate);
+ party.addEventListener('click',e=>{if(e.target.closest('[data-delta]'))estimate()});
+ estimate();
+ const room=q('.theatre'),roomText=q('.scene-text p');
+ function hall(){
+  const i=+room.dataset.room||0;
+  plain(roomText,texts[[128,132,136,139][i]]);
+  plain(q('.scene-text h3'),norm(texts[[127,131,135,138][i]]));
+ }
+ new MutationObserver(hall).observe(room,{attributes:true,attributeFilter:['data-room']});
+ hall();
+ const events=[[160,161,162,163,164],[165,166,167,168,169],[170,171,null,null,185],[186,187,188,189,190]];
+ const banquet=q('#occasions .banquet');
+ function occasion(){
+  const index=Number(q('[data-occasion][aria-pressed=true]').dataset.occasion);
+  const [img,title,desc,cost,cta]=events[index],a=q('#event-go');
+  plain(q('#oc-title'),norm(texts[title]));
+  if(desc!==null){
+   plain(q('.event-copy p'),texts[desc]);
+   let tariff=texts[cost];
+   if(!index){
+    tariff=tariff.replace(/в будни\s+/i,'в будни\n');
+    if((tariff.match(/\d[\d\s]*₽/g)||[]).length===2&&(costs[1][0]!==34900||costs[1][1]!==49900))
+     tariff=currency(costs[1][0])+' в будни\n'+currency(costs[1][1])+' в выходные';
+   }
+   plain(q('.event-copy .event-cost'),tariff);
+  }
+  plain(a.querySelector('span'),norm(texts[cta]));link(a,cta);
+  photo(banquet.querySelector('img'),img);
+ }
+ all('[data-occasion]').forEach(n=>n.addEventListener('click',occasion));
+ new MutationObserver(occasion).observe(banquet,{childList:true});
+ occasion();
+ const viewer=q('#dg-viewer'),caption=q('#dg-caption');
+ let gallery='guest';
+ root.addEventListener('click',e=>{
+  if(e.target.closest('#enlarge-room'))gallery='hall';
+  if(e.target.closest('.dg-print'))gallery='guest';
+ },true);
+ new MutationObserver(()=>{
+  const match=caption.textContent.match(/ · (\d+) \/ (\d+)$/);
+  if(!match)return;
+  const idx=+match[1]-1,i=(gallery==='hall'?[127,131,135,138]:[194,197,199,201,203,205,207])[idx];
+  if(i===undefined)return;
+  const label=norm(texts[i])+(i===194?' '+norm(texts[195]).replace(/^По /,'по '):'');
+  plain(caption,label+match[0]);
+ }).observe(viewer.querySelector('.dg-focus'),{childList:true});
+ const style=document.getElementById('mg-wand-51');
+ if(style&&!root.getElementById(style.id))root.append(style.cloneNode(true));
+ // Only commit once all fields were located and every dynamic section initialized.
+ const substitute=document.createElement('div');
+ for(const a of originalTitle.attributes)substitute.setAttribute(a.name,a.value);
+ substitute.append(...originalTitle.childNodes);
+ originalTitle.replaceWith(substitute);
+ records.forEach(el=>{el.inert=true;el.classList.add('dg54-native')});
+ host.dataset.homeFields=fields.length;
+ host.dataset.dgStage='ready';
+}
+
+ready.observe(host,{attributes:true,attributeFilter:['data-dg-ready']});
+startHome();
+})();
+</script> <script defer id="dg-runtime-r4" src="https://andrrreyiv.github.io/portfolio-andrey/dom-garri-studio/mir-r48-f10d29c1156d.js" integrity="sha384-uLB4K49UKxmfLMFBcIL81isTHPUl1+ZVGYh/AHDvNYVim3XXboIfFaTCS3@@MG662@@" crossorigin="anonymous"></script>

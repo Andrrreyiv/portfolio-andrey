@@ -1,0 +1,81 @@
+<!-- mirgarry R38 early assets --> <link rel="preconnect" href="https://andrrreyiv.github.io"> <link rel="preconnect" href="https://andrrreyiv.github.io" crossorigin> <link as="image" fetchpriority="high" imagesizes="(max-width: 760px) 100vw, 73vw" imagesrcset="https://andrrreyiv.github.io/portfolio-andrey/dom-garri-five/assets/m22-throne-sm.webp 810w, https://andrrreyiv.github.io/portfolio-andrey/dom-garri-five/assets/m22-throne.webp 2200w" rel="preload"> <link as="font" crossorigin href="https://andrrreyiv.github.io/portfolio-andrey/dom-garri-five/assets/brand.woff" rel="preload" type="font/woff"> <link as="style" crossorigin href="https://andrrreyiv.github.io/portfolio-andrey/dom-garri-five/assets/site.css?v=r15-1a1be5ce7100" integrity="sha384-H+yWVr3BJVkfY9m4hoyWrUpszExiJ6dVOVeaVkukRU/HoWHClXtv+/wElDM40X0v" rel="preload"> <link as="style" crossorigin href="https://andrrreyiv.github.io/portfolio-andrey/dom-garri-five/assets/show-r22-0212de58ce19.css" integrity="sha384-WwFWZYAdkA5lGyr/d+H/wWIO0GJ8fO3kQnRJ/H9oOZD0SdhKmSm/UTdHDThUtzHs" rel="preload"> <link as="font" crossorigin href="https://andrrreyiv.github.io/portfolio-andrey/dom-garri-five/assets/manrope.woff2" rel="preload"> <link rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha384-o2rPjYoBEI/f53FvsxeZQF2EQftjOuRBDO9/Q/9W2RhOnZo2mpNxBV3rq9UHhmb5" href="https://andrrreyiv.github.io/portfolio-andrey/dom-garri-five/assets/museum-r48-58cf6a3de40e.js"> <link rel="preload" as="font" type="font/woff2" crossorigin href="https://andrrreyiv.github.io/portfolio-andrey/dom-garri-five/assets/cormorantgaramond.woff2"> <script>
+/* mirgarry R54 reserve pages only */
+/* R55.2 native layers */
+(()=>{
+'use strict';
+if(document.readyState!=='loading'||window!==window.top||!window.MutationObserver)return;
+const pid="@@MG1181@@",sel='#allrecords[data-tilda-project-id="@@MG3@@"][data-tilda-page-id="'+pid+'"]';
+if(location.pathname!=='/page'+pid+'.html')return;
+const native='[data-record-type="396"]',saved=new Map(),style=document.createElement('style');
+style.textContent="#allrecords[data-tilda-project-id=\"@@MG3@@\"][data-tilda-page-id=\"@@MG1181@@\"]>[data-record-type=\"396\"]~[data-record-type=\"396\"]>.t396{display:none!important}@font-face{font-family:MG55Reading;src:url(https://andrrreyiv.github.io/portfolio-andrey/dom-garri-five/assets/cormorantgaramond.woff2) format(\"woff2\");font-display:swap}@font-face{font-family:MG55Title;src:url(https://andrrreyiv.github.io/portfolio-andrey/dom-garri-five/assets/brand.woff) format(\"woff\");font-display:swap}#allrecords[data-tilda-project-id=\"@@MG3@@\"][data-tilda-page-id=\"@@MG1181@@\"]>[data-record-type=\"396\"] .t396 .tn-atom{font-family:MG55Reading,Georgia,serif!important}#allrecords[data-tilda-project-id=\"@@MG3@@\"][data-tilda-page-id=\"@@MG1181@@\"]>[data-record-type=\"396\"] .t396 h1.tn-atom{font-family:MG55Title,Georgia,serif!important;font-weight:400!important}";
+document.head.append(style);
+let page,first;
+function prepare(img){
+ if(!img.matches('img.tn-atom__img')||img.closest('picture')||img.hasAttribute('srcset'))return;
+ page=page||document.querySelector(sel);
+ if(!page||!page.contains(img))return;
+ const rec=img.closest(native);
+ if(!rec)return;
+ const src=img.getAttribute('src');
+ if(!src||!/^https:\/\@@MG4@@(src)||img.hasAttribute('data-original')||img.closest('.tn-atom')?.hasAttribute('data-original'))return;
+ first=first||page.querySelector(native);
+ if(rec===first)return;
+ saved.set(img,src);
+ img.dataset.original=src;
+ img.removeAttribute('src');
+}
+const obs=new MutationObserver(records=>{
+ for(const change of records)for(const e of change.addedNodes){
+  if(e.nodeType!==1)continue;
+  if(e.localName==='img')prepare(e);
+  else if(e.childElementCount&&e.localName!=='template')e.querySelectorAll('img.tn-atom__img').forEach(prepare);
+ }
+});
+obs.observe(document,{subtree:true,childList:true});
+function finish(){
+ obs.disconnect();style.remove();
+ for(const [img,src] of saved){
+  if(img.isConnected&&!img.closest('[data-mg50-source],[data-mg54-source],[data-event54-source],.dg54-native')){
+   if(!img.hasAttribute('src'))img.setAttribute('src',src);
+   if(img.dataset.original===src)img.removeAttribute('data-original');
+  }
+ }
+ saved.clear();
+}
+window.addEventListener('DOMContentLoaded',finish,{once:true});
+window.addEventListener('load',finish,{once:true});
+})();
+</script> <script>
+/* MG39 desktop */
+(function(){
+if(!matchMedia('(min-width:980px) and (hover:hover) and (pointer:fine)').matches)return;
+const n=navigator.connection,seen=new Set();
+if(n&&(n.saveData||/2g/.test(n.effectiveType)))return;
+let timer;
+function cancel(){clearTimeout(timer)}
+function warm(e){
+cancel();
+if(!e.isTrusted||document.readyState!=='complete'||document.hidden||seen.size>=2)return;
+const a=e.composedPath().find(v=>v instanceof HTMLAnchorElement);
+if(!a||a.origin!==location.origin||a.target||a.hasAttribute('download')||a.search||a.pathname===location.pathname)return;
+const path=a.pathname;
+if(!['/','/event','/museum','/slytherin','/cafe','/kvest'].includes(path)||seen.has(path))return;
+timer=setTimeout(function(){
+if(document.hidden||!a.isConnected||!a.matches(':hover,:focus-visible'))return;
+const link=document.createElement('link');
+if(!link.relList.supports('prefetch'))return;
+seen.add(path);
+link.rel='prefetch';link.as='document';link.href=path;link.fetchPriority='low';
+document.head.append(link)
+},140)
+}
+for(const t of ['pointerover','focusin'])document.addEventListener(t,warm,true);
+for(const t of ['pointerout','focusout','pagehide'])window.addEventListener(t,cancel,true)
+})();
+</script> <style id="mg-wand-51">
+@media (hover:hover) and (pointer:fine) and (forced-colors:none){
+:is(#allrecords,#mg5,.dg-page,.t-popup){--mg51:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgdmlld0JveD0iMCAwIDMyIDMyIj48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzIDMpIHJvdGF0ZSg0NSkiIHN0cm9rZT0iIzI1MTcwOCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZmlsbD0iI2YzYmY1NyIgc3Ryb2tlLXdpZHRoPSIxLjI1IiBkPSJNMCAwTDIzLTEuNmwxLTFoMTBsMiAxLjR2Mi40bC0yIDEuNEgyNGwtMS0xeiIvPjxwYXRoIHN0cm9rZT0iI2ZmZjFhZSIgZD0iTTMgMEwyMy0uOCIvPjxwYXRoIGZpbGw9IiM4MTQzMTQiIGQ9Ik0yNS0yaDh2NGgtOHoiLz48cGF0aCBzdHJva2U9IiNmZmUwOTUiIGQ9Ik0yNiAybDItNG0xIDQgMi00Ii8+PGNpcmNsZSByPSIyLjE1IiBmaWxsPSIjZmZmOWNkIi8+PC9nPjwvc3ZnPg==") 3 3,auto;--mg51-on:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgdmlld0JveD0iMCAwIDMyIDMyIj48cGF0aCBkPSJNMTIgMWwxIDMgMyAxLTMgMS0xIDMtMS0zLTMtMSAzLTF6TTQgMTBsLjkgMi4zTDcgMTNsLTIuMS43TDQgMTZsLS45LTIuM0wxIDEzbDIuMS0uN3oiIGZpbGw9IiNmZmRmODAiIHN0cm9rZT0iIzM4MjMwZCIgc3Ryb2tlLXdpZHRoPSIuOCIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDMgMykgcm90YXRlKDQ1KSIgc3Ryb2tlPSIjMjUxNzA4IiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBmaWxsPSIjZjNiZjU3IiBzdHJva2Utd2lkdGg9IjEuMjUiIGQ9Ik0wIDBMMjMtMS42bDEtMWgxMGwyIDEuNHYyLjRsLTIgMS40SDI0bC0xLTF6Ii8+PHBhdGggc3Ryb2tlPSIjZmZmMWFlIiBkPSJNMyAwTDIzLS44Ii8+PHBhdGggZmlsbD0iIzgxNDMxNCIgZD0iTTI1LTJoOHY0aC04eiIvPjxwYXRoIHN0cm9rZT0iI2ZmZTA5NSIgZD0iTTI2IDJsMi00bTEgNCAyLTQiLz48Y2lyY2xlIHI9IjIuMTUiIGZpbGw9IiNmZmY5Y2QiLz48L2c+PC9zdmc+") 3 3,pointer;cursor:var(--mg51)}
+:is(#allrecords,#mg5,.dg-page,.t-popup) :is(a[href],button,label[for],summary,select,[role="button"],[role="tab"],[role="link"],input:is([type="checkbox"],[type="radio"],[type="submit"],[type="button"])):not(:disabled):not([aria-disabled="true"]){cursor:var(--mg51-on)!important}
+:is(#allrecords,#mg5,.dg-page,.t-popup) :is(input:not([type]),input:is([type="text"],[type="search"],[type="tel"],[type="email"],[type="url"],[type="number"],[type="password"]),textarea,[contenteditable="true"]):not(:disabled){cursor:text!important}
+}
+</style>
